@@ -258,7 +258,7 @@ AI: Edge Function `analyze-rom-feedback`(70줄)이 어깨·허리 두 각도를 
 8일의 성격: 커밋 206개 중 fix 계열 89(43.2%), 레이아웃·여백·정렬·폭 69(33.5%), 잘림·overflow 30(14.6%), 디자인·UI 101(49.0%, 중복 집계), 한국어 메시지 58(28.2%). 03-26 12:35~14:12 97분에 폭 6회(1200→1440→95%→1600→100vw→12:55 롤백→1800px), 배포 확인용 RED 배경·배너 커밋 2회, 버전 라벨 v2~v6.1.0 12개(그러나 `index.html` 메타는 `masterpiece-v6.0.0-supanova-ultimate`), 루트에 에러 화면 `prescription_page_error.png`(17KB)와 `prescription_page_snapshot.md` 커밋.
 지침·규칙: 03-25 09:49 커밋 `33859ef`가 `.agent/` 236파일 28,054줄을 +28,054/−0으로 설치(rules 65파일 3,815·skills 35 4,132·.agents/skills 58 7,638·workflows 63 8,274·scripts 13 1,879) — 앱 코드 22,146줄보다 두껍다. 준수 실측: 200줄 규칙 259파일 중 3개 위반(374·207·204줄), `as any` 4곳·`useState<any>` 0, 테스트 1파일 46줄(영어 `/Guest/`·`/Welcome/`·`/Limited|Normal/` 기대, 이후 전면 한국어화로 불일치), `npm run deploy`는 `git add && commit && push`, 임계값 0.85·0.65가 UI 2파일 4곳에 재하드코딩, `console.error` 58곳.
 보안: `.env`가 03-20 15:04 커밋(당시 `.gitignore`에 `.env` 없음)으로 추적 시작, 03-22 13:19에야 `.gitignore` 추가했으나 지금도 추적 중(180바이트, 브라우저 노출용 Supabase URL·anon 키·카카오 JS 키 값 채워짐 — 값은 글에 쓰지 않음). 카카오 JS 키가 커밋 제목에 들어간 뒤 다음 커밋에서 환경변수로 이동, 마이그레이션 0개로 RLS 정책 확인 불가, Edge Function CORS '*'.
-배포 실측(2026-11-29 16:35 KST): 테스트 설정에 적힌 배포 도메인(rom-fit-v2)은 HTTP 200·1,044바이트이나 응답 title이 "AI RUNNING PRO"로 다른 앱이 서 있다. 이 환경에 Node.js·Flutter SDK가 없어 `npm run build`·`tsc`·`eslint`·Playwright 미실행, 라이브 앱 미조작, DB 스키마·RLS·실환자 데이터 미확인임을 본문에 명시.
+배포 실측(2026-11-29 16:35 KST): 테스트 설정에 적힌 배포 도메인은 HTTP 200·1,044바이트이나 응답 title이 "AI RUNNING PRO"로 다른 앱이 서 있다. 이 환경에 Node.js·Flutter SDK가 없어 `npm run build`·`tsc`·`eslint`·Playwright 미실행, 라이브 앱 미조작, DB 스키마·RLS·실환자 데이터 미확인임을 본문에 명시.
 
 ## 학술 논문 (국제) — Journal of Physical Therapy Science 7편
 
