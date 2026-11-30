@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브코딩 24편] 재지 않은 심박수는 140이다 — 사인파로 만든 러닝 분석 앱과 17일 243커밋 | 김강훈 교수</title>
+    <meta name="description" content="달리기 자세를 브라우저에서 판독하는 PWA 'To Run' — 2026-03-28 08:19부터 17일 4시간 34분, 243커밋·305파일·코드 12,328줄. MediaPipe 33관절을 6단계 상태로 접고, GPS는 0.5km 점프를 버리고, 처방은 DB 규칙표가 고른다. 그런데 심박수는 140에서 시작하는 사인파였다 — 커밋 121개(49.8%)가 '고치는' 커밋이었던 17일의 기록." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 러닝 자세 분석, MediaPipe, PWA, React, Supabase, 생체역학, 물리치료, 재활, 오버스트라이딩, 무릎 내측 편위, 케이던스, 부산 AI 전문가, 김강훈, 김강훈 교수, 동의과학대학교" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/to-run/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/to-run/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브코딩 24편] 재지 않은 심박수는 140이다 — 사인파로 만든 러닝 분석 앱과 17일 243커밋" />
+    <meta property="og:description" content="33개 관절을 6단계로 접고, 165도가 넘으면 오버스트라이드, 130도 아래면 과흡수. GPS는 0.5km 점프를 버리고, 처방은 DB 표가 고른다. 그리고 심박수는 140+sin(t/10)×20 — 재지 않은 값을 화면에 올린 17일." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-11-30" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브코딩 24편] 재지 않은 심박수는 140이다" />
+    <meta name="twitter:description" content="243커밋·305파일·코드 12,328줄. 커밋 절반이 수정, 심박수는 사인파, 'AI 처방'은 규칙표, PWA 아이콘 네 개는 같은 JPEG 한 장. 그래도 앱은 지금도 주소에 살아 있다." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/to-run/#article",
+      "headline": "[바이브코딩 24편] 재지 않은 심박수는 140이다 — 사인파로 만든 러닝 분석 앱과 17일 243커밋",
+      "alternativeHeadline": "AI 재활 러닝 자세 분석 PWA 'To Run' 계측 — 243커밋, 코드 12,328줄, 6단계 상태 기계, 165도·130도 판정 임계값, 그리고 심박수 자리에 있던 사인파",
+      "description": "달리기 자세를 브라우저에서 판독하는 PWA 'To Run' — 2026-03-28 08:19부터 17일 4시간 34분, 243커밋·305파일·코드 12,328줄. MediaPipe 33관절을 6단계 상태로 접고, GPS는 0.5km 점프를 버리고, 처방은 DB 규칙표가 고른다. 그런데 심박수는 140에서 시작하는 사인파였다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "브라우저에서 도는 자세 추정으로 러닝 주기를 6단계로 접는 상태 기계"
+        },
+        {
+          "@type": "Thing",
+          "name": "측정하지 않은 값을 화면에 올릴 때 생기는 신뢰 문제"
+        },
+        {
+          "@type": "Thing",
+          "name": "오프라인 트래킹과 멱등 동기화 설계"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://skyman200.github.io/vibe-coding/to-run/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "24편 — 재지 않은 심박수는 140이다",
+          "item": "https://skyman200.github.io/vibe-coding/to-run/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://skyman200.github.io/vibe-coding/to-run/#webpage",
+      "url": "https://skyman200.github.io/vibe-coding/to-run/",
+      "name": "바이브코딩 24편 — 재지 않은 심박수는 140이다",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+      },
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://skyman200.github.io/vibe-coding/to-run/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "심박수가 정말 사인파인가?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그렇습니다. 러닝 기록을 1초마다 갱신하는 함수 안에서 심박수는 140 + sin(초/10) × 20 으로 계산됩니다. 시작값 140, 최대 160, 최소 120입니다. 이 값은 화면 표시에만 쓰이지 않고 기록의 평균 심박수로 저장되고, 최고 구간(peak segment)에도 함께 저장되어 재생 화면과 공유 이미지로 넘어갑니다. 블루투스 심박 센서를 붙이는 코드는 아직 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'AI 처방'은 AI가 하나?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 자세 진단 키(무릎 내측 편위·오버스트라이드·과흡수 등)를 문제 코드로 바꾸고, Supabase의 문제 카탈로그에서 문제 ID를 찾은 뒤, 규칙 세트와 4단계 운동 매핑 표를 따라 운동 목록을 가져옵니다. 계산이 아니라 조회입니다. 생성형 AI SDK는 의존성에 이름만 올라 있고 앱 코드에서 호출하는 곳이 없습니다. 실제로 모델이 도는 곳은 브라우저 안의 자세 추정 모델 하나입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "그럼에도 이 앱을 만든 이유는 무엇인가?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자세 추정과 상태 판정까지는 브라우저에서 무료로 돌릴 수 있다는 것을 확인한 것이 첫 번째 성과입니다. 33개 관절 중 하지 세 점만 골라 7프레임 창에서 피크·밸리를 찾으면 접지와 이탈이 갈리고, 그 두 순간의 각도로 165도·130도라는 임상 임계값을 적용할 수 있었습니다. 문제는 그 뒤였습니다 — 무엇을 재지 않았는지 화면이 말하지 않고, 재지 않은 값을 지어내는 코드가 남아 있었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지금도 쓸 수 있는 앱인가?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주소는 살아 있습니다. 2026-11-30 기준 HTTP 200이고, 배포된 번들에서 이 저장소의 한국어 진단 문구가 그대로 확인됩니다. 다만 그 화면이 게시한 코드 그대로인지, 카메라 분석이 실제로 어떤 값을 내는지는 이 글을 쓰는 환경에서 확인하지 못했습니다. 인증·데이터베이스·지도 토큰이 붙어야 완전히 동작하므로 '지금 설치해서 쓸 수 있다'고는 쓰지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261130a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>24편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 24 · To Run</p>
+        <h1>[바이브코딩 24편] 재지 않은 심박수는 140이다 — 사인파로 만든 러닝 분석 앱과 17일 243커밋</h1>
+        <p class="subhead">달리기 자세를 스마트폰 브라우저에서 판독하는 PWA를 <b>17일 4시간 34분</b> 동안 만들었습니다. 커밋 <b>243개</b>, 파일 305개, 코드 12,328줄. 그중 <b>121개(49.8%)가 &ldquo;고치는&rdquo; 커밋</b>이었습니다. 33개 관절은 6단계 상태로 접혔고, 165도가 넘으면 오버스트라이드, 130도 아래면 과흡수로 판정합니다. 그런데 화면에 올라간 <b>심박수는 재지 않았습니다 — 140에서 시작하는 사인파</b>였습니다.</p>
+
+        <div class="meta">
+          <div><strong>작성자</strong> 김강훈 교수 (동의과학대학교 물리치료과 교수&middot;학과장 / DIT AI 허브센터 팀장)</div>
+          <div><strong>발행일</strong> 2026년 11월 30일</div>
+          <div><strong>읽는 시간</strong> 약 20분</div>
+        </div>
+
+        <p class="lede">이 연재의 스물네 번째 편입니다. 지난 23편에서 저는 &ldquo;재지 않은 관절이 중증이 되는&rdquo; 이야기를 썼습니다. 이번 편은 그보다 한 걸음 앞입니다. 관절을 <b>재는 기계</b>를 브라우저에 옮긴 기록이고, 그 기계가 <b>재지 못한 것을 어떻게 채웠는지</b>에 대한 기록입니다. 결론부터 쓰면 이렇습니다. 재는 일은 옮겨졌습니다. 채우는 일은 아직 제 몫이었습니다.</p>
+        <p>이 글에는 자랑할 숫자보다 <b>고쳐야 할 숫자</b>가 많습니다. 17일 동안 커밋 절반이 수정이었고, 심박수는 지어낸 값이며, &ldquo;AI 처방&rdquo;이라 부른 기능은 데이터베이스 표 조회입니다. PWA 아이콘 네 개는 같은 JPEG 한 장이고, 오늘 접속한 주소의 <code>/version.json</code>은 404입니다. 그럼에도 이 앱을 이번 편에 꺼내는 이유는 하나입니다 — <b>이 17일이 제가 만든 것 중 가장 &ldquo;돌아가는&rdquo; 앱</b>이기 때문입니다.</p>
+
+        <div class="note">
+          <p><strong>이 글에서 쓰는 &ldquo;실측&rdquo;의 뜻</strong> — 비공개 저장소 <code>skyman200/ai----------</code>를 클론해 <code>git log</code>&middot;<code>git ls-files</code>&middot;파일 계수&middot;줄 수로 센 값과, 파일을 직접 열어 확인한 값입니다. 라이브 상태는 이 글을 쓰는 자리(2026-11-30 16:40 KST 전후)에서 <code>curl</code>로 받은 HTTP 상태 코드와 응답 바이트입니다. 이 작업 환경에는 <b>Node.js가 없어</b> <code>npm run build</code>&middot;<code>tsc</code>&middot;Playwright 테스트를 실행하지 못했습니다 — 그래서 &ldquo;빌드된다&rdquo;고 쓰지 않습니다. 저장소가 비공개이므로 <b>키&middot;프로젝트 식별자&middot;계정&middot;내부 주소</b>는 이 글에 쓰지 않습니다. 공개 주소 <code>to-run.vercel.app</code>만 확인용으로 적습니다.</p>
+        </div>
+
+        <h2><span class="idx">01</span>무엇을 만들었나 — 화면 다섯 개, 이름 세 개</h2>
+        <p>이름은 <b>To Run</b>. 스마트폰을 들고 달리면 ① 카메라가 옆·앞에서 자세를 읽어 <b>착지·지지·이탈</b>을 판정하고, ② GPS가 경로와 거리·페이스를 그리고, ③ 기록이 쌓여 주간 계획과 재생 영상이 되고, ④ 순위표가 붙고, ⑤ 설정에서 직접 지도 스타일과 권한을 만지는 구조입니다. 화면 단위로는 다섯 탭입니다.</p>
+        <table>
+          <thead><tr><th>탭</th><th>하는 일</th><th>구현 파일</th></tr></thead>
+          <tbody>
+            <tr><td>분석</td><td>영상·카메라에서 관절 각도와 단계 판정, 각도 차트, 교정운동 처방</td><td><code>AnalysisTab</code> + <code>usePoseAnalysis</code> 207줄</td></tr>
+            <tr><td>러닝</td><td>GPS 추적, 거리·페이스·케이던스, 지도 위 경로</td><td><code>RunningMap</code> + <code>useRunningTracker</code> 276줄</td></tr>
+            <tr><td>훈련</td><td>주간 계획, 기록 목록, 경로 재생·영상 저장, SNS 공유 이미지</td><td><code>TrainingTab</code> + <code>useReplayRecorder</code> 510줄</td></tr>
+            <tr><td>커뮤니티</td><td>주간 순위표, 마일스톤 공유</td><td><code>CommunityTab</code> + <code>api/leaderboard.ts</code> 122줄</td></tr>
+            <tr><td>설정</td><td>프로필, 권한, API 상태, 관리자 승인</td><td><code>SettingsModal</code> 계열 4파일</td></tr>
+          </tbody>
+        </table>
+        <p>재미있는 것은 <b>이름이 세 개</b>라는 점입니다. GitHub 저장소 이름은 <code>ai----------</code>(하이픈 열 개)이고, 제 맥의 폴더 이름은 <code>ai-러닝-자세-분석기</code>이며, 앱 이름은 3월 28일 밤 10시 13분 커밋에서 <b>To Run</b>으로 바뀌었습니다. 그 커밋 제목은 이렇습니다 — &ldquo;feat: To Run 앱 명칭 변경, NTC 스타일 UI 개편 및 Supabase Auth 도입&rdquo;. <b>이름을 정하기 전에 이미 인증과 데이터베이스를 붙이고 있었던 것</b>이 이 프로젝트의 성격을 잘 보여줍니다.</p>
+
+        <h2><span class="idx">02</span>17일의 타임라인 — 하루에 55커밋, 그리고 6일의 침묵</h2>
+        <p>첫 커밋은 <b>2026-03-28 08:19:55</b>(&ldquo;feat: Initial Prehab platform schema and PWA configuration&rdquo;, 137파일 +14,269줄)이고 마지막 커밋은 <b>04-14 12:54:04</b>(&ldquo;fix: persist active run state across remount and prevent map icon overlap&rdquo;)입니다. 그 사이 <b>17일 4시간 34분</b>, 커밋 243개. 다만 커밋이 있는 날은 <b>12일</b>뿐입니다.</p>
+        <table>
+          <thead><tr><th>날짜</th><th>커밋</th><th>그날의 성격</th></tr></thead>
+          <tbody>
+            <tr><td>03-28</td><td>11</td><td>뼈대·인증·이름 변경</td></tr>
+            <tr><td>03-29</td><td>24</td><td>기록·주간 계획·설정</td></tr>
+            <tr><td>03-30</td><td><b>55</b></td><td>최다 — 재생·공유·버전 처리</td></tr>
+            <tr><td>03-31</td><td>27</td><td>지도·동기화</td></tr>
+            <tr><td>04-01</td><td>35</td><td>커뮤니티·관리자</td></tr>
+            <tr><td>04-02</td><td>15</td><td>레이아웃·정리</td></tr>
+            <tr><td>04-03</td><td>9</td><td>버그 수정</td></tr>
+            <tr><td>04-04 ~ 04-09</td><td><b>0</b></td><td>6일 공백</td></tr>
+            <tr><td>04-10</td><td>20</td><td>보안·RLS·멱등성</td></tr>
+            <tr><td>04-11 ~ 04-14</td><td>47</td><td>지도 표기·재생·마무리</td></tr>
+          </tbody>
+        </table>
+        <p>누적 변경량은 <b>+44,175 / −13,716줄</b>입니다. 3,400줄을 넣을 때마다 1,000줄을 지운 셈이고, 커밋 유형을 세어 보면 그 성격이 더 분명해집니다. <code>fix</code>가 <b>121개(49.8%)</b>, <code>feat</code>가 60개(24.7%), <code>chore</code> 15, <code>docs</code> 13, <code>style</code> 6, <code>refactor</code> 5, <code>test</code> 3, <code>security</code> 3, <code>hotfix</code> 3입니다. <b>만든 것보다 고친 것이 두 배</b>입니다. 23편의 43%보다 높습니다.</p>
+
+        <h2><span class="idx">03</span>자세를 읽는 부분 — 33개 관절을 6단계로 접기</h2>
+        <p>분석 탭의 엔진은 브라우저에서 도는 자세 추정 모델(MediaPipe Pose)입니다. 33개 관절 좌표가 초당 30번 넘게 들어오는데, 그대로 쓰면 화면이 떨립니다. 그래서 세 단계를 겁니다.</p>
+        <div class="item">
+          <h3>첫째, 초당 30프레임 상한</h3>
+          <p>프레임 콜백마다 <code>performance.now()</code> 차이를 재서 <b>33.3ms</b>가 안 되면 그 프레임을 버립니다. 휴대폰이 60fps로 돌아도 분석은 30fps까지만 합니다. 저사양 기기에서 발열과 배터리가 먼저 터지는 것을 막는 가장 싼 방법입니다.</p>
+        </div>
+        <div class="item">
+          <h3>둘째, 좌표 스무딩 — 지수이동평균 α=0.4</h3>
+          <p>관절 좌표는 <code>x = 0.4 × 새 값 + 0.6 × 이전 값</code>으로 섞습니다. 모델의 내장 스무딩은 끄고(<code>smoothLandmarks: false</code>), 우리 필터만 씁니다. 이유는 지연입니다 — 두 번 스무딩하면 화면의 사람과 골격이 눈에 띄게 어긋납니다.</p>
+        </div>
+        <div class="item">
+          <h3>셋째, 7프레임 창에서 피크·밸리 찾기</h3>
+          <p>무릎 각도(<code>hip-knee-ankle</code>)를 최근 7개까지 쌓고, 가운데 값이 창 안에서 최대면 <b>피크</b>, 최소면 <b>밸리</b>로 봅니다. 피크는 착지(Initial Contact), 밸리는 최대 굴곡(Mid-Stance)입니다.</p>
+        </div>
+        <pre><code>const isPeak  = angles.every((val, i) =&gt; i === midIndex || val &lt;= midAngle);
+const isValley = angles.every((val, i) =&gt; i === midIndex || val &gt;= midAngle);
+// 접지 판정: 발목이 골반보다 0.3(정규화 좌표)만큼 아래
+const grounded = ankleY &gt; hipY + 0.3;</code></pre>
+        <p>그리고 그 순간의 각도에 임상 임계값을 겁니다. <b>착지 각도 165도 초과 = 오버스트라이드</b>(무릎이 거의 펴진 채 발이 앞에 떨어짐), <b>지지 각도 130도 미만 = 과흡수 무릎</b>(무릎 굽힘이 과해 대퇴사두근 피로가 쌓임). 정면 보기에서는 골반-발목을 잇는 가상선과 무릎의 횡 오차를 재서 <b>0.05를 넘으면 무릎 내측 편위</b>로 표시합니다. 상체 기울기는 어깨-골반 벡터의 각도로 계산합니다.</p>
+        <p>이 세 판정은 <b>물리치료과 교수가 자기 손으로 정한 숫자</b>입니다. 모델은 좌표만 주고, 그 좌표가 무엇을 뜻하는지는 코드 세 줄이 정합니다. 이 프로젝트에서 제가 실제로 한 일은 그 세 줄을 고르는 일이었습니다.</p>
+
+        <h2><span class="idx">04</span>문서는 7단계, 코드는 6상태, 표는 어디에도 없다</h2>
+        <p>저장소에는 <code>docs/biomechanical_analysis_report.md</code>라는 기술 백서가 있습니다. 러닝 주기를 <b>RC01~RC07 일곱 단계</b>로 나누고, 단계별 범위(%)와 핵심 지표를 표로 정리했습니다. 그런데 코드의 상태 기계는 <b>여섯 상태</b>입니다.</p>
+        <pre><code>type Phase = 'msw' | 'ts' | 'ic' | 'ms' | 'to' | 'es';
+// 중간스윙 → 말기스윙 → 초기접지 → 중간지지 → 추진 → 초기스윙</code></pre>
+        <p>백서의 RC02(하중수용기)가 코드에서는 별도 상태로 존재하지 않고, 대신 상태 전이 그림에는 <code>LR</code>이 등장합니다. 문서를 먼저 쓰고 코드를 나중에 고치면서 셋이 조금씩 어긋난 것입니다. 더 눈에 띄는 것은 <b>단계 설명을 담은 테이블</b>입니다. 화면은 Supabase의 <code>running_phase</code> 테이블에서 단계 목록을 읽어 오는데, 저장소의 Supabase 마이그레이션 17개 중 <b>이 테이블을 만드는 파일이 없습니다</b>. 정의는 별도의 MySQL 스키마 파일(<code>running_cycle_app_mysql_schema.sql</code>)에만 있고, 보안 점검 마이그레이션이 &ldquo;있으면 RLS를 켜라&rdquo;고 조건부로 처리합니다. 즉 <b>이 표가 운영 DB에 실제로 있는지는 저장소만 보고 알 수 없습니다.</b> 저는 그 표를 만든 기억이 있지만, 저장소는 그 기억을 증명하지 못합니다.</p>
+        <div class="note">
+          <p><strong>여기서 배운 것</strong> — 마이그레이션은 &ldquo;내가 만든 것&rdquo;의 유일한 증거입니다. 대시보드에서 손으로 만든 테이블은 다음 사람에게 존재하지 않는 테이블입니다. 다음 프로젝트에서는 화면에서 표를 만들지 않고, 만들었으면 반드시 <code>CREATE TABLE IF NOT EXISTS</code>로 저장소에 남기겠습니다.</p>
+        </div>
+
+        <h2><span class="idx">05</span>달리기를 재는 부분 — GPS가 튀는 것을 버리는 법</h2>
+        <p>러닝 탭은 위치를 받아 거리를 쌓습니다. 교과서대로 하버사인 공식(지구 반지름 6,371km)으로 두 점 사이 구면 거리를 구하면 되지만, 실제 휴대폰 GPS는 그렇게 착하지 않습니다. 코드에는 <b>다섯 개의 필터</b>가 붙어 있습니다.</p>
+        <table>
+          <thead><tr><th>필터</th><th>값</th><th>막는 것</th></tr></thead>
+          <tbody>
+            <tr><td>정확도 컷</td><td>80m 초과 무시</td><td>터널·실내에서 튄 좌표</td></tr>
+            <tr><td>정지 판정</td><td>속도 0.5m/s 미만 무시</td><td>서 있을 때 거리 증가</td></tr>
+            <tr><td>최소 이동</td><td>2m 미만 무시</td><td>미세 진동 누적</td></tr>
+            <tr><td>점프 컷</td><td>한 번에 0.5km 초과 무시</td><td>백그라운드 복귀 시 좌표 점프</td></tr>
+            <tr><td>고도 스파이크</td><td>1초에 5m 초과 상승 무시</td><td>건물 사이 고도 튐</td></tr>
+          </tbody>
+        </table>
+        <p>점프 컷이 재미있습니다. 0.5km를 넘게 움직였으면 <b>거리에는 반영하지 않되 지도 경로에는 찍습니다</b>. 사용자 입장에서 &ldquo;내가 간 길&rdquo;은 보여야 하고, &ldquo;내가 달린 거리&rdquo;는 부풀면 안 되기 때문입니다. 같은 이유로 페이스는 0.05km를 넘기 전까지 <code>--:--</code>로 두고, 저장은 0.01km부터 합니다. 0km에서 나눈 페이스는 숫자가 아니라 소음입니다.</p>
+        <p>걸음 수는 가속도 센서로 셉니다. 중력이 포함된 값을 주는 기기에서는 9.8을 빼서 순수 가속도로 바꾸고, 크기가 <b>1.8</b>을 넘고 직전 걸음에서 <b>250ms</b>가 지났을 때만 하나로 셉니다. 케이던스는 <code>걸음 ÷ 경과초 × 60</code>. 화면이 꺼지면 측정이 멈추므로 화면 잠금 방지(Wake Lock)를 걸고, 잠금이 풀리면 다시 요청합니다. 이 69줄이 없으면 러닝 앱은 3분 만에 죽은 앱이 됩니다.</p>
+
+        <h2><span class="idx">06</span>재지 않은 심박수는 140이다</h2>
+        <p>여기서 이 글의 제목이 나옵니다. 기록 화면을 1초마다 갱신하는 함수 안에 이런 줄이 있습니다.</p>
+        <pre><code>const mockHR = 140 + Math.floor(Math.sin(seconds / 10) * 20);
+setHeartRateUI(mockHR);
+heartRateSamplesRef.current.push(mockHR);</code></pre>
+        <p>심박수는 <b>재지 않았습니다</b>. 경과 시간의 사인파입니다. 140에서 시작해 10초 주기로 120과 160 사이를 오갑니다. 이 값은 화면 표시로 끝나지 않습니다. 평균 심박수로 저장되고, 최고 구간(그 순간의 속도·케이던스·심박) 기록에도 함께 저장됩니다. 재생 화면은 그 평균값에 다시 파형을 곱해 뛰는 것처럼 보여 주고, 공유 이미지에도 숫자로 들어갑니다. <b>지어낸 값이 저장·재생·공유의 세 단계를 통과합니다.</b> 블루투스 심박 센서를 붙이는 코드는 아직 없습니다.</p>
+        <p>왜 이렇게 됐을까요. 화면을 먼저 만들었기 때문입니다. 디자인을 맞추려면 숫자가 있어야 했고, 센서를 붙이는 일은 나중으로 미뤘습니다. 미룬 것을 표시하는 대신 이름을 <code>mockHR</code>로 붙였고, 그 이름은 개발자에게만 보입니다. <b>화면을 보는 사람에게는 그냥 심박수입니다.</b> 23편에서 &ldquo;재지 않은 칸이 0이 되어 중증이 된다&rdquo;고 썼는데, 이번에는 재지 않은 칸이 <b>그럴듯한 숫자</b>가 되어 심박수가 됐습니다. 빈칸보다 그럴듯한 거짓이 더 위험합니다. 빈칸은 물어보게 만들지만, 140은 물어보지 않게 만듭니다.</p>
+        <div class="note">
+          <p><strong>다음에 고칠 것</strong> — 값의 출처를 데이터 구조에 넣습니다. <code>heartRate: { value: 140, source: 'mock' | 'ble' | 'manual' }</code>. 출처가 <code>mock</code>이면 화면에 흐린 회색과 &ldquo;예시&rdquo; 표기를 붙이고, 저장·공유에는 아예 넣지 않습니다. 값의 정확도보다 <b>출처를 숨기지 않는 구조</b>가 먼저입니다.</p>
+        </div>
+
+        <h2><span class="idx">07</span>&ldquo;AI 처방&rdquo;이라 부른 것의 실체</h2>
+        <p>분석이 끝나면 교정운동이 처방됩니다. 이름은 &ldquo;AI 자동 처방&rdquo;입니다. 코드를 열어 보면 이렇습니다. 진단 키(<code>knee_valgus</code>, <code>overstride</code>, <code>forward_lean</code>, <code>heel_strike</code>, <code>hip_droop</code>)를 문제 코드로 바꾸고 → 문제 카탈로그에서 문제 ID를 찾고 → 활성 규칙 세트를 하나 고르고 → <b>4단계(억제·신장·활성화·통합) 운동 매핑 표</b>를 읽어 세트·반복·유지 시간을 가져옵니다. 모델 호출은 없습니다. 계산이 아니라 <b>조회</b>입니다.</p>
+        <p>의존성 목록에는 생성형 AI SDK가 이름을 올리고 있습니다. 그런데 앱 코드와 서버 함수 어디에서도 그 SDK를 부르지 않습니다. SDK를 부르는 대신, 화면에는 &ldquo;API 상태&rdquo; 카드가 있습니다. 이 카드는 환경변수에 키가 <b>있는지 없는지</b>만 확인해서 &ldquo;Google Gemini(무료 티어)&rdquo; 또는 &ldquo;MediaPipe(무료 - 온디바이스)&rdquo;라고 표시합니다. 키가 있어도 실제 호출은 0회입니다.</p>
+        <p>정리하면 이 앱에서 실제로 모델이 도는 곳은 <b>브라우저 안의 자세 추정 모델 하나</b>입니다. 그것도 정확히는 온디바이스 추론이라 서버 비용이 0원입니다. 저는 이 사실을 부끄럽게 생각하지 않습니다. 33개 관절 좌표에서 165도와 130도를 뽑아내는 일은 충분히 어렵고, 처방을 규칙표로 만든 것은 <b>임상적으로 검증 가능한 형태</b>라는 장점도 있습니다. 다만 <b>이름이 실제보다 크면 나중에 그 이름이 거짓말이 됩니다.</b> &ldquo;AI 자동 처방&rdquo;은 &ldquo;진단 기반 4단계 운동 선택&rdquo;으로 고쳐 부르는 것이 정확합니다.</p>
+
+        <h2><span class="idx">08</span>TODO.md가 17일 만에 어디까지 갔나</h2>
+        <p>3월 29일, 만든 지 이틀 만에 쓴 <code>TODO.md</code>가 저장소에 남아 있습니다. 우선순위 P0·P1·P2로 일곱 항목. 17일 뒤 실제로 어디까지 갔는지 스스로 채점해 봤습니다.</p>
+        <table>
+          <thead><tr><th>3월 29일에 적은 것</th><th>17일 뒤</th><th>증거</th></tr></thead>
+          <tbody>
+            <tr><td>P0 흔들림 보정 필터(One Euro) 적용</td><td><b>미완</b></td><td><code>oneEuroFilter.ts</code> 63줄이 있으나 <b>어디서도 import하지 않음</b>. 실제로는 EMA α=0.4 사용</td></tr>
+            <tr><td>P0 분석 차트 고도화(Recharts)</td><td>완료</td><td><code>AngleChart.tsx</code> 115줄, recharts 3.8</td></tr>
+            <tr><td>P1 오프라인 임시 저장 후 동기화</td><td>완료</td><td>Dexie 3테이블 + 지수백오프 + 멱등 인덱스</td></tr>
+            <tr><td>P1 1km마다 음성 안내</td><td>미착수</td><td>음성 합성 호출 없음</td></tr>
+            <tr><td>P1 기록을 SNS 공유 이미지로</td><td>완료</td><td><code>shareImageRenderer.ts</code> 301줄 + 경로 재생 영상 510줄</td></tr>
+            <tr><td>P2 유닛 테스트 도입</td><td>부분 완료</td><td>테스트 13파일, 테스트 블록 57개</td></tr>
+            <tr><td>P2 다크모드 토큰화 / 애니메이션 최적화</td><td>부분</td><td>다크 단일 테마로 정리 — 라이트 테마 코드는 없음</td></tr>
+          </tbody>
+        </table>
+        <p>P0 하나를 못 지킨 것이 이 표에서 가장 눈에 띕니다. 필터를 <b>쓰지 않은 게 아니라, 쓰지 않는 파일을 남겼습니다.</b> 죽은 코드는 &ldquo;했다&rdquo;는 착각을 만듭니다. 커밋 기록에도 &ldquo;EMA로 교체&rdquo;라는 흔적이 남아 있어서, 나중에 이 저장소를 여는 사람은 둘 중 무엇이 실제인지 파일을 열어 봐야 압니다. 반대로 P1 두 개(오프라인·공유)는 끝까지 갔습니다. <b>재미있는 일은 끝까지 가고, 지루한 일은 파일만 남는</b> 전형적인 모양입니다.</p>
+
+        <h2><span class="idx">09</span>오프라인과 동기화 — 같은 기록이 두 번 저장되지 않게</h2>
+        <p>러닝은 지하철에서도 하고 산에서도 합니다. 그래서 기록은 먼저 기기에 쓰고(Dexie, 브라우저 IndexedDB) 나중에 서버로 올립니다. 여기서 반드시 생기는 문제가 <b>중복</b>입니다. 네트워크가 끊긴 줄 모르고 재시도하면 같은 러닝이 두 개가 됩니다.</p>
+        <ul>
+          <li><b>재시도 간격</b>은 <code>2^시도 × 1초 + 난수(0~1초)</code>, 최대 5분. 지터를 넣는 이유는 여러 기기가 같은 순간에 몰려 재시도하는 것을 흩뜨리기 위해서입니다.</li>
+          <li><b>멱등 키</b>는 클라이언트가 만든 세션 UUID입니다. 서버에는 <code>UNIQUE(user_id, session_id)</code>와 <code>UNIQUE(user_id, local_id)</code> 두 개의 부분 인덱스가 있어서, 같은 기록을 두 번 올려도 한 행만 남습니다.</li>
+          <li><b>측정 중 새로고침</b>은 <code>localStorage</code>에 <code>{isTracking, startTime}</code>을 남겨 24시간 안이면 이어서 셉니다.</li>
+        </ul>
+        <p>이 세 가지는 전부 <b>04-10 이후</b>에 들어왔습니다. 4월 3일까지 앱은 &ldquo;잘 될 때 잘 되는&rdquo; 상태였고, 6일 쉬고 돌아와서야 &ldquo;끊겨도 되는&rdquo; 상태가 됐습니다. 앱의 완성도는 기능 수가 아니라 <b>실패했을 때의 태도</b>에서 갈린다는 것을 이 6일이 보여 줍니다.</p>
+
+        <h2><span class="idx">10</span>달린 길을 15초 영상으로 — 캔버스와 코덱 우선순위</h2>
+        <p>훈련 탭의 재생 화면은 저장된 경로를 지도 위에 애니메이션으로 그립니다. 이걸 그대로 영상으로 저장하는 기능이 <code>useReplayRecorder.ts</code> 510줄입니다. 이 파일이 저장소에서 가장 큰 코드입니다(2위는 423줄 재생 모달). 안에서 벌어지는 일은 이렇습니다.</p>
+        <ol>
+          <li>GPS 원본은 초당 1개 안팎으로 들쭉날쭉합니다. 그대로 그리면 마커가 점프합니다. 그래서 <b>500개 지점으로 시간 보간</b>해 다시 샘플링합니다(5초 이상 비는 구간은 보간하지 않고 가까운 점을 씁니다).</li>
+          <li>캔버스를 <b>초당 60프레임</b>으로 캡처해 <code>MediaRecorder</code>에 넘깁니다. 길이는 <b>15초</b>로 자릅니다 — 1분짜리 영상은 아무도 끝까지 보지 않고, 파일도 감당이 안 됩니다.</li>
+          <li>코덱은 <b>다섯 가지를 순서대로 시도</b>합니다. <code>mp4(h264)</code> → <code>mp4</code> → <code>webm(vp9)</code> → <code>webm(vp8)</code> → <code>webm</code>. 아이폰 사파리는 mp4를, 안드로이드 크롬은 webm을 선호하기 때문에 &ldquo;지원되는 첫 번째&rdquo;를 고르는 것 말고는 방법이 없습니다.</li>
+          <li>실패는 <b>이유를 구분해서</b> 돌려줍니다 — 녹화기 없음, 캔버스 준비 안 됨, 코덱 미지원, 다운로드 차단, 네트워크 오류, 런타임 오류. 사용자에게 &ldquo;실패했습니다&rdquo; 대신 무엇을 하면 되는지 말해 주기 위해서입니다.</li>
+        </ol>
+        <p>공유 이미지는 또 다른 파일(<code>shareImageRenderer.ts</code> 301줄)입니다. 지도를 정적 이미지로 받아 경로를 그리고, 통계를 얹고, 브라우저에서 PNG로 굽습니다. 3월 30일 릴리스 노트에는 이 기능의 실제 문제 두 개가 그대로 적혀 있습니다 — &ldquo;지도 위에 경로가 보이지 않음(배경에 가려짐)&rdquo;, &ldquo;사진 추가 시 두드러짐 부족&rdquo;. 해결도 그 자리에 적혀 있습니다. 경로 <code>z-index: 10</code>, 투명도 90%→100%. <b>릴리스 노트가 곧 디버깅 일지</b>인 셈입니다.</p>
+
+        <h2><span class="idx">11</span>121개의 &ldquo;고치는&rdquo; 커밋은 무엇을 고쳤나</h2>
+        <p>커밋 절반이 수정이라는 사실은 사실만으로는 아무것도 말해 주지 않습니다. 무엇을 고쳤는지가 중요합니다. 커밋 제목을 훑으면 세 덩어리로 나뉩니다.</p>
+        <ul>
+          <li><b>지도</b>. Mapbox 로고·저작자 표기가 화면마다 다르게 보이는 문제를 <b>미니 지도까지 같은 규칙</b>으로 맞췄습니다. CSS 클래스 하나를 붙이고, 지도가 다시 그려질 때마다(MutationObserver) 그 클래스가 유지되게 했습니다. 이 작업은 <b>4월 13일 아침 8시 29분부터 9시 41분까지, 72분 동안 커밋 일곱 개</b>로 끝났습니다 — 설계 문서 → 구현 계획 → <b>일부러 실패하는 테스트</b> → 테스트 범위를 미니 지도로 좁힘 → 오버레이 처리 보강 → 수정 → 일관성 적용. 순서가 중요합니다. 고치기 전에 &ldquo;무엇이 깨졌는지&rdquo;를 테스트로 먼저 붙였기 때문에, 그 뒤로 이 문제는 다시 돌아오지 않았습니다.</li>
+          <li><b>화면과 상태</b>. 탭을 옮겨 다녀도 측정이 죽지 않게(<code>activeRunState</code>), 지도 아이콘이 겹치지 않게, 뒤로 갔다 와도 재생이 이어지게.</li>
+          <li><b>빌드와 보안</b>. 타입 오류로 빌드가 막히는 지점을 잡고, 순위표 서버 함수에 요청 제한(분당 60회, 외부 저장소가 없으면 프로세스 메모리로 대체)과 800ms 타임아웃을 넣었습니다.</li>
+        </ul>
+        <p>이 중 가장 값싸고 가장 늦게 한 수정이 <b>표기 문제</b>였습니다. 지도 라이선스 표기는 지우면 안 되는 것이고, 지우는 대신 흐리게 만드는 것이 정답입니다. 그런데 흐리게 만든 뒤 다시 그려질 때 원래대로 돌아오는 것을 몰라서 네 번을 다시 고쳤습니다. <b>DOM을 직접 만지는 라이브러리의 문제는 코드가 아니라 타이밍에서 옵니다.</b></p>
+
+        <h2><span class="idx">12</span>PWA의 뒷면 — 아이콘 네 개가 같은 사진이다</h2>
+        <p>이 앱은 홈 화면에 설치되는 PWA입니다. 서비스 워커가 등록되고(배포된 <code>sw.js</code> 5,502바이트), 매니페스트도 있습니다(&ldquo;To Run Running Analyzer&rdquo;, 테마 <code>#09090b</code>). 그런데 저장소의 아이콘 네 개를 직접 열어 보면 이렇습니다.</p>
+        <table>
+          <thead><tr><th>파일</th><th>실제 형식</th><th>크기</th><th>바이트</th></tr></thead>
+          <tbody>
+            <tr><td><code>pwa-192x192.png</code></td><td>JPEG</td><td>1024×1024</td><td>362,476</td></tr>
+            <tr><td><code>pwa-512x512.png</code></td><td>JPEG</td><td>1024×1024</td><td>362,476</td></tr>
+            <tr><td><code>apple-touch-icon.png</code></td><td>JPEG</td><td>1024×1024</td><td>362,476</td></tr>
+            <tr><td><code>favicon.ico</code></td><td>JPEG</td><td>1024×1024</td><td>362,476</td></tr>
+          </tbody>
+        </table>
+        <p>네 파일이 <b>바이트까지 같은 JPEG 한 장</b>입니다. 이름만 192·512이고, 확장자만 png·ico입니다. 매니페스트는 &ldquo;192x192, image/png&rdquo;이라고 선언합니다. 브라우저는 대개 관대해서 설치가 되지만, 홈 화면 아이콘이 흐릿하게 나오거나 안드로이드에서 마스크가 잘리는 원인이 됩니다. 아이콘 한 장을 제대로 만드는 일이 기능 하나를 더 만드는 일보다 늘 뒷전이라는 것, 이 저장소가 그 증거입니다.</p>
+        <p>버전도 세 갈래입니다. <code>package.json</code>은 1.2.3, 앱 안의 상수도 1.2.3, README 제목은 V1.1.4, 릴리스 노트의 최신 항목은 v1.2.1입니다. 그리고 앱은 시작할 때 저장된 버전과 현재 버전이 다르면 <b>자동으로 새로고침</b>하고, 60초마다 서비스 워커를 갱신합니다. 업데이트를 확실히 하려는 장치는 좋은데, 정작 <b>버전을 적는 곳이 네 군데</b>라 어느 것이 진짜인지 알 수 없습니다. 오늘 확인한 <code>/version.json</code>은 <b>404</b>입니다 — 그런 파일이 있어야 한다고 코드가 가정하는 곳은 없지만, 있었다면 이 앱의 업데이트 확인은 더 단순했을 것입니다.</p>
+        <p>오프라인 이야기도 정직하게 적습니다. 분석 탭은 자세 추정 엔진을 <b>실행 시점에 외부 CDN에서 네 개의 스크립트로</b> 받아옵니다. 설치형 앱이지만 분석은 <b>네트워크가 있어야</b> 시작됩니다. &ldquo;오프라인 PWA&rdquo;라고 쓰려면 모델 파일까지 캐시해야 하고, 그러면 설치 용량이 수십 MB가 됩니다. 지금은 그 trade-off를 하지 않은 상태입니다.</p>
+
+        <h2><span class="idx">13</span>팀을 흉내 낸 지침서 — 3,135줄과 그 안의 다른 프로젝트 이름</h2>
+        <p>이 저장소에는 <code>.agents/</code> 폴더가 있습니다. 안에 <b>폴더 18개</b>가 있는데, 역할 16개(기획팀장·설계자·개발자·코딩대리·검수자·검수팀장·보안전문가·배포전문가·배포자·연구원·데이터박사·디자인팀·문서팀·홍보팀·팀·팀원)와 Supabase 모범사례 스킬 하나, 그리고 같은 이름이 인코딩만 달리해 한 번 더 들어간 중복 하나입니다. 여기에 <b>워크플로 문서 11개</b>(신규개발·긴급수리·보안점검·문서정리·홍보·자료조사 등)가 붙습니다. 마크다운 79개, <b>3,135줄</b>. 앱 코드 12,328줄의 4분의 1입니다. 역할마다 &ldquo;무엇을 보고 어떤 형식으로 보고할지&rdquo;를 적어 두고, AI에게 일을 시킬 때 그 역할 문서를 함께 읽히는 방식입니다.</p>
+        <p>효과는 있었습니다. 17일 동안 한 사람이 다섯 화면을 만들고, 보안 점검을 따로 돌리고, 릴리스 노트를 쓰고, 테스트를 붙일 수 있었던 것은 <b>매번 같은 형식으로 물었기</b> 때문입니다. 특히 &ldquo;배포 전 체크리스트&rdquo;와 &ldquo;보안 점검&rdquo; 워크플로는 제가 잊는 것을 대신 기억해 줬습니다.</p>
+        <p>부끄러운 것도 있습니다. 루트의 <code>AGENT_RULES.md</code>를 열면 첫 줄이 이렇게 시작합니다 — <b>&ldquo;프로젝트 요약: ROMFit-Customer-Management-V2&rdquo;</b>. <b>다른 프로젝트의 규칙 문서를 그대로 가져와</b> 이름만 바꾸지 않은 것입니다. 심지어 그 문서는 &ldquo;DSPy와 Edge Function을 강제한다&rdquo;고 적고 있는데, 이 앱에는 DSPy가 없습니다. 지침은 복사가 되지만 <b>복사된 지침은 곧 거짓말이 됩니다.</b> 다음에는 각 프로젝트의 규칙 파일 첫 줄에 &ldquo;이 문서에서 지금 유효하지 않은 항목&rdquo;을 적는 칸을 두려 합니다.</p>
+
+        <h2><span class="idx">14</span>보안 점검 — 잘한 것과 남은 것</h2>
+        <p>4월 10일 이후 커밋에는 보안 작업이 몰려 있습니다. 스스로 점검한 결과를 정직하게 나눠 적습니다.</p>
+        <p><b>잘한 것.</b> 비밀 환경변수 파일은 <code>.gitignore</code>에 처음부터 들어 있어 <b>한 번도 추적되지 않았습니다</b>(23편에서는 추적되고 있었습니다 — 그 실수를 반복하지 않았습니다). Supabase는 마이그레이션 <b>17개</b>로 테이블 <b>24개</b>를 정의하고, 그중 24개에 행 수준 보안(RLS)을 켜고 <b>정책 18개</b>를 붙였습니다. 공개 순위표는 서버 함수를 따로 두어 <b>분당 60회</b>로 제한하고, 외부 저장소가 없을 때를 대비한 메모리 대체 경로와 800ms 타임아웃을 넣었습니다. 클라이언트에 들어가는 키는 공개되어도 되는 종류(anon)뿐입니다.</p>
+        <p><b>남은 것.</b> 환경변수 <b>예시 파일의 주석에 실제 프로젝트 주소가 남아 있습니다</b>(값이 아니라 주소지만, 지우는 것이 맞습니다). 빌드 실패 로그(<code>build_log.txt</code>)가 저장소에 커밋되어 있고, 그 안에는 제 맥의 <b>절대 경로</b>가 그대로 들어 있습니다(&ldquo;/Volumes/…/앱개발/…&rdquo;). Playwright가 만든 보고서 조각도 하나 함께 커밋되어 있습니다. 비밀은 아니지만 <b>저장소에 남길 이유가 없는 것들</b>이고, 저장소가 언젠가 공개되는 순간 함께 공개됩니다.</p>
+
+        <h2><span class="idx">15</span>라이브 확인 — 주소는 살아 있고, 코드도 그 자리에 있다</h2>
+        <p>이 글을 쓰는 자리에서 공개 주소를 직접 열었습니다. 결과는 <b>HTTP 200</b>, 응답 본문 4,706바이트의 앱 껍데기, 제목은 <b>&ldquo;To Run&rdquo;</b>. 매니페스트(455바이트)와 서비스 워커(5,502바이트)도 200입니다. 그런데 그것만으로는 <b>그 자리에 이 코드가 있는지</b>를 알 수 없습니다. 그래서 배포된 번들(214,962바이트)과 그 번들이 참조하는 자산 53개를 받아, 분석 탭 청크(375,966바이트) 안에서 이 저장소에만 있는 한국어 진단 문구를 찾았습니다.</p>
+        <pre><code>"무릎 내측 편위" 2회 · "과흡수 무릎" 1회 · "오버스트라이드" 1회 · "분석 대기" 2회</code></pre>
+        <p>확인됐습니다. 지금 그 주소에 서 있는 것은 <b>이 저장소의 코드</b>입니다. 23편에서는 배포 주소에 <b>다른 앱</b>이 서 있었는데, 이번에는 아닙니다. 대신 <code>/version.json</code>이 404이고, 아이콘은 위에서 본 그 JPEG입니다. 라이브는 &ldquo;살아 있다&rdquo;와 &ldquo;제대로다&rdquo; 사이에 있고, 이 앱은 앞쪽에 서 있습니다.</p>
+
+        <h2><span class="idx">16</span>한계 — 이 글이 확인하지 못한 것</h2>
+        <ul>
+          <li><strong>빌드&middot;타입 검사&middot;테스트 미실행.</strong> 이 환경에 Node.js가 없습니다. React 19&middot;Vite 8&middot;TypeScript 5.8 조합이 지금 설치로 빌드되는지, 테스트 57개가 통과하는지 모릅니다. &ldquo;돌아간다&rdquo;고 쓸 수 없습니다.</li>
+          <li><strong>카메라 분석 미검증.</strong> 3절의 판정은 코드를 읽고 쓴 것입니다. 실제로 사람이 화면 앞에서 달릴 때 165도·130도가 제대로 잡히는지, 조명과 옷차림에 얼마나 흔들리는지는 확인하지 못했습니다. 이것이 이 앱의 가장 큰 미지수입니다.</li>
+          <li><strong>GPS 실측 없음.</strong> 필터 다섯 개가 실제 트랙에서 얼마나 거리를 지켜 주는지 측정하지 않았습니다. 코드가 의도한 것과 결과가 같은지는 밖에서 달려 봐야 압니다.</li>
+          <li><strong>데이터베이스 미확인.</strong> <code>running_phase</code> 테이블의 실제 존재 여부, 마이그레이션 적용 상태, 행 수는 모릅니다.</li>
+          <li><strong>인증 흐름 미확인.</strong> Supabase 인증과 관리자 승인 화면이 실제로 어떻게 동작하는지 로그인해서 보지 않았습니다.</li>
+          <li><strong>사용자 데이터 미조회.</strong> 실제 러닝 기록&middot;계정은 열지 않았고 이 글에도 쓰지 않았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">17</span>Q&amp;A</h2>
+        <div class="qa">
+          <h3><span>Q1</span>심박수가 정말 사인파인가?</h3>
+          <p>그렇습니다. 갱신 함수 안에서 <code>140 + sin(초/10) × 20</code>. 시작 140, 최대 160, 최소 120입니다. 표시용으로만 쓰이지 않고 평균 심박수로 저장되고, 최고 구간 기록과 공유 이미지까지 갑니다. 블루투스 센서를 붙이는 코드는 아직 없습니다. 고치는 방법은 센서를 붙이는 것보다 <b>값에 출처를 붙이는 것</b>이 먼저입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>&ldquo;AI 처방&rdquo;은 AI가 하나?</h3>
+          <p>아닙니다. 진단 키 → 문제 코드 → 규칙 세트 → 4단계 운동 매핑 표를 <b>조회</b>합니다. 생성형 AI SDK는 의존성에만 있습니다. 실제 모델은 브라우저 안의 자세 추정 하나이고, 그것도 서버를 쓰지 않습니다. 이건 실패가 아니라 선택이지만, 이름은 &ldquo;진단 기반 4단계 운동 선택&rdquo;으로 고쳐야 합니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>그럼에도 이 앱을 만든 의미는?</h3>
+          <p>세 가지가 확인됐습니다. ① 자세 추정과 단계 판정은 <b>서버 비용 0원</b>으로 브라우저에서 돈다. ② 33개 관절 중 하지 세 점과 7프레임 창이면 착지·지지를 가를 수 있다. ③ 어려운 것은 모델이 아니라 <b>무엇을 재지 않았는지 화면이 말하게 하는 일</b>이다. 세 번째가 이 17일의 진짜 수확입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>같은 걸 만들려면 무엇부터 봐야 하나?</h3>
+          <p>셋입니다. ① <b>임계값을 먼저 표로</b> — 165도·130도·0.05가 어디서 왔는지 문서에 적고 코드에 상수로 둡니다. ② <b>값마다 출처를 붙이기</b> — 측정&middot;모형&middot;수동을 구분해 두면 지어낸 값이 저장 단계로 넘어가지 못합니다. ③ <b>실패 이유를 나눠 돌려주기</b> — 이 앱의 녹화기는 실패를 여섯 가지로 나눕니다. &ldquo;실패했습니다&rdquo;보다 &ldquo;이 브라우저는 이 코덱을 지원하지 않습니다&rdquo;가 열 배 쓸모 있습니다.</p>
+        </div>
+
+        <h2><span class="idx">18</span>에필로그 — 재는 일과 채우는 일</h2>
+        <p>이 프로젝트에서 가장 오래 걸린 것은 모델을 붙이는 일이 아니었습니다. <b>화면이 사용자에게 무엇을 말할지 정하는 일</b>이었습니다. 각도가 162도일 때 &ldquo;괜찮다&rdquo;고 할 것인지, 카메라가 발을 못 볼 때 &ldquo;모른다&rdquo;고 말할 것인지, 심박 센서가 없을 때 <b>빈칸을 두고 기다릴 것인지 아니면 140을 쓸 것인지</b>. 마지막 선택에서 저는 140을 썼고, 그 숫자는 17일 동안 세 단계를 통과해 사람에게 갔습니다.</p>
+        <p>그래서 이 17일의 결론은 이렇습니다. <b>재는 일은 기계에 넘길 수 있고, 채우는 일은 넘길 수 없습니다.</b> 기계는 33개 관절을 초당 30번 읽어 주지만, 읽지 못한 것을 어떻게 표시할지는 말해 주지 않습니다. 그 결정은 코드 한 줄로 들어가고, 그 한 줄이 <b>앱의 정직함 전체</b>를 정합니다.</p>
+        <p>다음 편에서는 이 연재에서 미뤄 둔 <b>공개</b>를 다루려 합니다. 아직 GitHub에 올리지 않은 저장소들, 즉 만든 것과 보여 준 것 사이의 거리에 대한 기록입니다. 지금은 지도 표기 테스트 하나 붙인 것처럼, <b>보여 줄 수 있는 증거를 하나씩 붙이는 일</b>이 다음 순서라고 생각합니다.</p>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../rom-fit/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[23편] 재지 않은 관절은 중증이 된다 — 빈칸을 0으로 읽는 판정 함수와 8일 206커밋</span>
+          <span class="d">관절 가동범위 측정·교정운동 처방 앱 ROM FIT, 7일 11시간 38분·206커밋·797파일·코드 22,146줄. 첫 커밋이 879파일 34만 2,690줄(전체 삽입의 85.5%)이고 남은 커밋의 43%가 수정이었다. 정상 판정은 상수 3개(0.85·0.65·0.45), 처방은 엑셀에서 뽑은 운동 133개, AI는 50자 피드백 하나 — 그리고 재지 않은 칸은 0이 되어 '심각한제한'이 된다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#러닝자세분석</span>
+          <span>#MediaPipe</span><span>#PWA</span><span>#생체역학</span><span>#물리치료</span><span>#재활</span><span>#케이던스</span><span>#동의과학대학교</span><span>#김강훈교수</span>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
