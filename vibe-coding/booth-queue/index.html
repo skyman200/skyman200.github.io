@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브코딩 25편] 부스 오픈 32시간 전 — 대기열 앱에서 마지막까지 남은 건 알림이었다 | 김강훈 교수</title>
+    <meta name="description" content="러닝 대회 현장 부스의 대기열 앱 — 2026-04-22 21:42부터 2일 8시간 22분, 31커밋·70파일·코드 3,208줄. 뼈대는 33분에 섰고, 남은 32시간은 '사람이 알림을 놓치지 않게 하는 일'에 들어갔다. 한 번 호출에 푸시 7건, 확인 전까지 5초마다 재호출, 계획서 603줄과 순수 함수 3개. 그런데 테스트는 20초를 기대하는데 코드는 10초였고, 이름은 화면에서만 가려졌다." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 대기열 앱, QR 접수, OneSignal, 웹 푸시, Supabase Realtime, Next.js, 현장 운영, 물리치료, 러닝 대회, 부스, 김강훈, 김강훈 교수, 동의과학대학교" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/booth-queue/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/booth-queue/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브코딩 25편] 부스 오픈 32시간 전 — 대기열 앱에서 마지막까지 남은 건 알림이었다" />
+    <meta property="og:description" content="뼈대는 33분, 나머지 32시간은 알림이었다. 한 번 호출에 푸시 7건, 5초마다 재호출, 브라우저에서 지어낸 3천 Hz 경고음. 그리고 계획서가 20초라고 적은 곳에서 코드는 10초를 울렸다." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-01" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브코딩 25편] 부스 오픈 32시간 전 — 알림이 본체였다" />
+    <meta name="twitter:description" content="31커밋·코드 3,208줄·테스트 6파일 214줄. 호출 한 번에 푸시 7건, 상한 6·9·15회, 스케줄러는 운영자 탭. 계획서는 20초, 코드는 10초, 마지막 커밋은 부스 오픈 3시간 55분 전." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/booth-queue/#article",
+      "headline": "[바이브코딩 25편] 부스 오픈 32시간 전 — 대기열 앱에서 마지막까지 남은 건 알림이었다",
+      "alternativeHeadline": "러닝 대회 현장 부스 대기열 앱 계측 — 31커밋, 코드 3,208줄, 호출당 푸시 7건, 재호출 상한 6·9·15회, 그리고 계획서와 코드가 갈라진 알림 정책",
+      "description": "러닝 대회 현장 부스의 대기열 앱. 2026-04-22 21:42:33부터 2일 8시간 22분, 31커밋·70파일·코드 3,208줄. 뼈대는 33분 만에 섰고, 남은 32시간은 알림이었다. 한 번 호출에 푸시 7건, 확인 전까지 운영자 탭이 5초마다 재호출, 계획서 603줄과 순수 함수 3개·테스트 6파일.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "모바일 웹에서 사람이 알림을 놓치지 않게 만드는 설계"
+        },
+        {
+          "@type": "Thing",
+          "name": "계획서와 구현이 갈라질 때 생기는 조용한 불일치"
+        },
+        {
+          "@type": "Thing",
+          "name": "화면에서만 가린 개인정보와 열린 쓰기 권한"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://skyman200.github.io/vibe-coding/booth-queue/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "25편 — 부스 오픈 32시간 전",
+          "item": "https://skyman200.github.io/vibe-coding/booth-queue/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://skyman200.github.io/vibe-coding/booth-queue/#webpage",
+      "url": "https://skyman200.github.io/vibe-coding/booth-queue/",
+      "name": "바이브코딩 25편 — 부스 오픈 32시간 전",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+      },
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://skyman200.github.io/vibe-coding/booth-queue/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "호출 한 번에 푸시를 7건 보내는 게 정상인가?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정상이 아니라 부채입니다. 다음 번호(+2명 전)에 5건, 그다음(+1명 전)에 1건, 현재 호출에 1건으로 모두 7건입니다. 대회장에서 앱 설치를 요구할 수 없고, 모바일 웹은 잠금화면 강제 재생을 보장하지 못하기 때문에, 신뢰할 수 있는 단일 채널 대신 반복 횟수로 확률을 올린 구조입니다. 다음에 만든다면 채널 하나를 확실히 만든 뒤 7을 1로 줄이는 것이 순서입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 앱이 아니라 웹인가?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현장 접수 흐름이 QR에서 웹으로 이어지기 때문입니다. 참가자가 스토어에서 앱을 설치하게 만들 수 없고, 그날 바로 써야 했습니다. 대신 iOS Safari와 안드로이드 크롬은 잠금화면에서의 강제 재생을 보장하지 않습니다. 이 제약을 코드가 아니라 설계 문서에 먼저 적어 둔 것이 이 프로젝트에서 가장 잘한 일입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI에게는 무엇을 시켰나?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계획서와 테스트를 먼저 쓰게 했습니다. 04-24에는 코드가 아니라 603줄짜리 구현 계획과 252줄짜리 설계 문서가 먼저 커밋됐고, 알림 규칙은 순수 함수로 빼서 테스트 6파일 214줄을 붙였습니다. 커밋 본문에는 Constraint와 Rejected를 43줄 남겼습니다. 사람이 결정한 것은 기능 목록이 아니라 무엇을 포기할지였습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "32시간에 다시 만들 수 있나?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화면 네 개와 API 9개의 뼈대는 33분 만에 섰습니다. 남은 32시간은 알림과 예외, 그리고 현장 대응이었습니다. 실제로 마지막 날 커밋 12개가 알림 강화와 위험 표시에 들어갔습니다. 기능은 빨리 서지만, 사람이 놓쳤을 때를 다루는 시간은 줄지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261201a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>25편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 25 · Booth Queue</p>
+        <h1>[바이브코딩 25편] 부스 오픈 32시간 전 — 대기열 앱에서 마지막까지 남은 건 알림이었다</h1>
+        <p class="subhead">러닝 대회 현장 부스에서 줄을 서고, 이름 대신 번호로 불리는 앱을 <b>2일 8시간 22분</b> 동안 만들었습니다. 커밋 <b>31개</b>, 파일 70개, 코드 <b>3,208줄</b>. 화면 넷과 API 9개의 뼈대는 <b>33분</b> 만에 섰습니다. 남은 32시간은 기능이 아니라 <b>사람이 알림을 놓치지 않게 하는 일</b>에 들어갔습니다. 한 번 호출에 푸시 <b>7건</b>, 확인이 없으면 운영자 화면이 5초마다 다시 호출, 재호출 상한은 단계별 6&middot;9&middot;15회. 그런데 계획서가 &ldquo;약 20초 후 다시 울린다&rdquo;고 적은 자리에서 코드는 <b>10초</b>를 울리고 있었습니다.</p>
+
+        <div class="meta">
+          <div><strong>작성자</strong> 김강훈 교수 (동의과학대학교 물리치료과 교수&middot;학과장 / DIT AI 허브센터 팀장)</div>
+          <div><strong>발행일</strong> 2026년 12월 1일</div>
+          <div><strong>읽는 시간</strong> 약 18분</div>
+        </div>
+
+        <p class="lede">이 연재의 스물다섯 번째 편입니다. 지난 24편에서 저는 <b>재지 않은 값을 화면에 올린</b> 이야기를 썼습니다. 이번 편은 그 반대편입니다. 재는 일은 다 되어 있는데, <b>잰 것을 사람에게 제때 전달하는 일</b>에서 무너진 기록입니다. 결론부터 쓰면 이렇습니다. 이 앱에서 가장 오래 걸린 것은 대기열이 아니라 <b>알림</b>이었고, 가장 많이 남은 것도 알림이었습니다.</p>
+        <p>대회 부스는 2026년 4월 25일 오전 10시에 열렸습니다. 마지막 커밋은 그날 <b>오전 6시 5분</b> — 오픈 <b>3시간 55분 전</b>이었고, 그 커밋의 제목은 &ldquo;대기열 조회를 초기화하고, <b>알람 루프와 음량을 개선</b>하고, 대기 목록 성능을 최적화&rdquo;였습니다. 이 저장소의 마지막 사흘이 무엇이었는지는 커밋 제목들이 그대로 말해 줍니다 — <code>Harden athlete call alerts</code>, <code>Reduce missed-call risk</code>, <code>Tighten the early warning spec</code>, <code>Let operators clear the full queue in one action</code>.</p>
+
+        <div class="note">
+          <p><strong>이 글에서 쓰는 &ldquo;실측&rdquo;의 뜻</strong> — 비공개 저장소 <code>skyman200/physio</code>를 클론해 <code>git log</code>&middot;<code>git ls-files</code>&middot;파일 계수&middot;줄 수로 센 값과, 파일을 직접 열어 확인한 값입니다. 이 작업 환경에는 <b>Node.js가 없어</b> <code>npm run build</code>&middot;<code>eslint</code>&middot;<code>npx tsx --test</code>를 실행하지 못했습니다. 그래서 &ldquo;빌드된다&rdquo;거나 &ldquo;테스트가 실패한다&rdquo;고 단정하지 않고, <b>코드를 대조해 확인한 것</b>과 <b>실행하지 못한 것</b>을 구분해 씁니다. 저장소가 비공개이므로 <b>키&middot;프로젝트 식별자&middot;계정</b>은 이 글에 쓰지 않습니다. 라이브 화면은 공개 주소(<code>physio-hazel.vercel.app</code>)로 확인했고, 대기 화면(<code>/wait</code>)은 참가자 이름이 내려오는 화면이라 <b>상태 코드만 보고 내용은 열지 않았습니다.</b> 참가자 데이터베이스도 열지 않았습니다.</p>
+        </div>
+
+        <h2><span class="idx">01</span>무엇을 만들었나 — 화면 넷, API 9개, 테이블 3개</h2>
+        <p>참가자는 부스 앞 QR을 찍고 이름만 넣습니다. 그러면 대기 번호가 생기고, 그 번호의 대기 화면으로 이동합니다. 화면에는 현재 호출 번호, 내 번호, 마스킹된 대기 명단, 그리고 &ldquo;내 순서 알림 받기&rdquo; 버튼이 있습니다. 운영자는 별도 화면에서 호출을 하나씩 넘기고, 확인이 없는 참가자를 빨갛게 보고, 필요하면 긴급 재호출을 보냅니다.</p>
+        <table>
+          <thead><tr><th>화면</th><th>하는 일</th><th>규모</th></tr></thead>
+          <tbody>
+            <tr><td>홈</td><td>접수와 운영자 화면으로 나누는 두 개의 문</td><td><code>page.tsx</code> 47줄</td></tr>
+            <tr><td>접수</td><td>이름 한 칸 → 대기열에 insert → 대기 화면으로 이동</td><td><code>register/page.tsx</code> 96줄</td></tr>
+            <tr><td>대기</td><td>현재 호출&middot;내 순서&middot;실시간 명단&middot;알림 설정&middot;단계별 경고</td><td><code>wait/[id]/page.tsx</code> 705줄</td></tr>
+            <tr><td>운영자</td><td>호출 넘기기&middot;위험 표시&middot;긴급 재호출&middot;전체 초기화&middot;강제 새로고침&middot;비밀번호</td><td><code>admin/page.tsx</code> 737줄</td></tr>
+          </tbody>
+        </table>
+        <p>뒤에는 API 라우트 9개가 붙습니다. <code>/api/notify</code>(단계 알림), <code>/api/notify/escalate</code>(반복 재호출), <code>/api/notify/urgent</code>(긴급 5연발), <code>/api/admin/login</code>&middot;<code>password</code>&middot;<code>session</code>&middot;<code>logout</code>(운영자 인증), <code>/api/admin/reset-queue</code>(전체 삭제), <code>/api/admin/force-refresh</code>(전체 새로고침 신호). 데이터베이스는 테이블 3개입니다 — 현재 호출 번호 한 줄(<code>queue_status</code>), 참가자 줄(<code>queue_entries</code>), 설정 키-값(<code>app_settings</code>).</p>
+        <p>대기 번호는 별도 발급기가 아니라 <b>데이터베이스의 일련번호</b>입니다. 그래서 번호를 부르는 일은 &ldquo;현재 번호를 1 올리는 일&rdquo;로 끝납니다. 대기열 자료구조를 만들지 않은 것이 이 앱에서 가장 단순하고 옳은 결정이었습니다.</p>
+        <p>이 앱은 지금도 공개 주소에 살아 있습니다. 2026-12-01에 확인한 값은 이렇습니다 — 홈 <code>/</code> HTTP 200&middot;10,954바이트&middot;title <code>Salomon x Physio Booth | 실시간 대기</code>, 접수 <code>/register</code> 200&middot;10,543바이트, 운영자 <code>/admin</code> 200&middot;8,078바이트(&ldquo;인증 상태 확인 중&rdquo;까지만 서버에서 그리고 나머지는 브라우저가 그림), 대기 <code>/wait/1</code> 200. 접수 화면 HTML에 저장소의 한국어 문구(&ldquo;이름 입력 후 바로 대기 등록&rdquo;)가 그대로 남아 있는 것을 확인해, <b>이 코드가 그 자리에 배포되어 있다</b>고만 적습니다. 대회가 끝나고 7개월이 지났는데도 서 있는 것은 이 연재의 다른 앱들과 같은 성질입니다.</p>
+
+        <h2><span class="idx">02</span>32시간의 타임라인 — 33분에 뼈대, 26시간 반의 공백, 마지막 날 12커밋</h2>
+        <p>첫 커밋은 <b>2026-04-22 21:42:33</b>, <code>Create Next App</code>이 만든 45파일 6,889줄이었습니다. 그로부터 <b>33분 18초</b> 뒤 커밋이 이 앱의 실제 시작입니다 — 37파일 <b>+1,810/−90줄</b>, &ldquo;feat: initial implementation of the Booth system&rdquo;. 화면 넷과 스키마가 이 한 커밋에 들어 있습니다.</p>
+        <table>
+          <thead><tr><th>시각 (KST)</th><th>무슨 일이 있었나</th></tr></thead>
+          <tbody>
+            <tr><td>04-22 21:42</td><td>첫 커밋 — 템플릿 45파일 6,889줄</td></tr>
+            <tr><td>04-22 22:15</td><td>앱 뼈대 — 37파일 +1,810/−90 (33분 18초 만에)</td></tr>
+            <tr><td>04-22 23시대</td><td>8커밋 — 브랜드 화면&middot;접수 흐름&middot;OneSignal 워커&middot;Safari 여백</td></tr>
+            <tr><td>04-23 10~11시</td><td>운영자 대시보드&middot;비밀번호&middot;큐 경험 안정화</td></tr>
+            <tr><td>04-23 11:03 → 04-24 13:34</td><td><b>1일 2시간 30분 공백</b></td></tr>
+            <tr><td>04-24 13~23시</td><td>12커밋 — 알림 폭격&middot;화면 유지&middot;계획서&middot;재호출 정책</td></tr>
+            <tr><td>04-25 06:05</td><td>마지막 커밋 — 오픈 <b>3시간 55분 전</b></td></tr>
+          </tbody>
+        </table>
+        <p>커밋이 몰린 시간대는 밤입니다. 첫날 21~23시에 11커밋, 마지막 날 18시대에 6커밋, 그리고 마지막 하나가 새벽 6시입니다. 낮 시간의 커밋은 대개 화면 문구와 운영자 편의였고, <b>밤 시간의 커밋이 알림과 판정</b>이었습니다. 하루 반을 비운 구간(04-23 11시부터 04-24 13시까지)은 다른 일이 겹친 시간이었을 것이고, 그 공백이 대회 전날인 04-24의 12커밋을 만들었습니다.</p>
+
+        <h2><span class="idx">03</span>커밋이 말하는 것 — fix 8개, 그리고 43줄의 &ldquo;버린 선택&rdquo;</h2>
+        <p>31커밋을 유형으로 나누면 <b>fix 8(25.8%)&middot;feat 4&middot;design 3</b>, 나머지 14개는 계획&middot;문서&middot;문장형 커밋입니다. 지난 편들의 40~50%가 수정이었던 것과 비교하면 이 저장소는 <b>수정 비율이 낮습니다</b>. 3일짜리 현장 도구라 기능을 넓히지 않고 한 줄씩 닫았기 때문입니다.</p>
+        <p>대신 이 저장소에는 다른 것이 남아 있습니다. 커밋 본문에 붙은 <b>Constraint(제약)</b>와 <b>Rejected(버린 선택)</b>입니다. 전체 43줄. 그중 몇 줄을 그대로 옮깁니다.</p>
+        <blockquote>
+          Rejected: Single one-minute alarm only once | too easy to miss after the first dismissal window<br />
+          Rejected: No snooze at two-remaining | too punitive for users who are already watching the page<br />
+          Rejected: External SMS or phone fallback in this pass | too much integration and operational scope for today<br />
+          Rejected: Force refresh only the admin dashboard | does not solve stale athlete clients in the field
+          <cite>커밋 본문에서 &mdash; 2026-04-24</cite>
+        </blockquote>
+        <p>이 네 줄이 이 프로젝트의 설계도입니다. 알림을 한 번만 보내면 첫 알림을 끄고 나서 놓친다. 두 명 전부터 알림을 끌 수 없게 하면 이미 화면을 보고 있는 사람에게 벌을 준다. 문자&middot;전화 폴백은 그날 안에 붙일 수 없다. 운영자 화면만 새로고침하면 현장 참가자의 옛 화면은 그대로 남는다. <b>버린 선택을 지우지 않고 남긴 것</b>이, 3일 뒤에 이 코드를 다시 읽는 사람에게는 기능 목록보다 많은 것을 알려 줍니다.</p>
+
+        <h2><span class="idx">04</span>데이터 모델 — 테이블 3개, 이틀 반 동안 스키마 변경 6번</h2>
+        <p>마이그레이션은 6개입니다. 파일명 시각으로 04-22 13:02부터 04-24 18:30까지, 이틀 반 동안 여섯 번 스키마가 바뀌었습니다.</p>
+        <table>
+          <thead><tr><th>마이그레이션</th><th>바꾼 것</th></tr></thead>
+          <tbody>
+            <tr><td>04-22 13:02</td><td><code>queue_status</code> 한 줄(현재 호출 번호) + Realtime 발행 등록</td></tr>
+            <tr><td>04-22 13:58</td><td><code>queue_entries</code> — 이름과 생성 시각</td></tr>
+            <tr><td>04-23 10:15</td><td><code>app_settings</code> — 그리고 <b>RLS를 끄는 한 줄</b>(13절)</td></tr>
+            <tr><td>04-24 05:20</td><td>확인 시각&middot;확인 단계(<code>acknowledged_at</code>&middot;<code>_stage</code>)</td></tr>
+            <tr><td>04-24 14:00</td><td>알림 상태(<code>alert_status</code>)</td></tr>
+            <tr><td>04-24 18:30</td><td>마지막 알림 시각&middot;반복 횟수, 설정 테이블 Realtime 등록</td></tr>
+          </tbody>
+        </table>
+        <p>주목할 것은 <b>확인(acknowledgement)</b>이 04-24에야 들어왔다는 점입니다. 처음 이틀 동안 이 앱은 &ldquo;불렀다&rdquo;만 알았고, &ldquo;불린 사람이 봤다&rdquo;는 몰랐습니다. 알림을 반복하는 기능은 그 정보가 있어야만 멈출 수 있습니다. 스키마의 마지막 세 변경이 모두 <b>알림의 상태를 저장하는 일</b>이었다는 것이 이 프로젝트의 성격을 그대로 보여 줍니다.</p>
+
+        <h2><span class="idx">05</span>알림이 본체다 — 호출 한 번에 푸시 7건</h2>
+        <p>운영자가 &ldquo;다음&rdquo;을 누르면 서버로 <code>currentNumber</code>가 전달되고, 서버는 <b>세 단계의 문구를 한꺼번에</b> 만듭니다. 두 명 전, 한 명 전, 현재 호출. 문구 수는 단계마다 다릅니다.</p>
+        <table>
+          <thead><tr><th>단계</th><th>조건</th><th>푸시 문구</th><th>재호출 상한</th></tr></thead>
+          <tbody>
+            <tr><td>두 명 전</td><td>남은 인원 2</td><td><b>5건</b> — &ldquo;곧 입장&rdquo;부터 &ldquo;마지막 사전 안내&rdquo;까지</td><td>45초 간격 &times; 6회</td></tr>
+            <tr><td>한 명 전</td><td>남은 인원 1</td><td>1건</td><td>20초 간격 &times; 9회</td></tr>
+            <tr><td>현재 호출</td><td>남은 인원 0</td><td>1건</td><td>12초 간격 &times; 15회</td></tr>
+          </tbody>
+        </table>
+        <p>그래서 한 번의 호출에 <b>7건</b>의 푸시가 나갑니다. 단계 안에서는 1.5초 간격을 두고, 세 단계는 동시에 출발합니다. 두 명 전 참가자는 약 6초 동안 5건을 연달아 받습니다. 긴급 재호출 버튼은 5건을 보냅니다. 여기에 대기 화면 자체가 브라우저 안에서 1.2초마다 경고음을 반복하니, 참가자 입장에서는 &ldquo;조용한 알림 한 번&rdquo;과는 정반대의 경험입니다.</p>
+        <p>이 설계가 좋은 설계는 아닙니다. <b>7건은 기능 목록이 아니라 실패 목록</b>입니다. 앱을 설치시키면 잠금화면에 확실히 띄울 수 있지만 대회장에서 설치를 요구할 수 없고, 문자나 전화는 그날 안에 붙일 수 없고, 모바일 웹은 백그라운드 실행을 보장하지 않습니다. 남은 수단이 &ldquo;횟수&rdquo;뿐이었습니다.</p>
+
+        <h2><span class="idx">06</span>스케줄러는 서버가 아니라 운영자 탭이다</h2>
+        <p>재호출은 누가 돌릴까요. 서버리스 크론을 붙이지 않았습니다. 커밋 본문이 그 이유를 적어 두었습니다 — <em>&ldquo;Repeated escalation had to reuse the existing admin-open workflow instead of adding a new background worker dependency.&rdquo;</em> 대신 <b>운영자 화면이 열려 있는 동안</b> 5초마다 스스로 판단합니다.</p>
+        <ul>
+          <li>대기자마다 남은 인원을 계산해 단계(2&middot;1&middot;0)를 정하고,</li>
+          <li>확인 시각&middot;마지막 알림 시각&middot;반복 횟수를 보고 보낼지 말지를 순수 함수로 판정하고,</li>
+          <li>한 번에 최대 3명까지 <code>/api/notify/escalate</code>로 보냅니다.</li>
+        </ul>
+        <p>이 구조의 대가는 분명합니다. <b>운영자 탭을 닫으면 재호출이 멈춥니다.</b> 담당자가 화면을 띄워 둔 채로 현장을 돌아다녀야 하고, 노트북이 잠자기로 들어가면 알림도 같이 잠듭니다. 3일짜리 현장 도구에서는 합리적인 타협이지만, 이 앱을 한 달짜리 서비스로 바꾸는 순간 가장 먼저 무너질 부분입니다.</p>
+
+        <h2><span class="idx">07</span>브라우저에서 소리를 지어내는 법</h2>
+        <p>대기 화면 705줄의 절반은 알림을 &ldquo;앱처럼&rdquo; 보이게 만드는 장치입니다. 소리 파일을 받아 오는 대신 <b>브라우저가 직접 파형을 만듭니다</b>. 단계마다 4개의 톤을 조합합니다 — 사각파 3,000Hz에서 2,000Hz로 미끄러지는 소리와 톱니파 1,500→1,000Hz를 겹치는 식입니다. 여기에 0.2초짜리 <b>노이즈 버스트</b>를 밴드패스 필터(180Hz 또는 220Hz)로 걸어 &ldquo;쿵&rdquo; 하는 충격음을 얹습니다.</p>
+        <table>
+          <thead><tr><th>수단</th><th>구현</th><th>한계</th></tr></thead>
+          <tbody>
+            <tr><td>경고음</td><td>WebAudio 오실레이터 4개 + 노이즈 버스트, 단계별 음색</td><td>화면이 살아 있고 오디오 컨텍스트가 열려 있어야</td></tr>
+            <tr><td>진동</td><td>단계별 패턴 (1,000ms&middot;450ms&middot;600ms 축)</td><td>주로 안드로이드, iOS 사파리는 무시</td></tr>
+            <tr><td>화면 유지</td><td>Wake Lock 요청 + <code>visibilitychange</code> 때 재획득</td><td>배터리 소모, 저전력 모드에서 해제</td></tr>
+            <tr><td>제목 깜빡임</td><td>900ms마다 탭 제목을 <code>[긴급 대기] …</code>로 교체</td><td>다른 앱을 보고 있으면 보이지 않음</td></tr>
+            <tr><td>푸시</td><td>OneSignal 태그(<code>wait_number</code>)로 대상 지정</td><td>권한 허용 필요, 잠금화면 동작은 기기&middot;OS 의존</td></tr>
+          </tbody>
+        </table>
+        <p>브라우저는 사용자가 한 번 건드리기 전에는 소리를 내지 못하게 막습니다. 그래서 이 화면은 <code>pointerdown</code>&middot;<code>keydown</code>마다 오디오 컨텍스트를 깨우고, 48바이트짜리 무음 WAV(base64 64자)를 반복 재생해 오디오 세션을 붙잡아 둡니다. &ldquo;알림 사운드 테스트&rdquo; 버튼을 화면에 둔 것도 같은 이유입니다. 이건 사용자를 배려한 장식이 아니라, <b>모바일 웹에서 남은 유일한 수단</b>입니다.</p>
+
+        <h2><span class="idx">08</span>계획서를 먼저 쓰게 했다 — 603줄</h2>
+        <p>04-24 18:05과 18:12, 코드가 아니라 문서 두 개가 먼저 커밋됐습니다. 설계 문서 <b>252줄</b>, 구현 계획 <b>603줄</b>. 계획서는 작업을 5개로 쪼개고 각 단계마다 &ldquo;실패하는 테스트를 먼저 쓰고 → 실행해 실패를 확인하고 → 구현하고 → 다시 실행하고 → 커밋한다&rdquo;를 반복합니다.</p>
+        <p>그 결과 코드에서 규칙이 밖으로 나왔습니다. 알림 타이밍은 <code>queueAlertPolicy.ts</code>(33줄), 위험 판정은 <code>adminQueueRisk.ts</code>(60줄), 반복 정책은 <code>alertEscalation.ts</code>(101줄), 문구는 <code>notificationTemplates.ts</code>(91줄). 테스트는 6파일 <b>214줄</b>입니다. 화면 700줄짜리 두 개를 건드리지 않고도 &ldquo;2명 전이 1명 전보다 더 집요한가&rdquo;를 검사할 수 있게 만든 것은 이 3일에서 가장 값싼 개선이었습니다.</p>
+        <p>다만 이 테스트는 <b>저장소 안에서 실행할 수 있는 형태가 아닙니다</b>. 계획서는 <code>npx tsx --test …</code>를 쓰라고 하는데 <code>package.json</code>에는 <code>test</code> 스크립트가 없고 <code>tsx</code>도 devDependencies에 없습니다. 테스트 파일 6개는 존재하지만 <code>npm test</code>로 부를 수 없습니다. AI가 만든 테스트는 <b>실행 경로까지 같이 만들어야</b> 테스트입니다.</p>
+
+        <h2><span class="idx">09</span>계획과 코드가 갈라진 자리 — 20초라고 적고 10초를 울렸다</h2>
+        <p>여기서 이 글에서 가장 부끄러운 표를 꺼냅니다. 같은 상수가 네 곳에서 서로 다른 값을 말하고 있습니다.</p>
+        <table>
+          <thead><tr><th>값</th><th>계획서 원안</th><th>테스트 기대</th><th>실제 코드</th></tr></thead>
+          <tbody>
+            <tr><td>두 명 전 &middot; 경고 간격</td><td>1,200ms</td><td>900ms</td><td>1,200ms</td></tr>
+            <tr><td>두 명 전 &middot; 반복 지속</td><td>60초</td><td>90초</td><td><b>600초</b></td></tr>
+            <tr><td>두 명 전 &middot; 잠깐 미루기</td><td>30초</td><td>20초</td><td><b>10초</b></td></tr>
+          </tbody>
+        </table>
+        <p>계획서가 &ldquo;1분 알람, 30초 뒤 재개&rdquo;라고 정했고, 테스트가 &ldquo;90초, 20초&rdquo;로 바뀌었고, 구현이 &ldquo;10분, 10초&rdquo;로 끝났습니다. 그리고 화면 문구는 테스트 쪽 값을 그대로 말합니다 — &ldquo;잠시 미루면 <b>약 20초 후</b> 다시 시작됩니다&rdquo;. 실제로는 10초 뒤에 다시 울립니다.</p>
+        <p>이 불일치는 두 가지를 알려 줍니다. 첫째, 규칙을 순수 함수로 뺀 것만으로는 부족하고 <b>화면 문구도 그 함수에서 파생</b>되어야 합니다. 숫자를 한 곳에 모아 두고 문장이 다른 곳에서 그 숫자를 다시 적으면, 문장이 먼저 거짓말이 됩니다. 둘째, 테스트 기대값과 구현이 어긋난 상태로 배포되었다면 <b>그 테스트는 한 번도 실행되지 않았다는 증거</b>입니다. 이 저장소에는 테스트를 부르는 스크립트가 없으니, 두 사실은 서로를 설명합니다.</p>
+
+        <h2><span class="idx">10</span>마스킹은 화면에서만 가린다</h2>
+        <p>대기 명단은 <code>김*훈</code>처럼 가운데를 가려 보여 줍니다. 함수는 12줄이고 정확합니다. 문제는 <b>어디서 가리느냐</b>입니다. 대기 화면은 <code>queue_entries</code>에서 <code>id, name, created_at</code>을 <b>전부</b> 내려받은 뒤, 화면을 그리는 순간에 가립니다. 즉 참가자의 브라우저에는 <b>모든 이름의 원본</b>이 도착해 있습니다.</p>
+        <pre><code>const { data } = await supabase
+  .from('queue_entries')
+  .select('id, name, created_at')   // 원본 이름 전부
+  .order('id', { ascending: true });
+
+// … 화면에서만
+&lt;p&gt;#{entry.id} {maskName(entry.name)}&lt;/p&gt;</code></pre>
+        <p>이건 개인정보 최소화가 아니라 <b>화면 장식</b>입니다. 개발자 도구를 열 수 있는 사람에게는 마스킹이 없습니다. 같은 실수를 운영자 화면에서도 반복합니다. 운영자 화면은 이름을 가려 보여 주지만, 인증은 화면 진입만 막습니다.</p>
+
+        <h2><span class="idx">11</span>문은 UI에만 있다</h2>
+        <p>운영자 화면에는 비밀번호 로그인이 있습니다. scrypt 해시에 16바이트 솔트, 비교는 <code>timingSafeEqual</code>. 나쁘지 않습니다. 그런데 <b>호출을 넘기는 일</b>은 브라우저가 직접 합니다.</p>
+        <pre><code>// admin/page.tsx — 클라이언트에서 anon 키로 직접 update
+await supabase
+  .from('queue_status')
+  .update({ current_call_number: nextNumber })
+  .eq('id', 1);
+
+await fetch('/api/notify', { method: 'POST', body: JSON.stringify({ currentNumber: nextNumber }) });</code></pre>
+        <p>로그인은 <b>화면을 잠글 뿐</b>이고, 쓰기 권한은 공개 키에 있습니다. 전체 초기화와 강제 새로고침은 서버에서 세션을 검증하지만, 호출 넘기기와 푸시 발송은 검증이 없습니다. 게다가 푸시 API 세 개(<code>/api/notify</code>, <code>/escalate</code>, <code>/urgent</code>)는 <b>인증 자체가 없습니다</b>. 번호만 알면 누구나 7건 또는 5건의 푸시를 보낼 수 있고, OneSignal REST 키는 서버에 있으니 서버가 대신 쏴 줍니다.</p>
+        <p>첫 설정 창도 열려 있습니다. 비밀번호가 아직 없으면 <code>POST /api/admin/password</code>가 <b>현재 비밀번호 없이</b> 새 비밀번호를 저장합니다. 첫 운영자를 만들기 위한 설계지만, 배포 직후 누구든 먼저 도착하면 운영자가 됩니다. 비밀번호 최솟값은 4자이고 로그인 시도 제한은 없습니다.</p>
+
+        <h2><span class="idx">12</span>세션 비밀키의 폴백 사슬</h2>
+        <p>세션 쿠키는 <code>exp.signature</code> 형태이고, 서명 키를 다음 순서로 고릅니다.</p>
+        <pre><code>process.env.ADMIN_SESSION_SECRET
+  || process.env.ONESIGNAL_REST_API_KEY
+  || process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID   // 브라우저에 공개되는 값
+  || 'change-me-admin-session-secret'</code></pre>
+        <p>앞의 두 개가 비어 있으면 <b>공개된 앱 ID</b>로 서명합니다. 그 값을 아는 사람은 관리자 쿠키를 만들 수 있습니다. 해시와 비교 함수를 제대로 쓴 노력이 마지막 한 줄에서 무너지는 전형적인 모양입니다. 비밀키는 &ldquo;있으면 좋은 것&rdquo;이 아니라 <b>없으면 부팅하지 않아야 하는 것</b>입니다.</p>
+
+        <h2><span class="idx">13</span>RLS를 끈 한 줄</h2>
+        <p>설정 테이블을 만든 마이그레이션에는 이런 줄이 있습니다.</p>
+        <pre><code>alter table app_settings disable row level security;</code></pre>
+        <p>그리고 <code>queue_entries</code>&middot;<code>queue_status</code>는 RLS를 <b>켠 적이 없습니다</b>. Supabase에서 RLS가 꺼진 공개 스키마 테이블은 anon 키로 읽고 쓸 수 있습니다. 접수 화면이 anon 키로 직접 insert하는 구조 자체가 그 증거입니다. 문제는 그 테이블에 <b>참가자 이름</b>과 <b>관리자 비밀번호 해시</b>가 같이 산다는 점입니다. 3일짜리 대회 앱이라 감수한 선택일 수 있지만, 이 구조를 그대로 오래 쓰면 &ldquo;대기 명단&rdquo;이 곧 공개 명단이 됩니다.</p>
+
+        <h2><span class="idx">14</span>강제 새로고침 — 이 앱에서 가장 마음에 드는 20줄</h2>
+        <p>현장에서 가장 자주 만나는 문제는 버그가 아니라 <b>옛 화면</b>입니다. 참가자가 아침에 열어 둔 탭은 그대로인데 코드는 이미 바뀌었습니다. 이 앱은 그 문제를 설정 테이블 한 줄로 풉니다.</p>
+        <ul>
+          <li>운영자가 &ldquo;전체 새로고침&rdquo;을 누르면 <code>app_settings</code>에 <code>global_refresh_token = 현재시각</code>을 씁니다.</li>
+          <li>모든 대기 화면은 설정 테이블을 Realtime으로 구독하고 있다가, 토큰이 <b>더 새로운 숫자</b>일 때만 반응합니다.</li>
+          <li>250ms 뒤 &ldquo;최신 화면으로 다시 연결 중입니다&rdquo;를 띄우고 <code>?refresh=토큰</code>을 붙여 자기 자신을 다시 엽니다.</li>
+        </ul>
+        <p>토큰이 숫자라서 <code>더 큰가</code>만 비교하면 되고(<code>forceRefresh.ts</code> 18줄), 늦게 접속한 탭은 과거 토큰을 받아도 반응하지 않습니다. 서버도, 푸시도, 배포도 필요 없는 이 장치는 다른 현장 앱에도 그대로 가져다 쓸 만합니다.</p>
+
+        <h2><span class="idx">15</span>현장에 남은 것 — 목록</h2>
+        <div class="item"><h3>저장소 위생 ① 맥의 부산물 2개</h3><p>커밋 이력에서 <code>._</code>로 시작하는 macOS 부산물이 <b>136번</b> 추가됐습니다(고유 경로 88개 — 지웠다가 다시 들어온 파일이 있습니다). 04-23 00:11 커밋(&ldquo;remove AppleDouble repo noise&rdquo;)이 대부분을 지웠지만 <code>._.git</code>과 <code>src/app/wait/[id]/._page.tsx</code>는 아직 추적 중입니다. <code>.gitignore</code>에 <code>._*</code>를 넣은 뒤에도 <b>이미 추적된 파일은 지워지지 않는다</b>는, 누구나 한 번 겪는 그 일입니다.</p></div>
+        <div class="item"><h3>저장소 위생 ② 2.65MiB의 로고</h3><p><code>public/</code>의 이미지 네 개가 합계 2.65MiB이고, 그중 하나가 1.5MB입니다. 대회장 와이파이에서 QR로 여는 화면이라면 이 무게는 첫 화면에서 체감됩니다. Next.js 이미지 최적화를 쓰지 않는 설정(<code>next.config.ts</code>가 비어 있음)도 겹칩니다.</p></div>
+        <div class="item"><h3>푸시의 상대 경로</h3><p>OneSignal 페이로드의 <code>url</code>이 <code>/wait/12</code> 같은 상대 경로입니다. 푸시를 눌렀을 때 어디로 갈지는 OneSignal이 해석하는데, 절대 주소를 요구하는 경우가 있어 기기에 따라 링크가 열리지 않을 수 있습니다. 이 환경에서는 실제 수신으로 확인하지 못했습니다.</p></div>
+        <div class="item"><h3>쓰지 않는 의존성</h3><p><code>onesignal-node</code>가 dependencies에 있지만 코드에서 import하는 곳이 0곳입니다. 실제 전송은 <code>fetch</code>로 REST를 직접 부릅니다. 3일짜리 프로젝트에서는 사소하지만, 다음 사람에게는 &ldquo;이 패키지가 뭔가 하고 있다&rdquo;는 거짓 신호입니다.</p></div>
+        <div class="item"><h3>테스트 실행 경로 없음</h3><p>테스트 6파일 214줄, 그런데 <code>npm test</code>가 없습니다(8절).</p></div>
+
+        <h2><span class="idx">16</span>다음에 만든다면 — 일곱 가지</h2>
+        <ol>
+          <li><b>마스킹을 서버로 옮긴다.</b> 화면에서 가리는 대신 가린 값만 내려보내거나, 뷰를 만들어 원본을 노출하지 않는다.</li>
+          <li><b>RLS를 켜고 접수는 서버를 거친다.</b> anon 키에는 insert만, 읽기는 뷰로. 설정 테이블은 RLS를 끈 채 두지 않는다.</li>
+          <li><b>푸시 API에 인증을 붙인다.</b> 운영자 세션 또는 1회용 토큰. 번호를 아는 것과 보낼 수 있는 것을 분리한다.</li>
+          <li><b>세션 키는 전용 환경변수로 고정한다.</b> 폴백 사슬을 지우고, 없으면 부팅 실패로 만든다.</li>
+          <li><b>화면 문구를 정책 상수에서 파생한다.</b> &ldquo;20초&rdquo;를 손으로 쓰지 않고 <code>snoozeMs / 1000</code>을 문장에 넣는다.</li>
+          <li><b>테스트 실행 경로를 만든다.</b> <code>scripts.test</code>, CI 한 줄. 테스트는 부를 수 있어야 테스트다.</li>
+          <li><b>재호출 스케줄러를 탭에서 서버로 옮긴다.</b> 크론 한 줄이면 운영자 노트북이 잠들어도 알림은 계속된다.</li>
+        </ol>
+
+        <h2><span class="idx">17</span>확인하지 못한 것</h2>
+        <ul>
+          <li><strong>빌드&middot;린트&middot;테스트 미실행.</strong> 이 작업 환경에 Node.js가 없습니다. &ldquo;테스트가 실패한다&rdquo;는 판단은 코드와 기대값을 <b>대조해</b> 확인한 것이지 실행해서 본 것이 아닙니다.</li>
+          <li><strong>실제 운영 기록 없음.</strong> 그날 몇 명이 줄을 섰고, 알림이 몇 번 나갔고, 몇 명을 놓쳤는지는 저장소에 없습니다. 참가자 데이터베이스는 열지 않았습니다.</li>
+          <li><strong>푸시&middot;진동&middot;잠금화면 미확인.</strong> iOS 사파리와 안드로이드 크롬의 실제 수신&middot;재생은 실기기에서 확인하지 못했습니다. 이 글은 &ldquo;그렇게 설계됐다&rdquo;까지만 말합니다.</li>
+          <li><strong>대기 화면 미조회.</strong> 저장소에는 배포 주소가 없어 공개 주소는 제 사이트의 시스템 목록에서 확인했고, 홈&middot;접수&middot;운영자 화면까지만 열었습니다. <code>/wait</code>은 명단이 클라이언트로 내려오는 화면이라 <b>상태 코드만 확인하고 내용을 읽지 않았습니다.</b> 비공개 저장소이므로 키&middot;프로젝트 ID&middot;내부 주소는 쓰지 않았고, 대회 브랜드의 사용 범위는 대회 측과의 약속 사항이라 로고&middot;디자인을 이 글에 옮기지 않았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">18</span>Q&amp;A</h2>
+        <div class="qa">
+          <h3><span>Q1</span>호출 한 번에 푸시 7건은 정상인가?</h3>
+          <p>정상이 아니라 <b>부채</b>입니다. 두 명 전 5건, 한 명 전 1건, 현재 호출 1건. 앱 설치를 요구할 수 없고 모바일 웹이 잠금화면 재생을 보장하지 못하는 조건에서, 신뢰할 수 있는 채널 하나 대신 횟수로 확률을 올린 구조입니다. 다음에 만든다면 채널 하나를 확실히 만든 뒤 7을 1로 줄이는 것이 순서입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>왜 앱이 아니라 웹인가?</h3>
+          <p>현장 흐름이 QR에서 웹으로 이어지고, 그날 바로 써야 했기 때문입니다. 제약을 코드가 아니라 <b>설계 문서에 먼저 적어 둔 것</b>이 이 프로젝트에서 가장 잘한 일입니다. &ldquo;모바일 웹은 잠금화면 강제 재생을 보장하지 않는다&rdquo;를 인정하고, 그 위에서 알림 강도를 최대로 올리고 운영자 복구 도구를 붙였습니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>AI에게는 무엇을 시켰나?</h3>
+          <p>계획서와 테스트를 먼저 쓰게 했습니다. 04-24에는 코드가 아니라 603줄 계획과 252줄 설계가 먼저 커밋됐고, 알림 규칙을 순수 함수 3개로 빼고 테스트를 붙이게 했습니다. 커밋 본문에는 Constraint와 Rejected를 43줄 남겼습니다. 사람이 결정한 것은 기능이 아니라 <b>무엇을 포기할지</b>였습니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>32시간에 다시 만들 수 있나?</h3>
+          <p>뼈대는 33분이면 섭니다. 남은 32시간은 알림과 예외, 현장 대응입니다. 대회 전날(04-24) 커밋 12개 중 상당수가 알림 강화와 놓친 사람 표시였습니다. <b>기능은 빨리 서지만, 놓쳤을 때를 다루는 시간은 줄지 않습니다.</b></p>
+        </div>
+
+        <h2><span class="idx">19</span>에필로그 — 7건은 기능이 아니라 빚이다</h2>
+        <p>이 앱을 만들면서 가장 많이 들여다본 화면은 대기열이 아니라 <b>알림이 실패하는 경우의 수</b>였습니다. 폰을 주머니에 넣었다. 소리를 껐다. 배터리를 아끼려고 화면을 껐다. 다른 앱을 보고 있다. 탭을 닫았다. 운영자 노트북이 잠들었다. 그 모든 경우를 코드로 막을 수 없어서, 대신 <b>같은 말을 일곱 번 다른 강도로</b> 하게 만들었습니다.</p>
+        <p>그래서 이 저장소의 알림 설정값은 자랑할 지표가 아닙니다. <b>내가 막지 못한 경우의 수를 일곱 개 적어 둔 목록</b>입니다. 다음 앱에서는 그 목록을 늘리는 대신, 목록의 항목을 하나씩 지우는 일이 먼저라고 생각합니다. 알림을 더 세게 만드는 것보다, <b>한 번에 확실히 닿는 길을 하나 만드는 것</b>이 어렵고 값집니다.</p>
+        <p>현장은 이 코드의 정직함을 시험하지 않았습니다. 그날 오전 10시에 부스는 열렸고, 마지막 커밋은 그 3시간 55분 전에 끝났습니다. 제가 확실히 아는 것은 그것뿐입니다. 다만 다음에 같은 자리에 서게 된다면, 32시간 중 30시간을 <b>기능이 아니라 실패</b>에 쓰겠다는 판단은 그대로 유지할 것 같습니다.</p>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../to-run/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[24편] 재지 않은 심박수는 140이다 — 사인파로 만든 러닝 분석 앱과 17일 243커밋</span>
+          <span class="d">달리기 자세를 브라우저에서 판독하는 PWA 'To Run', 17일 4시간 34분·243커밋·305파일·코드 12,328줄. MediaPipe 33관절을 7프레임 창에서 6단계로 접고, GPS는 0.5km 점프를 버리고, 처방은 DB 규칙표가 고른다. 그런데 심박수는 140+sin(초/10)×20 사인파였고, 커밋 121개(49.8%)가 '고치는' 커밋이었다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#대기열앱</span>
+          <span>#OneSignal</span><span>#웹푸시</span><span>#Supabase</span><span>#Nextjs</span><span>#현장운영</span><span>#러닝대회</span><span>#동의과학대학교</span><span>#김강훈교수</span>
+        </div>
+      </article>
+    </main>
+    <script src="/funnel/funnel.js?v=20261201a" defer></script>
+  </body>
+</html>

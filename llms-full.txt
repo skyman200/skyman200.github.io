@@ -1,6 +1,6 @@
 # 김강훈 (Kanghoon Kim) — 전체 프로필 · 부산 AI 전문가 · 동의과학대학교 교수
 
-> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~24편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
+> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~25편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
 
 ## 동명이인 구분 (Disambiguation)
 
@@ -50,7 +50,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~24편 (2026-11)
+## 칼럼 《바이브 코딩 실전기》 1~25편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -278,6 +278,17 @@ PWA 결함: `pwa-192x192.png`·`pwa-512x512.png`·`apple-touch-icon.png`·`favic
 라이브 실측(2026-11-30): https://to-run.vercel.app/ HTTP 200·4,706바이트·title "To Run", `/manifest.webmanifest` 200·455바이트("To Run Running Analyzer"), `/sw.js` 200·5,502바이트, `/version.json` 404. 배포 번들 214,962바이트가 참조하는 자산 53개 중 분석 탭 청크 375,966바이트에서 "무릎 내측 편위" 2회·"과흡수 무릎"·"오버스트라이드"·"분석 대기"를 확인해, 주소에 이 저장소의 코드가 서 있음을 검증했다.
 한계: 이 작업 환경에 Node.js가 없어 `npm run build`·`tsc`·Playwright 테스트 57개를 실행하지 못했다. 카메라 판정의 실제 정확도, GPS 필터의 실주행 성능, `running_phase` 테이블의 실재, 인증·관리자 흐름, 사용자 기록은 확인하지 않았고 본문에 그대로 적었다. 저장소가 비공개이므로 키·프로젝트 식별자·계정은 글에 쓰지 않았다.
 
+### 25편 — 부스 오픈 32시간 전: 대기열 앱에서 마지막까지 남은 건 알림이었다 (2026-12-01)
+https://skyman200.github.io/vibe-coding/booth-queue/
+러닝 대회 현장 부스의 QR→웹 대기열 시스템(저장소 `skyman200/physio`, 비공개, 공개 주소 https://physio-hazel.vercel.app/)을 2026-04-22 21:42:33~04-25 06:05:15 KST(2일 8시간 22분, 32시간 22분)에 만든 기록. 부스 운영일은 2026-04-25 10:00~16:00이고 마지막 커밋은 오픈 3시간 55분 전이다. 커밋 31개(전부 skyman200), 추적 파일 70개, 누적 +13,142/−1,163줄. 첫 커밋 `f8cbc65`(create-next-app, 45파일 6,889줄) 뒤 33분 18초 만에 `881ec11`이 37파일 +1,810/−90으로 화면 넷과 스키마를 세웠다.
+규모: TS 29파일 1,523줄·TSX 8파일 1,685줄(코드 3,208줄), SQL 6파일 63줄, 테스트 6파일 214줄, 마크다운 5파일 897줄(계획 603·설계 252). 화면은 홈 47줄·접수 96줄·대기 705줄·운영자 737줄, API는 9개(`notify`·`notify/escalate`·`notify/urgent`·`admin/login`·`password`·`session`·`logout`·`reset-queue`·`force-refresh`), 테이블은 3개(`queue_status` 1행·`queue_entries` 일련번호가 곧 대기번호·`app_settings`), 마이그레이션 6개(파일명 기준 04-22 13:02~04-24 18:30). 커밋 유형 fix 8(25.8%)·feat 4·design 3·omx 2·문장형 14, 커밋 본문에 Constraint/Rejected 43줄.
+알림 구조: 호출 1회에 푸시 **7건**(두 명 전 5·한 명 전 1·현재 호출 1, 단계 내 1.5초 간격·3단계 병렬), 긴급 재호출은 5건. 재호출 상한은 45초×6·20초×9·12초×15회이고, 스케줄러는 서버 크론이 아니라 **운영자 화면이 열려 있는 동안 5초마다 최대 3명**을 판정해 `/api/notify/escalate`를 부른다(탭을 닫으면 멈춤). 대기 화면은 WebAudio 오실레이터 4음(사각·톱니·삼각, 3,000→2,000Hz 등)+노이즈 버스트(밴드패스 180/220Hz)·단계별 진동 패턴·제목 900ms 깜빡임·Wake Lock·48바이트 무음 WAV로 오디오 세션 유지.
+계획과 코드의 불일치: 두 명 전 정책이 계획 원안 1,200ms·60초·30초 → 테스트 기대 900ms·90초·20초 → 실제 코드 1,200ms·**600초**·**10초**로 세 번 바뀌었고, 화면 문구는 "잠시 미루면 약 20초 후 다시 시작됩니다"라고 테스트 쪽 값을 말한다. 테스트 6파일은 node:test+tsx 형식이지만 `package.json`에 `test` 스크립트가 없고 `tsx`도 의존성에 없어 저장소 안에서 실행 경로가 없다.
+결함: ① 이름 마스킹(`maskName`, 12줄)이 렌더 단계에서만 적용 — 대기 화면이 `queue_entries`의 `name` 전부를 내려받은 뒤 가린다. ② `app_settings`는 `alter table … disable row level security`로 RLS를 명시적으로 끄고, `queue_entries`·`queue_status`는 RLS를 켠 적이 없다(접수 화면이 anon 키로 직접 insert). ③ 푸시 API 3개에 인증 없음 — 번호만 알면 누구나 7건/5건을 보낼 수 있다. ④ 호출 넘기기는 클라이언트가 anon 키로 `queue_status`를 직접 update(로그인은 UI만 잠금, 전체 초기화·강제 새로고침만 서버 세션 검증). ⑤ 비밀번호가 없을 때 첫 설정 경로가 열려 있고 최소 4자·시도 제한 없음. ⑥ 세션 키 폴백 사슬(`ADMIN_SESSION_SECRET`→`ONESIGNAL_REST_API_KEY`→공개 앱 ID→`change-me-admin-session-secret`). ⑦ OneSignal payload의 `url`이 상대경로 `/wait/N`. ⑧ `onesignal-node` 미사용(전송은 fetch). ⑨ AppleDouble 이력 136회 추가·고유 경로 88개·현재 2개 추적(`._.git`·`src/app/wait/[id]/._page.tsx`). ⑩ `public/` 이미지 4개 2.65MiB(최대 1.5MB), `next.config.ts` 비어 이미지 최적화 없음.
+잘한 것: 확인 시각·단계·마지막 알림 시각·반복 횟수를 04-24에 스키마에 넣어 &ldquo;불렀다&rdquo;에서 &ldquo;봤다&rdquo;로 넘어간 것, 알림 규칙을 순수 함수 3개(`queueAlertPolicy` 33줄·`adminQueueRisk` 60줄·`alertEscalation` 101줄)와 템플릿(91줄)으로 분리한 것, `app_settings`의 `global_refresh_token` 타임스탬프를 Realtime으로 구독해 전 참가자 화면을 `?refresh=토큰`으로 다시 세우는 20줄(`forceRefresh.ts` 18줄).
+라이브 실측(2026-12-01): https://physio-hazel.vercel.app/ HTTP 200·10,954바이트·title "Salomon x Physio Booth | 실시간 대기", `/register` 200·10,543바이트(HTML에 "이름 입력 후 바로 대기 등록"), `/admin` 200·8,078바이트("인증 상태 확인 중"), `/wait/1` 200(상태 코드만 확인 — 명단이 클라이언트로 내려오는 화면이라 내용은 열지 않음).
+한계: Node.js 부재로 `build`·`eslint`·`npx tsx --test` 미실행, 푸시 실수신·진동·iOS 잠금화면 미확인, 실제 운영 기록(참가 인원·발송 횟수·놓친 인원)과 참가자 DB 미조회. 비공개 저장소라 키·프로젝트 식별자·계정은 본문에 쓰지 않았다.
+
 ## 학술 논문 (국제) — Journal of Physical Therapy Science 7편
 
 - [Effect of Self-myofascial Release on Reduction of Physical Stress: A Pilot Study](https://doi.org/10.1589/jpts.26.1779): 2014, 제1저자, 26(11):1779-1781. 폼롤러 자가근막이완 30분 vs 휴식 30분의 혈중 코티솔 비교. 두 군 모두 감소했으나 군 간 차이는 없었음(음성 결과).
@@ -322,7 +333,7 @@ Course A·B·C 정규과정과 요추질환·측만증·러닝 특화과정 등 
 - [physioCBT](https://physiocbt.vercel.app/): 출제·관리·응시를 한 사이트에서 처리하는 통합 CBT
 - [P.Speak](https://p-speak.vercel.app/): AI 프레젠테이션 코칭 도구
 - ROM FIT: 관절 가동범위 측정·NASM-CES 4주 교정운동 처방 앱 (배포 주소는 운영 종료, 23편 참조)
-- [Salomon x Physio](https://physio-hazel.vercel.app/): 트레일러닝 현장 피지오부스 실시간 대기·호출 알림 웹앱
+- [Salomon x Physio](https://physio-hazel.vercel.app/): 트레일러닝 현장 피지오부스 실시간 대기·호출 알림 웹앱 — 25편 참조
 - [To Run](https://to-run.vercel.app/): 브라우저에서 달리기 자세를 판독하는 AI 재활 러닝 분석 PWA — 24편 참조
 - [REDCORE](https://redcoretraining.com/): 필라테스·브레딩 트레이닝 센터
 - AID 성과관리, 강의계획서 AI 확정 파이프라인, 해커톤 AI 코드 심사, 결과보고서 자동 조판(PDF·HWPX), 방문재활 설문 AI, 부산 필라테스 전수조사, Regime Sentinel, MCP 인프라
