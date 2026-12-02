@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브코딩 26편] 비밀번호를 화면에서 지웠더니 번들에 남았다 — 41일 중 4일의 95커밋, 센터 사이트와 제휴 정산 | 김강훈 교수</title>
+    <meta name="description" content="부산의 재활·필라테스 센터 홈페이지와 제휴 파트너 정산 화면 — 2025-11-26부터 2026-01-05까지 41일 중 커밋이 있던 날은 나흘, 95커밋·실제 파일 112개·코드 9,817줄. 하루에 여섯 번 방향을 바꾼 파일 업로드, 74분 만에 Firebase를 버린 이주, 커미션 20%·다음 달 5일 정산, 다섯 언어·네 통화. 그리고 관리자 비밀번호를 NEXT_PUBLIC_ 변수로 옮긴 '보안 수정' 커밋." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, Next.js, Supabase, 제휴 정산, 파트너 프로그램, 필라테스 센터, 재활 센터 홈페이지, RLS, 관리자 인증, Cloudinary, 김강훈, 김강훈 교수, 동의과학대학교" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/redcore/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/redcore/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브코딩 26편] 비밀번호를 화면에서 지웠더니 번들에 남았다 — 41일 중 4일의 95커밋" />
+    <meta property="og:description" content="센터 사이트는 두 저녁에 섰고, 제휴 정산은 5주 뒤에 붙었다. 하루에 여섯 번 바뀐 파일 업로드, 74분 만에 버린 Firebase, 남겨진 광범위 RLS 정책 한 줄, 그리고 '보안 수정'이 옮긴 NEXT_PUBLIC_ 비밀번호." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-02" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브코딩 26편] 지운 것은 비밀번호가 아니라 안내 문구였다 — 센터 사이트 95커밋" />
+    <meta name="twitter:description" content="41일 중 커밋 4일·95커밋·코드 9,817줄. 커미션 20%·다음 달 5일 정산·다섯 언어·네 통화. 관리자 인증은 sessionStorage, 정산 RLS는 USING(true) 한 줄이 남았다." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/redcore/#article",
+      "headline": "[바이브코딩 26편] 비밀번호를 화면에서 지웠더니 번들에 남았다 — 41일 중 4일의 95커밋, 센터 사이트와 제휴 정산",
+      "alternativeHeadline": "재활·필라테스 센터 홈페이지와 제휴 파트너 정산 시스템 계측 — 커밋 95개(수정 43), 코드 9,817줄, 커미션 20%·익월 5일 정산, 5개 언어권·4개 통화, 그리고 클라이언트에서만 검사하는 관리자 인증",
+      "description": "부산의 재활·필라테스 센터 홈페이지와 제휴 파트너 정산 화면. 2025-11-26 09:32부터 2026-01-05 23:15까지 41일 중 커밋이 있던 날은 나흘(29·21·16·29), 커밋 95개, 실제 파일 112개, 코드 9,817줄. 하루에 여섯 번 방향을 바꾼 파일 업로드, 20:27의 Firestore 이주에서 21:41까지 74분 만에 Firebase를 버린 결정, 커미션 20%와 다음 달 5일 정산, 다섯 언어·네 통화.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "이해관계자가 여럿인 앱에서 돈의 흐름을 코드로 옮길 때 생기는 일"
+        },
+        {
+          "@type": "Thing",
+          "name": "클라이언트에서만 검사하는 관리자 인증과 NEXT_PUBLIC_ 환경변수"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI가 만든 보안 수정 커밋이 실제로 무엇을 지웠는지 읽는 법"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://skyman200.github.io/vibe-coding/redcore/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "26편 — 비밀번호를 화면에서 지웠더니 번들에 남았다",
+          "item": "https://skyman200.github.io/vibe-coding/redcore/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://skyman200.github.io/vibe-coding/redcore/#webpage",
+      "url": "https://skyman200.github.io/vibe-coding/redcore/",
+      "name": "바이브코딩 26편 — 비밀번호를 화면에서 지웠더니 번들에 남았다",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://skyman200.github.io/vibe-coding/redcore/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "제휴 커미션은 코드가 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 커미션 20%, 매월 1일부터 말일까지의 확정 수익을 다음 달 5일에 지급한다는 규칙은 약관과 제안서 문구이고, 화면은 partner_payouts 표에 이미 들어 있는 금액을 명세서 형태로 인쇄합니다. 커밋 제목은 'Calculate payment statements'였지만 실제로 추가된 것은 인쇄 화면 179줄, 정산 이력 120줄, 조회 API 62줄입니다. 판매 집계 자체는 저장소 밖의 Firebase Cloud Functions에서 옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 74분 만에 Firebase를 버렸나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "20:27에 글 관리를 Firestore로 옮겼다가, 21:14에 Supabase로 다시 옮기고, 21:37에 Firebase 의존성을 지우고, 21:41에 user.uid를 user.id로 바꿨습니다. 백엔드를 둘로 두는 순간 환경변수·인증·배포가 두 배가 되기 때문입니다. 다만 그 이주는 글 관리에만 적용돼 package.json에는 firebase 의존성이 남았고, 판매 집계 호출은 여전히 Cloud Functions 주소를 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관리자 비밀번호를 환경변수로 옮기면 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "어디로 옮겼는지가 전부입니다. NEXT_PUBLIC_ 접두사가 붙은 변수는 빌드할 때 클라이언트 번들에 값이 박히므로, 화면의 안내 문구를 지우고 그 변수로 옮긴 커밋은 비밀을 숨긴 것이 아니라 라벨을 지운 것입니다. 서버에서 세션을 확인하고, 관리자 판정은 서버 액션과 API 안에서 해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "41일 동안 커밋이 나흘뿐인데 완성인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "완성이 아니라 두 번의 스프린트입니다. 11-26과 11-27에 50커밋으로 사이트를 세우고 38일을 비운 뒤, 01-04과 01-05에 45커밋으로 제휴 프로그램을 얹었습니다. 마지막 커밋은 01-05 23:15의 다국어 가이드·제안서이고, 테스트 파일은 0개, 이 환경에는 Node.js가 없어 빌드와 린트를 실행하지 못했습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261202a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>26편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 26 · Redcore Partner</p>
+        <h1>[바이브코딩 26편] 비밀번호를 화면에서 지웠더니 번들에 남았다 — 41일 중 4일의 95커밋, 센터 사이트와 제휴 정산</h1>
+        <p class="subhead">부산의 재활·필라테스 센터 홈페이지와 그 뒤에 붙은 제휴 파트너 정산 화면을 <b>41일</b>에 걸쳐 만들었습니다. 커밋은 <b>95개</b>인데 커밋이 있던 날은 <b>나흘</b>뿐입니다. 사이트는 두 저녁에 섰고, 5주를 비운 뒤 제휴 프로그램이 붙었습니다. 하루에 여섯 번 방향을 바꾼 파일 업로드, <b>74분</b> 만에 버린 Firebase, 커미션 <b>20%</b>와 다음 달 5일 정산, 다섯 언어·네 통화. 그리고 &ldquo;보안 수정&rdquo;이라는 커밋이 실제로 지운 것은 <b>비밀번호가 아니라 안내 문구</b>였습니다.</p>
+
+        <div class="meta">
+          <div><strong>작성자</strong> 김강훈 교수 (동의과학대학교 물리치료과 교수&middot;학과장 / DIT AI 허브센터 팀장)</div>
+          <div><strong>발행일</strong> 2026년 12월 2일</div>
+          <div><strong>읽는 시간</strong> 약 19분</div>
+        </div>
+
+        <p class="lede">이 연재의 스물여섯 번째 편입니다. 지난 25편은 32시간의 대기열 앱이었습니다. 이번 편은 <b>남에게 보여 주는 얼굴</b>과 <b>남에게 돈을 보내는 약속</b>이 한 저장소에 같이 들어간 기록입니다. 결론부터 쓰면 이렇습니다. 이 저장소에서 가장 오래 걸린 것은 디자인이 아니라 <b>정산과 권한</b>이었고, 가장 오래 남은 것도 <b>권한</b>이었습니다.</p>
+
+        <h2><span class="idx">01</span>무엇을 만들었나</h2>
+        <p>센터의 이름은 <em>레드코어 트레이닝</em>입니다. 저장소 이름은 <code>redcoretraining</code>, 생성된 2025년 11월 26일부터 마지막 푸시 2026년 1월 5일까지 <b>41일</b>입니다. 만든 것은 두 겹입니다.</p>
+        <ul>
+          <li><b>얼굴</b> — 홈, 소개, 작업(프로그램), 게시판과 글 상세, 문의. 히어로에 센터 로고를 입자로 흩었다가 다시 모으는 인트로가 붙어 있습니다.</li>
+          <li><b>약속</b> — 제휴 파트너 신청, 로그인, 온보딩, 파트너 게시판, 대시보드(판매·커미션·정산 이력), 정산 명세서 인쇄, 가이드, 제안서. 그리고 그 뒤의 관리자 화면(파트너 관리, 글쓰기, 매출 집계).</li>
+        </ul>
+        <p>스택은 <code>package.json</code> 기준 Next.js 16.1.1, React 19.2, Tailwind CSS 4, Supabase, Cloudinary, Firebase, Google APIs입니다. 화면 라우트는 <b>17개</b>, API 라우트는 <b>3개</b>, 컴포넌트는 <b>31개</b>. 코드는 TSX 65파일 <b>7,942줄</b>과 TS 22파일 <b>1,875줄</b>로 합 <b>9,817줄</b>이고, SQL 마이그레이션은 5개 <b>110줄</b>입니다.</p>
+        <div class="note"><p>숫자는 모두 이 저장소에서 직접 센 것만 적었습니다. 커밋 수는 <code>git rev-list --count</code>, 줄 수는 추적 파일을 언어별로 세었습니다. 저장소에 들어 있는 macOS 부산물(<code>._</code>로 시작하는 파일 135개)은 줄 수와 파일 수에서 뺐습니다 — 그 이유는 12절에 따로 썼습니다.</p></div>
+
+        <h2><span class="idx">02</span>41일의 달력 — 커밋이 있던 날은 나흘</h2>
+        <p>이 저장소의 가장 정직한 지표는 커밋 수가 아니라 <b>커밋이 있던 날</b>입니다.</p>
+        <table>
+          <thead><tr><th>날짜</th><th>커밋</th><th>무슨 일이 있었나</th></tr></thead>
+          <tbody>
+            <tr><td>2025-11-26</td><td>29</td><td>09:32 첫 커밋. 사이트 뼈대, 다국어, 게시판, 히어로 인트로 입자 애니메이션</td></tr>
+            <tr><td>2025-11-27</td><td>21</td><td>게시판 차트·파일 업로드·다운로드. 구글 드라이브에서 Cloudinary로 여섯 번 갈아엎음</td></tr>
+            <tr><td>2026-01-04</td><td>16</td><td>제휴 페이지, 맥 부산물 청소, Firestore로 이주했다가 74분 만에 Supabase로 재이주, CVE 패치</td></tr>
+            <tr><td>2026-01-05</td><td>29</td><td>제휴 대시보드·정산 명세서·관리자 매출·다국어(5개 언어권)·약관·가이드·제안서</td></tr>
+          </tbody>
+        </table>
+        <p>두 스프린트 사이에는 <b>38일</b>이 비어 있습니다. 11월 27일 19시 30분의 마지막 커밋과 1월 4일 17시 2분의 첫 커밋 사이입니다. 이 간격은 게으름이 아니라 <b>다른 일이 먼저 끝나야 했기 때문</b>이었습니다. 사이트는 센터의 얼굴이라 급했고, 제휴 정산은 파트너를 받을 조건(요금·정산 규칙·계좌)이 정해진 뒤에야 코드가 될 수 있었습니다.</p>
+        <p>누적 변경량은 <b>+23,464 / −3,876줄</b>, 파일 변경 이력은 457건입니다. 하루 최다는 11-26의 29커밋입니다.</p>
+
+        <h2><span class="idx">03</span>첫 저녁 13시간 46분 — 29커밋</h2>
+        <p>09시 32분의 <code>First commit</code>은 <code>create-next-app</code>이 만든 그대로입니다. 같은 날 22시 17분까지, 13시간 46분 동안 29커밋이 들어갔습니다. 오전에는 페이지와 다국어, 오후에는 게시판과 애니메이션, 저녁에는 관리자 진입과 드라이브 연동이 붙었습니다.</p>
+        <p>그날의 커밋 제목만 시간순으로 읽어도 그날의 리듬이 보입니다. <code>Add swipe functionality, Google Maps integration, and update content</code> → <code>Add Google Drive integration and auto-fade image animation</code> → <code>Replace swipe with dynamic dual image animation</code> → <code>Implement dual images side-by-side with container animation</code> → <code>Refactor: Separate containers for each image with dynamic 3D animations</code>.</p>
+        <p>마지막 다섯 개는 <b>12:08부터 12:18까지 10분</b> 사이에 들어갔습니다. 히어로 이미지 하나를 &ldquo;스와이프&rdquo;에서 &ldquo;듀얼&rdquo;로, 다시 &ldquo;나란히&rdquo;로, 다시 &ldquo;컨테이너 분리형 3D&rdquo;로 바꾼 것입니다. 15시 40분에는 <code>Fix TypeScript build errors for production deployment</code>가 있습니다 — 배포를 막는 타입 오류는 언제나 첫날 저녁에 나타납니다.</p>
+
+        <h2><span class="idx">04</span>인트로 하나에 두 시간 반, 12커밋</h2>
+        <p>이 저장소에서 가장 화려한 부분은 첫 화면입니다. 센터 로고가 입자로 흩어졌다가 다시 모이고, 폭발한 뒤 본 화면이 열립니다. 그 화려함의 이력이 커밋 제목에 그대로 남아 있습니다.</p>
+        <table>
+          <thead><tr><th>시각</th><th>커밋 제목에서 읽히는 상태</th></tr></thead>
+          <tbody>
+            <tr><td>19:15</td><td><code>Implement emblem particle animation and optimize page transitions</code></td></tr>
+            <tr><td>19:43</td><td><code>Implement premium intro sequence: REDCORE text → dense particles → main screen</code></td></tr>
+            <tr><td>19:47</td><td><code>Upgrade to premium vortex particle effect: 50k particles, multi-color spiral</code></td></tr>
+            <tr><td>20:06</td><td><code>Fix particle system: simplified logic, added debug logs, guaranteed logo formation</code></td></tr>
+            <tr><td>21:17</td><td><code>Apply proven particle system with Gemini gradient and 80k particles</code></td></tr>
+            <tr><td>21:21</td><td><code>Optimize particle system: R text only, Gemini gradient, 5sec explosion, no image loading</code></td></tr>
+            <tr><td>21:43 → 21:48</td><td><code>Fix TypeScript error: ctx possibly null</code> → <code>…return type</code> → <code>Force fix TypeScript error: Add non-null assertions</code></td></tr>
+          </tbody>
+        </table>
+        <p>19시 15분부터 21시 48분까지 <b>두 시간 반에 12커밋</b>입니다. 그중 셋은 같은 타입 오류를 세 번 연속 고친 것이고, 마지막 제목에는 <em>Force fix</em>라는 말이 붙었습니다. &ldquo;강제로 고쳤다&rdquo;는 자백입니다.</p>
+        <p>지금 코드의 <code>FacadeAnimation.tsx</code>는 352줄이고, 입자 상한은 <b>20,000개</b>입니다. 커밋 제목이 자랑하던 5만·8만은 어디에도 없습니다. 결국 남은 것은 더 많은 입자가 아니라, <b>돌아가는 선에서 가장 적은 입자</b>였습니다. AI에게 &ldquo;더 화려하게&rdquo;라고 말하는 것이 이 프로젝트에서 가장 비싼 지시였다는 뜻입니다.</p>
+
+        <h2><span class="idx">05</span>파일 업로드가 하루에 여섯 번 방향을 바꿨다</h2>
+        <p>11월 27일은 업로드의 날이었습니다. 게시판에 자료를 올리고 내려받는 기능 하나가 하루 종일 여섯 번 방향을 바꿨습니다.</p>
+        <ol>
+          <li><b>08:13</b> <code>feat: Google Drive integration for file uploads</code> — 구글 드라이브로 올린다.</li>
+          <li><b>08:54</b> <code>feat: implement Google Picker API for file uploads</code> — 드라이브 안에서 파일을 고르게 한다.</li>
+          <li><b>16:26</b> <code>refactor: Remove Google Drive Picker and simplify upload</code> — 고르는 단계를 뺀다.</li>
+          <li><b>16:41</b> <code>fix: Add shared drive support to file upload API</code> — 공유 드라이브 권한을 붙인다.</li>
+          <li><b>16:56</b> <code>refactor: Remove file upload from board page</code> — 게시판에서 업로드를 뺀다.</li>
+          <li><b>17:03</b> <code>feat: Implement OAuth file upload with Google Identity Services</code> — 사용자 구글 계정으로 올린다.</li>
+          <li><b>17:46</b> <code>fix: Robust R logo animation and Cloudinary migration</code> — 드라이브를 버리고 Cloudinary로 간다.</li>
+          <li><b>18:32</b> <code>feat: Implement automatic Cloudinary file deletion and fix download links</code> — 지우는 것까지 붙인다.</li>
+        </ol>
+        <p>왜 이렇게 흔들렸을까요. 구글 드라이브에 <b>방문자의 브라우저에서</b> 파일을 올리려면 OAuth 동의, Picker 권한, 공유 드라이브 권한, 그리고 &ldquo;누구 계정의 드라이브에 저장되는가&rdquo;가 한꺼번에 얽힙니다. 게다가 센터 계정의 드라이브에 방문자가 올린 파일이 쌓이는 구조는, 나중에 그 파일을 지우는 사람과 책임지는 사람이 달라집니다. 결국 <b>업로드·삭제·서명을 한 서비스(Cloudinary)에 모으는 쪽</b>이 이겼습니다.</p>
+        <p>대가는 남았습니다. 그 선택이 만든 API 세 개(<code>/api/sign-upload</code>, <code>/api/delete-file</code>, <code>/api/drive</code>)가 지금도 인증 없이 열려 있습니다. 이 이야기는 10절에 이어 씁니다.</p>
+
+        <h2><span class="idx">06</span>5주 뒤, 74분 만에 Firebase를 버렸다</h2>
+        <p>1월 4일 저녁의 네 커밋은 이 저장소에서 가장 빠른 결정이었습니다.</p>
+        <table>
+          <thead><tr><th>시각</th><th>커밋</th><th>의미</th></tr></thead>
+          <tbody>
+            <tr><td>20:27</td><td><code>feat: migrate post management to Firestore and fix Vercel build</code></td><td>글 관리를 Firestore로 옮긴다</td></tr>
+            <tr><td>21:14</td><td><code>feat: migrate from Firebase to Supabase</code></td><td>47분 만에 뒤집는다</td></tr>
+            <tr><td>21:37</td><td><code>fix: remove all Firebase dependencies</code></td><td>23분 뒤 의존성 제거</td></tr>
+            <tr><td>21:41</td><td><code>fix: use user.id instead of user.uid for Supabase compatibility</code></td><td>Firebase식 <code>uid</code>를 Supabase식 <code>id</code>로</td></tr>
+          </tbody>
+        </table>
+        <p>20시 27분부터 21시 41분까지 <b>74분</b>. 백엔드를 둘로 두면 환경변수·인증·배포·오류 메시지가 전부 두 배가 된다는 것을, 그날 한 시간 남짓에 판단한 것입니다. 파트너 신청서에 <b>주민등록번호·여권번호·계좌</b>가 들어가는 시스템에서 백엔드가 둘이면, 어느 쪽에 RLS를 걸었는지부터 헷갈립니다. 그 판단 자체는 옳았습니다.</p>
+        <p>다만 이주는 <b>끝나지 않았습니다</b>. 지금 <code>package.json</code>에는 <code>firebase ^12.7.0</code>이 그대로 남아 있고, 파트너 판매 집계를 부르는 <code>services/api/salesApi.ts</code>는 여전히 <b>Firebase Cloud Functions 주소</b>로 POST합니다. 화면과 데이터는 Supabase로 왔지만, <b>돈의 숫자는 아직 옛 서버에서 옵니다</b>. &ldquo;이주했다&rdquo;는 커밋과 &ldquo;이주가 끝났다&rdquo;는 상태는 다릅니다.</p>
+        <p>같은 날 21시 46분에는 <code>fix: update Next.js to 16.1.1 to fix security vulnerability CVE-2025-66478</code>이 들어갑니다. 이건 제목 그대로의 일을 한 커밋입니다 — 프레임워크 보안 패치를 미루지 않은 것.</p>
+
+        <h2><span class="idx">07</span>돈의 흐름 — 20%, 다음 달 5일, 7일, 100달러</h2>
+        <p>제휴 프로그램의 규칙은 코드보다 <b>문장</b>이 먼저였습니다. 약관과 제안서에 이렇게 적혀 있습니다.</p>
+        <ul>
+          <li>결제 금액의 <b>20%</b>가 매월 파트너 계좌로 정산됩니다.</li>
+          <li>정산은 월 1회, <b>매월 1일부터 말일까지</b> 발생해 확정된 수익금을 <b>다음 달 5일</b>에 지급합니다. 5일이 주말·공휴일이면 가장 빠른 평일.</li>
+          <li>사용자가 결제 후 <b>7일 이내</b>에 취소·환불하면 그 건의 커미션은 발생하지 않습니다. 이미 지급된 뒤 환불되면 <b>차월 지급 예정금에서 차감</b>하고, 모자라면 파트너가 반환합니다.</li>
+          <li>해외 송금은 <b>100달러 미만이면 이월</b>됩니다.</li>
+        </ul>
+        <p>이 문장들이 코드에서 어떻게 만나지는지가 이 편의 핵심입니다. 정산 이력은 <code>partner_payouts</code> 표(파트너, 금액, 통화, 기간 시작·끝, 상태 pending/paid, 지급일)로 오고, 화면은 <b>정산 이력 120줄</b>과 <b>명세서 인쇄 179줄</b>을 갖습니다. 명세서는 <code>window.open</code>으로 인쇄용 창을 열어 PDF로 저장하게 만든 방식입니다 — 서버 PDF 라이브러리 없이 인쇄 대화상자를 빌려 쓰는, 작은 앱에 맞는 선택입니다.</p>
+        <p>그런데 커밋 제목은 <code>feat: Calculate payment statements</code>였습니다. 실제로 추가된 것을 세어 보면 인쇄 화면 179줄, 정산 이력 120줄, 조회 API 62줄입니다. <b>계산하는 코드는 없습니다.</b> 금액은 이미 <code>partner_payouts</code> 행에 들어 있는 값이고, 20%라는 비율은 제안서 문구로만 존재합니다. 판매 집계는 저장소 밖 Cloud Functions가 합니다.</p>
+        <p>이건 흠이 아니라 <b>경계</b>입니다. 정산 계산을 브라우저에 두면 파트너가 자기 커미션을 계산하는 코드를 볼 수 있습니다. 다만 그 경계를 글로 남겨 두지 않으면, 다음 사람은 &ldquo;이 앱이 정산을 계산한다&rdquo;고 믿습니다. 커밋 제목이 실제보다 큰 일을 한 것처럼 말할 때 생기는 착각이, 이 저장소에서 가장 자주 반복된 결함입니다.</p>
+
+        <h2><span class="idx">08</span>다섯 언어, 네 통화 — 계좌 칸이 나라마다 다르다</h2>
+        <p>제휴는 국내만 대상이 아니었습니다. <code>lib/partnerConstants.ts</code>는 언어권을 다섯으로 나눕니다.</p>
+        <table>
+          <thead><tr><th>언어권</th><th>통화</th><th>계좌 정보 칸</th></tr></thead>
+          <tbody>
+            <tr><td>한국어(ko)</td><td>KRW</td><td>은행·계좌번호·예금주, 주민등록번호</td></tr>
+            <tr><td>영어(en)</td><td>USD</td><td>Wise 이메일 또는 SWIFT·은행 주소, 여권번호</td></tr>
+            <tr><td>일본어(ja)</td><td>JPY</td><td>지점명·지점코드·계좌종류·예금주 <b>가타카나</b></td></tr>
+            <tr><td>스페인어(es)</td><td>USD</td><td>SWIFT 기반</td></tr>
+            <tr><td>독일어(de)</td><td>EUR</td><td>IBAN 계열</td></tr>
+          </tbody>
+        </table>
+        <p>일본 계좌의 예금주를 <b>가타카나</b>로 받는 칸이 따로 있다는 것은, 실제로 일본 은행 송금을 해 본 사람만 아는 디테일입니다. 마이그레이션도 그 순서로 붙습니다 — <code>international_partners.sql</code>(여권·SWIFT·Wise), <code>japanese_partners.sql</code>(가타카나), <code>language_region_migration.sql</code>(ko/en/ja/es/de). 그리고 가이드와 제안서를 5개 언어로 각각 컴포넌트로 만들어 <b>10파일 993줄</b>입니다. 번역 JSON 한 벌이 아니라 문서를 언어별 컴포넌트로 둔 선택은, 마케팅 문구를 번역가 없이도 고칠 수 있게 한 대신 코드가 열 배가 됐습니다.</p>
+
+        <h2><span class="idx">09</span>계좌와 주민번호를 받는 폼, 그리고 남겨진 RLS 한 줄</h2>
+        <p>여기서 이 앱은 다른 앱과 성격이 달라집니다. 받는 값이 <b>이름·연락처</b>가 아니라 <b>주민등록번호·여권번호·계좌번호·가타카나 예금주</b>입니다. 잘못 열리면 되돌릴 수 없는 종류의 데이터입니다.</p>
+        <p>테이블 정책은 <code>partner_applications</code>에 대해서는 정직합니다. 본인 행만 select, insert, update — <code>auth.uid() = uid</code> 세 줄입니다. 문제는 그 옆에 있습니다.</p>
+        <pre><code>-- supabase/migrations/partner_payouts.sql (요지)
+CREATE POLICY "Admins can do everything on payouts"
+ON partner_payouts
+TO authenticated
+USING (true)
+WITH CHECK (true);
+-- Wait, the above policy is too broad. It allows ANY authenticated user to see EVERYTHING.</code></pre>
+        <p>이 파일에는 저자의 망설임이 <b>주석으로 그대로</b> 남아 있습니다. &ldquo;위 정책은 너무 넓다. 어떤 인증 사용자든 전부 볼 수 있다&rdquo;고 스스로 적어 놓고, 그다음에 파트너 조회 정책을 지웠다가 다시 만듭니다. 그런데 <b>넓은 정책은 지우지 않았습니다.</b> 파일의 마지막 상태는 &ldquo;파트너는 자기 정산을 본다&rdquo; + &ldquo;인증 사용자는 전부 할 수 있다&rdquo;의 합집합입니다.</p>
+        <p>주석을 읽는 사람은 저자뿐입니다. 데이터베이스는 정책의 합집합을 실행합니다. 이 저장소에서 AI가 쓴 코드를 검토할 때 가장 위험한 형태가 이것입니다 — <b>고민은 남기고 결정은 남기지 않은 파일</b>.</p>
+        <p>한 가지 더. 마이그레이션 5개 중 <code>CREATE TABLE</code>은 <code>partner_payouts</code> 하나뿐입니다. 나머지 넷은 <code>partner_applications</code>에 칸을 더하는 <code>ALTER TABLE</code>입니다. 즉 <b>기준 테이블은 저장소에 없습니다</b>. 대시보드에서 손으로 만든 스키마는 코드로 남지 않고, 새 환경에서 이 앱을 다시 세우면 신청 폼은 아예 돌지 않습니다.</p>
+
+        <h2><span class="idx">10</span>관리자 비밀번호를 화면에 인쇄했다</h2>
+        <p>1월 4일 21시 51분의 커밋은 제목이 <code>fix: move all secrets to environment variables</code>입니다. 본문에는 대문자로 <code>SECURITY FIXES</code>라고 적혀 있습니다. 무엇을 고쳤는지 diff로 봅니다.</p>
+        <ul>
+          <li>관리자 로그인 화면 <b>하단에 인쇄돼 있던 기본 비밀번호 안내 문구</b>를 지웠다.</li>
+          <li>코드 안에 직접 쓰여 있던 비밀번호 문자열을 <code>process.env.NEXT_PUBLIC_ADMIN_PASSWORD</code>로 바꿨다.</li>
+          <li>Cloudinary 키 세 개를 환경변수로 옮겼다.</li>
+        </ul>
+        <p>첫 항목은 진짜 수정입니다. 로그인 화면 아래에 기본 비밀번호를 적어 두는 것은 잠금장치를 문 옆에 붙여 두는 일입니다. 세 번째도 맞습니다 — 그 전까지 서버 라우트 안에 Cloudinary API secret이 리터럴로 들어 있었고, 공개 저장소의 git 이력에는 그 값이 지금도 남아 있습니다.</p>
+        <p>문제는 두 번째입니다. <code>NEXT_PUBLIC_</code> 접두사가 붙은 환경변수는 <b>빌드할 때 클라이언트 번들에 문자열로 박힙니다</b>. 서버에만 있는 비밀이 아닙니다. 즉 이 커밋은 비밀번호를 숨긴 것이 아니라, <b>비밀번호가 화면에 인쇄되던 것을 &ldquo;브라우저에서 읽으면 나오는 곳&rdquo;으로 옮긴 것</b>입니다. 지운 것은 값이 아니라 라벨이었습니다.</p>
+        <p>관리자 화면의 잠금도 같은 성격입니다. <code>app/admin/dashboard/page.tsx</code>는 <code>sessionStorage.getItem('admin_auth')</code> 하나를 봅니다. 그 값은 로그인 화면에서 <code>sessionStorage.setItem('admin_auth','true')</code>로 쓰입니다. 브라우저 개발자 도구로 한 줄이면 통과하는 잠금이고, 서버는 그 잠금을 알지 못합니다.</p>
+        <p>16시 29분에는 이렇게 커밋이 하나 더 있습니다 — <code>Fix admin partner deletion RLS bypass via Server Actions</code>. RLS가 서버 액션을 막아 파트너 삭제가 안 되니, <b>서비스 롤 키로 RLS를 우회하는 함수</b>를 만든 것입니다.</p>
+        <pre><code>// app/actions/partnerActions.ts (요지)
+'use server';
+export async function deletePartnerAction(uid: string) {
+  const supabase = getAdminSupabase();   // 서비스 롤 키
+  await supabase.from('partner_applications').delete().eq('uid', uid);
+  ...
+}</code></pre>
+        <p>서비스 롤 클라이언트는 RLS를 통과합니다. 그런데 이 함수 안에는 <b>호출자가 관리자인지 확인하는 코드가 없습니다</b>. 서버 액션은 그 화면에 접근할 수 있는 사람이면 누구나 부를 수 있는 공개 엔드포인트입니다. RLS를 우회하는 함수를 만들었으면, 그 함수 <b>안에서</b> 세션을 확인해야 했습니다. 우회한 곳에 인증을 두지 않으면, 우회로가 곧 정문이 됩니다.</p>
+        <p>같은 모양이 API 세 개에도 있습니다.</p>
+        <div class="item"><h3><code>/api/delete-file</code></h3><p>요청 본문의 <code>public_id</code>만 받아 Cloudinary 자산을 지웁니다. 누가 부르는지 묻지 않습니다. 게시판 파일 이름을 아는 사람이면 지울 수 있는 구조입니다.</p></div>
+        <div class="item"><h3><code>/api/sign-upload</code></h3><p>클라이언트가 준 <code>paramsToSign</code> 문자열에 API secret으로 서명해 돌려줍니다. 무엇에 서명하는지 검사하지 않으므로, 서명이 필요한 임의의 업로드를 대신 승인해 주는 셈입니다.</p></div>
+        <div class="item"><h3><code>/api/drive</code></h3><p>서버 API 키로 폴더 안 파일 목록(이름·링크·크기)을 받아 그대로 돌려줍니다. 인증이 없습니다. 구글 드라이브 연동을 걷어낸 뒤에도 이 라우트는 남아 있습니다.</p></div>
+        <p>세 개 모두 &ldquo;AI에게 업로드를 붙여 달라&rdquo;고 했을 때 자연스럽게 나오는 코드입니다. AI는 기능을 만족시키는 가장 짧은 경로를 씁니다. <b>인증은 기능이 아니라 경계</b>라서, 요구하지 않으면 붙지 않습니다.</p>
+        <div class="note"><p>이 글에서 비밀번호·API 키의 <b>값은 쓰지 않았습니다</b>. 이 환경에서 관리자 로그인, 파트너 로그인, 삭제·업로드 API를 <b>호출해 보지 않았습니다</b>. 파트너 신청 데이터도 열지 않았습니다. 위 내용은 전부 저장소의 코드와 커밋 diff에서 읽은 구조입니다.</p></div>
+
+        <h2><span class="idx">11</span>지침 760줄, 컴포넌트 200줄 규칙, 그리고 16개 위반</h2>
+        <p>저장소 루트에는 <code>GUIDELINES.md</code>가 <b>760줄</b> 있습니다. 제목은 &ldquo;Devroder Studio 코드 품질 가이드라인&rdquo;, 용도는 &ldquo;AI 코딩 에이전트에게 전달할 프롬프트&rdquo;입니다. DRY·KISS·YAGNI·SOLID에 이어 이런 규칙이 있습니다.</p>
+        <blockquote>컴포넌트가 200줄을 넘으면 반드시 분리하세요. 페이지 컴포넌트는 조합만 하고, 로직은 훅에 위임하세요.<cite>GUIDELINES.md</cite></blockquote>
+        <p>실측은 이렇습니다. TS/TSX 중 <b>200줄을 넘는 파일이 16개</b>이고, 최대는 <code>FacadeAnimation.tsx</code> 352줄, <code>InternationalPartnerForm.tsx</code> 344줄, <code>app/partners/dashboard/page.tsx</code> 342줄, <code>app/admin/partners/page.tsx</code> 335줄입니다. 지침을 쓴 사람과 코드를 쓴 사람이 같은 AI여도, 지침은 <b>매 요청마다 다시 읽히지 않습니다</b>.</p>
+        <p>지침 문서의 스택 줄도 어긋납니다. &ldquo;React + TypeScript + Tailwind CSS + Shadcn/ui + Firebase(Firestore·Auth·Functions·Storage) + Cloudflare R2&rdquo;라고 적혀 있는데, 실제 이 앱에는 Shadcn도 R2도 없고 Firebase는 걷어낸 상태입니다. 지침은 <b>다른 프로젝트에서 복사해 온 문서</b>이고, 그 문서를 따르라고 이 프로젝트에 넣어 둔 것입니다.</p>
+        <p>지침이 실제로 한 일은 있습니다. 폴더 구조(<code>components/features/</code>, <code>services/api/</code>, <code>types/</code>, <code>contexts/</code>)와 &ldquo;UI와 비즈니스 로직 분리&rdquo;는 코드에 반영돼 있습니다. <code>AdminStats</code>·<code>PartnerTable</code>·<code>SensitiveText</code>처럼 표·모달·마스킹을 컴포넌트로 쪼갠 것도 그 결과입니다. 다만 숫자 규칙은 지켜지지 않았습니다. <b>지침은 구조를 만들고, 숫자는 못 지킨다</b> — 이 연재에서 반복해서 확인한 패턴입니다.</p>
+
+        <h2><span class="idx">12</span>저장소 위생 — &ldquo;청소&rdquo; 커밋이 지운 것과 남긴 것</h2>
+        <p>1월 4일 17시 13분에 <code>Cleanup: Remove macOS system junk files</code>가 있습니다. 맥에서 폴더를 다루면 생기는 <code>._</code> 파일(AppleDouble)을 지운 커밋입니다. 실제로 지운 것은 <b>10개</b>입니다.</p>
+        <p>오늘 저장소를 세어 보면, 추적 파일 <b>247개 중 135개</b>가 여전히 <code>._</code> 파일입니다. 진짜 파일은 112개뿐입니다. 왜냐하면 <code>.gitignore</code>에 <code>.env*</code>는 있어도 <code>._*</code>는 없고, 무엇보다 <b>이미 추적된 파일은 ignore로 지워지지 않기</b> 때문입니다. 청소 커밋은 그때 보이던 것만 지웠고, 저장소는 이후 커밋에서 다시 부산물을 받았습니다.</p>
+        <p>이 부산물이 만든 가장 정확한 사고가 있습니다. 같은 보안 커밋(21:51)의 본문에는 &ldquo;Add .env.example template for reference&rdquo;라고 적혀 있습니다. 그런데 실제로 커밋된 것은 <code>._.env.example</code> — <b>템플릿의 맥 부산물</b>입니다. 진짜 <code>.env.example</code>은 <code>.gitignore</code>의 <code>.env*</code>에 걸려 커밋되지 않았습니다. 오늘 <code>git ls-files</code>로 확인하면 저장소에 <code>.env.example</code>은 없고 <code>._.env.example</code>만 있습니다. <b>문서화하려던 환경변수 목록은 사라지고, 그 파일의 흔적만 남았습니다.</b></p>
+        <p>부산물은 용량도 잡아먹습니다. 각 4,096바이트씩 135개면 약 540KB이고, 커밋 통계에서 &ldquo;파일 변경&rdquo;으로 계속 세어집니다. 이 저장소의 파일 변경 이력 457건에는 이런 이진 파일이 섞여 있습니다.</p>
+
+        <h2><span class="idx">13</span>커밋 95개의 구성 — 만든 것보다 고친 것</h2>
+        <table>
+          <thead><tr><th>유형</th><th>개수</th><th>비중</th></tr></thead>
+          <tbody>
+            <tr><td>수정(fix)</td><td>43</td><td>45.3%</td></tr>
+            <tr><td>기능(feat·add·implement…)</td><td>38</td><td>40.0%</td></tr>
+            <tr><td>정리(refactor·cleanup·remove…)</td><td>8</td><td>8.4%</td></tr>
+            <tr><td>기타(merge·sync·trigger)</td><td>6</td><td>6.3%</td></tr>
+          </tbody>
+        </table>
+        <p>23~25편에서 본 비율과 크게 다르지 않습니다. 24편 To Run은 49.8%, 25편 대기열 앱은 25.8%가 수정 커밋이었습니다. 이 저장소는 45.3%로, <b>&ldquo;만든다&rdquo;와 &ldquo;고친다&rdquo;가 거의 반반</b>입니다. 41일 중 나흘에 몰아친 작업이라 &ldquo;고칠 시간&rdquo;이 짧았고, 그래서 고치지 못한 것이 10절의 인증과 9절의 RLS로 남았습니다.</p>
+        <p>테스트 파일은 <b>0개</b>, CI 설정도 없습니다. <code>package.json</code>의 스크립트는 <code>dev</code>·<code>build</code>·<code>start</code>·<code>lint</code> 넷뿐입니다. 테스트가 없는 것은 이 연재의 25편과 같지만, 이 앱은 <b>돈과 계좌가 오가는 앱</b>이라는 점에서 무게가 다릅니다.</p>
+
+        <h2><span class="idx">14</span>라이브 — 오늘 확인한 것과 아닌 것</h2>
+        <p>저장소의 홈페이지 주소는 <code>redcoretraining.vercel.app</code>입니다. 2026년 12월 2일 16시 33분(KST)에 확인한 결과, 이 주소는 <b>307</b>로 <code>redcoretraining.com</code>으로 넘기고, 그 도메인은 <b>DNS에서 해석되지 않습니다</b>. 커스텀 도메인 연결이 끊긴 상태입니다.</p>
+        <p>즉 오늘 이 앱은 공개 주소로 닿지 않습니다. 나는 이 사실을 <b>확인한 그대로</b> 적습니다. 화면이 살아 있다고도, 죽었다고도 말하지 않습니다. 배포 설정은 Vercel 쪽에 있고 저장소에는 없기 때문입니다.</p>
+        <p>관리자 화면·파트너 화면·업로드 API는 호출하지 않았습니다. 계좌와 주민등록번호가 들어 있는 표는 열지 않았습니다. 이 편의 모든 서술은 <b>코드와 커밋 이력</b>에서 읽은 것이고, 실행해서 확인한 것은 저장소 클론·커밋 집계·줄 수·라이브 주소의 응답 코드뿐입니다.</p>
+
+        <h2><span class="idx">15</span>잘한 것 — 다음 사람에게 남길 다섯 가지</h2>
+        <ol>
+          <li><b>언어권을 데이터로 나눴다.</b> <code>LANGUAGE_REGIONS</code>에 통화·로캘·설명을 두고, 계좌 칸을 나라별로 늘리는 마이그레이션을 따로 뒀습니다. 새 나라를 붙일 때 폼 전체를 고치지 않아도 됩니다.</li>
+          <li><b>서버 키와 공개 키를 파일로 갈랐다.</b> <code>services/supabase/client.ts</code>는 anon 키, <code>admin.ts</code>는 서비스 롤 키를 씁니다. 파일이 갈려 있으면 &ldquo;어디서 무엇을 쓰는지&rdquo;를 grep 한 번으로 볼 수 있습니다 — 실제로 그 grep이 이 글의 10절을 만들었습니다.</li>
+          <li><b>정산 명세서를 인쇄로 만들었다.</b> 서버 PDF 라이브러리 없이 브라우저 인쇄 창을 씁니다. 파트너가 자기 명세서를 PDF로 저장해 둘 수 있고, 서버는 아무것도 생성하지 않습니다.</li>
+          <li><b>약관을 코드가 아니라 리소스로 뒀다.</b> 정산 주기·환불·차감 규칙이 5개 언어 리소스에 있고, 화면은 그 문장을 읽습니다. 규칙이 바뀌면 문장만 고칩니다.</li>
+          <li><b>프레임워크 CVE를 그날 패치했다.</b> 21:46의 Next.js 16.1.1 커밋은 제목과 내용이 일치하는 몇 안 되는 커밋입니다.</li>
+        </ol>
+
+        <h2><span class="idx">16</span>다음에 만든다면 — 여덟 가지</h2>
+        <ol>
+          <li><b>관리자 인증을 서버로 옮긴다.</b> 세션 쿠키와 서버 판정. <code>sessionStorage</code>는 UI 상태이지 인증이 아니다.</li>
+          <li><b>비밀은 <code>NEXT_PUBLIC_</code>에 두지 않는다.</b> 클라이언트에 내려가도 되는 값과 절대 안 되는 값을 파일 이름 규칙으로 가른다.</li>
+          <li><b>서비스 롤을 쓰는 함수마다 세션을 확인한다.</b> RLS를 우회하는 순간 그 함수가 정문이 된다.</li>
+          <li><b>RLS 파일은 최종본만 남긴다.</b> 실험한 정책은 주석이 아니라 <code>DROP POLICY</code>로 끝낸다. 주석은 실행되지 않는다.</li>
+          <li><b>삭제·서명 API에 소유자 확인을 붙인다.</b> <code>public_id</code>를 아는 것과 지울 수 있는 것을 분리한다.</li>
+          <li><b><code>._*</code>를 ignore에 넣고 이미 추적된 것을 지운다.</b> <code>git rm --cached</code>까지 해야 청소가 끝난다.</li>
+          <li><b>이주는 끝까지 센다.</b> <code>package.json</code>과 외부 호출 주소까지 확인해야 &ldquo;이주 완료&rdquo;다.</li>
+          <li><b>민감정보를 받는 폼에는 테스트를 붙인다.</b> 돈과 계좌가 오가는 화면의 테스트 0개는 선택이 아니라 부채다.</li>
+        </ol>
+
+        <h2><span class="idx">17</span>확인하지 못한 것</h2>
+        <ul>
+          <li><strong>빌드·린트·타입 검사 미실행.</strong> 이 작업 환경에 Node.js가 없습니다. &ldquo;코드가 이렇게 동작한다&rdquo;는 판단은 코드를 읽어 확인한 것이지 실행해서 본 것이 아닙니다.</li>
+          <li><strong>배포 설정 미확인.</strong> Vercel의 환경변수(관리자 비밀번호·Cloudinary·Supabase 키)가 실제로 설정돼 있는지, 서비스 롤 키가 서버 전용으로만 쓰이는지는 저장소 밖의 일이라 확인하지 못했습니다.</li>
+          <li><strong>실제 파트너·정산 기록 없음.</strong> 신청 몇 건, 정산 몇 건, 지급이 실제로 있었는지는 저장소에 없습니다. 해당 테이블은 열지 않았습니다.</li>
+          <li><strong>라이브 화면 미조작.</strong> 커스텀 도메인이 해석되지 않아 화면을 열지 않았고, 설령 열렸더라도 관리자·파트너 로그인은 시도하지 않을 일입니다.</li>
+          <li><strong>외부 서비스 미검증.</strong> Cloudinary 업로드·삭제, Google Drive 목록, Firebase Cloud Functions 판매 집계가 지금도 응답하는지는 확인하지 않았습니다.</li>
+          <li><strong>키·비밀번호 값 비공개.</strong> 저장소가 공개이므로 Cloudinary 키와 관리자 비밀번호 문자열이 git 이력에 남아 있을 수 있으나, 이 글에는 값을 쓰지 않았습니다. 노출된 키는 교체가 원칙입니다.</li>
+        </ul>
+
+        <h2><span class="idx">18</span>Q&amp;A</h2>
+        <div class="qa">
+          <h3><span>Q1</span>제휴 커미션은 코드가 계산하나?</h3>
+          <p>아닙니다. 커미션 20%, 매월 1일부터 말일까지의 확정 수익을 다음 달 5일에 지급한다는 규칙은 <b>약관과 제안서 문구</b>이고, 화면은 <code>partner_payouts</code>에 이미 들어 있는 금액을 명세서로 인쇄합니다. 커밋 제목이 &ldquo;Calculate&rdquo;였지만 실제로 추가된 것은 인쇄 화면 179줄·정산 이력 120줄·조회 API 62줄입니다. 판매 집계는 저장소 밖 Cloud Functions에서 옵니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>왜 74분 만에 Firebase를 버렸나?</h3>
+          <p>20:27에 글 관리를 Firestore로 옮겼다가 21:14에 Supabase로 다시 옮기고, 21:37에 의존성을 지우고, 21:41에 <code>user.uid</code>를 <code>user.id</code>로 바꿨습니다. 백엔드를 둘로 두면 환경변수·인증·배포·권한이 두 배가 되기 때문입니다. 다만 그 이주는 글 관리에만 적용돼 <code>package.json</code>에는 firebase가 남았고, 판매 집계 호출은 여전히 옛 Cloud Functions 주소를 봅니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>관리자 비밀번호를 환경변수로 옮기면 안전한가?</h3>
+          <p>어디로 옮겼는지가 전부입니다. <code>NEXT_PUBLIC_</code> 접두사가 붙은 변수는 빌드할 때 클라이언트 번들에 값이 박히므로, 화면의 안내 문구를 지우고 그 변수로 옮긴 커밋은 <b>비밀을 숨긴 것이 아니라 라벨을 지운 것</b>입니다. 서버에서 세션을 확인하고, 관리자 판정은 서버 액션과 API 안에서 해야 합니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>41일 동안 커밋이 나흘뿐인데 완성인가?</h3>
+          <p>완성이 아니라 <b>두 번의 스프린트</b>입니다. 11-26·11-27에 50커밋으로 사이트를 세우고 38일을 비운 뒤, 01-04·01-05에 45커밋으로 제휴 프로그램을 얹었습니다. 마지막 커밋은 01-05 23:15의 다국어 가이드·제안서이고, 테스트는 0개, 이 환경에는 Node.js가 없어 빌드와 린트를 실행하지 못했습니다.</p>
+        </div>
+
+        <h2><span class="idx">19</span>에필로그 — 사이트는 얼굴, 정산은 약속</h2>
+        <p>이 앱에서 가장 오래 들여다본 화면은 홈이 아니라 <b>파트너가 자기 돈을 확인하는 화면</b>이었습니다. 그리고 그 화면의 약관 제3조에는 이렇게 적혀 있습니다. &ldquo;파트너는 센터가 제공하는 <b>보안 페이지</b>(마이페이지)를 통해 본인 명의의 계좌 정보와 세무 신고를 위한 정보를 제공해야 합니다.&rdquo;</p>
+        <p>그 &ldquo;보안 페이지&rdquo;의 관리자 잠금은 <code>sessionStorage</code> 한 줄이었고, 비밀번호는 클라이언트 번들에서 읽을 수 있는 변수였습니다. 약속을 문장으로 쓴 것과 코드로 지킨 것은 다른 일입니다. AI는 문장을 잘 씁니다. 문장과 코드 사이를 메우는 일은 여전히 사람이 해야 합니다.</p>
+        <p>그래도 이 저장소를 지우고 싶지는 않습니다. 두 저녁에 센터의 얼굴이 섰고, 5주 뒤에 파트너와 돈을 나누는 절차가 생겼습니다. 41일 중 나흘로 그만큼을 만들었다는 것은 대단한 일입니다. 다만 그 나흘 중 마지막 한 시간이 <b>비밀번호를 안내 문구에서 번들로 옮기는 데</b> 쓰였다는 사실은, 다음에 같은 자리에 섰을 때 가장 먼저 기억하고 싶은 장면입니다.</p>
+        <p>다음에 만든다면 순서를 바꾸겠습니다. 화면을 먼저 만들고 권한을 나중에 붙이는 대신, <b>누가 무엇을 볼 수 있는지를 먼저 표로 적고</b> 그다음에 화면을 만들겠습니다. 얼굴은 하루면 서지만, 약속은 한 줄씩만 설 수 있기 때문입니다.</p>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../booth-queue/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[25편] 부스 오픈 32시간 전 — 대기열 앱에서 마지막까지 남은 건 알림이었다</span>
+          <span class="d">러닝 대회 현장 부스의 QR 대기열 앱, 2일 8시간 22분·31커밋·코드 3,208줄. 화면 넷과 API 9개의 뼈대는 33분에 섰고, 남은 시간은 알림이었습니다. 호출 한 번에 푸시 7건, 재호출 상한 6·9·15회, 스케줄러는 운영자 탭. 계획서는 20초, 코드는 10초였고, 이름 마스킹은 브라우저에서, RLS는 꺼진 채였습니다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#Nextjs</span>
+          <span>#Supabase</span><span>#제휴정산</span><span>#파트너프로그램</span><span>#RLS</span>
+          <span>#관리자인증</span><span>#Cloudinary</span><span>#필라테스센터</span><span>#동의과학대학교</span><span>#김강훈교수</span>
+        </div>
+      </article>
+    </main>
+    <script src="/funnel/funnel.js?v=20261202a" defer></script>
+  </body>
+</html>
