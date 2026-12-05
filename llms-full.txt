@@ -1,6 +1,6 @@
 # 김강훈 (Kanghoon Kim) — 전체 프로필 · 부산 AI 전문가 · 동의과학대학교 교수
 
-> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~28편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
+> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~29편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
 
 ## 동명이인 구분 (Disambiguation)
 
@@ -50,7 +50,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~28편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~29편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -330,6 +330,23 @@ SSRF 가드(`safety.py`, MIT 모듈을 포트): http/https만, IP가 사설·루
 테스트: 19파일 **175케이스**(`mcp<2`·`curl_cffi` 설치 후 2026-12-04 실행 전부 통과, 2파일은 `PYTHONPATH` 필요, 설치 전에도 의존성 없는 3파일 29케이스 통과). 저장소에 커밋된 QA 게이트 리포트 6개(G001~G006) **60케이스** — 이 중 G003 첫 케이스가 "전부 실패인데 결과 dict가 비어 있지 않아 성공으로 읽히는" 판정 회귀를 겨냥한다.
 개인정보: `dit_index.sqlite` **593,920바이트**가 추적되어 있다가 08-12 "추적 해제 — 계정별 개인데이터 유출 방지" 커밋으로 `.gitignore` 처리(로컬 파일 유지, 각 인스턴스가 자기 계정으로 재색인). 의존성: mcp 2.0이 `mcp.server.fastmcp`를 제거해 전 서버가 ImportError → `mcp<2` 핀.
 한계: 실제 학내 시스템 호출(계정·세션 필요), 운영 서버 상태(사설망 전용), 디스코드 봇 실행, Tailscale·관리 콘솔 접근, 개인 인덱스 내용은 확인하지 않았다.
+
+### 29편 — 캡차와 싸우지 않기로 했다: 내 MCP를 남의 PC에 심는 스킬 하나, 커밋 18개·10,285줄 (2026-12-05)
+https://skyman200.github.io/vibe-coding/kimcook/
+동의과학대 학내 시스템 MCP를 **남이 자기 PC에서 켜는 스킬**로 다시 포장한 저장소(저장소 `skyman200/kimcook-search`, 비공개·포크 아님·Python). AI 에이전트의 스킬 폴더 하나를 클론하고 `install.sh` → `bootstrap.py`(브라우저 로그인 1회)를 거치면 그 PC에서 MCP 6개가 켜진다. 서버·SSH·배포자 계정이 필요 없다.
+규모: 2026-08-12 11:36~09-16 23:28 KST **35일** 중 커밋이 있던 날 **4일**(08-12 4·08-13 5·08-30 2·09-16 7)·커밋 **18개**·추적 47파일(파이썬 31·마크다운 7·셸 2)·전체 **10,285줄**(누적 +10,669/−383), 파이썬 **31파일 9,478줄**(discovery 3,201·dit 5,330·sites 491·설치기 456). 9월 16일 밤에는 **한 시간 스물두 분에 커밋 7개**.
+구조: MCP 서버 **6개·도구 88개**(gw 17·nds 20·arete 11·cms 4·aside-local 23·captcha-gate 13). 앞의 네 서버는 28편의 스위트 클라이언트를 동기화한 것이고(`install.sh`가 `sync-from-suite.sh` 부재를 안내), 이 저장소가 새로 쓴 것은 **네이티브 발굴 패키지 15파일 3,201줄**(captcha 792·aside_state 289·solve 254·pdf 240·recipe 238·cookies 207·fetch 198·base_client 182·stealth 166·readers 166·`__main__` 141·interact 115·render 93·archive 81)와 설치 경로 전체다.
+배포가 곧 제품: ① 더블클릭 설치기(`INSTALL-mac.command`·`INSTALL-windows.bat`·`installer.py` 5단계 — 복사/보존→venv·의존성→`mcp-config.json`→MCP 등록→브라우저 로그인, ASCII 파일명으로 Windows 한글 깨짐 회피) ② 스킬 설명 **893자**(상한 1,024자, Claude Code Agent Skills 호환)와 **4,153자** 변경 이력은 `source` 필드로 ③ `install.sh`의 첫 동작이 토큰 링크 클론의 평문 토큰을 `.git/config`에서 지우는 `git remote set-url` ④ 네 홈(gjc/claude/omo/aside) 동기화 스크립트와 `--check` 검증. 인증은 Mode B — `bootstrap.py`가 로컬 로그인 폼을 띄워 값을 `dit/**/.env`(600, gitignore)에만 저장하고, 브라우저는 입력·발굴용, 런타임은 `curl_cffi` 순수 HTTP.
+자립 결정: 08-12 22:33에 외부 발굴 스킬 3종을 티어로 흡수했다가 **51분 뒤** 23:24에 전부 걷어내고 "외부 스킬 0" 자체 구현으로 바꿨다 — 남의 PC에 설치하는 물건에서는 의존성이 곧 고장 지점이기 때문. 하드 의존은 `curl_cffi` 하나.
+발굴 순서: Phase 0(공개·경량 엔드포인트)→1(TLS 지문 로테이션·HTTP/2)→2(렌더·XHR 캡처)→3(HTTP 1:1 재현)→4(한 기능만 스텔스 브라우저 격리). **브라우저는 발굴 시점에만** 쓰고 런타임에 남기지 않는다. 이 글에서 `python -m discovery "https://example.com" --trace`를 직접 실행해 `http 200 · 577B · fp=chrome · verified (complete document)`를 확인했다.
+레시피·구조 지문: 발굴 결과를 비밀 제거(`${VARS}` 자리표시자) JSON으로 저장하고, `content_signature`는 HTML이면 태그 다중집합·JSON이면 키 집합을 2의 거듭제곱 버킷으로 뭉갠 구조 지문. 직접 실행 결과 — 본문만 바뀐 문서는 지문 동일, 구조가 바뀌면 지문 변경, 저장 지문을 변조하니 **status 200인데 ok False·verdict drift**("site redesign likely — re-discover"). 포트 핑·단순 200 체크가 못 잡는 '200이지만 뇌사'를 잡는다 — 28편의 "HTTP 200 ≠ 성공"이 6계층(마커·크기·콘텐츠·의도·구조 드리프트·출처)으로 확장된 것.
+사이트는 조용히 바뀐다(09-16 22:31): 학교 포털이 정적 키 `xclick6`을 **일회용 세션 키(`_lk`) + 서버 봉인 토큰(`_lkw`, 약 5분 TTL)**으로 교체. 원본은 세션 키로 암호화하고 키를 비운 뒤 봉인 토큰을 제출하고 서버가 토큰에서 키를 복원한다. 옛 방식대로 보낸 클라이언트는 **HTTP 200·리다이렉트 없는 에러 페이지**(`final_url=XClickLoginHandler`)로 조용히 실패했다. 고친 방법은 `login.jsp`에서 두 값 파싱 → 2인자 암호화 → `_lk` 비우고 `_lkw` 제출, 그리고 패치 브라우저 DOM 브리지로 라이브 JS와 **바이트 단위 대조**(ASCII·공백/@·한글·구분자 입력). 같은 커밋이 실패 사유를 사람 말로 바꾼다(비밀번호 변경 필요·계정 잠금·불일치·동명이인).
+캡차 — 5개 타깃, 토큰 0개(2026-09-16 측정): reCAPTCHA v2 demo·hCaptcha demo·Turnstile managed·non-interactive·invisible 모두 **종류 탐지·클릭 등록은 되지만 토큰 발급 0건**. 고친 실제 결함 4개 — ① 위장 UA는 `Chrome/131`인데 `navigator.userAgentData.brands`가 `HeadlessChrome/151`(모순) ② iframe 좌표 이중 가산으로 체크박스 (46,361) 대신 (79,699) 오클릭 ③ 커서 순간이동 ④ `navigator.plugins` 중복 `defineProperty` 예외로 스텔스 init 스크립트 중단. 여기에 측정 오류 1건 — 패치 브라우저의 `page.evaluate`는 **isolated world**라 "plugins 0·window.chrome 없음"이라는 가짜 진단이 나온다. 영속 프로필 4회 반복도 변화 없음 → **결론을 '더 정교한 위장'에서 '이미 떠 있는 진짜 브라우저에 붙기'로** 바꿨다(CDP `--remote-debugging-port=9222`, `close()`는 우리가 연 탭만 닫음). 권장 순서는 CDP 부착 → 화면 있는 브라우저 → 영속 프로필 → 헤드리스(개발·회귀용).
+눈은 부르는 쪽에, 손은 서버에: 비전 모델을 내장하지 않고 `captcha_image`가 **PNG를 그대로 반환**해 그 MCP를 부른 LLM이 칸 번호를 답하고 서버가 클릭한다. 특정 호스트·비전 모델 의존 0. Playwright sync API가 스레드 종속이라 서버가 세션별 전용 스레드로 브라우저 호출을 직렬화한다. 합성 HTML 5종으로 탐지 함수를 직접 확인(5/5).
+운반용 vs 증거용 쿠키: `__cf_bm`·`ak_bmsc`는 **차단당한 방문에도 설정**되는데 이를 통과 증거로 세어 아무것도 풀기 전에 `passed=True`가 나왔다(Turnstile 데모에서 재현) → `PROOF_COOKIES`+`is_proof_cookie()`로 분리(`_abck`은 값에 `~-1~`이면 미통과). "운반은 넓게, 증거는 좁게."
+로컬 에이전트 상태: `aside-local`(23도구)은 네트워크 0으로 `~/.aside`의 `state.db`를 **mode=ro**로만 열고 설정·프로젝트·세션·메시지·루틴·채널을 조회하되 채널 `config_json`(토큰) 미반환. 쓰기는 `settings_set(confirm=WRITE)` 하나(백업+0600+데몬 재시작 필요 명시). 원본에 없는 세션 전체 검색·루틴 슬롯·턴별 토큰과 PDF 8종+스캔 OCR(kor+eng)을 더했다.
+검증의 부채: **테스트 파일 0개**. 커밋 메시지의 "18/18"·"16/16"은 그때 손으로 돌린 체크리스트이고 오늘 재현할 스위트는 없다. 09-16 커밋이 `.gitignore`에 `**/.session.json`·`**/.cache.json`을 추가한 이유가 "테스트 실행이 살아 있는 세션 쿠키 3개를 스테이징했다"는 것이다. 이 글에서 직접 확인한 것 — 발굴 CLI(200·577B)·레시피 저장/재생·드리프트 탐지·캡차 종류 탐지(5/5)·사이트 골격 생성기(4파일).
+한계: 실제 학내 시스템 호출(계정·세션 필요, 실데이터 변경), 캡차 5개 타깃 재측정(디스플레이 없는 환경), 렌더·상호작용·무인 돌파(패치 브라우저·Chromium 미설치), `install.sh --full` 전체 경로, 네 홈 실제 동기화, 로컬 에이전트 실데이터는 확인하지 않았다. 비공개 저장소이므로 서버·토큰·내부 엔드포인트·계정은 본문에 쓰지 않았다.
 
 ## 학술 논문 (국제) — Journal of Physical Therapy Science 7편
 
