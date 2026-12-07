@@ -380,10 +380,16 @@
         <span class="d">학내 MCP를 &ldquo;남이 자기 PC에서 켜는 스킬&rdquo;로 다시 포장한 저장소(저장소 <code>skyman200/kimcook-search</code>, 비공개), 2026-08-12 11:36~09-16 23:28 <b>35일</b> 중 커밋이 있던 날 <b>4일</b>(08-12 4·08-13 5·08-30 2·09-16 7)·커밋 18개·추적 47파일·<b>10,285줄</b>(파이썬 31파일 <b>9,478줄</b>·마크다운 552줄), 네이티브 발굴 패키지 <b>15파일 3,201줄</b>, MCP <b>6개·도구 88개</b>(gw 17·nds 20·arete 11·cms 4·aside 23·captcha 13). 외부 스킬 세 개를 얹었다가 <b>51분 만에 전부 걷어내고</b> 자체 구현으로 바꾼 커밋 두 개, 설치가 제품이 되게 만든 세 가지(더블클릭 설치기·스킬 설명 <b>893자</b>·토큰을 <code>.git/config</code>에서 지우는 한 줄). 9월의 urlsecure 키 교체로 로그인이 <b>200·리다이렉트 없음</b>으로 조용히 실패한 사건과 세션 키·봉인 토큰 재현. 캡차는 <b>5개 타깃 토큰 0개</b> — 결함 4개(브랜드 모순·iframe 좌표 이중 가산·커서 순간이동·중복 정의)를 고쳐도 숫자가 움직이지 않아 <b>위장을 그만두고</b> 이미 떠 있는 진짜 브라우저(CDP)에 붙였다. 비전은 내장하지 않고 <b>이미지를 호출측 LLM에 반환</b>(손은 서버, 눈은 부르는 쪽). <code>__cf_bm</code>을 통과 증거로 세던 오탐을 <b>운반용/증거용 쿠키</b> 분리로 고쳤고, 테스트 파일은 <b>0개</b>이라는 부채까지 그대로 적었다</span>
       </a>
 
-      <a class="next-ep" href="mail/" style="margin-top: 14px; border-color: rgba(183,194,212,.55); background: rgba(183,194,212,.09);">
-        <span class="k" style="color: #dfe4ec;">연재 30편 읽기 (최신) →</span>
+      <a class="next-ep" href="mail/" style="margin-top: 14px; border-color: rgba(183,194,212,.4); background: rgba(183,194,212,.06);">
+        <span class="k" style="color: #b7c2d4;">연재 30편 읽기 →</span>
         <span class="t">[30편] 성적 메일은 되돌릴 수 없다 — 확인창을 지우고 차단 목록을 세운 62분, 7커밋·2,011줄</span>
         <span class="d">학생 성적 리포트를 개인 PDF로 만들어 메일로 보내는 데스크톱 앱(저장소 <code>skyman200/mail</code>, 비공개·Python/Tkinter), 2026-05-04 20:34:15~21:36:44 <b>62분 29초</b>·커밋 <b>7개</b>(첫 커밋에 이미 13파일 +3,467줄)·추적 15파일·텍스트 <b>4,299줄</b>(mailer.py 2,011·student_grade_mailer.py 563·테스트 1,012·문서 686)·함수 138개·발송 버튼 12개·회귀 테스트 <b>43개 통과</b>(2.4초). 발송 단위 <b>학생당/과목당</b>(묶는 키는 학번+이메일), <code>[컬럼명]+[과목목록]+[과목성적표]</code> 치환, 첨부 <b>5단계 매칭</b>(중복후보·애매함·파일손상은 차단), 검증 <b>차단 5종·경고 2종</b>, 승인자 이름 칸, 드라이런, 실패 분류·재시도 후보, 속도 프로필, 객관식 채점·문항별 피드백(7컬럼), 감사 로그 마스킹·생성 PDF 삭제·<code>.omx</code> 600. 이 글은 코드를 다시 열어 확인한 <b>구멍 일곱</b>도 적는다 — 검증 직전에 <code>대학명</code>을 학생명으로 만들어 버리는 폴백(레거시 117행 명단이 &lsquo;경고&rsquo;로 통과), 기본 명단 파일이 <code>contacts.xlsx</code>로 넘어가는 기본값, 전체 발송만 지나는 게이트(테스트·이어서 발송은 우회), 이름으로 하는 대상 선택(동명이인 둘 다), 기록 없는 승인자 게이트, <code>드라이런</code> 상태가 재시도 후보가 되는 문제, 영구 실패 550도 3회 재시도하는 루프</span>
+      </a>
+
+      <a class="next-ep" href="build-your-vision/" style="margin-top: 14px; border-color: rgba(183,194,212,.55); background: rgba(183,194,212,.09);">
+        <span class="k" style="color: #dfe4ec;">연재 31편 읽기 (최신) →</span>
+        <span class="t">[31편] 가이드라인은 마지막 커밋에 들어왔다 — 9시간에 63커밋·2만 6,602줄, 학과 캘린더가 남긴 2,028줄의 죽은 코드</span>
+        <span class="d">교수·학과 사무실용 학과 캘린더(저장소 <code>skyman200/build-your-vision</code>, 비공개·React/TypeScript/Vite/Supabase/CalDAV), 2025-12-25 01:10:47~10:20:43 KST <b>9시간 9분 56초</b>(중간 4시간 56분 공백, 실작업 <b>4시간 13분</b>)·커밋 <b>63개</b> 중 <b>31개가 머지</b>·추적 144파일·<b>26,602줄</b>(템플릿 11,553·lock 6,859·src 16,874, shadcn/ui 3,963)·테이블 15개·<b>RLS 정책 48개</b>·엣지 함수 528줄(액션 5개 중 화면이 부르는 것 3개). 빌드는 통과하고 tsc 오류는 0이지만 <code>strict:false</code>에 빌드는 tsc를 거치지 않고, eslint는 <b>오류 23개</b>(any 20), 번들은 단일 903.72kB, 테스트는 <b>0개</b>. 코드를 다시 열어 확인한 것 — CalDAV 앱 비밀번호를 저장하지 않아(<b>4글자 힌트</b>만) 5분 자동 동기화는 <code>last_synced_at</code>만 갱신하고, 엣지 함수는 <code>console.log(action, params)</code>로 <b>앱 비밀번호를 로그에 남기며</b>, &ldquo;타임존 수정&rdquo; 커밋은 <code>parseISO(x)</code>를 <code>new Date(parseISO(x).getTime())</code>으로 감싼 것뿐(프로브 2,000/2,000 동일), 일정 4종 필터와 KPI &ldquo;외부 일정&rdquo;은 <code>events.type</code> 컬럼이 없어 저장도 계산도 되지 않고(폼 컨트롤 3개 폐기), 라우트에서 닿지 않는 코드가 <b>2,028줄</b>. 그리고 코드 품질 가이드라인 <b>663줄</b>은 마지막 커밋 <b>5분 전</b>에야 저장소에 들어왔다</span>
       </a>
 
       <a class="kit-cta" href="/starter-kit/">

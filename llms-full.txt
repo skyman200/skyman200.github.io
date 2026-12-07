@@ -1,6 +1,6 @@
 # 김강훈 (Kanghoon Kim) — 전체 프로필 · 부산 AI 전문가 · 동의과학대학교 교수
 
-> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~30편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
+> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~31편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
 
 ## 동명이인 구분 (Disambiguation)
 
@@ -50,7 +50,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~30편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~31편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -361,6 +361,17 @@ https://skyman200.github.io/vibe-coding/mail/
 코드를 다시 열어 확인한 구멍 일곱: ① `ensure_student_columns`가 **검증 직전에** `대학명`→`학생명`·`학생명`→`학번`·`과목명`을 만들어, 레거시 117행 명단(대학·총장·기관 메일)이 **차단이 아니라 경고**로 통과 ② 기본 명단 파일이 `students_sample.xlsx` 부재 시 `contacts.xlsx`로 **폴백** ③ 차단 검증은 `start_all()`에만 있고 **테스트 발송·이어서 발송은 우회** ④ 대상 선택이 **학생명** 라벨이라 동명이인 둘 다 선택되고, 검증은 선택과 무관하게 **전체 행**을 봄 ⑤ 승인자 이름이 결과 리포트·감사 로그에 **기록되지 않고** 테스트도 없음(커밋 메시지는 &ldquo;two-person approval&rdquo;) ⑥ 드라이런 상태가 `make_retry_candidates`에서 제외되지 않아 **4행 중 3행이 재시도 후보**가 됨(`성공(SKIP)`은 &ldquo;기타실패&rdquo;로 분류) ⑦ 영구 실패 `SMTPRecipientsRefused`(550)도 **3회 재시도**하고 재시도 단위가 **메시지 전체**(CC/BCC 재발송 위험).
 PDF는 `docx2pdf`로 변환하며(macOS에서 docx2pdf가 **Microsoft Word를 자동화**하고, 권한 팝업을 피하려 Word 샌드박스 경로를 우회), 실패가 두 번 겹치면 `killall "Microsoft Word"`로 **Word 전체를 종료**한다. 개인정보: 감사 로그 이메일 마스킹(`m***u@도메인`)·생성 PDF 삭제 옵션(기본 꺼짐)·설정 프리셋 JSON에 앱 비밀번호 **평문**.
 미확인: 실제 SMTP 발송(커밋 7개 모두 '검증하지 못한 것'을 적었고 그중 셋이 실제 SMTP·제공자 스로틀을 지목), Word→PDF 변환, Tk 화면 렌더, 제공자 스로틀, 실제 발송 이력(`output/` gitignore). 문서는 앱보다 앞서 있다 — 디자인 시스템 105줄이 구현하지 않은 규칙(발송 버튼 비활성화·7개 컴포넌트 상태)을 규정하고 QA 7개는 미체크, 계획서 체크박스 23개도 미체크.
+
+### 31편 — 가이드라인은 마지막 커밋에 들어왔다: 9시간에 63커밋·2만 6,602줄, 학과 캘린더가 남긴 2,028줄의 죽은 코드 (2026-12-07)
+https://skyman200.github.io/vibe-coding/build-your-vision/
+교수·학과 사무실용 **학과 캘린더** 앱(저장소 `skyman200/build-your-vision`, 비공개, Lovable 생성 — React 18·TypeScript·Vite·shadcn/ui·Supabase·CalDAV). 학과 일정과 교수 개인 일정을 한 화면에 모으고, 일정 위에서 채팅·결정·액션을 남기고, 공간을 예약하는 것이 목적이다.
+규모: 2025-12-25 01:10:47~10:20:43 KST 총 **9시간 9분 56초**, 중간 **4시간 56분**(03:11→08:07) 공백을 빼면 실작업 **4시간 13분 4초**. 커밋 **63개** — 그중 **31개가 머지**이고 실제 편집 커밋은 32개(Lovable이 편집마다 `Changes` 커밋과 제목 커밋을 짝으로 만들고 다시 머지로 묶는 구조). 추적 **144파일 26,602줄** = 템플릿 첫 커밋 77파일 **11,553줄** + `package-lock.json` **6,859줄** + `src` **16,874줄**(그 안 shadcn/ui 49파일 **3,963**) + 마이그레이션 9개 **724줄** + 엣지 함수 **528줄**. 비즈니스 코드는 **12,911줄**. 누적 변경은 비머지 기준 **+28,616/−2,425**(템플릿 포함, 나머지 +17,063/−2,425). 가장 큰 커밋은 포털 스타일 UI 전면 이전 **14파일 +1,920/−58**, CalDAV는 커밋 하나에 **+1,735/−17**로 통째로 들어왔다.
+구조: 화면 7개(대시보드·학과 캘린더·교수 캘린더·회의·공간 예약·공지/자료실·설정) + 로그인 + 404. 훅 15개, 컴포넌트 78개(그중 shadcn/ui 49). 테이블 **15개** — `profiles`·`events`·`todos`·`resources`·`reservations`·`schedule_participants`·`thread_messages`·`meeting_notes`·`meeting_items`·`thread_reads`·`action_reads`·`event_reads`·`caldav_connections`·`caldav_calendars`·`caldav_events`. **15개 전부 RLS 활성화·정책 48개**, CalDAV 세 테이블은 소유권을 두 단계로 따라가 확인. 엣지 함수 1개(`caldav-proxy`, 528줄)의 액션 5개(`discover`·`listCalendars`·`syncEvents`·`createEvent`·`deleteEvent`) 중 **화면이 부르는 것은 앞 3개**이고, 일정 생성·삭제용 두 액션(94줄)은 아무도 부르지 않는다.
+이 글에서 직접 실행(Node 20.19.0을 내려받아): `npm ci` 성공(388패키지·4분), `tsc -p tsconfig.app.json --noEmit` **오류 0**(단 `strict:false`·`noImplicitAny:false`이고 `build` 스크립트는 `vite build` 하나라 타입 검사가 빌드에 없다), `eslint .` **오류 23·경고 11**(117파일 중 20파일 — `no-explicit-any` 20·`no-empty-object-type` 2·`no-require-imports` 1), `npm run build` 성공 **3,042모듈·23.29초·JS 903.72kB(gzip 265.24kB)·CSS 94.61kB**(Vite 500kB 초과 경고, 동적 임포트 0곳), 타임존 헬퍼 동등성 프로브 **2,000/2,000 동일**(KST·UTC 양쪽에서 판정 동일). 테스트 프레임워크 **0개**, 테스트 파일 **0개**.
+코드를 다시 열어 확인한 것: ① CalDAV 앱 비밀번호를 **저장하지 않는다** — `app_password_hint`에 앞 4글자+`****`만 남기고(마이그레이션 주석은 vault 사용을 권고), 그래서 연결 직후 1회만 동기화되고, 5분마다 도는 `useCalDAVAutoSync`는 **`last_synced_at`만 현재 시각으로 갱신**한다(주석이 "We can't store the app password"라고 자백) ② 엣지 함수가 `console.log(\`CalDAV action: ${action}\`, params)`로 **요청 본문 전체(appPassword 포함)를 로그에 남긴다** ③ "Fix calendar timezone display" 커밋의 diff 25줄은 전부 `parseISO(x)` → `new Date(parseISO(x).getTime())`로 감싼 것이고 `startOfDay`·`isSameDay`·`differenceInDays`는 원래 로컬 기준이라 **동작이 바뀌지 않았다**(프로브로 확인). 같은 커밋에 **GUIDELINES.md 663줄**이 함께 들어왔다 ④ `events` 테이블에 `type`·`category`·`priority` 컬럼이 없어 일정 4종 필터(학과·교수·외부·Apple)는 로컬 일정이 전부 '학과'가 되고, 새 일정 폼의 셋은 **저장되지 않으며**, 대시보드 '외부 일정' KPI는 항상 **0** ⑤ 라우트·import에서 닿지 않는 코드 **8파일 2,028줄**(CalendarPage 415·TodoList 330·AcademicMatrix 642·CalendarView 347·UpcomingEvents 124·StatsCard 47·MembersPage 109·TodosPage 14) ⑥ 설정 탭 3개는 "준비 중...", 공지/자료실은 **2024년 목 데이터** ⑦ `.env`가 `.gitignore`에 없어 **추적 중**(publishable key·URL·프로젝트 ID 세 값이라 치명적이진 않으나 비밀 파일이 추적되는 패턴) ⑧ `index.css`의 Google Fonts `@import`가 `@tailwind utilities` 뒤에 있어 브라우저·빌드가 무시(의도한 서체 미적용) ⑨ `EventDetailModal` **810줄**(상태 17개·훅 7개·탭 4개)로 지침의 100줄 상한 8배.
+잘 된 것: 15개 테이블 전부 RLS·정책 48개, 삭제 권한을 화면 `canEdit`와 서버 RLS(`created_by = auth.uid()`) **이중으로** 막음, 다일 이벤트 막대(`MultiDayEventBar` 169줄)의 주 경계·이어짐 모서리 처리, 읽음 상태를 테이블 3개로 분리, 엣지 함수가 서비스 롤을 쓰면서도 요청 JWT로 사용자를 먼저 검증.
+이 글의 제목: **코드 품질 가이드라인 663줄**("AI 코딩 에이전트에게 전달할 프롬프트", DRY·KISS·YAGNI·SOLID·any 금지·100줄 이하·console.log 금지·`VITE_` 키 규칙·체크리스트)이 **마지막 코드 커밋 5분 전(10:15)에야** 저장소에 들어왔다. 규칙이 없던 4시간 동안 코드가 만들어졌고, 규칙의 금지 항목(any 20곳·100줄 초과 40파일·console.log)을 코드는 그대로 어긴다. 규칙을 먼저 줬을 때의 결과는 이 저장소에 없으므로 인과가 아니라 상관으로만 적었다.
+미확인: 실제 화면 렌더(모든 화면이 로그인 뒤에 있고 계정이 필요 — 사용자 Supabase에 계정을 만드는 것은 작업 범위 밖), Apple CalDAV 실제 연동(계정·앱 비밀번호 필요), 엣지 함수 배포·실행(Deno 런타임 없음), 실사용 기록(배포 설정·접속 로그 없음). 비공개 저장소이고 `.env`가 들어 있어 키·URL·계정 값은 싣지 않았다.
 
 ## 학술 논문 (국제) — Journal of Physical Therapy Science 7편
 
