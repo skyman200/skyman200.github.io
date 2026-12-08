@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://skyman200.github.io/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://skyman200.github.io/media/kanghoon-kim-ai-professor.jpg</image:loc>
+      <image:caption>김강훈 교수 · 동의과학대학교 물리치료과 학과장 / DIT AI 허브센터 팀장 · 부산 AI·대학 AX 전문가</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://skyman200.github.io/starter-kit/</loc>
