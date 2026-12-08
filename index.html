@@ -1456,7 +1456,7 @@
             return c;
           }
           function build(c) {
-            master = c.createGain(); master.gain.value = 0.9;
+            master = c.createGain(); master.gain.value = 1.25;
             limiter = c.createWaveShaper(); limiter.curve = limiterCurve(); limiter.oversample = '2x';
             comp = c.createDynamicsCompressor();
             comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 3.2;
@@ -1660,7 +1660,7 @@
             try {
               var t = ctx.currentTime;
               var g = ctx.createGain(); g.gain.value = 0.00001;
-              g.gain.exponentialRampToValueAtTime(0.030, t + 3.2);
+              g.gain.exponentialRampToValueAtTime(0.042, t + 3.2);
               var lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
               lp.frequency.setValueAtTime(180, t); lp.Q.value = 0.6;
               var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = 55;
