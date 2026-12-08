@@ -581,7 +581,7 @@
         border-radius: 50%; background: var(--orange); transform: translate(-50%,50%); }
       .in-notebook__type { text-align: center; min-width: 88%; }
       .in-notebook__type small { color: #555d65; font: 500 calc(var(--S)*.023)/1.5 ui-monospace,monospace; letter-spacing: .15em; }
-      .in-notebook__type p { margin: .20em 0 0; font-size: calc(var(--S)*.111);
+      .in-notebook__type p { margin: .20em 0 0; font-size: calc(var(--S)*.099);
         letter-spacing: -.065em; line-height: 1.15; font-weight: 650; color: var(--ink); }
 
       /* ── 5막: 피그마 스펙 엔딩 ──────────────────────────────────── */
@@ -663,7 +663,7 @@
   </head>
   <body>
     <!-- 교수 소개 인트로 -->
-    <div id="intro" class="intro" role="region" aria-label="홈페이지 인트로" data-act="1">
+    <div id="intro" class="intro" lang="en" role="region" aria-label="Profile introduction" data-act="1">
       <!-- 1막 · Hello. 타이핑 -->
       <section aria-hidden="true" class="in-act in-act--one is-on" data-act="1">
         <div class="in-frame">
@@ -783,9 +783,9 @@
 
       <button class="intro__sound" id="introSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12.2 5.6v12.8L7.1 14.6H4z"/><path class="wv" d="M15.2 9.4a3.9 3.9 0 0 1 0 5.2"/><path class="wv2" d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
-        <span id="introSoundTxt">처음부터 소리 켜기</span>
+        <span id="introSoundTxt">Play with sound</span>
       </button>
-      <button class="intro__skip" id="introSkip" type="button">건너뛰기 Skip →</button>
+      <button class="intro__skip" id="introSkip" type="button">Skip →</button>
       <div class="intro__bar" aria-hidden="true"><b id="introBar"></b></div>
     </div>
 
@@ -816,7 +816,7 @@
         <a class="cta" href="vibe-coding/one-person-os/">바이브코딩 최신 칼럼 32편 읽기 →</a>
         <a class="cta-secondary" href="https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843" target="_blank" rel="noopener">최신 언론 보도 보기 ↗</a>
       </div>
-      <p class="intro-replay-row"><button class="intro-replay" id="introReplay" type="button"><span class="tri" aria-hidden="true">▶</span> 인트로 다시 보기</button></p>
+      <p class="intro-replay-row"><button class="intro-replay" id="introReplay" lang="en" type="button"><span class="tri" aria-hidden="true">▶</span> Replay intro</button></p>
 
       <nav class="sections" aria-label="페이지 목차">
         <a href="#work">하는 일</a>
@@ -1397,9 +1397,9 @@
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
-          [0, 'CLINICAL PRACTICE', '임상 관찰'],
-          [1510, 'AI EDUCATION', '교육 설계'],
-          [2920, 'UNIVERSITY AX', '대학 AX']
+          [0, 'CLINICAL PRACTICE', 'Study movement.'],
+          [1510, 'AI EDUCATION', 'Design learning.'],
+          [2920, 'UNIVERSITY AX', 'Build campus AI.']
         ];
         var SPEED = 1;
 
@@ -2033,7 +2033,7 @@
           var audible = A.unlocked && A.state.on;
           soundBtn.classList.toggle('is-off', !audible);
           soundBtn.setAttribute('aria-pressed', audible ? 'true' : 'false');
-          soundTxt.textContent = !A.unlocked ? '처음부터 소리 켜기' : audible ? '소리 끄기' : '소리 켜기';
+          soundTxt.textContent = !A.unlocked ? 'Play with sound' : audible ? 'Mute' : 'Unmute';
         }
         soundBtn.addEventListener('click', function (ev) {
           ev.stopPropagation();
@@ -2041,7 +2041,7 @@
             A.unlock().then(function (ok) {
               if (ok && playing) { A.state.on = true; play(true); }
               paintSound();
-              if (!ok) soundTxt.textContent = '소리 켜기 재시도';
+              if (!ok) soundTxt.textContent = 'Retry sound';
             });
           } else {
             A.state.on = !A.state.on;
