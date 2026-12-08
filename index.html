@@ -441,7 +441,7 @@
         --paper: #e6e3db; --ink: #131922; --blue: #194c83; --orange: #f5a765;
         background: var(--ink); color: #fff;
         font-family: "Helvetica Neue", Helvetica, "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        touch-action: none; -webkit-user-select: none; user-select: none; will-change: opacity, transform; }
+        contain: strict; touch-action: none; -webkit-user-select: none; user-select: none; will-change: opacity, transform; }
       .intro[data-act="2"], .intro[data-act="4"] { background: var(--paper); }
       .intro[data-act="3"] { background: var(--blue); }
       /* 1막 1.067초에 검정 → 종이로 컷(릴스 실측). 이후 1막 UI는 잉크색으로 반전 */
@@ -550,25 +550,24 @@
       .in-icons .ic svg { display: block; width: 100%; height: 100%; stroke: #fff; fill: none;
         stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-      .in-wheel { position: absolute; inset: 0; opacity: 0; }
+      .in-wheel { position: absolute; inset: 0; opacity: 0; --selection-y: calc(50% - min(7vh,14vw,64px)); }
       .in-wheel__meta { position: absolute; left: 3.2%; right: 3.2%; top: 15.6%;
         display: flex; justify-content: space-between; letter-spacing: .3em;
         font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
         font-size: calc(var(--S) * .015); color: rgba(255,255,255,.42); }
-      .in-wheel__anchor { position: absolute; left: 2.4%; top: 49.6%; transform: translateY(-50%); margin: 0;
+      .in-wheel__anchor { position: absolute; left: 2.4%; top: var(--selection-y); transform: translateY(-50%); margin: 0;
         display: inline-flex; align-items: center; gap: calc(var(--S) * .026); white-space: nowrap;
         font-size: calc(var(--S) * .0555); font-weight: 400; letter-spacing: -.02em; color: #fff; }
       .in-wheel__anchor i { width: calc(var(--S) * .017); height: calc(var(--S) * .017); border-radius: 50%;
         background: var(--orange); display: block; flex: none; }
-      .in-drum { position: absolute; left: 36.5%; width: 47%; top: 49.6%; height: calc(var(--S) * .60);
+      .in-drum { position: absolute; left: 36.5%; width: 47%; top: var(--selection-y); height: calc(var(--S) * .60);
         transform: translateY(-50%);
-        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 2%, #000 26%, #000 74%, rgba(0,0,0,0) 98%);
-        mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 2%, #000 26%, #000 74%, rgba(0,0,0,0) 98%); }
-      .in-drum__stage { position: absolute; inset: 0; perspective: calc(var(--S) * 1.55); perspective-origin: 50% 50%;
-        transform-style: preserve-3d; }
-      .in-drum__i { backface-visibility: hidden; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #0005 22%, #000 43% 57%, #0005 78%, transparent 98%);
+        mask-image: linear-gradient(to bottom, transparent 2%, #0005 22%, #000 43% 57%, #0005 78%, transparent 98%); }
+      .in-drum__stage { position: absolute; inset: 0; }
+      .in-drum__i { will-change: transform; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
         font-size: calc(var(--S) * .0585); font-weight: 300; letter-spacing: -.01em;
-        color: #fff; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
+        color: #fff; transform-origin: 50% 50%; }
 
       /* A point unfolds into a field notebook after the portrait. */
       .in-notebook { position: absolute; inset: 0; display: grid; place-content: center;
@@ -595,12 +594,12 @@
       .in-notebook__type p { margin: .20em 0 0; font-size: calc(var(--S)*.099);
         letter-spacing: -.065em; line-height: 1.15; font-weight: 650; color: var(--ink); }
 
-      .intro[data-act="5"] { background: radial-gradient(ellipse at 49% 45%, #314252, #19232d 61%, #121a23); }
-      .intro.wheel-lock { background: var(--blue); }
+      .intro[data-act="5"] { background: var(--blue); }
+      .in-act--five::before { content: ""; position: absolute; inset: 0; opacity: var(--deck-fade,1); background: radial-gradient(ellipse at 49% 45%, #314252, #19232d 61%, #121a23); }
       .intro.wheel-lock .in-act--three { visibility: visible; opacity: 1; }
       .intro.wheel-lock .in-act--three .in-frame > :not(.in-wheel) { visibility: hidden; }
       .intro.wheel-lock .in-wheel { opacity: 1 !important; }
-      .in-drum__i.is-selected { color: #ffbf86; }
+      .in-drum__i.is-selected { color: #ffbf86; font-weight: 700; }
       .in-deck { position: absolute; left: 50%; top: 50%; width: min(81vw,82vh,720px);
         aspect-ratio: 1.64; transform: translate(-50%,-50%); perspective: 1200px; }
       .in-sheet { position: absolute; inset: 0; box-sizing: border-box; padding: 5.6% 7%; overflow: hidden;
@@ -613,6 +612,7 @@
       .in-sheet strong { position: relative; z-index: 1; font: 700 12.4cqw/.89 "Helvetica Neue",Arial,sans-serif;
         letter-spacing: -.075em; color: inherit; }
       .in-sheet--clinical { background: #eae5d6; color: #252d34; }
+      .in-sheet--clinical .in-register { top: calc(50% + var(--pin-offset,0px) - 8px); }
       .in-sheet--clinical img { position: absolute; width: 57%; bottom: -3%; right: -8%; z-index: -1; opacity: .93; }
       .in-sheet--studio { background: #174778; color: #f7ecdd; }
       .in-sheet--studio::after { content: ""; position: absolute; right: -7%; top: 10%; width: 51%; height: 95%;
@@ -649,7 +649,7 @@
       .intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.13);
         z-index: 5; }
       .intro[data-act="2"] .intro__bar, .intro[data-act="4"] .intro__bar { background: rgba(17,17,17,.12); }
-      .intro__bar b { display: block; height: 100%; width: 0; background: var(--orange); }
+      .intro__bar b { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--orange); }
 
       .intro-replay-row { margin-top: 16px; }
       .intro-replay { font: inherit; font-size: .8rem; letter-spacing: .01em; color: rgba(236,241,250,.5);
@@ -668,7 +668,9 @@
         .in-sil { left: 50%; width: min(112vw,61vh); }
       }
       @media (max-width: 640px) {
+        main.wrap > section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
         .intro { --S: min(100vw, 74vh); }
+        .intro__sound, .intro__skip { -webkit-backdrop-filter: none; backdrop-filter: none; }
         .in-me__name { font-size: calc(var(--S) * .132); }
         .in-lock p { font-size: calc(var(--S) * .0835); }
         .in-hold { font-size: calc(var(--S) * .095); }
@@ -896,15 +898,23 @@
         function px(n) { return n.toFixed(2) + 'px'; }
 
         /* ── 측정 ─────────────────────────────────────────────────────────── */
-        var coverX = 0, coverY = 0;
+        var coverX = 0, coverY = 0, deckWidth = 0, deckLeft = 0, pin, firstRingX;
+        var cardScene = deck.parentElement, needsMeasure = true;
         function measure() {
+          needsMeasure = false;
           var w = intro.clientWidth || window.innerWidth;
           var h = intro.clientHeight || window.innerHeight;
           S = Math.min(w, h * (w <= 640 ? 0.74 : 0.70));
           R = S * 0.235;
           // The deck keeps its original size while the signature card grows out from its center.
-          coverX = Math.max(0, (w - deck.offsetWidth) / 2 + 2);
+          deckWidth = deck.getBoundingClientRect().width;
+          deckLeft = (w - deckWidth) / 2;
+          coverX = Math.max(0, deckLeft + 2);
           coverY = Math.max(0, (h - deck.offsetHeight) / 2 + 2);
+          pin = center(eye);
+          firstRingX = deckLeft + deckWidth * .93 - registers[0].offsetWidth / 2;
+          cards[0].style.setProperty('--pin-offset', px(pin[1] - h / 2));
+          lastWheelSlots = null;
         }
 
         /* ── 렌더 ─────────────────────────────────────────────────────────── */
@@ -930,22 +940,29 @@
           return (1 - e) * 0.34 * S + (creep || 0) * S * 0.012;
         }
 
+        var wheelSceneSettled = false, lastWheelSlots = null;
         function renderWheel(t) {
           // Three four-beat bars at 144 BPM: sixteenths, eighths, then quarters.
           var beat = 12 * seg(t, T.spin0, T.spin1);
           var slots = 4 * Math.min(beat, 4) + 2 * Math.min(Math.max(beat-4, 0), 4) + Math.max(beat-8, 0);
-          var angle = -30 * slots;
-          for (var m = 0; m < A3.items.length; m++) {
-            var a = (m - 9) * 30 + angle;
-            var d = ((a % 360) + 540) % 360 - 180;
-            var bright = Math.max(0, Math.cos(d * Math.PI / 180));
-            A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
-            A3.items[m].style.opacity = (0.05 + 0.95 * Math.pow(bright, 3.8)).toFixed(3);
-            A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
-            var selected = t >= T.spin1 && Math.abs(d) < .001;
-            A3.items[m].classList.toggle('is-selected', selected);
-            A3.items[m].style.fontWeight = selected ? '700' : bright > 0.9 ? '400' : '300';
-          }
+          if (slots === lastWheelSlots) return;
+          lastWheelSlots = slots;
+          // Project only front-facing labels into the masked window. Their layers stay flat on WebKit.
+          var depthRatio = R / (1.55*S);
+          A3.items.forEach(function (item, i) {
+            var angle = (i-9-slots) * Math.PI / 6;
+            var face = Math.cos(angle);
+            item.classList.toggle('is-selected', t >= T.spin1 && face > .999);
+            if (face <= depthRatio) {
+              item.style.opacity = '0';
+              return;
+            }
+            var zoom = 1 / (1 - depthRatio*face);
+            var y = -R * Math.sin(angle) * zoom;
+            item.style.transform = 'translate3d(0,' + px(y) + ',0) scale('
+              + zoom.toFixed(4) + ',' + ((face-depthRatio)*zoom*zoom).toFixed(4) + ')';
+            item.style.opacity = (.08+.92*face*face).toFixed(3);
+          });
         }
 
         var specLines = [].slice.call(intro.querySelectorAll('#a1spec .in-spec__v, #a1spec .in-spec__h, #a1spec .in-spec__dot, #a1spec .in-spec__num'));
@@ -963,6 +980,11 @@
           var k = seg(t,start,end);
           var u = k*k*(3-2*k);
           return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+        }
+        // The card wipe and the dot share one leading edge and one impact cue.
+        function sweepX(t) {
+          var u = seg(t,T.spin1,landings[0]);
+          return pin[0] + (firstRingX - pin[0]) * (u + .4 * u * (1-u));
         }
         function renderSignal(t) {
           var born = T.dot0 + T.dotDur;
@@ -993,21 +1015,23 @@
             var idx = t >= T.a4+pages[2][0] ? 2 : t >= T.a4+pages[1][0] ? 1 : 0;
             var turn = T.a4+pages[idx][0];
             point = connect(center(pageMarks[Math.max(0,idx-1)]),center(pageMarks[idx]),t,turn,turn+185);
-          } else if (t < T.spin1) {
+          } else if (t < T.a3 + T.wheel) {
             // The dot closes the "built" bracket, then becomes the fixed selection pointer.
             var keyword = mark(A3.built,1,1);
             point = connect(center(pageMarks[2]),keyword,t,T.a3,T.a3+T.brk);
             if (t >= T.a3+T.hold) point = connect(keyword,mark(A3.hold,1,.94),t,T.a3+T.hold,T.a3+T.hold+250);
-            point = connect(point,center(eye),t,T.a3+T.wheel-250,T.a3+T.wheel);
+            point = connect(point,pin,t,T.a3+T.wheel-250,T.a3+T.wheel);
+          } else if (t < T.spin1) {
+            point = pin;
+          } else if (t < landings[0]) {
+            point = [sweepX(t), pin[1]];
           } else {
-            // Each sheet carries a printed registration ring. Transfer the ink at contact.
-            point = center(eye);
-            for (var j = 0; j < cards.length; j++) {
-              var at = landings[j];
-              if (t < at-95) break;
-              point = connect(point,center(registers[j]),t,at-95,at);
-              if (t >= at) pulse = Math.max(0,1-(t-at)/145);
-            }
+            var j = landings.length - 1;
+            while (j > 0 && t < landings[j]) j--;
+            point = center(registers[j]);
+            var next = landings[j+1];
+            if (next && t >= next-95) point = connect(point,center(registers[j+1]),t,next-95,next);
+            pulse = Math.max(0,1-(t-landings[j])/145);
           }
           signal.style.transform = 'translate('+px(point[0])+','+px(point[1])+') translate(-50%,-50%) scale('+(1+.30*pulse)+')';
         }
@@ -1024,6 +1048,8 @@
           renderScene(sample); renderSignal(sample); lastT = t;
         }
         function renderScene(t) {
+          // Opening typography uses CSS viewport units. Measure the stage when the moving dot needs it.
+          if (needsMeasure && t >= T.dot0) measure();
           lastT = t;
           var act = t < T.a2 ? 1 : t < T.a4 ? 2 : t < T.a3 ? 4 : t < T.a5 ? 3 : 5;
           var lock = t >= T.spin1 && t < landings[0];
@@ -1036,7 +1062,7 @@
           if (paper !== intro.classList.contains('is-paper')) intro.classList.toggle('is-paper', paper);
 
           /* 진행바 */
-          bar.style.width = (100 * clamp01(t / DUR)).toFixed(2) + '%';
+          bar.style.transform = 'scaleX(' + clamp01(t / DUR).toFixed(5) + ')';
 
           /* 마지막 페이드아웃 → 본문 */
           var fade = seg(t, T.fade0, DUR);
@@ -1118,6 +1144,13 @@
           }
 
           if (act === 3) {
+            // The reticle and icons have settled. Only the cylinder moves now.
+            var settled = t >= T.a3 + T.wheel + 500;
+            if (settled && wheelSceneSettled) {
+              renderWheel(t);
+              return;
+            }
+            wheelSceneSettled = settled;
             /* 3막 — 레티클 → 록온(브래킷) → 8아이콘 → 3D 원통 룰렛 */
             var v = t - T.a3;
 
@@ -1184,6 +1217,13 @@
           }
 
           // Keep momentum all the way to contact. Compress and release only after the hit.
+          var wipe = seg(t,T.spin1,landings[0]);
+          cardScene.style.setProperty('--deck-fade', wipe.toFixed(3));
+          if (t < landings[0]) {
+            var edge = sweepX(t) + (deckLeft+deckWidth-firstRingX)*seg(t,landings[0]-60,landings[0]);
+            var left = Math.max(0,pin[0]-deckLeft)*(1-outQuart(wipe));
+            cards[0].style.clipPath = 'inset(0 ' + px(Math.max(0,deckLeft+deckWidth-edge)) + ' 0 ' + px(left) + ')';
+          } else cards[0].style.clipPath = '';
           var top = 0, landed = -1;
           for (var i = 0; i < cards.length; i++) {
             var enter = seg(t, landings[i] - flights[i], landings[i]);
@@ -1197,10 +1237,17 @@
             var x = dir * travel * (finalCard ? 45 : 94) - depth * 1.35;
             var y = -travel * (finalCard ? 105 : 60) - depth * 2.1;
             var scale = 1 + travel * (finalCard ? .38 : .12) - .027 * depth;
+            var tilt = angles[i] + dir*travel*23;
+            var pitch = travel*32;
+            if (i === 0) {
+              // Reveal a level first sheet along the dot's path. It tilts as the stack grows.
+              x = -depth*1.35; y = -depth*2.1; scale = 1-.027*depth;
+              tilt = angles[0]*Math.min(depth,1); pitch = 0;
+            }
             var compression = press * (finalCard ? .087 : .035);
             cards[i].style.visibility = enter > 0 ? 'visible' : 'hidden';
             cards[i].style.transform = 'translate3d(' + x + '%,' + y + '%,0) rotate('
-              + (angles[i]+dir*travel*23) + 'deg) rotateX(' + travel*32 + 'deg) scale('
+              + tilt + 'deg) rotateX(' + pitch + 'deg) scale('
               + (scale+compression*.55) + ',' + (scale-compression) + ')';
             if (enter > 0) top = i;
             if (age >= 0) landed = i;
@@ -1305,7 +1352,7 @@
         }
         function start(offset, withSound) {
           stop();
-          show(); measure();
+          show(); needsMeasure = true;
           root.classList.add('intro-hold');
           window.__introStarted = true;
           startOffset = offset; lastChars = -1; curAct = 0; playing = true;
@@ -1846,6 +1893,7 @@
           var counters = [].slice.call(document.querySelectorAll('[data-count]'));
           function fmt(v) { return v.toLocaleString('ko-KR'); }
           function countUp(el) {
+            if (document.documentElement.classList.contains('intro-hold')) return;
             var raw = String(el.getAttribute('data-count'));
             var target = parseFloat(raw);
             if (!isFinite(target)) return;
