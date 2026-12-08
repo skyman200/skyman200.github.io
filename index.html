@@ -508,6 +508,8 @@
         font-size: clamp(.98rem, 1.55vw, 1.62rem); font-weight: 400; letter-spacing: -.005em; color: #fff; }
       .sc3__sub { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
         font-size: clamp(8px, .6rem, 11px); letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.56); }
+      /* 오른쪽에 같은 폭의 보이지 않는 장치를 두어 3D 룰렛을 화면 중심에 고정한다 */
+      .sc3__pad { visibility: hidden; pointer-events: none; }
       .sc3__dot { display: block; width: clamp(5px, .42vw, 8px); height: clamp(5px, .42vw, 8px); border-radius: 50%;
         background: #ff6b2c; flex: none; }
       .drum { position: relative; width: clamp(190px, 26vw, 340px); height: clamp(230px, 40vh, 400px);
@@ -543,6 +545,8 @@
         .sc3__anchor { gap: 6px; }
         .sc3__brand { font-size: .95rem; }
         .sc3__sub { font-size: 7.5px; letter-spacing: .14em; }
+        .sc3__en { display: none; }
+        .sc3__pad { display: none; }
       }
     </style>
     <script>
@@ -605,7 +609,7 @@
 
         <!-- 장면 3: 3D 원통형 룰렛 -->
         <div class="sc sc3" id="sc3">
-          <p class="sc3__anchor" id="sc3anchor"><span class="sc3__brand">Prof.Kimcook<i class="sc3__dot"></i></span><span class="sc3__sub">DIRECT-BUILT · 직접 만든다</span></p>
+          <p class="sc3__anchor" id="sc3anchor"><span class="sc3__brand">Prof.Kimcook<i class="sc3__dot"></i></span><span class="sc3__sub"><span class="sc3__en">DIRECT-BUILT · </span>직접 만든다</span></p>
           <div class="drum" id="drum">
             <p class="drum__item">바이브코딩 연수</p>
             <p class="drum__item">임상 시스템 22종</p>
@@ -614,6 +618,7 @@
             <p class="drum__item">1인 기업 OS</p>
             <p class="drum__item">AI 특강·자문</p>
           </div>
+          <p class="sc3__anchor sc3__pad"><span class="sc3__brand">Prof.Kimcook<i class="sc3__dot"></i></span><span class="sc3__sub"><span class="sc3__en">DIRECT-BUILT · </span>직접 만든다</span></p>
         </div>
       </div>
 
