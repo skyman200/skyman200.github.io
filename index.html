@@ -793,7 +793,7 @@
           </div>
         </div>
       </section>
-      <audio id="introScore" src="media/profile-intro-score.mp3" preload="none" aria-hidden="true"></audio>
+      <audio id="introScore" src="media/profile-intro-score.mp3?v=accelerando-1" preload="none" aria-hidden="true"></audio>
 
       <button class="intro__sound" id="introSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12.2 5.6v12.8L7.1 14.6H4z"/><path class="wv" d="M15.2 9.4a3.9 3.9 0 0 1 0 5.2"/><path class="wv2" d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
@@ -1395,10 +1395,13 @@
           items: [].slice.call(intro.querySelectorAll('#a3drum .in-drum__i'))
         };
         var cards = intro.querySelectorAll('.in-sheet');
-        var landings = [18480, 19340, 20200, 21060];
+        var landings = [18420, 19150, 19690, 20080];
+        var flights = [260, 215, 170, 145];
+        var angles = [-7, 5, -3, 0];
+        var deck = intro.querySelector('.in-deck');
         var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
 
-        var DUR = 22700;
+        var DUR = 21650;
         var T = {
           g0: 100, gGap: 100, caret0: 460, type0: 700, typeGap: 125, chars: 5,
           bgFlip: 1010, dot0: 1450, dotDur: 200, helloOut: 2240,
@@ -1408,7 +1411,7 @@
           a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
           hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
           wheel: 3220, spin0: 13250, spin1: 18000,
-          a4: 6430, a5: 18160, fade0: 22250
+          a4: 6430, a5: 18160, fade0: 21230
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
@@ -1632,20 +1635,32 @@
             return;
           }
 
-          // Each sheet settles on a recorded card hit. Earlier cards remain fanned beneath it.
-          var angles = [-7, 5, -3, 0], top = 0;
+          // Keep momentum all the way to contact. Compress and release only after the hit.
+          var top = 0, landed = -1;
           for (var i = 0; i < cards.length; i++) {
-            var enter = seg(t, landings[i]-320, landings[i]);
-            var next = i+1 < cards.length ? seg(t, landings[i+1]-320, landings[i+1]) : 0;
-            var depth = Math.max(0, Math.min(cards.length-1-i, (t-landings[i])/860));
-            var travel = 1-outQuart(enter), bounce = Math.sin(Math.PI * seg(t, landings[i], landings[i]+150));
+            var enter = seg(t, landings[i] - flights[i], landings[i]);
+            var travel = 1 - (.37 * enter + .63 * enter * enter);
+            var age = t - landings[i];
+            var finalCard = i === cards.length - 1;
+            var press = age < 0 ? 0 : Math.exp(-age / 75) * Math.sin(age / 29);
+            var depth = 0;
+            for (var j = i + 1; j < cards.length; j++) depth += seg(t, landings[j]-flights[j], landings[j]);
             var dir = i % 2 ? 1 : -1;
+            var x = dir * travel * (finalCard ? 45 : 94) - depth * 1.35;
+            var y = -travel * (finalCard ? 105 : 60) - depth * 2.1;
+            var scale = 1 + travel * (finalCard ? .38 : .12) - .027 * depth;
+            var compression = press * (finalCard ? .087 : .035);
             cards[i].style.visibility = enter > 0 ? 'visible' : 'hidden';
-            cards[i].style.transform = 'translate3d(' + (dir*travel*91-depth*1.2) + '%,'
-              + (-travel*63-depth*2-bounce*.8) + '%,0) rotate(' + (angles[i]+dir*travel*29)
-              + 'deg) rotateX(' + travel*36 + 'deg) scale(' + (1+travel*.16-.038*next) + ')';
+            cards[i].style.transform = 'translate3d(' + x + '%,' + y + '%,0) rotate('
+              + (angles[i]+dir*travel*23) + 'deg) rotateX(' + travel*32 + 'deg) scale('
+              + (scale+compression*.55) + ',' + (scale-compression) + ')';
             if (enter > 0) top = i;
+            if (age >= 0) landed = i;
           }
+          var sinceHit = landed < 0 ? 0 : t-landings[landed];
+          var recoil = landed < 0 ? 0 : Math.exp(-sinceHit/67) * Math.sin(sinceHit/23);
+          var force = landed === cards.length-1 ? 10 : 2 + Math.max(0, landed);
+          deck.style.transform = 'translate(-50%,-50%) translateY(' + px(force*recoil) + ')';
           intro.dataset.card = String(top+1);
         }
 
@@ -1708,7 +1723,14 @@
             t = startOffset;
             if (now - stalledAt > 5000) silentFallback(now);
           } else if (mode === 'audio') {
-            t = Math.max(startOffset, (context.currentTime - clockZero)*1000);
+            var audibleClock = context.currentTime;
+            if (context.getOutputTimestamp && context.state === 'running') {
+              var stamp = context.getOutputTimestamp();
+              if (stamp.performanceTime > 0) {
+                audibleClock = Math.min(audibleClock, stamp.contextTime + Math.max(0,performance.now()-stamp.performanceTime)/1000);
+              }
+            }
+            t = Math.max(startOffset, (audibleClock - clockZero)*1000);
             if (t !== previousAudioTime) { previousAudioTime = t; stalledAt = now; }
             else if (now - stalledAt > 3500) silentFallback(now);
           }
