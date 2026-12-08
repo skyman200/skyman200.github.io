@@ -435,7 +435,7 @@
         .revsim__chip { width: 100%; border-radius: 8px; }
       }
 
-      /* 개인 홈페이지 인트로 — 타이핑, 실루엣, 분야 룰렛, 노트, 서명 */
+      /* 개인 홈페이지 인트로 — 타이핑, 실루엣, 노트와 직함, 분야 룰렛, 서명 */
       .intro { position: fixed; inset: 0; z-index: 9999; display: none; overflow: hidden; opacity: 1;
         --S: min(100vw, 70vh);
         --paper: #e6e3db; --ink: #131922; --blue: #194c83; --orange: #f5a765;
@@ -559,7 +559,7 @@
         font-size: calc(var(--S) * .0585); font-weight: 300; letter-spacing: -.01em;
         color: #fff; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
 
-      /* A point from the wheel opens into a field notebook. */
+      /* A point unfolds into a field notebook after the portrait. */
       .in-notebook { position: absolute; inset: 0; display: grid; place-content: center;
         justify-items: center; gap: calc(var(--S)*.042); color: var(--ink); }
       .in-book { position: relative; width: calc(var(--S)*.48); aspect-ratio: 2; perspective: 650px;
@@ -592,6 +592,17 @@
         font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
         font-size: calc(var(--S) * .0215); white-space: nowrap; }
 
+      .in-act--five .in-end { left: 0; right: 0; top: 50%; text-align: center; }
+      .in-act--five .in-end__sub { margin-top: .85em; }
+      .intro[data-act="5"][data-finish="leaf"] { background: var(--paper); }
+      .intro[data-act="5"][data-finish="plate"] { background: #213c54; }
+      .in-act--five .in-frame::before { content: ""; position: absolute; left: 13%; right: 13%;
+        top: 50%; height: calc(var(--S)*.40); transform: translateY(-50%); opacity: 0; }
+      .intro[data-finish="leaf"] .in-act--five .in-frame::before { opacity: 1; background: #fbf7eb;
+        border-left: calc(var(--S)*.022) solid #e5a76b; box-shadow: 0 5px 15px #323a4024; }
+      .intro[data-finish="leaf"] .in-end__name { color: var(--ink); }
+      .intro[data-finish="plate"] .in-act--five .in-frame::before { opacity: 1; border-block: 1px solid #b8d0df7a;
+        height: calc(var(--S)*.24); transform: translateY(-50%) rotate(-4deg); }
       /* ── 컨트롤 · 진행바 ────────────────────────────────────────── */
       .intro__sound, .intro__skip { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 8px;
         font: inherit; font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.86); cursor: pointer;
@@ -1390,16 +1401,16 @@
           a2: 2450, imIn: 50, imSettle: 170, imMove0: 350, imMove1: 500,
           name0: 500, nameGap: 66.7, sub0: 1400, subGap: 16.7,
           silUp: 1780, silUpDur: 200, a2out: 3840, a2outDur: 200,
-          a3: 6650, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
+          a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
           hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
-          wheel: 3300, spin0: 10160, spin1: 14600,
-          a4: 15050, a5: 19650, fade0: 22250
+          wheel: 3220, spin0: 13250, spin1: 18000,
+          a4: 6430, a5: 18350, fade0: 22250
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
-          [0, 'CLINICAL PRACTICE', 'Study movement.'],
-          [1510, 'AI EDUCATION', 'Design learning.'],
-          [2920, 'UNIVERSITY AX', 'Build campus AI.']
+          [0, 'CLINICAL PRACTICE', 'Clinical Educator'],
+          [1190, 'AI EDUCATION', 'AI Builder'],
+          [2250, 'UNIVERSITY AX', 'Campus AX Lead']
         ];
         var SPEED = 1;
 
@@ -1715,6 +1726,7 @@
             CUES.push([T.a2 + T.sub0 + n * T.subGap, 'keySoft']);
           }
           CUES.push([T.a2 + T.silUp - 20, 'spinIn']);
+          for (var ch = 0; ch < 8; ch++) CUES.push([T.a2 + 3160 + ch*62, 'keySoft']);
           CUES.push([T.a2 + T.a2out - 30, 'wipe', -1]);
           CUES.push([T.a3 - 20, 'impact', 1]);
           CUES.push([T.a3 + T.brk - 140, 'lockTick', 0]);
@@ -1729,7 +1741,7 @@
             CUES.push([T.a4 + pages[page][0] + 185, 'tick']);
           }
           CUES.push([T.a5 - 20, 'impact', 1]);
-          CUES.push([T.a5 + 300, 'dot']);
+          CUES.push([T.a5 + 480, 'pop', 1], [T.a5 + 980, 'wipe', -1], [T.a5 + 1550, 'dot']);
           CUES.push([T.fade0 + 40, 'air']);
           CUES.sort(function (a, b) { return a[0] - b[0]; });
         })();
@@ -1753,6 +1765,7 @@
           if (n === curAct) return;
           curAct = n;
           intro.setAttribute('data-act', String(n));
+          if (n !== 5) delete intro.dataset.finish;
           for (var i = 0; i < acts.length; i++) {
             acts[i].classList.toggle('is-on', +acts[i].getAttribute('data-act') === n);
           }
@@ -1775,7 +1788,7 @@
 
         function render(t) {
           lastT = t;
-          var act = t < T.a2 ? 1 : t < T.a3 ? 2 : t < T.a4 ? 3 : t < T.a5 ? 4 : 5;
+          var act = t < T.a2 ? 1 : t < T.a4 ? 2 : t < T.a3 ? 4 : t < T.a5 ? 3 : 5;
           setAct(act);
 
           /* 1막 후반: 종이 배경 (릴스 1.067s 컷) */
@@ -1840,7 +1853,11 @@
             /* 이름 — 67ms/자 */
             var nm = 'Prof. Kimcook';
             var ni = u < T.name0 ? 0 : Math.min(nm.length, Math.floor((u - T.name0) / T.nameGap) + 1);
-            if (A2.name.__n !== ni) { A2.name.__n = ni; A2.name.innerHTML = nameHTML(ni); }
+            if (u >= 3160) {
+              var bridge = "I’m your".slice(0, Math.min(8, Math.floor((u-3160)/62)+1));
+              if (A2.name.textContent !== bridge) A2.name.textContent = bridge;
+              A2.name.__n = -1;
+            } else if (A2.name.__n !== ni) { A2.name.__n = ni; A2.name.innerHTML = nameHTML(ni); }
             var e2 = outBack(seg(u, T.name0 - 40, T.name0 + 340));
             A2.name.style.opacity = seg(u, T.name0 - 60, T.name0 + 180).toFixed(3);
             A2.name.style.transform = 'translateY(-50%) translateY(' + px((1 - e2) * 18) + ')';
@@ -1942,7 +1959,7 @@
               book.title.textContent = pages[idx][2];
             }
             var appear = idx ? seg(local, 90, 355) : seg(u4, 360, 800);
-            var next = idx + 1 < pages.length ? pages[idx+1][0] : T.a5 - T.a4;
+            var next = idx + 1 < pages.length ? pages[idx+1][0] : T.a3 - T.a4;
             book.type.style.opacity = String(appear * (1-seg(u4, next-140, next)));
             book.type.style.transform = 'translateY(' + px((1-outQuart(appear))*S*.055) + ')';
             return;
@@ -1950,12 +1967,14 @@
 
           /* 5막 — 피그마 스펙 엔딩 */
           var u5 = t - T.a5;
-          A5.spec.style.opacity = (0.95 * seg(u5, 0, 460)).toFixed(3);
+          var finishStyle = u5 < 480 ? 'leaf' : u5 < 980 ? 'plate' : 'signature';
+          if (intro.dataset.finish !== finishStyle) intro.dataset.finish = finishStyle;
+          A5.spec.style.opacity = (.62 * seg(u5, 1380, 1880) * (1-seg(u5, 2600, 3300))).toFixed(3);
           var e5 = outQuart(seg(u5, 60, 760));
           A5.end.style.opacity = seg(u5, 60, 400).toFixed(3);
-          A5.end.style.transform = 'translateY(' + px((1 - e5) * 14) + ')';
+          A5.end.style.transform = 'translateY(-50%) scale(' + (.93 + .07*e5) + ')';
           var s5 = 'UNIVERSITY AX · AI EDUCATION';
-          var i5 = u5 < 500 ? 0 : Math.min(s5.length, Math.floor((u5 - 500) / 16.7) + 1);
+          var i5 = u5 < 1350 ? 0 : Math.min(s5.length, Math.floor((u5 - 1350) / 16.7) + 1);
           if (A5.sub && A5.sub.__n !== i5) { A5.sub.__n = i5; A5.sub.textContent = s5.slice(0, i5); }
         }
 
