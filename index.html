@@ -625,6 +625,8 @@
       .intro__sound:hover, .intro__skip:hover, .intro__sound:focus-visible, .intro__skip:focus-visible {
         background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.5); color: #fff; outline: none; }
       .intro__sound { left: clamp(16px, 3.4vw, 40px); bottom: clamp(18px, 3.8vh, 40px); }
+      .intro.awaiting-play .intro__sound { left: 50%; top: 50%; bottom: auto; transform: translate(-50%,-50%);
+        min-height: 48px; padding: 12px 22px; white-space: nowrap; color: #fff; background: #192432; border: 1px solid #b1bfd3; }
       .intro__sound svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.7;
         stroke-linecap: round; stroke-linejoin: round; }
       .intro__sound.is-off .wv, .intro__sound.is-off .wv2 { opacity: .16; }
@@ -659,7 +661,7 @@
         .in-drum { left: 33%; width: 57%; }
         .in-drum__i { font-size: calc(var(--S) * .0565); }
         .in-sil { width: min(calc(var(--S) * .70), 40vh); }
-        .intro__sound, .intro__skip { padding: 8px 13px; font-size: 10px; bottom: max(14px, 3vh); }
+        .intro__sound, .intro__skip { min-height: 44px; padding: 8px 13px; font-size: 11px; bottom: max(14px, 3vh, env(safe-area-inset-bottom)); }
         .intro__sound { left: 14px; }
         .intro__skip { right: 14px; }
       }
@@ -799,11 +801,11 @@
           </div>
         </div>
       </section>
-      <audio id="introScore" src="media/profile-intro-score.mp3?v=wheel-release-2" preload="none" aria-hidden="true"></audio>
+      <audio id="introScore" src="media/profile-intro-score.mp3?v=landing-beat-3" preload="none" aria-hidden="true"></audio>
 
       <button class="intro__sound" id="introSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12.2 5.6v12.8L7.1 14.6H4z"/><path class="wv" d="M15.2 9.4a3.9 3.9 0 0 1 0 5.2"/><path class="wv2" d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
-        <span id="introSoundTxt">Play with sound</span>
+        <span id="introSoundTxt">Starting audio…</span>
       </button>
       <button class="intro__skip" id="introSkip" type="button">Skip →</button>
       <div class="intro__bar" aria-hidden="true"><b id="introBar"></b></div>
@@ -1417,7 +1419,7 @@
           a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
           hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
           wheel: 2910, spin0: 13160, spin1: 18160,
-          a4: 6430, a5: 18160, expand0: 20470, expand1: 21410, fade0: 21480
+          a4: 6430, a5: 18160, expand0: 20470, expand1: 21337, fade0: 21420
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
@@ -1714,7 +1716,14 @@
               var AudioEngine = window.AudioContext || window.webkitAudioContext;
               context = new AudioEngine(); output = context.createGain(); output.connect(context.destination);
             }
-            await Promise.all([context.resume(), loadClip()]);
+            // resume() may stay pending until a trusted tap, especially on iOS.
+            var resume = context.resume();
+            if (context.state !== 'running') { mode = 'gesture'; paintSound(); }
+            await Promise.all([resume.then(function () {
+              if (run === thisRun && mode === 'gesture') {
+                mode = 'loading'; stalledAt = performance.now(); paintSound();
+              }
+            }), loadClip()]);
             if (run !== thisRun || mode !== 'loading') return;
             muted = false;
             output.gain.setValueAtTime(1, context.currentTime);
@@ -1724,14 +1733,17 @@
             voice.start(at, offset / 1000);
             mode = 'audio'; stalledAt = performance.now(); paintSound();
           } catch (error) {
-            if (run === thisRun && mode === 'loading') silentFallback(performance.now());
+            if (run !== thisRun) return;
+            if (error.name === 'NotAllowedError') { mode = 'gesture'; paintSound(); }
+            else silentFallback(performance.now());
           }
         }
         function paintSound() {
           var audible = mode === 'audio' && !muted;
+          intro.classList.toggle('awaiting-play', mode === 'gesture');
           soundBtn.classList.toggle('is-off', !audible);
           soundBtn.setAttribute('aria-pressed', String(audible));
-          soundTxt.textContent = mode === 'loading' ? 'Loading sound…' :
+          soundTxt.textContent = mode === 'gesture' ? 'Play intro with sound' : mode === 'loading' ? 'Loading sound…' :
             mode === 'audio' ? (audible ? 'Mute' : 'Unmute') :
             mode === 'failed' ? 'Retry sound' : 'Play with sound';
         }
@@ -1744,7 +1756,9 @@
         function loop(now) {
           if (!playing) return;
           var t = now - startStamp;
-          if (mode === 'loading') {
+          if (mode === 'gesture') {
+            t = startOffset;
+          } else if (mode === 'loading') {
             t = startOffset;
             if (now - stalledAt > 5000) silentFallback(now);
           } else if (mode === 'audio') {
@@ -1760,7 +1774,7 @@
             else if (now - stalledAt > 3500) silentFallback(now);
           }
           if (t >= DUR) { render(DUR); finish(); return; }
-          render(t);
+          if (t !== lastT) render(t);
           rafId = requestAnimationFrame(loop);
         }
         function show() {
@@ -1812,6 +1826,9 @@
             output.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .008); paintSound();
           } else { preferSound = true; start(startOffset, true); }
         });
+        intro.addEventListener('click', function (ev) {
+          if (playing && mode === 'gesture' && !ev.target.closest('button')) start(startOffset, true);
+        });
         skipBtn.addEventListener('click', finish);
         document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && playing) finish(); });
         document.addEventListener('visibilitychange', function () { if (document.hidden && playing) hide(); });
@@ -1821,7 +1838,7 @@
         if (root.classList.contains('intro-on')) {
           var entry = new URLSearchParams(location.search).get('intro');
           var offset = entry === 'cards' ? T.a5 : entry === 'wheel' ? T.a3 + T.wheel : 0;
-          start(offset, false);
+          start(offset, preferSound);
         }
         else hide();
 
