@@ -450,6 +450,15 @@
         touch-action: none; -webkit-user-select: none; user-select: none; will-change: opacity, transform; }
       .intro[data-act="2"], .intro[data-act="4"] { background: var(--paper); }
       .intro[data-act="3"] { background: var(--blue); }
+      /* 1막 1.067초에 검정 → 종이로 컷(릴스 실측). 이후 1막 UI는 잉크색으로 반전 */
+      .intro.is-paper { background: var(--paper); }
+      .intro.is-paper .in-spec__v, .intro.is-paper .in-spec__h { background: rgba(17,17,17,.16); }
+      .intro.is-paper .in-spec__dot { border-color: rgba(17,17,17,.42); background: var(--paper); }
+      .intro.is-paper .in-spec__num { color: rgba(17,17,17,.36); }
+      .intro.is-paper .in-hello__txt { color: var(--ink); }
+      .intro.is-paper .intro__sound, .intro.is-paper .intro__skip {
+        color: rgba(17,17,17,.82); border-color: rgba(17,17,17,.22); background: rgba(255,255,255,.5); }
+      .intro.is-paper .intro__bar { background: rgba(17,17,17,.12); }
       html.intro-on .intro { display: block; }
       html.intro-on, html.intro-on body { overflow: hidden; height: 100%; }
       html.intro-hold .rv.is-in { opacity: 0 !important; translate: 0 14px !important; }
@@ -471,9 +480,9 @@
         font-size: max(5px, calc(var(--S) * .0145)); color: rgba(255,255,255,.32); }
 
       /* ── 1막: Hello. 타이핑 ─────────────────────────────────────── */
-      .in-hello { position: absolute; left: 26%; top: 53%; display: flex; align-items: center;
-        gap: calc(var(--S) * .012); }
-      .in-hello__txt { font-size: calc(var(--S) * .145); font-weight: 700; letter-spacing: -.038em;
+      .in-hello { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        display: flex; align-items: flex-end; gap: calc(var(--S) * .012); }
+      .in-hello__txt { font-size: calc(var(--S) * .162); font-weight: 700; letter-spacing: -.038em;
         line-height: 1; color: #fff; }
       .in-hello__caret { width: calc(var(--S) * .0135); height: calc(var(--S) * .112); background: var(--orange);
         flex: none; opacity: 1; }
@@ -491,9 +500,13 @@
         text-align: center; letter-spacing: .34em; text-indent: .34em; color: rgba(17,17,17,.74);
         font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
         font-size: calc(var(--S) * .0165); }
-      .in-sil { position: absolute; left: 50%; bottom: 0; width: calc(var(--S) * .50);
-        transform: translateX(-50%); transform-origin: 50% 100%; }
-      .in-sil svg { display: block; width: 100%; height: auto; fill: var(--ink); }
+      /* 실루엣 — 실제 인물 프로필 누끼 PNG(1108×1250). 폭만 정하고 높이는 비율대로
+         따라가므로 어떤 화면에서도 늘어나거나 찌그러지지 않는다. */
+      .in-sil { position: absolute; left: 50%; bottom: 0;
+        width: min(calc(var(--S) * .56), 36vh);
+        transform: translateX(-50%); transform-origin: 50% 100%;
+        will-change: transform, opacity; }
+      .in-sil img { display: block; width: 100%; height: auto; }
 
       /* ── 3막: 코발트 키네틱 ─────────────────────────────────────── */
       .in-ret { position: absolute; inset: 0; }
@@ -602,7 +615,7 @@
         .in-wheel__anchor { font-size: calc(var(--S) * .052); left: 4.5%; }
         .in-drum { left: 33%; width: 57%; }
         .in-drum__i { font-size: calc(var(--S) * .0565); }
-        .in-sil { width: calc(var(--S) * .62); }
+        .in-sil { width: min(calc(var(--S) * .70), 40vh); }
         .in-end__sub { letter-spacing: .22em; font-size: calc(var(--S) * .0245); }
         .intro__sound, .intro__skip { padding: 8px 13px; font-size: 10px; bottom: max(14px, 3vh); }
         .intro__sound { left: 14px; }
@@ -636,16 +649,16 @@
       <section class="in-act in-act--one is-on" data-act="1">
         <div class="in-frame">
         <div class="in-spec" id="a1spec">
-          <span class="in-spec__v" style="left:20.6%"></span>
-          <span class="in-spec__v" style="left:46%"></span>
-          <span class="in-spec__v" style="left:71%"></span>
-          <span class="in-spec__h" style="top:40.8%"></span>
-          <span class="in-spec__h" style="top:66.9%"></span>
-          <span class="in-spec__dot" style="left:20.6%;top:40.8%"></span>
-          <span class="in-spec__dot" style="left:71%;top:40.8%"></span>
-          <span class="in-spec__num" style="left:21.4%;top:39.4%">0.100</span>
-          <span class="in-spec__num" style="left:21.4%;top:41.6%">470 px</span>
-          <span class="in-spec__num" style="left:71.8%;top:41.6%">370 px</span>
+          <span class="in-spec__v" style="left:28.9%"></span>
+          <span class="in-spec__v" style="left:50%"></span>
+          <span class="in-spec__v" style="left:71.1%"></span>
+          <span class="in-spec__h" style="top:44.4%"></span>
+          <span class="in-spec__h" style="top:56.2%"></span>
+          <span class="in-spec__dot" style="left:28.9%;top:44.4%"></span>
+          <span class="in-spec__dot" style="left:71.1%;top:44.4%"></span>
+          <span class="in-spec__num" style="left:29.6%;top:43.3%">0.100</span>
+          <span class="in-spec__num" style="left:29.6%;top:45.4%">470 px</span>
+          <span class="in-spec__num" style="left:71.8%;top:45.4%">370 px</span>
         </div>
         <p class="in-hello"><span class="in-hello__txt" id="helloTxt"></span><span class="in-hello__caret" id="helloCaret"></span></p>
         </div>
@@ -660,7 +673,7 @@
           <p class="in-me__sub" id="a2sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a2sil">
-          <svg viewBox="0 0 320 320" aria-hidden="true"><path d="M152 6 C114 6 84 30 78 62 C76 74 76 84 78 92 C64 104 54 112 56 118 C58 124 70 124 76 126 C70 132 66 138 70 142 C66 146 70 152 76 154 C76 160 82 166 90 170 C98 178 110 184 118 192 C124 198 128 206 129 214 C106 222 74 236 46 254 C20 272 6 300 0 330 L0 360 L320 360 L320 330 C314 300 298 272 272 254 C248 236 220 224 200 216 C204 204 206 190 208 176 C212 150 214 120 210 92 C206 56 194 22 152 6 Z"/></svg>
+          <img src="media/intro-silhouette.png" alt="" width="1108" height="1250" decoding="async">
         </div>
         </div>
       </section>
@@ -722,7 +735,7 @@
           <p class="in-me__sub" id="a4sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a4sil">
-          <svg viewBox="0 0 320 320" aria-hidden="true"><path d="M152 6 C114 6 84 30 78 62 C76 74 76 84 78 92 C64 104 54 112 56 118 C58 124 70 124 76 126 C70 132 66 138 70 142 C66 146 70 152 76 154 C76 160 82 166 90 170 C98 178 110 184 118 192 C124 198 128 206 129 214 C106 222 74 236 46 254 C20 272 6 300 0 330 L0 360 L320 360 L320 330 C314 300 298 272 272 254 C248 236 220 224 200 216 C204 204 206 190 208 176 C212 150 214 120 210 92 C206 56 194 22 152 6 Z"/></svg>
+          <img src="media/intro-silhouette.png" alt="" width="1108" height="1250" decoding="async">
         </div>
         </div>
       </section>
@@ -744,7 +757,7 @@
         </div>
         <div class="in-end" id="a5end">
           <p class="in-end__name"><span class="thin">Prof.</span> <b>Kimcook</b></p>
-          <p class="in-end__sub">UNIVERSITY AX &middot; AI EDUCATION</p>
+          <p class="in-end__sub" id="a5sub"></p>
         </div>
         </div>
       </section>
@@ -1327,8 +1340,9 @@
       })();
     </script>
 
-    <!-- 인트로 타임라인 — 릴스 29.8초 5막(타이핑 → 실루엣 → 코발트 키네틱 → 실루엣 → 피그마 엔딩)
-         효과음: Web Audio API 실시간 합성(외부 오디오 파일 없음). 화면·소리는 같은 타임라인에서 구동. -->
+    <!-- 인트로 타임라인 — 릴스 원본(downloads/reel_ref.mp4)을 60fps 프레임 단위로
+         실측해 옮긴 29.8초 5막. 효과음은 레이어드 신스 + 마스터 컴프레서 +
+         컨볼루션 리버브(외부 오디오 파일 0KB), 화면과 소리는 같은 타임라인에서 구동. -->
     <script>
       (function () {
         var root = document.documentElement;
@@ -1348,133 +1362,346 @@
           wheel: q('a3wheel'),
           items: [].slice.call(intro.querySelectorAll('#a3drum .in-drum__i'))
         };
-        var A5 = { spec: q('a5spec'), end: q('a5end') };
+        var A5 = { spec: q('a5spec'), end: q('a5end'), sub: q('a5sub') };
         var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
 
-        /* ── 타임라인(ms) — 릴스 29.88초와 같은 29.8초 호흡 ───────────────────
-           0.0–3.0 Hello. 타이핑 | 3.0–9.0 I'm Prof. Kimcook | 9.0–22.0 코발트 3단
-           22.0–26.0 실루엣 재등장 | 26.0–29.8 피그마 엔딩 → 본문 */
+        /* ── 타임라인(ms) ───────────────────────────────────────────────────
+           릴스 원본(downloads/reel_ref.mp4, 1080×1920 60fps)을 60fps로 프레임
+           단위 계측해 옮긴 값. (단위: 릴스 실측 → 사이트 29.8초 타임라인)
+             · 배경 컷        1.067s(검정→종이) · 5.867(→검정) · 6.400(→주황)
+             · 타이핑 간격    133ms/자 (0.800·0.933·1.067·1.200·1.333)
+             · 마침표 모프    1.530s(180ms)  · 'I'm' 등장 스케일 1.06→1.00 (120ms)
+             · 이름 타이핑    67ms/자  · 부제 타이핑 16.7ms/자(프레임당 1자)
+             · 실루엣 상승    170ms 이징아웃 + 이후 완만한 크리프(≈20px/1.2s)
+             · 실루엣 이탈    150ms 이징인
+             · 아이콘 팝      100ms 간격 · 룰렛 감속 = 시작 3.0칸/s → 끝 1.8칸/s
+        ─────────────────────────────────────────────────────────────────── */
         var DUR = 29800;
         var T = {
-          type0: 460, typeGap: 150, chars: 6,
-          a2: 3000, a2out: 7300, a2outDur: 520,
-          a3: 9000, lock1: 9080, brk: 10280, brkDur: 460, hold: 11500,
-          pop0: 11740, popGap: 100, popDur: 470,
-          wheel: 14800, spin0: 15060, spin1: 20180,
+          /* 1막 — Hello. 타이핑 (0–3.0) */
+          g0: 100, gGap: 100,                    /* 가이드선 0.1s 간격 4단 */
+          caret0: 500,
+          type0: 800, typeGap: 133.3, chars: 5,  /* "Hello" */
+          bgFlip: 1067,                          /* 검정 → 종이 (3번째 글자 순간) */
+          dot0: 1530, dotDur: 200,
+          helloOut: 2680,
+          /* 2막 — I'm Prof. Kimcook + 실루엣 (3.0–9.0) */
+          a2: 3000, imIn: 50, imSettle: 170, imMove0: 350, imMove1: 500,
+          name0: 500, nameGap: 66.7,
+          sub0: 1320, subGap: 16.7,
+          silUp: 1720, silUpDur: 170,
+          a2out: 4300, a2outDur: 160,
+          /* 3막 — 코발트 (9.0–22.0) */
+          a3: 9000, ret0: 0, retDur: 900,
+          lock1: 80, brk: 1280, brkDur: 460, hold: 2500,
+          pop0: 2740, popGap: 100, popDur: 420,
+          wheel: 5800, spin0: 15050, spin1: 20300,
+          /* 4막 — 실루엣 재등장 (22.0–26.0) */
           a4: 22000, a5: 26000, fade0: 29350
         };
-        var SPEED = 1;              /* 검수용 배속(1 = 실시간) */
+        var SPEED = 1;
 
         var S = 390, R = 60, curAct = 0, lastT = 0, lastChars = -1, lastBucket = 0;
         var playing = false, silent = true, rafId = 0, startStamp = 0, prevT = 0, closing = false;
 
-        /* ── 수치 헬퍼 ───────────────────────────────────────────── */
+        /* ── 수치 헬퍼 ───────────────────────────────────────────────────── */
         function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
         function seg(t, a, b) { return b <= a ? (t >= a ? 1 : 0) : clamp01((t - a) / (b - a)); }
         function outQuart(p) { return 1 - Math.pow(1 - p, 4); }
-        function outBack(p) { var c = 1.7, s = p - 1; return 1 + (c + 1) * s * s * s + c * s * s; }
+        function outQuint(p) { return 1 - Math.pow(1 - p, 5); }
+        function inCubic(p) { return p * p * p; }
+        function outBack(p) { var c = 1.70158, s = p - 1; return 1 + (c + 1) * s * s * s + c * s * s; }
+        function outExpo(p) { return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); }
         function px(n) { return n.toFixed(2) + 'px'; }
 
-        /* ── 효과음: Web Audio 실시간 합성 ─────────────────────────── */
+        /* ══ 효과음 — 레이어드 신스 + 마스터 컴프레서 + 컨볼루션 리버브 ════
+           릴스 오디오를 대역별로 분석해 다시 설계한 8종.
+           (서브 20–60Hz 임팩트 · 60–250Hz 바디 · 2–8k 트랜지언트 · 8k+ 에어)
+           합성음은 정현/삼각/필터드 노이즈만 쓰고 스퀘어·비프는 쓰지 않는다. */
         var A = (function () {
-          var ctx = null, master = null, noiseBuf = null, dead = false, unlocked = false;
-          var state = { on: true, fired: 0, log: [] };
+          var ctx = null, dead = false, unlocked = false;
+          var bus, comp, limiter, wetIn, verb, master;
+          var noiseBuf = null, verbBuf = null;
+          var state = { on: true, fired: 0, log: [], peak: 0 };
+          var BED_ON = true, bed = null;
+
+          function makeNoise(c, seconds) {
+            var n = Math.floor(c.sampleRate * seconds);
+            var b = c.createBuffer(1, n, c.sampleRate);
+            var d = b.getChannelData(0);
+            for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+            return b;
+          }
+          /* 룸 IR — 지수 감쇠 노이즈를 저역으로 깎아 만든 짧은 홀 */
+          function makeIR(c, seconds, decay) {
+            var n = Math.floor(c.sampleRate * seconds);
+            var b = c.createBuffer(2, n, c.sampleRate);
+            for (var ch = 0; ch < 2; ch++) {
+              var d = b.getChannelData(ch); var last = 0;
+              for (var i = 0; i < n; i++) {
+                var t = i / n;
+                var white = Math.random() * 2 - 1;
+                last = last * 0.62 + white * 0.38;        /* 살짝 깎인 노이즈 */
+                d[i] = last * Math.pow(1 - t, decay) * (i < 60 ? i / 60 : 1);
+              }
+            }
+            return b;
+          }
+          function limiterCurve() {
+            var n = 2048, c = new Float32Array(n), k = 0.94;
+            for (var i = 0; i < n; i++) {
+              var x = (i / (n - 1)) * 2 - 1;
+              c[i] = Math.tanh(x / k) * 0.985;
+            }
+            return c;
+          }
+          function build(c) {
+            master = c.createGain(); master.gain.value = 0.9;
+            limiter = c.createWaveShaper(); limiter.curve = limiterCurve(); limiter.oversample = '2x';
+            comp = c.createDynamicsCompressor();
+            comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 3.2;
+            comp.attack.value = 0.006; comp.release.value = 0.22;
+            bus = c.createGain(); bus.gain.value = 1;
+            verb = c.createConvolver(); verb.buffer = makeIR(c, 1.7, 2.6);
+            wetIn = c.createGain(); wetIn.gain.value = 0.17;
+            bus.connect(comp); comp.connect(limiter); limiter.connect(master); master.connect(c.destination);
+            bus.connect(wetIn); wetIn.connect(verb); verb.connect(comp);
+            noiseBuf = makeNoise(c, 2.0);
+          }
           function ensure() {
             if (dead) return null;
             try {
               if (!ctx) {
                 var AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) { dead = true; return null; }
-                ctx = new AC();
-                master = ctx.createGain();
-                master.gain.value = 0.85;
-                master.connect(ctx.destination);
-                var len = Math.floor(ctx.sampleRate * 0.8);
-                noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-                var d = noiseBuf.getChannelData(0);
-                for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+                ctx = new AC(); build(ctx);
               }
               return ctx;
             } catch (e) { dead = true; return null; }
           }
           function unlock() {
-            var c = ensure();
-            if (!c || unlocked) return;
+            var c = ensure(); if (!c || unlocked) return;
             try { if (c.state === 'suspended') c.resume(); } catch (e) {}
-            unlocked = true;
+            unlocked = true; startBed();
           }
           function ok() { return state.on && unlocked && !dead && ctx; }
-          function noise(dur, f0, f1, qv, gain, type) {
-            if (!ok()) return;
+
+          /* ── 원자 재료 ── */
+          function noiseHit(t, dur, f0, f1, q, gain, type, pan) {
             var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-            var bp = ctx.createBiquadFilter(); bp.type = type || 'bandpass';
-            bp.frequency.setValueAtTime(f0, ctx.currentTime);
-            bp.frequency.exponentialRampToValueAtTime(Math.max(40, f1), ctx.currentTime + dur);
-            bp.Q.value = qv || 1;
+            src.playbackRate.value = 1;
+            var f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.Q.value = q || 1;
+            f.frequency.setValueAtTime(f0, t);
+            f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
             var g = ctx.createGain();
-            g.gain.setValueAtTime(0.0001, ctx.currentTime);
-            g.gain.exponentialRampToValueAtTime(gain, ctx.currentTime + 0.008);
-            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-            src.connect(bp); bp.connect(g); g.connect(master);
-            src.start(); src.stop(ctx.currentTime + dur + 0.02);
+            g.gain.setValueAtTime(0.00001, t);
+            g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.006, dur * 0.2));
+            g.gain.exponentialRampToValueAtTime(0.00001, t + dur);
+            var p = null;
+            if (pan !== undefined && ctx.createStereoPanner) {
+              p = ctx.createStereoPanner(); p.pan.value = pan;
+            }
+            src.connect(f); f.connect(g);
+            if (p) { g.connect(p); p.connect(bus); } else g.connect(bus);
+            src.start(t, Math.random() * 1.2, dur + 0.05);
             state.fired++;
           }
-          function tone(f0, f1, dur, type, gain, delay) {
-            if (!ok()) return;
-            var t = ctx.currentTime + (delay || 0);
+          function tone(t, f0, f1, dur, type, gain, attack, pan) {
             var o = ctx.createOscillator(); o.type = type || 'sine';
             o.frequency.setValueAtTime(f0, t);
-            o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+            o.frequency.exponentialRampToValueAtTime(Math.max(18, f1), t + dur);
             var g = ctx.createGain();
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(gain, t + 0.006);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-            o.connect(g); g.connect(master);
-            o.start(t); o.stop(t + dur + 0.02);
+            var a = attack || 0.004;
+            g.gain.setValueAtTime(0.00001, t);
+            g.gain.exponentialRampToValueAtTime(gain, t + a);
+            g.gain.exponentialRampToValueAtTime(0.00001, t + dur);
+            var p = null;
+            if (pan !== undefined && ctx.createStereoPanner) { p = ctx.createStereoPanner(); p.pan.value = pan; }
+            o.connect(g);
+            if (p) { g.connect(p); p.connect(bus); } else g.connect(bus);
+            o.start(t); o.stop(t + dur + 0.03);
             state.fired++;
           }
+          /* 금속/유리 배음 한 덩어리 */
+          function bell(t, base, dur, gain, spread) {
+            var parts = [1, 2.02, 2.98, 4.05];
+            for (var i = 0; i < parts.length; i++) {
+              var g = gain * (i === 0 ? 1 : 0.42 / i);
+              tone(t + i * 0.004, base * parts[i] * (1 + (Math.random() - 0.5) * 0.004),
+                base * parts[i], dur * (1 - i * 0.16), 'sine', g, 0.003,
+                spread === undefined ? undefined : (i % 2 ? spread : -spread * 0.6));
+            }
+          }
+
           var SFX = {
-            key: function () { noise(0.028, 2600, 1400, 1.4, 0.16); tone(1500, 820, 0.03, 'square', 0.05); },
-            flashUp: function () { noise(0.42, 380, 4200, 0.8, 0.10); tone(90, 210, 0.24, 'sine', 0.09); },
-            flashDown: function () { noise(0.5, 3200, 260, 0.9, 0.11); tone(150, 48, 0.42, 'sine', 0.22); },
-            reticle: function () { tone(2400, 1800, 0.08, 'sine', 0.07); },
-            lockTick: function () { noise(0.05, 3200, 2600, 2, 0.1); tone(1900, 1400, 0.06, 'square', 0.05); },
-            lockHit: function () { noise(0.12, 1800, 420, 1.1, 0.16); tone(760, 210, 0.16, 'square', 0.1); tone(120, 58, 0.34, 'sine', 0.2); },
-            pop: function (i) { tone(520 * Math.pow(1.1225, i || 0), 420 * Math.pow(1.1225, i || 0), 0.1, 'triangle', 0.12); },
-            spinIn: function () { noise(0.6, 220, 1600, 0.7, 0.09); },
-            tick: function () { tone(2100, 1700, 0.026, 'square', 0.045); },
-            land: function () { noise(0.2, 900, 240, 0.9, 0.14); tone(320, 84, 0.3, 'sine', 0.24); tone(1240, 1180, 0.28, 'sine', 0.05); },
-            sigh: function () { noise(0.9, 1800, 180, 0.6, 0.07, 'lowpass'); }
+            /* 기계식 키 — 노이즈 트랜지언트 + 낮은 바디 + 아주 옅은 공명 */
+            key: function (i) {
+              var t = ctx.currentTime, v = 0.9 + Math.random() * 0.2;
+              noiseHit(t, 0.024, 3100, 1500, 1.1, 0.10 * v, 'bandpass', (Math.random() - 0.5) * 0.3);
+              tone(t, 172, 128, 0.045, 'sine', 0.055 * v, 0.002);
+              tone(t + 0.001, 2350, 2100, 0.02, 'triangle', 0.018 * v, 0.001);
+            },
+            /* 부제 타이핑(빠른 연타) — 더 여리고 촘촘하게 */
+            keySoft: function () {
+              var t = ctx.currentTime, v = 0.55 + Math.random() * 0.3;
+              noiseHit(t, 0.014, 4200, 2400, 1.4, 0.035 * v, 'bandpass', (Math.random() - 0.5) * 0.5);
+              tone(t, 240, 190, 0.022, 'sine', 0.016 * v, 0.001);
+            },
+            /* 가이드선 등장 — 아주 옅은 공기 */
+            line: function () {
+              noiseHit(ctx.currentTime, 0.22, 2200, 5200, 0.8, 0.018, 'highpass', 0);
+            },
+            /* 마침표 모프 — 작은 유리 틱 */
+            dot: function () {
+              var t = ctx.currentTime;
+              tone(t, 1180, 980, 0.12, 'sine', 0.055, 0.002);
+              noiseHit(t, 0.03, 5200, 3800, 2, 0.02, 'bandpass');
+            },
+            /* 배경 컷 — 필터드 후시 + 서브 스윕 (비프 없음) */
+            wipe: function (dir) {
+              var t = ctx.currentTime;
+              noiseHit(t, 0.34, dir > 0 ? 260 : 3200, dir > 0 ? 3800 : 240, 0.55, 0.085, 'bandpass', dir > 0 ? -0.25 : 0.25);
+              noiseHit(t + 0.02, 0.30, dir > 0 ? 900 : 1600, dir > 0 ? 2400 : 300, 0.9, 0.05, 'bandpass', dir > 0 ? 0.2 : -0.2);
+              tone(t, 92, 44, 0.36, 'sine', 0.075, 0.02);
+            },
+            /* 임팩트(막 전환) — 서브 킥 + 로우 패스 드롭 */
+            impact: function (big) {
+              var t = ctx.currentTime, s = big ? 1 : 0.62;
+              tone(t, 128, 34, 0.52 * s + 0.12, 'sine', 0.30 * s, 0.006);
+              noiseHit(t, 0.16 * s + 0.05, 1400, 180, 0.7, 0.10 * s, 'lowpass');
+              noiseHit(t, 0.012, 5600, 4200, 1.4, 0.05 * s, 'bandpass');
+              bell(t + 0.01, 880, 0.55, 0.028, 0.35);
+            },
+            /* 록온 틱 — 브래킷이 조여들 때 */
+            lockTick: function (i) {
+              var t = ctx.currentTime;
+              noiseHit(t, 0.012, 4600, 3600, 2.4, 0.038, 'bandpass', (i % 2 ? 0.12 : -0.12));
+              tone(t, 1480 - (i || 0) * 40, 1320, 0.03, 'sine', 0.022, 0.001);
+            },
+            /* 록온 히트 — 서브 + 유리 착지 */
+            lockHit: function () {
+              var t = ctx.currentTime;
+              tone(t, 160, 46, 0.40, 'sine', 0.26, 0.004);
+              noiseHit(t, 0.09, 2200, 420, 0.8, 0.09, 'lowpass');
+              bell(t + 0.004, 1046, 0.9, 0.055, 0.4);
+              bell(t + 0.012, 1568, 0.7, 0.028, 0.5);
+            },
+            /* 아이콘 팝 — 나무/플라스틱 톡 (음높이 랜덤) */
+            pop: function (i) {
+              var t = ctx.currentTime;
+              var f = 300 * Math.pow(1.09, (i || 0) * 0.6) * (1 + (Math.random() - 0.5) * 0.03);
+              tone(t, f * 1.6, f, 0.075, 'sine', 0.075, 0.003, ((i || 0) % 2 ? 0.18 : -0.18));
+              noiseHit(t, 0.028, f * 4.4, f * 2.2, 1.6, 0.032, 'bandpass');
+            },
+            /* 룰렛 진입 — 넓은 공기 */
+            spinIn: function () {
+              var t = ctx.currentTime;
+              noiseHit(t, 0.72, 180, 1800, 0.5, 0.075, 'bandpass', -0.2);
+              noiseHit(t + 0.06, 0.6, 2200, 5200, 0.7, 0.03, 'highpass', 0.25);
+            },
+            /* 룰렛 틱커 — 아주 작고 마른 틱 */
+            tick: function (soft) {
+              var t = ctx.currentTime, g = soft ? 0.012 : 0.021;
+              noiseHit(t, 0.008, 5200, 4600, 3, g * 1.4, 'bandpass');
+              tone(t, 2050, 1900, 0.016, 'sine', g, 0.001);
+            },
+            /* 착지 — 유리 벨 + 서브 */
+            land: function () {
+              var t = ctx.currentTime;
+              tone(t, 140, 52, 0.34, 'sine', 0.20, 0.004);
+              bell(t + 0.006, 784, 1.15, 0.070, 0.45);
+              bell(t + 0.02, 1175, 0.95, 0.040, 0.55);
+              noiseHit(t, 0.05, 3000, 700, 1.0, 0.045, 'lowpass');
+            },
+            /* 마무리 숨 — 저역으로 잦아드는 공기 */
+            air: function () {
+              var t = ctx.currentTime;
+              noiseHit(t, 1.3, 1600, 180, 0.55, 0.055, 'lowpass', 0);
+              tone(t, 78, 40, 1.4, 'sine', 0.05, 0.15);
+            }
           };
           function fire(name, arg) {
             if (!ok()) return;
-            var fn = SFX[name];
-            if (!fn) return;
-            try { fn(arg); state.log.push(name); if (state.log.length > 40) state.log.shift(); } catch (e) {}
+            var fn = SFX[name]; if (!fn) return;
+            try {
+              if (name === 'key' || name === 'tick' || name === 'keySoft') {
+                if (Math.random() < 0.06) return;          /* 아주 가끔 한 음 쉼 */
+              }
+              fn(arg);
+              state.log.push(name); if (state.log.length > 48) state.log.shift();
+            } catch (e) {}
           }
+
+          /* ── 저역 패드(베드) — 릴스의 음악 자리를 대신하는 아주 낮은 지속음 ── */
+          function startBed() {
+            if (!BED_ON || bed || !ctx) return;
+            try {
+              var t = ctx.currentTime;
+              var g = ctx.createGain(); g.gain.value = 0.00001;
+              g.gain.exponentialRampToValueAtTime(0.030, t + 3.2);
+              var lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
+              lp.frequency.setValueAtTime(180, t); lp.Q.value = 0.6;
+              var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = 55;
+              var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = 82.5;
+              var lfo = ctx.createOscillator(); lfo.frequency.value = 0.06;
+              var lfoG = ctx.createGain(); lfoG.gain.value = 42;
+              lfo.connect(lfoG); lfoG.connect(lp.frequency);
+              o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bus);
+              o1.start(t); o2.start(t); lfo.start(t);
+              var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 22;
+              g.disconnect(); g.connect(hp); hp.connect(bus);
+              bed = { g: g, o1: o1, o2: o2, lfo: lfo };
+            } catch (e) {}
+          }
+          function fadeBed(out) {
+            if (!bed || !ctx) return;
+            try {
+              var t = ctx.currentTime;
+              bed.g.gain.cancelScheduledValues(t);
+              bed.g.gain.setValueAtTime(Math.max(0.00001, bed.g.gain.value), t);
+              bed.g.gain.exponentialRampToValueAtTime(0.00001, t + (out ? 1.2 : 0.6));
+              setTimeout(function () {
+                try { bed.o1.stop(); bed.o2.stop(); bed.lfo.stop(); } catch (e) {}
+                bed = null;
+              }, 1400);
+            } catch (e) {}
+          }
+          function stopAll() {
+            fadeBed(true);
+          }
+
           return {
-            unlock: unlock, fire: fire, state: state,
+            unlock: unlock, fire: fire, state: state, stop: stopAll,
             get dead() { return dead; },
             get unlocked() { return unlocked; },
-            get ctxState() { return ctx ? ctx.state : 'none'; }
+            get ctxState() { return ctx ? ctx.state : 'none'; },
+            get ctx() { return ctx; }
           };
         })();
 
-        /* ── 타임라인 큐(효과음) ──────────────────────────────────── */
+        /* ── 타임라인 큐(효과음) ─────────────────────────────────────────── */
         var CUES = [];
         (function () {
-          for (var i = 0; i < T.chars; i++) CUES.push([T.type0 + i * T.typeGap, 'key']);
-          CUES.push([T.a2 - 30, 'flashUp']);
-          CUES.push([T.a3 - 20, 'flashDown']);
-          CUES.push([T.a3 + 190, 'reticle']);
-          CUES.push([T.brk - 260, 'lockTick']);
-          CUES.push([T.brk, 'lockHit']);
-          for (var j = 0; j < 8; j++) CUES.push([T.pop0 + j * T.popGap, 'pop', j]);
-          CUES.push([T.wheel, 'spinIn']);
-          CUES.push([T.spin1 + 40, 'land']);
-          CUES.push([T.a4 - 20, 'flashUp']);
-          CUES.push([T.a5 - 20, 'flashDown']);
-          CUES.push([T.fade0 + 60, 'sigh']);
+          for (var g = 0; g < 4; g++) CUES.push([T.g0 + g * T.gGap, 'line']);
+          CUES.push([T.caret0, 'line']);
+          for (var i = 0; i < T.chars; i++) CUES.push([T.type0 + i * T.typeGap, 'key', i]);
+          CUES.push([T.bgFlip - 40, 'wipe', 1]);
+          CUES.push([T.dot0, 'dot']);
+          CUES.push([T.a2 - 30, 'impact', 0]);
+          CUES.push([T.a2 + T.name0 - 40, 'line']);
+          CUES.push([T.a2 + T.silUp - 20, 'spinIn']);
+          CUES.push([T.a2 + T.a2out - 30, 'wipe', -1]);
+          CUES.push([T.a3 - 20, 'impact', 1]);
+          CUES.push([T.a3 + T.brk - 140, 'lockTick', 0]);
+          CUES.push([T.a3 + T.brk - 70, 'lockTick', 1]);
+          CUES.push([T.a3 + T.brk, 'lockHit']);
+          for (var j = 0; j < 8; j++) CUES.push([T.a3 + T.pop0 + j * T.popGap, 'pop', j]);
+          CUES.push([T.a3 + T.wheel, 'spinIn']);
+          CUES.push([T.spin1 + 30, 'land']);
+          CUES.push([T.a4 - 20, 'impact', 0]);
+          CUES.push([T.a5 - 20, 'impact', 1]);
+          CUES.push([T.a5 + 300, 'dot']);
+          CUES.push([T.fade0 + 40, 'air']);
           CUES.sort(function (a, b) { return a[0] - b[0]; });
         })();
         function fireCues(a, b) {
@@ -1484,7 +1711,7 @@
           }
         }
 
-        /* ── 측정 ─────────────────────────────────────────────────── */
+        /* ── 측정 ─────────────────────────────────────────────────────────── */
         function measure() {
           var w = intro.clientWidth || window.innerWidth;
           var h = intro.clientHeight || window.innerHeight;
@@ -1492,7 +1719,7 @@
           R = S * 0.235;
         }
 
-        /* ── 렌더 ─────────────────────────────────────────────────── */
+        /* ── 렌더 ─────────────────────────────────────────────────────────── */
         function setAct(n) {
           if (n === curAct) return;
           curAct = n;
@@ -1502,10 +1729,29 @@
           }
         }
 
+        /* 이름 조판 — 'Prof.'(얇게) + 'Kimcook'(굵게) 를 글자수만큼만 */
+        function nameHTML(n) {
+          var pre = 'Prof. Kimcook'.slice(0, n);
+          if (n <= 5) return '<span class="thin">' + pre + '</span>';
+          return '<span class="thin">Prof.</span> <b>' + pre.slice(6) + '</b>';
+        }
+
+        /* 실루엣 상승/이탈 — 실측 곡선(170ms 이징아웃 + 완만한 크리프) */
+        function silY(p, creep) {
+          var e = outQuint(clamp01(p));
+          return (1 - e) * 0.34 * S + (creep || 0) * S * 0.012;
+        }
+
+        var specLines = [].slice.call(intro.querySelectorAll('#a1spec .in-spec__v, #a1spec .in-spec__h, #a1spec .in-spec__dot, #a1spec .in-spec__num'));
+
         function render(t) {
           lastT = t;
           var act = t < T.a2 ? 1 : t < T.a3 ? 2 : t < T.a4 ? 3 : t < T.a5 ? 4 : 5;
           setAct(act);
+
+          /* 1막 후반: 종이 배경 (릴스 1.067s 컷) */
+          var paper = (act === 1 && t >= T.bgFlip);
+          if (paper !== intro.classList.contains('is-paper')) intro.classList.toggle('is-paper', paper);
 
           /* 진행바 */
           bar.style.width = (100 * clamp01(t / DUR)).toFixed(2) + '%';
@@ -1516,48 +1762,90 @@
           if (t >= T.fade0) root.classList.remove('intro-hold');
 
           if (act === 1) {
-            /* 1막 — Hello. 타이핑 + 가이드선 */
+            /* 1막 — 가이드선 4단 스태거 → 캐럿 → 타이핑 → 마침표 모프 */
             var n = t < T.type0 ? 0 : Math.min(T.chars, Math.floor((t - T.type0) / T.typeGap) + 1);
-            if (n !== lastChars) { hello.textContent = 'Hello.'.slice(0, n); lastChars = n; }
+            if (n !== lastChars) { hello.textContent = 'Hello'.slice(0, n); lastChars = n; }
+            for (var li = 0; li < specLines.length; li++) {
+              var k = Math.min(3, Math.floor(li / 2));
+              specLines[li].style.opacity = seg(t, T.g0 + k * T.gGap, T.g0 + k * T.gGap + 220).toFixed(3);
+            }
+            spec1.style.opacity = '1';
+
             var blink0 = T.type0 + T.chars * T.typeGap;
-            caret.style.opacity = t < blink0 ? '1' : (Math.floor((t - blink0) / 520) % 2 ? '0.06' : '1');
-            spec1.style.opacity = (0.92 * seg(t, 40, 420)).toFixed(3);
+            var dotP = seg(t, T.dot0, T.dot0 + T.dotDur);
+            if (dotP <= 0) {
+              caret.style.opacity = t < T.caret0 ? '0'
+                : (t < blink0 ? '1' : (Math.floor((t - blink0) / 480) % 2 ? '0.08' : '1'));
+              caret.style.width = 'calc(var(--S) * .0135)';
+              caret.style.height = 'calc(var(--S) * .112)';
+              caret.style.borderRadius = '0';
+              caret.style.transform = 'none';
+            } else {
+              /* 캐럿 → 오렌지 마침표 (180ms) */
+              var e = outBack(dotP);
+              var w = 0.0135 + (0.028 - 0.0135) * e;
+              var hh = 0.112 + (0.028 - 0.112) * e;
+              caret.style.opacity = '1';
+              caret.style.width = 'calc(var(--S) * ' + w.toFixed(4) + ')';
+              caret.style.height = 'calc(var(--S) * ' + Math.max(0.02, hh).toFixed(4) + ')';
+              caret.style.borderRadius = '50%';
+              caret.style.transform = 'translateY(' + ((0.112 - Math.max(0.02, hh)) * 0.5).toFixed(3) + 'em)';
+            }
+            var ho = seg(t, T.helloOut, T.helloOut + 180);
+            hello.parentNode.style.opacity = (1 - ho).toFixed(3);
             return;
           }
 
           if (act === 2) {
-            /* 2막 — I'm Prof. Kimcook + 실루엣 → 이름만 */
+            /* 2막 — I'm(1.06→1.00) → 위로 이동·축소 → 이름/부제 타이핑 → 실루엣 */
             var u = t - T.a2;
-            var e1 = outBack(seg(u, 60, 470));
-            var d1 = seg(u, T.a2out - T.a2, T.a2out - T.a2 + T.a2outDur);
-            A2.im.style.opacity = (seg(u, 60, 330) * (1 - d1)).toFixed(3);
-            A2.im.style.transform = 'translateY(-50%) translateY(' + px((1 - e1) * 15 - d1 * 10) + ')';
-            var e2 = outBack(seg(u, 180, 720));
-            A2.name.style.opacity = seg(u, 180, 500).toFixed(3);
-            A2.name.style.transform = 'translateY(-50%) translateY(' + px((1 - e2) * 26) + ')';
-            A2.sub.style.opacity = (0.74 * seg(u, 470, 940) * (1 - d1)).toFixed(3);
-            var es = outQuart(seg(u, 220, 1560));
-            var d2 = seg(u, T.a2out - 60 - T.a2, T.a2out + 200 - T.a2);
-            A2.sil.style.opacity = (seg(u, 220, 640) * (1 - d2)).toFixed(3);
-            A2.sil.style.transform = 'translateX(-50%) translateY(' + px((1 - es) * 26 + d2 * 10) + ') scale(' + (0.94 + es * 0.06).toFixed(3) + ')';
+            var imIn = outQuart(seg(u, T.imIn, T.imIn + T.imSettle));
+            var mv = seg(u, T.imMove0, T.imMove1);
+            var d1 = seg(u, T.a2out, T.a2out + T.a2outDur);
+            A2.im.style.opacity = (seg(u, T.imIn, T.imIn + 120) * (1 - d1)).toFixed(3);
+            A2.im.style.transform = 'translateY(-50%) translateY(' + px((1 - mv) * (0.22 * S) + (1 - imIn) * 6) +
+              ') scale(' + (1 + (1 - imIn) * 0.06).toFixed(3) + ')';
+            A2.im.style.fontSize = 'calc(var(--S) * ' + (0.071 + (1 - mv) * 0.055).toFixed(4) + ')';
+
+            /* 이름 — 67ms/자 */
+            var nm = 'Prof. Kimcook';
+            var ni = u < T.name0 ? 0 : Math.min(nm.length, Math.floor((u - T.name0) / T.nameGap) + 1);
+            if (A2.name.__n !== ni) { A2.name.__n = ni; A2.name.innerHTML = nameHTML(ni); }
+            var e2 = outBack(seg(u, T.name0 - 40, T.name0 + 340));
+            A2.name.style.opacity = seg(u, T.name0 - 60, T.name0 + 180).toFixed(3);
+            A2.name.style.transform = 'translateY(-50%) translateY(' + px((1 - e2) * 18) + ')';
+
+            /* 부제 — 프레임당 1자 */
+            var sub = 'UNIVERSITY AX · AI EDUCATION';
+            var si = u < T.sub0 ? 0 : Math.min(sub.length, Math.floor((u - T.sub0) / T.subGap) + 1);
+            if (A2.sub.__n !== si) { A2.sub.__n = si; A2.sub.textContent = sub.slice(0, si); }
+            A2.sub.style.opacity = (seg(u, T.sub0 - 40, T.sub0 + 200) * (1 - d1)).toFixed(3);
+
+            /* 실루엣 — 상승 170ms + 크리프 */
+            var up = seg(u, T.silUp, T.silUp + T.silUpDur);
+            var dn = seg(u, T.a2out + 20, T.a2out + 20 + T.a2outDur);
+            var creep = Math.min(1, Math.max(0, (u - T.silUp) / 2600));
+            A2.sil.style.opacity = (seg(u, T.silUp - 40, T.silUp + 60) * (1 - seg(u, T.a2out + 20, T.a2out + 140))).toFixed(3);
+            A2.sil.style.transform = 'translateX(-50%) translateY(' +
+              px(silY(up, creep) + inCubic(dn) * 0.42 * S) + ')';
             return;
           }
 
           if (act === 3) {
-            /* 3막 — 록온 → 8아이콘 → 3D 원통 룰렛 */
+            /* 3막 — 레티클 → 록온(브래킷) → 8아이콘 → 3D 원통 룰렛 */
             var v = t - T.a3;
 
-            var rr = seg(v, 0, 900);
+            var rr = seg(v, T.ret0, T.retDur);
             A3.ret.style.opacity = rr.toFixed(3);
             A3.r1.style.transform = 'scale(' + (1.16 - 0.16 * outQuart(rr)).toFixed(3) + ')';
 
-            var lockOut = seg(v, T.hold - T.a3 - 40, T.hold - T.a3 + 180);
-            var l1 = outQuart(seg(v, T.lock1 - T.a3, T.lock1 - T.a3 + 560));
-            var l2 = outQuart(seg(v, T.lock1 - T.a3 + 140, T.lock1 - T.a3 + 700));
+            var lockOut = seg(v, T.hold - 40, T.hold + 180);
+            var l1 = outQuart(seg(v, T.lock1, T.lock1 + 480));
+            var l2 = outQuart(seg(v, T.lock1 + 140, T.lock1 + 620));
             A3.l1.style.transform = 'translateY(' + px((1 - l1) * 112) + '%)';
             A3.l2.style.transform = 'translateY(' + px((1 - l2) * 112) + '%)';
 
-            var lk = seg(t, T.brk, T.brk + T.brkDur);
+            var lk = seg(t, T.a3 + T.brk, T.a3 + T.brk + T.brkDur);
             var settle = 1 + 0.018 * Math.sin(Math.PI * lk) * (1 - lk);
             A3.lock.style.opacity = (1 - lockOut).toFixed(3);
             A3.lock.style.transform = 'translate(-50%,-50%) scale(' + settle.toFixed(4) + ')';
@@ -1565,25 +1853,26 @@
             var bk = 1 + 1.12 * (1 - outBack(lk));
             A3.brk.style.opacity = (0.3 + 0.7 * lk).toFixed(3);
             A3.brk.style.transform = 'scale(' + (lk > 0 ? bk : 2.12).toFixed(3) + ')';
-            A3.r2.style.transform = 'scale(' + (1.9 - 0.9 * outQuart(seg(v, T.brk - T.a3, T.brk - T.a3 + 520))).toFixed(3) + ')';
+            A3.r2.style.transform = 'scale(' + (1.9 - 0.9 * outQuart(seg(v, T.brk, T.brk + 520))).toFixed(3) + ')';
 
-            /* 8개 아이콘 팝업 */
-            var holdIn = outBack(seg(v, T.hold - T.a3 + 40, T.hold - T.a3 + 420));
-            var holdOut = seg(v, T.wheel - T.a3 - 30, T.wheel - T.a3 + 320);
-            A3.hold.style.opacity = (seg(v, T.hold - T.a3 + 40, T.hold - T.a3 + 330) * (1 - holdOut)).toFixed(3);
+            /* 8개 아이콘 팝업 — 100ms 간격 */
+            var holdIn = outBack(seg(v, T.hold + 40, T.hold + 420));
+            var holdOut = seg(v, T.wheel - 30, T.wheel + 320);
+            A3.hold.style.opacity = (seg(v, T.hold + 40, T.hold + 330) * (1 - holdOut)).toFixed(3);
             A3.hold.style.transform = 'translate(-50%,-50%) scale(' + (1.13 - 0.13 * holdIn).toFixed(3) + ')';
-            for (var k = 0; k < A3.icons.length; k++) {
-              var p = outBack(seg(t, T.pop0 + k * T.popGap, T.pop0 + k * T.popGap + T.popDur));
-              var floatY = Math.sin(v / 760 + k * 1.7) * 2.4;
-              var floatX = Math.cos(v / 940 + k * 1.3) * 1.8;
-              A3.icons[k].style.opacity = (seg(t, T.pop0 + k * T.popGap, T.pop0 + k * T.popGap + 220) * (1 - holdOut)).toFixed(3);
-              A3.icons[k].style.transform = 'translate(' + px(floatX) + ',' + px(floatY + (1 - p) * 12) + ') scale(' + Math.max(0, p).toFixed(3) + ')';
+            for (var k2 = 0; k2 < A3.icons.length; k2++) {
+              var p = outBack(seg(v, T.pop0 + k2 * T.popGap, T.pop0 + k2 * T.popGap + T.popDur));
+              var floatY = Math.sin(v / 760 + k2 * 1.7) * 2.4;
+              var floatX = Math.cos(v / 940 + k2 * 1.3) * 1.8;
+              A3.icons[k2].style.opacity = (seg(v, T.pop0 + k2 * T.popGap, T.pop0 + k2 * T.popGap + 200) * (1 - holdOut)).toFixed(3);
+              A3.icons[k2].style.transform = 'translate(' + px(floatX) + ',' + px(floatY + (1 - p) * 12) + ') scale(' + Math.max(0, p).toFixed(3) + ')';
             }
 
-            /* 3D 원통 룰렛 */
+            /* 3D 원통 룰렛 — 시작 3.0칸/s → 끝 1.8칸/s 로 감속 */
             A3.wheel.style.opacity = seg(v, T.wheel - T.a3, T.wheel - T.a3 + 420).toFixed(3);
             var sp = seg(t, T.spin0, T.spin1);
-            var angle = -1152 * (1 - outQuart(sp));
+            var angE = 1 - Math.pow(1 - sp, 2.2);
+            var angle = -1080 * angE;
             for (var m = 0; m < A3.items.length; m++) {
               var a = (m - 9) * 30 + angle;
               var d = ((a % 360) + 540) % 360 - 180;
@@ -1595,14 +1884,18 @@
             }
             var bucket = Math.floor(Math.abs(angle) / 30);
             if (bucket !== lastBucket) {
-              if (!silent && t > T.spin0 && t < T.spin1) A.fire('tick');
+              if (!silent && t > T.spin0 && t < T.spin1) {
+                /* 속도에 따라 틱 세기를 줄인다 */
+                var spd = Math.max(0, Math.cos(Math.PI * clamp01(sp)));
+                A.fire('tick', spd < 0.45);
+              }
               lastBucket = bucket;
             }
             return;
           }
 
           if (act === 4) {
-            /* 4막 — 웜그레이 임팩트 재등장 */
+            /* 4막 — 실루엣 재등장(임팩트) */
             var u4 = t - T.a4;
             var f1 = outBack(seg(u4, 0, 380));
             A4.im.style.opacity = seg(u4, 30, 260).toFixed(3);
@@ -1611,9 +1904,9 @@
             A4.name.style.opacity = seg(u4, 70, 330).toFixed(3);
             A4.name.style.transform = 'translateY(-50%) translateY(' + px((1 - f2) * 22) + ') scale(' + (1.035 - 0.035 * f2).toFixed(3) + ')';
             A4.sub.style.opacity = (0.74 * seg(u4, 240, 620)).toFixed(3);
-            var fs = outQuart(seg(u4, 0, 780));
-            A4.sil.style.opacity = seg(u4, 0, 300).toFixed(3);
-            A4.sil.style.transform = 'translateX(-50%) translateY(' + px((1 - fs) * 22) + ') scale(' + (0.96 + fs * 0.04).toFixed(3) + ')';
+            var fs = seg(u4, 0, 620);
+            A4.sil.style.opacity = seg(u4, 0, 260).toFixed(3);
+            A4.sil.style.transform = 'translateX(-50%) translateY(' + px(silY(fs, seg(u4, 0, 2200))) + ')';
             return;
           }
 
@@ -1623,9 +1916,12 @@
           var e5 = outQuart(seg(u5, 60, 760));
           A5.end.style.opacity = seg(u5, 60, 400).toFixed(3);
           A5.end.style.transform = 'translateY(' + px((1 - e5) * 14) + ')';
+          var s5 = 'UNIVERSITY AX · AI EDUCATION';
+          var i5 = u5 < 500 ? 0 : Math.min(s5.length, Math.floor((u5 - 500) / 16.7) + 1);
+          if (A5.sub && A5.sub.__n !== i5) { A5.sub.__n = i5; A5.sub.textContent = s5.slice(0, i5); }
         }
 
-        /* ── 재생 제어 ─────────────────────────────────────────────── */
+        /* ── 재생 제어 ─────────────────────────────────────────────────────── */
         function loop(now) {
           if (!playing) return;
           var t = (now - startStamp) * SPEED;
@@ -1648,6 +1944,7 @@
         function hide() {
           cancelAnimationFrame(rafId);
           playing = false;
+          A.stop();
           intro.style.display = 'none';
           intro.style.opacity = '';
           intro.style.transform = '';
@@ -1676,12 +1973,13 @@
           closing = true;
           cancelAnimationFrame(rafId);
           playing = false;
+          A.stop();
           root.classList.remove('intro-hold');
           intro.style.transition = 'opacity .45s ease';
           intro.style.opacity = '0';
           setTimeout(function () {
             closing = false;
-            if (playing) return;            /* 그 사이 '다시 보기'로 재생이 시작됐으면 숨기지 않는다 */
+            if (playing) return;
             intro.style.display = 'none';
             intro.style.opacity = '';
             intro.style.transition = '';
@@ -1689,7 +1987,7 @@
           }, 470);
         }
 
-        /* ── 사운드 UI ────────────────────────────────────────────── */
+        /* ── 사운드 UI ────────────────────────────────────────────────────── */
         function paintSound() {
           soundBtn.classList.toggle('is-off', !A.state.on);
           soundBtn.setAttribute('aria-pressed', A.state.on ? 'true' : 'false');
@@ -1726,7 +2024,7 @@
           timeline: T,
           play: function () { A.unlock(); play(true); },
           skip: finish,
-          pause: function () { playing = false; cancelAnimationFrame(rafId); },
+          pause: function () { playing = false; cancelAnimationFrame(rafId); A.stop(); },
           seek: function (ms) {
             silent = true;
             playing = false;
