@@ -673,7 +673,7 @@
           <p class="in-me__sub" id="a2sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a2sil">
-          <img src="media/intro-silhouette.png" alt="" width="1108" height="1250" decoding="async">
+          <img src="media/intro-silhouette.png" alt="" width="1257" height="1271" decoding="async">
         </div>
         </div>
       </section>
@@ -735,7 +735,7 @@
           <p class="in-me__sub" id="a4sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a4sil">
-          <img src="media/intro-silhouette.png" alt="" width="1108" height="1250" decoding="async">
+          <img src="media/intro-silhouette.png" alt="" width="1257" height="1271" decoding="async">
         </div>
         </div>
       </section>
@@ -1421,8 +1421,8 @@
         var A = (function () {
           var ctx = null, dead = false, unlocked = false;
           var bus, comp, limiter, wetIn, verb, master;
-          var noiseBuf = null, verbBuf = null;
-          var state = { on: true, fired: 0, log: [], peak: 0 };
+          var noiseBuf = null, verbBuf = null, meterNode = null, meterBuf = null;
+          var state = { on: true, fired: 0, log: [], peak: 0, rmsSum: 0, rmsN: 0, over: 0 };
           var BED_ON = true, bed = null;
 
           function makeNoise(c, seconds) {
@@ -1466,7 +1466,12 @@
             wetIn = c.createGain(); wetIn.gain.value = 0.17;
             bus.connect(comp); comp.connect(limiter); limiter.connect(master); master.connect(c.destination);
             bus.connect(wetIn); wetIn.connect(verb); verb.connect(comp);
-            noiseBuf = makeNoise(c, 2.0);
+            try {
+              meterNode = c.createAnalyser(); meterNode.fftSize = 2048;
+              meterBuf = new Float32Array(meterNode.fftSize);
+              limiter.connect(meterNode);
+            } catch (e) {}
+            noiseBuf = makeNoise(c, 4.0);
           }
           function ensure() {
             if (dead) return null;
@@ -1620,6 +1625,23 @@
               tone(t, 78, 40, 1.4, 'sine', 0.05, 0.15);
             }
           };
+          /* 출력 피크 계측 — 클리핑(1.0 초과) 여부 확인용 */
+          function meter() {
+            if (!meterNode) return;
+            try {
+              meterNode.getFloatTimeDomainData(meterBuf);
+              var p = 0, s2 = 0;
+              for (var i = 0; i < meterBuf.length; i++) {
+                var v = meterBuf[i], a = v < 0 ? -v : v;
+                if (a > p) p = a;
+                s2 += v * v;
+              }
+              if (p > state.peak) state.peak = p;
+              if (p >= 0.999) state.over++;
+              state.rmsSum += Math.sqrt(s2 / meterBuf.length); state.rmsN++;
+            } catch (e) {}
+          }
+
           function fire(name, arg) {
             if (!ok()) return;
             var fn = SFX[name]; if (!fn) return;
@@ -1671,7 +1693,7 @@
           }
 
           return {
-            unlock: unlock, fire: fire, state: state, stop: stopAll,
+            unlock: unlock, fire: fire, state: state, stop: stopAll, meter: meter,
             get dead() { return dead; },
             get unlocked() { return unlocked; },
             get ctxState() { return ctx ? ctx.state : 'none'; },
@@ -1755,6 +1777,7 @@
 
           /* 진행바 */
           bar.style.width = (100 * clamp01(t / DUR)).toFixed(2) + '%';
+          if (!silent) A.meter();
 
           /* 마지막 페이드아웃 → 본문 */
           var fade = seg(t, T.fade0, DUR);
@@ -1879,7 +1902,7 @@
               var d = ((a % 360) + 540) % 360 - 180;
               var bright = Math.max(0, Math.cos(d * Math.PI / 180));
               A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
-              A3.items[m].style.opacity = (0.06 + 0.94 * Math.pow(bright, 2.8)).toFixed(3);
+              A3.items[m].style.opacity = (0.05 + 0.95 * Math.pow(bright, 3.8)).toFixed(3);
               A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
               A3.items[m].style.fontWeight = bright > 0.9 ? '400' : '300';
             }
@@ -2037,7 +2060,10 @@
             if (ms < T.fade0) root.classList.add('intro-hold'); else root.classList.remove('intro-hold');
           },
           audio: function () {
-            return { dead: A.dead, context: A.ctxState, unlocked: A.unlocked, on: A.state.on, fired: A.state.fired, log: A.state.log.slice(-24) };
+            var s2 = A.state;
+            return { dead: A.dead, context: A.ctxState, unlocked: A.unlocked, on: s2.on,
+              fired: s2.fired, peak: +s2.peak.toFixed(4), over: s2.over,
+              rmsAvg: s2.rmsN ? +(s2.rmsSum / s2.rmsN).toFixed(4) : 0, log: s2.log.slice(-24) };
           },
           beep: function (name) { A.unlock(); A.fire(name); return 'ok'; },
           state: function () { return { t: lastT, act: curAct, S: S, R: R, playing: playing }; }
