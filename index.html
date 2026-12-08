@@ -461,6 +461,9 @@
       html.intro-hold.preparing-home .ambient { display: none; }
       html.intro-hold .rv.is-in { opacity: 0 !important; translate: 0 14px !important; }
 
+      .intro__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+        pointer-events: none; opacity: 0; z-index: 4; }
+      .intro.shows-film .intro__film { opacity: 1; }
       .in-act { position: absolute; inset: 0; margin: 0; padding: 0; opacity: 0; visibility: hidden; }
       .in-frame { position: absolute; left: 50%; top: 0; bottom: 0; width: var(--S); transform: translateX(-50%); }
       html[data-intro-entry="phone"] .intro[data-act="1"] .in-act:not(.is-on):not(.is-prepared) { display: none; }
@@ -702,7 +705,6 @@
           if (!phone && (reduced || location.hash || /[?&]nointro\b/.test(location.search))) return;
           d.dataset.introEntry = phone ? 'phone' : 'desktop';
           if (phone) d.classList.add('preparing-home');
-          d.toggleAttribute('data-intro-stills', phone && reduced);
           d.classList.add('intro-on', 'intro-hold');
           setTimeout(function () {
             if (!window.__introStarted) d.classList.remove('intro-on', 'intro-hold', 'preparing-home');
@@ -832,7 +834,9 @@
       </section>
       <i class="in-callout" id="portraitLeader" aria-hidden="true"></i>
       <i class="in-signal" id="storyDot" aria-hidden="true"></i>
-      <audio id="introScore" src="media/profile-intro-score.mp3?v=signal-cut-4" preload="none" aria-hidden="true"></audio>
+      <video id="introFilm" class="intro__film" playsinline muted preload="none" disablepictureinpicture
+        disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+      <audio id="introScore" src="media/profile-intro-score.mp3?v=sweep-exit-1" preload="none" aria-hidden="true"></audio>
 
       <button class="intro__sound" id="introSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12.2 5.6v12.8L7.1 14.6H4z"/><path class="wv" d="M15.2 9.4a3.9 3.9 0 0 1 0 5.2"/><path class="wv2" d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
@@ -865,13 +869,13 @@
           items: [].slice.call(intro.querySelectorAll('#a3drum .in-drum__i'))
         };
         var cards = intro.querySelectorAll('.in-sheet');
-        var landings = [18420, 19150, 19690, 20080];
-        var flights = [260, 215, 170, 145];
+        var landings = [19240, 19970, 20510, 20900];
+        var flights = [300, 215, 170, 145];
         var angles = [-7, 5, -3, 0];
         var deck = intro.querySelector('.in-deck');
         var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
 
-        var DUR = 22100;
+        var DUR = 22920;
         var T = {
           g0: 100, gGap: 100, caret0: 460, type0: 700, typeGap: 125, chars: 5,
           bgFlip: 1010, dot0: 1450, dotDur: 200, helloOut: 2240,
@@ -880,8 +884,8 @@
           silUp: 1780, silUpDur: 200, a2out: 3840, a2outDur: 200,
           a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
           hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
-          wheel: 2910, spin0: 13160, spin1: 18160,
-          a4: 6430, a5: 18160, expand0: 20470, expand1: 21337, fade0: 21420
+          wheel: 2910, spin0: 13160, spin1: 18160, sweepEnd: 18840,
+          a4: 6430, a5: 18940, expand0: 21290, expand1: 22157, fade0: 22240
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
@@ -904,7 +908,7 @@
         function px(n) { return n.toFixed(2) + 'px'; }
 
         /* ── 측정 ─────────────────────────────────────────────────────────── */
-        var coverX = 0, coverY = 0, deckWidth = 0, deckLeft = 0, pin, firstRingX;
+        var coverX = 0, coverY = 0, pin, sweepExitX = 0, cardEntryX = 0;
         var cardScene = deck.parentElement, needsMeasure = true;
         var nextAct = root.dataset.introEntry === 'phone' ? 1 : acts.length;
         function prepareActs(t) {
@@ -921,12 +925,13 @@
           S = Math.min(w, h * (w <= 640 ? 0.74 : 0.70));
           R = S * 0.235;
           // The deck keeps its original size while the signature card grows out from its center.
-          deckWidth = deck.getBoundingClientRect().width;
-          deckLeft = (w - deckWidth) / 2;
+          var deckWidth = deck.getBoundingClientRect().width;
+          var deckLeft = (w - deckWidth) / 2;
           coverX = Math.max(0, deckLeft + 2);
           coverY = Math.max(0, (h - deck.offsetHeight) / 2 + 2);
           pin = center(eye);
-          firstRingX = deckLeft + deckWidth * .93 - registers[0].offsetWidth / 2;
+          sweepExitX = w + 24;
+          cardEntryX = 100 * (sweepExitX-deckLeft)/deckWidth;
           cards[0].style.setProperty('--pin-offset', px(pin[1] - h / 2));
           lastWheelSlots = null;
         }
@@ -1004,10 +1009,10 @@
           var u = k*k*(3-2*k);
           return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
         }
-        // The card wipe and the dot share one leading edge and one impact cue.
+        // The pointer clears the right edge before the first sheet enters.
         function sweepX(t) {
-          var u = seg(t,T.spin1,landings[0]);
-          return pin[0] + (firstRingX - pin[0]) * (u + .4 * u * (1-u));
+          var u = seg(t,T.spin1,T.sweepEnd);
+          return pin[0] + (sweepExitX - pin[0]) * u;
         }
         function renderSignal(t) {
           var born = T.dot0 + T.dotDur;
@@ -1046,8 +1051,10 @@
             point = connect(point,pin,t,T.a3+T.wheel-250,T.a3+T.wheel);
           } else if (t < T.spin1) {
             point = pin;
-          } else if (t < landings[0]) {
+          } else if (t <= T.a5) {
             point = [sweepX(t), pin[1]];
+          } else if (t < landings[0]) {
+            point = center(registers[0]);
           } else {
             var j = landings.length - 1;
             while (j > 0 && t < landings[j]) j--;
@@ -1058,26 +1065,48 @@
           }
           signal.style.transform = 'translate('+px(point[0])+','+px(point[1])+') translate(-50%,-50%) scale('+(1+.30*pulse)+')';
         }
-        function render(t) {
-          var sample = t;
-          if (root.hasAttribute('data-intro-stills') && t < T.expand1) {
-            // Preserve the entrance on reduced-motion phones using still compositions.
-            var stills = [1800, 4650, 7200, 8100, 9200, 11100, 12400, 16500, 18165, 18650, 19370, 19900, 20300];
-            var cuts = [0,T.a2,T.a4,T.a4+1190,T.a4+2250,T.a3,T.a3+T.hold,T.spin0,T.spin1].concat(landings);
-            var index = cuts.length-1;
-            while (index > 0 && t < cuts[index]) index--;
-            sample = stills[index];
+        var film = q('introFilm'), filmSource = '', nextFilmSync = 0;
+        function startFilm(offset) {
+          if (!phoneEntry) return;
+          var orientation = matchMedia('(orientation: portrait)').matches ? 'portrait' : 'landscape';
+          var source = 'media/profile-intro-' + orientation + '.mp4';
+          if (filmSource !== source) {
+            filmSource = source;
+            film.src = source;
+          } else if (film.readyState >= 1) {
+            film.currentTime = offset/1000;
           }
-          renderScene(sample); renderSignal(sample); lastT = t;
+          // The shared score follows the intro clock even if the native decoder is unavailable.
+          film.muted = true;
+          nextFilmSync = 0;
+          film.play().catch(function () {});
         }
-        function renderScene(t) {
+        function filmMatchesClock(t) {
+          if (!filmSource || !playing || film.paused || film.seeking || film.readyState < 3) return false;
+          var drift = t/1000 - film.currentTime;
+          if (Math.abs(drift) > .085) {
+            if (t >= nextFilmSync) {
+              film.currentTime = Math.min(t/1000+.025, film.duration);
+              nextFilmSync = t + 450;
+            }
+            return false;
+          }
+          return film.currentTime > 0;
+        }
+        function render(t) {
+          var filmed = filmMatchesClock(t);
+          intro.classList.toggle('shows-film', filmed);
+          renderScene(t, filmed);
+          if (!filmed) renderSignal(t);
+        }
+        function renderScene(t, filmed) {
           if (nextAct < acts.length) prepareActs(t);
           // Opening typography uses CSS viewport units. Measure the stage when the moving dot needs it.
-          if (needsMeasure && t >= T.dot0) measure();
+          if (!filmed && needsMeasure && t >= T.dot0) measure();
           lastT = t;
           var act = t < T.a2 ? 1 : t < T.a4 ? 2 : t < T.a3 ? 4 : t < T.a5 ? 3 : 5;
           var lock = t >= T.spin1 && t < landings[0];
-          if (lock && (curAct !== 5 || !intro.classList.contains('wheel-lock'))) renderWheel(T.spin1);
+          if (lock) renderWheel(T.spin1);
           intro.classList.toggle('wheel-lock', lock);
           setAct(act);
 
@@ -1092,6 +1121,14 @@
           var fade = seg(t, T.fade0, DUR);
           intro.style.opacity = (1 - fade).toFixed(3);
           if (t >= T.fade0) root.classList.remove('intro-hold');
+          if (filmed) {
+            if (act === 5) {
+              var visibleCard = 1;
+              while (visibleCard < cards.length && t > landings[visibleCard]-flights[visibleCard]) visibleCard++;
+              intro.dataset.card = String(visibleCard);
+            }
+            return;
+          }
 
           if (act === 1) {
             /* 1막 — 가이드선 4단 스태거 → 캐럿 → 타이핑 → 마침표 모프 */
@@ -1238,13 +1275,7 @@
           }
 
           // Keep momentum all the way to contact. Compress and release only after the hit.
-          var wipe = seg(t,T.spin1,landings[0]);
-          cardScene.style.setProperty('--deck-fade', wipe.toFixed(3));
-          if (t < landings[0]) {
-            var edge = sweepX(t) + (deckLeft+deckWidth-firstRingX)*seg(t,landings[0]-60,landings[0]);
-            var left = Math.max(0,pin[0]-deckLeft)*(1-outQuart(wipe));
-            cards[0].style.clipPath = 'inset(0 ' + px(Math.max(0,deckLeft+deckWidth-edge)) + ' 0 ' + px(left) + ')';
-          } else cards[0].style.clipPath = '';
+          cardScene.style.setProperty('--deck-fade', seg(t,T.a5,landings[0]).toFixed(3));
           var top = 0, landed = -1;
           for (var i = 0; i < cards.length; i++) {
             var enter = seg(t, landings[i] - flights[i], landings[i]);
@@ -1261,8 +1292,8 @@
             var tilt = angles[i] + dir*travel*23;
             var pitch = travel*32;
             if (i === 0) {
-              // Reveal a level first sheet along the dot's path. It tilts as the stack grows.
-              x = -depth*1.35; y = -depth*2.1; scale = 1-.027*depth;
+              // The first sheet follows from offscreen, carrying the registration dot back in.
+              x = (1-enter)*cardEntryX - depth*1.35; y = -depth*2.1; scale = 1-.027*depth;
               tilt = angles[0]*Math.min(depth,1); pitch = 0;
             }
             var compression = press * (finalCard ? .087 : .035);
@@ -1319,6 +1350,7 @@
         }
         async function joinSound() {
           if (!playing) return;
+          if (filmSource && film.paused && !film.ended) film.play().catch(function () {});
           var thisRun = run, request = ++audioRequest;
           preferSound = true; mode = 'loading'; paintSound();
           try {
@@ -1368,6 +1400,7 @@
         function stop() {
           run++;
           playing = false;
+          if (filmSource) film.pause();
           cancelAnimationFrame(rafId);
           if (guideAnimations.length) {
             guideAnimations.forEach(function (animation) { animation.cancel(); });
@@ -1379,6 +1412,7 @@
         function hide() {
           stop();
           intro.style.display = 'none';
+          intro.classList.remove('shows-film');
           root.classList.remove('intro-on', 'intro-hold');
         }
         function start(offset, withSound) {
@@ -1388,7 +1422,7 @@
           window.__introStarted = true;
           startOffset = offset; lastChars = -1; curAct = 0; playing = true;
           startStamp = performance.now() - offset;
-          if (offset < guideStart(6)+220 && !root.hasAttribute('data-intro-stills') && spec1.animate) {
+          if (offset < guideStart(6)+220 && spec1.animate) {
             // The opening strokes can keep moving while a first tap wakes the audio device.
             guideAnimations = specLines.map(function (line, i) {
               line.style.opacity = '1';
@@ -1400,6 +1434,7 @@
             });
           }
           mode = 'silent';
+          startFilm(offset);
           render(offset); paintSound();
           rafId = requestAnimationFrame(loop);
           if (withSound) joinSound();
@@ -1455,7 +1490,12 @@
           // Shape the homepage below the overlay one block at a time, once “Hello” has settled.
           setTimeout(prepareBlock, Math.max(0, T.dot0 + T.dotDur + 100 - lastT));
         }, {once:true});
-        window.addEventListener('resize', function () { if (intro.style.display === 'block') { needsMeasure = true; render(lastT); } });
+        window.addEventListener('resize', function () {
+          if (intro.style.display === 'block') { needsMeasure = true; render(lastT); }
+        });
+        matchMedia('(orientation: portrait)').addEventListener('change', function () {
+          if (playing && phoneEntry) startFilm(lastT);
+        });
         if (root.hasAttribute('data-intro-entry')) {
           var entry = new URLSearchParams(location.search).get('intro');
           var offset = entry === 'cards' ? T.a5 : entry === 'wheel' ? T.a3 + T.wheel : 0;
