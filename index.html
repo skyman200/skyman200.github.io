@@ -1836,7 +1836,8 @@
             var v = t - T.a3;
 
             var rr = seg(v, T.ret0, T.retDur);
-            A3.ret.style.opacity = rr.toFixed(3);
+            var retFade = 1 - 0.65 * seg(v, T.wheel - 200, T.wheel + 500);   /* 룰렛 구간에선 옅게 */
+            A3.ret.style.opacity = (rr * retFade).toFixed(3);
             A3.r1.style.transform = 'scale(' + (1.16 - 0.16 * outQuart(rr)).toFixed(3) + ')';
 
             var lockOut = seg(v, T.hold - 40, T.hold + 180);
