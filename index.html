@@ -13,7 +13,8 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/funnel/funnel.css?v=20261128c" />
+    <link rel="preload" as="style" href="/funnel/funnel.css?v=20261128c" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="/funnel/funnel.css?v=20261128c" /></noscript>
 
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://skyman200.github.io/" />
@@ -254,6 +255,7 @@
       h1 .en { display: block; font-size: 0.42em; font-weight: 500; letter-spacing: 0.22em; color: rgba(236,241,250,.55); margin-top: 12px; }
       .role { margin-top: 22px; font-size: 1.06rem; color: rgba(236,241,250,.82); }
       .latest { margin-top: 20px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 0.98rem; color: rgba(236,241,250,.82); border-left: 2px solid rgba(157,183,255,.55); padding: 6px 0 6px 16px; }
+      .latest code { font-family: SFMono-Regular, Consolas, "Roboto Mono", system-ui, monospace; }
       .latest .tag { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(157,183,255,.95); white-space: nowrap; }
       .latest a { color: rgba(157,183,255,.95); text-decoration: none; border-bottom: 1px solid rgba(157,183,255,.4); }
       .latest a:hover { border-color: rgba(157,183,255,.85); }
@@ -455,10 +457,13 @@
       .intro.is-paper .intro__bar { background: rgba(17,17,17,.12); }
       html.intro-on .intro { display: block; }
       html.intro-on, html.intro-on body { overflow: hidden; height: 100%; }
+      html.intro-hold.preparing-home main.wrap > :not([data-intro-ready]),
+      html.intro-hold.preparing-home .ambient { display: none; }
       html.intro-hold .rv.is-in { opacity: 0 !important; translate: 0 14px !important; }
 
       .in-act { position: absolute; inset: 0; margin: 0; padding: 0; opacity: 0; visibility: hidden; }
       .in-frame { position: absolute; left: 50%; top: 0; bottom: 0; width: var(--S); transform: translateX(-50%); }
+      html[data-intro-entry="phone"] .intro[data-act="1"] .in-act:not(.is-on):not(.is-prepared) { display: none; }
       .in-act.is-on { opacity: 1; visibility: visible; }
       .intro .thin { font-weight: 400; }
       .intro b { font-weight: 700; }
@@ -696,10 +701,11 @@
           var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (!phone && (reduced || location.hash || /[?&]nointro\b/.test(location.search))) return;
           d.dataset.introEntry = phone ? 'phone' : 'desktop';
+          if (phone) d.classList.add('preparing-home');
           d.toggleAttribute('data-intro-stills', phone && reduced);
           d.classList.add('intro-on', 'intro-hold');
           setTimeout(function () {
-            if (!window.__introStarted) d.classList.remove('intro-on', 'intro-hold');
+            if (!window.__introStarted) d.classList.remove('intro-on', 'intro-hold', 'preparing-home');
           }, 3000);
         })();
         setTimeout(function () {
@@ -900,7 +906,15 @@
         /* ── 측정 ─────────────────────────────────────────────────────────── */
         var coverX = 0, coverY = 0, deckWidth = 0, deckLeft = 0, pin, firstRingX;
         var cardScene = deck.parentElement, needsMeasure = true;
+        var nextAct = root.dataset.introEntry === 'phone' ? 1 : acts.length;
+        function prepareActs(t) {
+          // Lay out the four later scenes on separate frames before the dot needs their geometry.
+          while (nextAct < acts.length && t >= 130 + (nextAct-1)*260) {
+            acts[nextAct++].classList.add('is-prepared');
+          }
+        }
         function measure() {
+          prepareActs(Infinity);
           needsMeasure = false;
           var w = intro.clientWidth || window.innerWidth;
           var h = intro.clientHeight || window.innerHeight;
@@ -966,6 +980,15 @@
         }
 
         var specLines = [].slice.call(intro.querySelectorAll('#a1spec .in-spec__v, #a1spec .in-spec__h, #a1spec .in-spec__dot, #a1spec .in-spec__num'));
+
+        var guideAnimations = [];
+        function guideStart(i) { return T.g0 + Math.min(3, Math.floor(i/2))*T.gGap; }
+        function sampleGuides(t) {
+          specLines.forEach(function (line, i) {
+            var at = guideStart(i);
+            line.style.opacity = seg(t, at, at+220).toFixed(3);
+          });
+        }
 
         var signal = q('storyDot'), eye = intro.querySelector('.in-wheel__anchor i');
         var leader = q('portraitLeader');
@@ -1048,6 +1071,7 @@
           renderScene(sample); renderSignal(sample); lastT = t;
         }
         function renderScene(t) {
+          if (nextAct < acts.length) prepareActs(t);
           // Opening typography uses CSS viewport units. Measure the stage when the moving dot needs it.
           if (needsMeasure && t >= T.dot0) measure();
           lastT = t;
@@ -1073,10 +1097,7 @@
             /* 1막 — 가이드선 4단 스태거 → 캐럿 → 타이핑 → 마침표 모프 */
             var n = t < T.type0 ? 0 : Math.min(T.chars, Math.floor((t - T.type0) / T.typeGap) + 1);
             if (n !== lastChars) { hello.textContent = 'Hello'.slice(0, n); lastChars = n; }
-            for (var li = 0; li < specLines.length; li++) {
-              var k = Math.min(3, Math.floor(li / 2));
-              specLines[li].style.opacity = seg(t, T.g0 + k * T.gGap, T.g0 + k * T.gGap + 220).toFixed(3);
-            }
+            if (!guideAnimations.length) sampleGuides(t);
             spec1.style.opacity = '1';
 
             var blink0 = T.type0 + T.chars * T.typeGap;
@@ -1281,7 +1302,12 @@
             loadingClip = fetch(score.src).then(function (response) {
               if (!response.ok) throw new Error('Soundtrack unavailable');
               return response.arrayBuffer();
-            }).then(function (bytes) { return context.decodeAudioData(bytes); })
+            }).then(function (bytes) {
+              // Decode off the playback device while muted. The first tap opens the actual output.
+              var Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+              var decoder = context || new Offline(1, 1, 48000);
+              return decoder.decodeAudioData(bytes);
+            })
               .then(function (decoded) { clip = decoded; return decoded; })
               .catch(function (error) { loadingClip = null; throw error; });
           }
@@ -1343,6 +1369,11 @@
           run++;
           playing = false;
           cancelAnimationFrame(rafId);
+          if (guideAnimations.length) {
+            guideAnimations.forEach(function (animation) { animation.cancel(); });
+            guideAnimations = [];
+            if (curAct === 1) sampleGuides(lastT);
+          }
           stopVoice();
         }
         function hide() {
@@ -1357,11 +1388,22 @@
           window.__introStarted = true;
           startOffset = offset; lastChars = -1; curAct = 0; playing = true;
           startStamp = performance.now() - offset;
+          if (offset < guideStart(6)+220 && !root.hasAttribute('data-intro-stills') && spec1.animate) {
+            // The opening strokes can keep moving while a first tap wakes the audio device.
+            guideAnimations = specLines.map(function (line, i) {
+              line.style.opacity = '1';
+              var animation = line.animate([{opacity:0},{opacity:1}], {
+                duration:220, delay:guideStart(i), fill:'backwards'
+              });
+              animation.startTime = startStamp;
+              return animation;
+            });
+          }
           mode = 'silent';
           render(offset); paintSound();
-          if (withSound) joinSound();
-          else { try { prepareAudio().catch(function () {}); } catch (err) {} }
           rafId = requestAnimationFrame(loop);
+          if (withSound) joinSound();
+          else if (window.OfflineAudioContext || window.webkitOfflineAudioContext) loadClip().catch(function () {});
         }
         function finish() {
           if (closing) return;
@@ -1398,8 +1440,22 @@
         document.addEventListener('DOMContentLoaded', function () {
           q('introReplay').addEventListener('click', function () { start(0, preferSound); });
           q('cardsReplay').addEventListener('click', function () { start(T.a5, preferSound); });
+          if (!root.classList.contains('preparing-home')) return;
+          var blocks = Array.from(document.querySelector('main.wrap').children);
+          var next = 0;
+          function prepareBlock() {
+            if (!root.classList.contains('intro-hold') || next === blocks.length) {
+              root.classList.remove('preparing-home');
+              blocks.forEach(function (block) { block.removeAttribute('data-intro-ready'); });
+              return;
+            }
+            blocks[next++].setAttribute('data-intro-ready','');
+            setTimeout(prepareBlock, 110);
+          }
+          // Shape the homepage below the overlay one block at a time, once “Hello” has settled.
+          setTimeout(prepareBlock, Math.max(0, T.dot0 + T.dotDur + 100 - lastT));
         }, {once:true});
-        window.addEventListener('resize', function () { if (intro.style.display === 'block') { measure(); render(lastT); } });
+        window.addEventListener('resize', function () { if (intro.style.display === 'block') { needsMeasure = true; render(lastT); } });
         if (root.hasAttribute('data-intro-entry')) {
           var entry = new URLSearchParams(location.search).get('intro');
           var offset = entry === 'cards' ? T.a5 : entry === 'wheel' ? T.a3 + T.wheel : 0;
@@ -1565,7 +1621,7 @@
       <section id="lectures">
         <h2>특강·연수</h2>
         <figure class="film">
-          <video class="film__video" controls playsinline preload="metadata"
+          <video class="film__video" controls playsinline preload="none"
                  poster="media/intro-ai-lecture-16x9.jpg" width="1280" height="720"
                  aria-label="동의과학대학교 물리치료과 AI 강의소개 영상, 1분 56초">
             <source src="media/intro-ai-lecture-16x9.mp4" type="video/mp4" />
