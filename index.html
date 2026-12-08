@@ -478,41 +478,42 @@
 
       /* 장면 1 — 타겟 록온 */
       .sc1 { display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: opacity, transform; }
-      .sc1__line { font-size: clamp(1.9rem, min(5.4vw, 7.4vh), 4.3rem); font-weight: 500; line-height: 1.2;
-        letter-spacing: -.012em; white-space: nowrap; color: #fff; will-change: transform, opacity; }
+      .sc1__line { font-size: clamp(1.9rem, min(7vw, 11vh), 8rem); font-weight: 400; line-height: 1.16;
+        letter-spacing: -.02em; white-space: nowrap; color: #fff; will-change: transform, opacity; }
       .sc1__line--row { display: inline-flex; align-items: baseline; }
-      .sc1__key { position: relative; display: inline-block; padding: 0 .02em; }
-      .sc1__tail { margin-left: .18em; }
-      .brk { position: absolute; width: .25em; height: .25em; border: 1.5px solid rgba(255,255,255,.72);
+      .sc1__key { position: relative; display: inline-block; padding: 0 .1em; }
+      .sc1__tail { margin-left: .3em; }
+      .brk { position: absolute; width: .26em; height: .26em; border: 1.5px solid rgba(255,255,255,.72);
         opacity: 0; will-change: transform, opacity; }
-      .brk--tl { left: -.15em; top: .1em; border-right: 0; border-bottom: 0; transform-origin: 0 0; }
-      .brk--tr { right: -.15em; top: .1em; border-left: 0; border-bottom: 0; transform-origin: 100% 0; }
-      .brk--bl { left: -.15em; bottom: .06em; border-right: 0; border-top: 0; transform-origin: 0 100%; }
-      .brk--br { right: -.15em; bottom: .06em; border-left: 0; border-top: 0; transform-origin: 100% 100%; }
+      .brk--tl { left: -.06em; top: .04em; border-right: 0; border-bottom: 0; transform-origin: 0 0; }
+      .brk--tr { right: -.06em; top: .04em; border-left: 0; border-bottom: 0; transform-origin: 100% 0; }
+      .brk--bl { left: -.06em; bottom: .04em; border-right: 0; border-top: 0; transform-origin: 0 100%; }
+      .brk--br { right: -.06em; bottom: .04em; border-left: 0; border-top: 0; transform-origin: 100% 100%; }
 
       /* 장면 2 — 아이콘 궤도 회전 */
-      .sc2__word { font-size: clamp(1.9rem, min(5.4vw, 7.4vh), 4.3rem); font-weight: 500;
-        letter-spacing: -.012em; line-height: 1.2; color: #fff; will-change: transform; }
+      .sc2__word { font-size: clamp(1.9rem, min(7vw, 11vh), 8rem); font-weight: 400;
+        letter-spacing: -.02em; line-height: 1.2; color: #fff; will-change: transform; }
       .sc2__icons { position: absolute; inset: 0; }
-      .ico { position: absolute; left: 50%; top: 50%; width: clamp(22px, 2.1vw, 27px); height: clamp(22px, 2.1vw, 27px);
-        border-radius: 5px; background: #fff; color: #0a4e9e; display: grid; place-items: center;
-        box-shadow: 0 3px 14px rgba(2,22,52,.24); opacity: 0; transform: translate(-50%, -50%);
+      .ico { position: absolute; left: 50%; top: 50%; width: clamp(24px, 2.3vw, 44px); height: clamp(24px, 2.3vw, 44px);
+        border-radius: clamp(5px, .45vw, 9px); background: #fff; color: #0a4e9e; display: grid; place-items: center;
+        box-shadow: 0 4px 18px rgba(2,22,52,.26); opacity: 0; transform: translate(-50%, -50%);
         will-change: transform, opacity; }
-      .ico svg { width: 64%; height: 64%; display: block; }
+      .ico svg { width: 58%; height: 58%; display: block; }
 
       /* 장면 3 — 3D 원통형 룰렛 리스트 */
-      .sc3 { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 46px); }
-      .sc3__anchor { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 7px; white-space: nowrap;
+      .sc3 { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3.4vw, 64px); }
+      .sc3__anchor { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 9px; white-space: nowrap;
         will-change: transform, opacity; }
-      .sc3__brand { display: inline-flex; align-items: center; gap: 9px; font-size: clamp(.98rem, 1.45vw, 1.32rem);
-        font-weight: 500; letter-spacing: -.01em; color: #fff; }
+      .sc3__brand { display: inline-flex; align-items: center; gap: clamp(7px, .6vw, 11px);
+        font-size: clamp(.98rem, 1.55vw, 1.62rem); font-weight: 400; letter-spacing: -.005em; color: #fff; }
       .sc3__sub { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-        font-size: clamp(8px, .58rem, 10px); letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.56); }
-      .sc3__dot { display: block; width: 5px; height: 5px; border-radius: 50%; background: #ff6b2c; flex: none; }
-      .drum { position: relative; width: clamp(190px, 26vw, 320px); height: clamp(230px, 34vh, 330px);
+        font-size: clamp(8px, .6rem, 11px); letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.56); }
+      .sc3__dot { display: block; width: clamp(5px, .42vw, 8px); height: clamp(5px, .42vw, 8px); border-radius: 50%;
+        background: #ff6b2c; flex: none; }
+      .drum { position: relative; width: clamp(190px, 26vw, 340px); height: clamp(230px, 40vh, 400px);
         perspective: 900px; }
       .drum__item { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap;
-        font-size: clamp(.96rem, 1.5vw, 1.36rem); font-weight: 500; letter-spacing: -.01em; color: #fff;
+        font-size: clamp(.96rem, 1.85vw, 2rem); font-weight: 400; letter-spacing: -.02em; color: #fff;
         transform: translate(-50%, -50%); opacity: 0; will-change: transform, opacity, filter; }
 
       .intro__skip { position: absolute; right: clamp(16px, 3.4vw, 40px); bottom: clamp(16px, 3.6vh, 38px);
@@ -533,15 +534,15 @@
       .intro-replay .tri { font-size: .62em; line-height: 1; }
 
       @media (max-width: 640px) {
-        .intro__chrome { padding-top: max(20px, 6.5vh); letter-spacing: .22em; }
+        .intro__chrome { padding-top: max(20px, 6.5vh); letter-spacing: .18em; }
         .sc { padding: 0 18px; }
         .sc1__line, .sc2__word { font-size: clamp(1.7rem, 8.3vw, 2.5rem); }
         .sc3 { gap: 12px; }
-        .drum { width: 168px; height: 250px; }
-        .drum__item { font-size: .98rem; }
-        .sc3__anchor { gap: 5px; }
-        .sc3__brand { font-size: .95rem; gap: 7px; }
-        .sc3__sub { font-size: 7.5px; letter-spacing: .16em; }
+        .drum { width: 166px; height: 260px; }
+        .drum__item { font-size: 1rem; }
+        .sc3__anchor { gap: 6px; }
+        .sc3__brand { font-size: .95rem; }
+        .sc3__sub { font-size: 7.5px; letter-spacing: .14em; }
       }
     </style>
     <script>
@@ -1237,19 +1238,19 @@
           var w = intro.clientWidth || window.innerWidth;
           var h = intro.clientHeight || window.innerHeight;
           if (w < 640) { RX = Math.min(132, w * 0.34); RY = Math.min(120, h * 0.16); }
-          else { RX = Math.min(300, w * 0.26); RY = Math.min(236, h * 0.27); }
+          else { RX = Math.min(420, w * 0.27); RY = Math.min(300, h * 0.31); }
         }
 
         function renderDrum(prog, fade, t) {
           var compact = compactW();
-          var R = compact ? 205 : 320;
-          var stepRad = compact ? 0.222 : 0.172;
+          var R = compact ? 205 : 350;
+          var stepRad = compact ? 0.24 : 0.26;
           for (var i = 0; i < EL.items.length; i++) {
             var d = i - prog, ad = Math.abs(d), ang = d * stepRad;
             var y = R * Math.sin(ang) + Math.sin((t + i * 900) * 0.0012) * 0.9;
             var z = -R * (1 - Math.cos(ang));
-            var op = 1 - Math.pow(Math.min(1, ad / 2.7), 1.15);
-            var blur = ad > 0.35 ? Math.min(5.5, (ad - 0.35) * 1.35) : 0;
+            var op = 1 - Math.pow(Math.min(1, ad / 2.75), 1.15);
+            var blur = ad > 0.45 ? Math.min(4, (ad - 0.45) * 1.05) : 0;
             EL.items[i].style.opacity = (clamp01(op) * fade).toFixed(3);
             EL.items[i].style.transform = 'translate(-50%,-50%) translate3d(0,' + y.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateX(' + (-d * (compact ? 12.7 : 9.8)).toFixed(2) + 'deg)';
             EL.items[i].style.filter = blur > 0.4 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
