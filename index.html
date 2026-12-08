@@ -485,13 +485,13 @@
       .in-me__im { position: absolute; left: 0; right: 0; top: 36.6%; transform: translateY(-50%); margin: 0;
         text-align: center; font-size: calc(var(--S) * .071); font-weight: 700; letter-spacing: -.012em; }
       .in-me__name { position: absolute; left: 0; right: 0; top: 49.4%; transform: translateY(-50%); margin: 0;
-        text-align: center; font-size: calc(var(--S) * .141); letter-spacing: -.036em; line-height: 1;
+        text-align: center; font-size: calc(var(--S) * .125); letter-spacing: -.038em; line-height: 1;
         white-space: nowrap; }
       .in-me__sub { position: absolute; left: 0; right: 0; top: 55.7%; transform: translateY(-50%); margin: 0;
         text-align: center; letter-spacing: .34em; text-indent: .34em; color: rgba(17,17,17,.74);
         font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
         font-size: calc(var(--S) * .0165); }
-      .in-sil { position: absolute; left: 50%; bottom: 0; width: calc(var(--S) * .62);
+      .in-sil { position: absolute; left: 50%; bottom: 0; width: calc(var(--S) * .50);
         transform: translateX(-50%); transform-origin: 50% 100%; }
       .in-sil svg { display: block; width: 100%; height: auto; fill: var(--ink); }
 
@@ -513,14 +513,14 @@
       .in-lock p { margin: 0; color: inherit; font: inherit; }
       .in-lock .mask { display: block; overflow: hidden; padding: .04em 0; margin: -.04em 0; }
       .in-lock .mask > span { display: block; }
-      .in-word { position: relative; display: inline-block; color: var(--orange); }
-      .in-word .br { position: absolute; width: .30em; height: .30em; border: 1.5px solid rgba(255,255,255,.9);
-        border-right: 0; border-bottom: 0; }
-      .in-word .br--tl { left: -.26em; top: .02em; }
-      .in-word .br--tr { right: -.26em; top: .02em; border-left: 0; border-right: 1.5px solid rgba(255,255,255,.9); }
-      .in-word .br--bl { left: -.26em; bottom: -.02em; border-top: 0; border-bottom: 1.5px solid rgba(255,255,255,.9); }
-      .in-word .br--br { right: -.26em; bottom: -.02em; border-top: 0; border-left: 0;
-        border-right: 1.5px solid rgba(255,255,255,.9); border-bottom: 1.5px solid rgba(255,255,255,.9); }
+      .in-word { position: relative; display: inline-block; line-height: 1; color: var(--orange); }
+      .in-word .brk { position: absolute; top: .10em; bottom: .05em; left: -.14em; right: -.14em;
+        will-change: transform; }
+      .in-word .brk i { position: absolute; width: .24em; height: .24em; border: 1.6px solid rgba(255,255,255,.94); }
+      .in-word .brk .br-tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+      .in-word .brk .br-tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+      .in-word .brk .br-bl { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+      .in-word .brk .br-br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
 
       .in-hold { position: absolute; left: 50%; top: 48.6%; transform: translate(-50%, -50%);
         margin: 0; font-size: calc(var(--S) * .092); font-weight: 300; letter-spacing: -.005em;
@@ -595,7 +595,7 @@
       @media (max-width: 640px) {
         .intro { --S: min(100vw, 74vh); }
         .in-hello { left: 12%; }
-        .in-me__name { font-size: calc(var(--S) * .148); }
+        .in-me__name { font-size: calc(var(--S) * .132); }
         .in-lock p { font-size: calc(var(--S) * .0835); }
         .in-hold { font-size: calc(var(--S) * .095); }
         .in-word .br { border-width: 1.3px; }
@@ -603,7 +603,7 @@
         .in-wheel__anchor { font-size: calc(var(--S) * .052); left: 4.5%; }
         .in-drum { left: 33%; width: 57%; }
         .in-drum__i { font-size: calc(var(--S) * .0565); }
-        .in-sil { width: calc(var(--S) * .66); }
+        .in-sil { width: calc(var(--S) * .62); }
         .in-end__sub { letter-spacing: .22em; font-size: calc(var(--S) * .0245); }
         .intro__sound, .intro__skip { padding: 8px 13px; font-size: 10px; bottom: max(14px, 3vh); }
         .intro__sound { left: 14px; }
@@ -661,7 +661,7 @@
           <p class="in-me__sub" id="a2sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a2sil">
-          <svg viewBox="0 0 320 320" aria-hidden="true"><path d="M150 8 C112 8 96 38 94 74 C93 84 92 90 89 96 C85 100 77 108 73 114 C71 118 77 120 83 120 C85 126 83 130 81 134 C79 140 85 144 87 148 C85 154 87 162 91 168 C99 176 110 182 122 188 C134 196 143 204 145 214 C147 224 147 231 144 238 C116 250 82 264 52 280 C28 294 8 316 0 344 L0 360 L320 360 L320 344 C310 316 292 292 270 274 C252 260 236 248 226 238 C219 228 214 216 212 206 C217 198 221 188 224 178 C229 154 231 126 228 98 C222 52 188 8 150 8 Z"/></svg>
+          <svg viewBox="0 0 320 320" aria-hidden="true"><path d="M150 8 C112 8 96 38 94 74 C93 84 92 90 89 96 C85 100 77 108 73 114 C71 118 77 120 83 120 C85 126 83 130 81 134 C79 140 85 144 87 148 C85 154 87 162 91 168 C99 176 110 182 122 188 C132 195 141 202 144 212 C146 222 146 230 143 238 C116 250 82 264 52 280 C28 294 8 316 0 344 L0 360 L320 360 L320 344 C310 316 292 292 270 274 C250 259 232 247 214 238 C204 229 199 217 198 206 C202 197 205 188 208 178 C213 154 215 126 212 98 C206 52 182 8 150 8 Z"/></svg>
         </div>
         </div>
       </section>
@@ -678,7 +678,7 @@
 
         <div class="in-lock" id="a3lock">
           <span class="mask"><span id="a3l1">AI is</span></span>
-          <span class="mask"><span id="a3l2"><span class="in-word" id="a3built">built<span class="br br--tl" id="a3b0"></span><span class="br br--tr" id="a3b1"></span><span class="br br--bl" id="a3b2"></span><span class="br br--br" id="a3b3"></span></span> by hand.</span></span>
+          <span class="mask"><span id="a3l2"><span class="in-word" id="a3built">built<span class="brk" id="a3brk"><i class="br-tl"></i><i class="br-tr"></i><i class="br-bl"></i><i class="br-br"></i></span></span> by hand.</span></span>
         </div>
 
         <p class="in-hold" id="a3hold">built</p>
@@ -703,6 +703,12 @@
             <span class="in-drum__i">University AX</span>
             <span class="in-drum__i">One-Person OS</span>
             <span class="in-drum__i">AI Workshops</span>
+            <span class="in-drum__i">Vibe Coding</span>
+            <span class="in-drum__i">Clinical AI</span>
+            <span class="in-drum__i">Reversibility</span>
+            <span class="in-drum__i">University AX</span>
+            <span class="in-drum__i">One-Person OS</span>
+            <span class="in-drum__i">AI Workshops</span>
           </div></div>
         </div>
         </div>
@@ -717,7 +723,7 @@
           <p class="in-me__sub" id="a4sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a4sil">
-          <svg viewBox="0 0 320 320" aria-hidden="true"><path d="M150 8 C112 8 96 38 94 74 C93 84 92 90 89 96 C85 100 77 108 73 114 C71 118 77 120 83 120 C85 126 83 130 81 134 C79 140 85 144 87 148 C85 154 87 162 91 168 C99 176 110 182 122 188 C134 196 143 204 145 214 C147 224 147 231 144 238 C116 250 82 264 52 280 C28 294 8 316 0 344 L0 360 L320 360 L320 344 C310 316 292 292 270 274 C252 260 236 248 226 238 C219 228 214 216 212 206 C217 198 221 188 224 178 C229 154 231 126 228 98 C222 52 188 8 150 8 Z"/></svg>
+          <svg viewBox="0 0 320 320" aria-hidden="true"><path d="M150 8 C112 8 96 38 94 74 C93 84 92 90 89 96 C85 100 77 108 73 114 C71 118 77 120 83 120 C85 126 83 130 81 134 C79 140 85 144 87 148 C85 154 87 162 91 168 C99 176 110 182 122 188 C132 195 141 202 144 212 C146 222 146 230 143 238 C116 250 82 264 52 280 C28 294 8 316 0 344 L0 360 L320 360 L320 344 C310 316 292 292 270 274 C250 259 232 247 214 238 C204 229 199 217 198 206 C202 197 205 188 208 178 C213 154 215 126 212 98 C206 52 182 8 150 8 Z"/></svg>
         </div>
         </div>
       </section>
@@ -1338,8 +1344,7 @@
         var A4 = { im: q('a4im'), name: q('a4name'), sub: q('a4sub'), sil: q('a4sil') };
         var A3 = {
           ret: q('a3ret'), r1: q('a3r1'), r2: q('a3r2'), hx: q('a3hx'), vy: q('a3vy'),
-          lock: q('a3lock'), l1: q('a3l1'), l2: q('a3l2'), built: q('a3built'),
-          brk: [q('a3b0'), q('a3b1'), q('a3b2'), q('a3b3')],
+          lock: q('a3lock'), l1: q('a3l1'), l2: q('a3l2'), built: q('a3built'), brk: q('a3brk'),
           hold: q('a3hold'),
           icons: [].slice.call(intro.querySelectorAll('#a3icons .ic')),
           wheel: q('a3wheel'),
@@ -1559,13 +1564,9 @@
             A3.lock.style.opacity = (1 - lockOut).toFixed(3);
             A3.lock.style.transform = 'translate(-50%,-50%) scale(' + settle.toFixed(4) + ')';
             A3.built.style.color = lk > 0.02 ? '#ff6b2c' : '#ffffff';
-            var bk = 1 + 1.15 * (1 - outBack(lk));
-            for (var b = 0; b < 4; b++) {
-              var el = A3.brk[b];
-              el.style.opacity = (0.28 + 0.72 * lk).toFixed(3);
-              el.style.transformOrigin = b === 0 ? '0 0' : b === 1 ? '100% 0' : b === 2 ? '0 100%' : '100% 100%';
-              el.style.transform = 'scale(' + (lk > 0 ? bk : 2.15).toFixed(3) + ')';
-            }
+            var bk = 1 + 1.12 * (1 - outBack(lk));
+            A3.brk.style.opacity = (0.3 + 0.7 * lk).toFixed(3);
+            A3.brk.style.transform = 'scale(' + (lk > 0 ? bk : 2.12).toFixed(3) + ')';
             A3.r2.style.transform = 'scale(' + (1.9 - 0.9 * outQuart(seg(v, T.brk - T.a3, T.brk - T.a3 + 520))).toFixed(3) + ')';
 
             /* 8개 아이콘 팝업 */
@@ -1586,15 +1587,15 @@
             var sp = seg(t, T.spin0, T.spin1);
             var angle = -1152 * (1 - outQuart(sp));
             for (var m = 0; m < A3.items.length; m++) {
-              var a = (m - 3) * 60 + angle;
+              var a = (m - 9) * 30 + angle;
               var d = ((a % 360) + 540) % 360 - 180;
               var bright = Math.max(0, Math.cos(d * Math.PI / 180));
               A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
-              A3.items[m].style.opacity = (0.14 + 0.86 * Math.pow(bright, 1.45)).toFixed(3);
+              A3.items[m].style.opacity = (0.10 + 0.90 * Math.pow(bright, 2.2)).toFixed(3);
               A3.items[m].style.filter = bright > 0.93 ? 'none' : 'blur(' + ((1 - bright) * 2.1).toFixed(2) + 'px)';
               A3.items[m].style.fontWeight = bright > 0.9 ? '400' : '300';
             }
-            var bucket = Math.floor(Math.abs(angle) / 60);
+            var bucket = Math.floor(Math.abs(angle) / 30);
             if (bucket !== lastBucket) {
               if (!silent && t > T.spin0 && t < T.spin1) A.fire('tick');
               lastBucket = bucket;
