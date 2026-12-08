@@ -95,10 +95,14 @@
       caption { caption-side: top; text-align: left; font-size: .76rem; color: var(--muted); padding-bottom: 6px; }
       th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule-soft); line-height: 1.65; }
       thead th { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--ink); }
-      th:nth-child(1), td:nth-child(1) { width: 19%; }
-      th:nth-child(2), td:nth-child(2) { width: 39%; }
-      th:nth-child(3), td:nth-child(3) { width: 19%; }
-      th:nth-child(4), td:nth-child(4) { width: 23%; }
+      /* 4열 폭은 데스크톱에서만 준다. 모바일(≤700px)은 표를 세로로 풀기 때문에
+         여기서 폭을 주면 td 가 19~39% 로 쪼개져 한 줄에 3~5글자씩만 들어간다. */
+      @media (min-width: 701px) {
+        th:nth-child(1), td:nth-child(1) { width: 19%; }
+        th:nth-child(2), td:nth-child(2) { width: 39%; }
+        th:nth-child(3), td:nth-child(3) { width: 19%; }
+        th:nth-child(4), td:nth-child(4) { width: 23%; }
+      }
       td strong { color: var(--ink); }
 
       .steps { list-style: none; margin: 16px 0 0; counter-reset: s; }
@@ -120,8 +124,9 @@
       @media (max-width: 700px) {
         .paper { margin: 18px 12px 40px; padding: 34px 22px 40px; }
         .formblock { margin: 32px -22px 0; padding: 30px 22px 34px; }
-        table, thead, tbody, tr, th, td { display: block; width: auto; }
+        table, thead, tbody, tr, th, td { display: block; width: auto; max-width: 100%; }
         thead { display: none; }
+        caption { display: block; caption-side: top; width: auto; max-width: 100%; padding-bottom: 10px; }
         tr { padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
         td { border: 0; padding: 2px 0; }
         td::before { content: attr(data-th) " · "; font-size: .72rem; letter-spacing: .06em; color: var(--muted); }
