@@ -1373,24 +1373,23 @@
 
         window.__introStarted = true;
 
+        if (EL.skip) EL.skip.addEventListener('click', finish);
+        intro.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (t === intro || t === EL.s1 || t === EL.s2 || t === EL.s3) finish();
+        });
+        window.addEventListener('keydown', function (ev) {
+          if (!playing) return;
+          if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); finish(); }
+        });
+        var replay = document.getElementById('introReplay');
+        if (replay) replay.addEventListener('click', function () { if (!playing) play(true); });
+        window.addEventListener('resize', measure);
+        if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches && playing) finish(); });
+
         var skipNow = !!(mq && mq.matches) || !!location.hash || /[?&]nointro\b/.test(location.search);
-        if (skipNow) { hide(); }
-        else {
-          play(true);
-          if (EL.skip) EL.skip.addEventListener('click', finish);
-          intro.addEventListener('click', function (ev) {
-            var t = ev.target;
-            if (t === intro || t === EL.s1 || t === EL.s2 || t === EL.s3) finish();
-          });
-          window.addEventListener('keydown', function (ev) {
-            if (!playing) return;
-            if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); finish(); }
-          });
-          var replay = document.getElementById('introReplay');
-          if (replay) replay.addEventListener('click', function () { if (!playing) play(true); });
-          window.addEventListener('resize', measure);
-          if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches && playing) finish(); });
-        }
+        if (skipNow) hide();
+        else play(true);
 
         /* 확인용 핸들 — 다시 보기·검증에서 장면을 직접 잡을 때 */
         window.__intro = {
