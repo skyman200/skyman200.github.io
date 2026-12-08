@@ -584,25 +584,32 @@
       .in-notebook__type p { margin: .20em 0 0; font-size: calc(var(--S)*.099);
         letter-spacing: -.065em; line-height: 1.15; font-weight: 650; color: var(--ink); }
 
-      /* ── 5막: 피그마 스펙 엔딩 ──────────────────────────────────── */
-      .in-end { position: absolute; left: 20.6%; top: 44.4%; }
-      .in-end__name { margin: 0; font-size: calc(var(--S) * .091); letter-spacing: -.034em; line-height: 1;
-        white-space: nowrap; color: #fff; transform: translateY(.16em); }
-      .in-end__sub { margin: calc(var(--S) * .048) 0 0; letter-spacing: .3em; color: rgba(255,255,255,.66);
-        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-        font-size: calc(var(--S) * .0215); white-space: nowrap; }
-
-      .in-act--five .in-end { left: 0; right: 0; top: 50%; text-align: center; }
-      .in-act--five .in-end__sub { margin-top: .85em; }
-      .intro[data-act="5"][data-finish="leaf"] { background: var(--paper); }
-      .intro[data-act="5"][data-finish="plate"] { background: #213c54; }
-      .in-act--five .in-frame::before { content: ""; position: absolute; left: 13%; right: 13%;
-        top: 50%; height: calc(var(--S)*.40); transform: translateY(-50%); opacity: 0; }
-      .intro[data-finish="leaf"] .in-act--five .in-frame::before { opacity: 1; background: #fbf7eb;
-        border-left: calc(var(--S)*.022) solid #e5a76b; box-shadow: 0 5px 15px #323a4024; }
-      .intro[data-finish="leaf"] .in-end__name { color: var(--ink); }
-      .intro[data-finish="plate"] .in-act--five .in-frame::before { opacity: 1; border-block: 1px solid #b8d0df7a;
-        height: calc(var(--S)*.24); transform: translateY(-50%) rotate(-4deg); }
+      .intro[data-act="5"] { background: radial-gradient(ellipse at 49% 45%, #314252, #19232d 61%, #121a23); }
+      .in-deck { position: absolute; left: 50%; top: 50%; width: min(81vw,82vh,720px);
+        aspect-ratio: 1.64; transform: translate(-50%,-50%); perspective: 1200px; }
+      .in-sheet { position: absolute; inset: 0; box-sizing: border-box; padding: 5.6% 7%; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: space-between; border-radius: 2.3% / 3.7%;
+        box-shadow: 0 2px 2px #0004,0 15px 28px -14px #0009;
+        transform-origin: 55% 65%; will-change: transform; container-type: inline-size; isolation: isolate; }
+      .in-sheet small,.in-sheet span { position: relative; z-index: 1; font-family: ui-monospace,monospace; }
+      .in-sheet small { font-size: clamp(10px,2.7cqw,17px); letter-spacing: .115em; }
+      .in-sheet span { font-size: clamp(11px,3.2cqw,21px); letter-spacing: .025em; }
+      .in-sheet strong { position: relative; z-index: 1; font: 700 12.4cqw/.89 "Helvetica Neue",Arial,sans-serif;
+        letter-spacing: -.075em; color: inherit; }
+      .in-sheet--clinical { background: #eae5d6; color: #252d34; }
+      .in-sheet--clinical img { position: absolute; width: 57%; bottom: -3%; right: -8%; z-index: -1; opacity: .93; }
+      .in-sheet--studio { background: #174778; color: #f7ecdd; }
+      .in-sheet--studio::after { content: ""; position: absolute; right: -7%; top: 10%; width: 51%; height: 95%;
+        transform: rotate(-28deg) skewY(10deg); background: repeating-linear-gradient(0deg,#8bc9e5 0 2%,transparent 2% 7%);
+        border-radius: 50%; opacity: .72; z-index: -1; }
+      .in-sheet--campus { background: #eea367; color: #17232b; }
+      .in-sheet--campus::after { content: "AX"; position: absolute; right: -6%; bottom: -13%;
+        color: transparent; -webkit-text-stroke: 1px #65391c70; font: 800 53cqw/.95 Arial,sans-serif; letter-spacing: -.12em; z-index: -1; }
+      .in-sheet--name { background: linear-gradient(115deg,#18232a 0 63%, #1a2933 63% 74%,#21323e 74% 79%,#192630 79%);
+        color: #fff3dc; border: 1px solid #ac9c827a; }
+      .in-sheet--name strong { font-size: 12.8cqw; }
+      .in-sheet--name small { color: #f3ae76; }
+      .intro-replay-row { display: flex; flex-wrap: wrap; gap: 18px; }
       /* ── 컨트롤 · 진행바 ────────────────────────────────────────── */
       .intro__sound, .intro__skip { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 8px;
         font: inherit; font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.86); cursor: pointer;
@@ -646,7 +653,6 @@
         .in-drum { left: 33%; width: 57%; }
         .in-drum__i { font-size: calc(var(--S) * .0565); }
         .in-sil { width: min(calc(var(--S) * .70), 40vh); }
-        .in-end__sub { letter-spacing: .22em; font-size: calc(var(--S) * .0245); }
         .intro__sound, .intro__skip { padding: 8px 13px; font-size: 10px; bottom: max(14px, 3vh); }
         .intro__sound { left: 14px; }
         .intro__skip { right: 14px; }
@@ -770,27 +776,24 @@
         </div></div>
       </section>
 
-      <!-- 5막 · 피그마 스펙 엔딩 -->
       <section aria-hidden="true" class="in-act in-act--five" data-act="5">
-        <div class="in-frame">
-        <div class="in-spec" id="a5spec">
-          <span class="in-spec__v" style="left:20.6%"></span>
-          <span class="in-spec__v" style="left:46%"></span>
-          <span class="in-spec__v" style="left:71%"></span>
-          <span class="in-spec__h" style="top:35.5%"></span>
-          <span class="in-spec__h" style="top:44.4%"></span>
-          <span class="in-spec__dot" style="left:20.6%;top:44.4%"></span>
-          <span class="in-spec__dot" style="left:71%;top:44.4%"></span>
-          <span class="in-spec__num" style="left:21.4%;top:43%">0.100</span>
-          <span class="in-spec__num" style="left:21.4%;top:45.6%">470 px</span>
-          <span class="in-spec__num" style="left:71.8%;top:45.6%">370 px</span>
-        </div>
-        <div class="in-end" id="a5end">
-          <p class="in-end__name"><span class="thin">Prof.</span> <b>Kimcook</b></p>
-          <p class="in-end__sub" id="a5sub"></p>
-        </div>
+        <div class="in-deck">
+          <div class="in-sheet in-sheet--clinical">
+            <small>CLINICAL PRACTICE</small><strong>Movement<br>Science.</strong><span>Physical Therapy</span>
+            <img src="media/intro-silhouette.png" alt="" width="1257" height="1271">
+          </div>
+          <div class="in-sheet in-sheet--studio">
+            <small>AI EDUCATION</small><strong>Build<br>to Learn.</strong><span>Applied AI Workshops</span>
+          </div>
+          <div class="in-sheet in-sheet--campus">
+            <small>UNIVERSITY AX</small><strong>Campus<br>Systems.</strong><span>Education &amp; Operations</span>
+          </div>
+          <div class="in-sheet in-sheet--name">
+            <small>MOVE BUT BETTER</small><strong>Prof.<br>Kimcook</strong><span>Kanghoon Kim · Busan</span>
+          </div>
         </div>
       </section>
+      <audio id="introScore" src="media/profile-intro-score.mp3" preload="none" aria-hidden="true"></audio>
 
       <button class="intro__sound" id="introSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12.2 5.6v12.8L7.1 14.6H4z"/><path class="wv" d="M15.2 9.4a3.9 3.9 0 0 1 0 5.2"/><path class="wv2" d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
@@ -827,7 +830,7 @@
         <a class="cta" href="vibe-coding/one-person-os/">바이브코딩 최신 칼럼 32편 읽기 →</a>
         <a class="cta-secondary" href="https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843" target="_blank" rel="noopener">최신 언론 보도 보기 ↗</a>
       </div>
-      <p class="intro-replay-row"><button class="intro-replay" id="introReplay" lang="en" type="button"><span class="tri" aria-hidden="true">▶</span> Replay intro</button></p>
+      <p class="intro-replay-row"><button class="intro-replay" id="introReplay" lang="en" type="button"><span class="tri" aria-hidden="true">▶</span> Replay intro</button> <button class="intro-replay" id="cardsReplay" lang="en" type="button">Replay cards</button></p>
 
       <nav class="sections" aria-label="페이지 목차">
         <a href="#work">하는 일</a>
@@ -1391,7 +1394,8 @@
           wheel: q('a3wheel'),
           items: [].slice.call(intro.querySelectorAll('#a3drum .in-drum__i'))
         };
-        var A5 = { spec: q('a5spec'), end: q('a5end'), sub: q('a5sub') };
+        var cards = intro.querySelectorAll('.in-sheet');
+        var landings = [18480, 19340, 20200, 21060];
         var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
 
         var DUR = 22700;
@@ -1404,7 +1408,7 @@
           a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
           hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
           wheel: 3220, spin0: 13250, spin1: 18000,
-          a4: 6430, a5: 18350, fade0: 22250
+          a4: 6430, a5: 18160, fade0: 22250
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
@@ -1412,10 +1416,9 @@
           [1190, 'AI EDUCATION', 'AI Builder'],
           [2250, 'UNIVERSITY AX', 'Campus AX Lead']
         ];
-        var SPEED = 1;
 
-        var S = 390, R = 60, curAct = 0, lastT = 0, lastChars = -1, lastBucket = 0;
-        var playing = false, silent = true, rafId = 0, startStamp = 0, prevT = 0, closing = false;
+        var S = 390, R = 60, curAct = 0, lastT = 0, lastChars = -1;
+        var playing = false, rafId = 0, startStamp = 0, closing = false;
 
         /* ── 수치 헬퍼 ───────────────────────────────────────────────────── */
         function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -1426,331 +1429,6 @@
         function outBack(p) { var c = 1.70158, s = p - 1; return 1 + (c + 1) * s * s * s + c * s * s; }
         function outExpo(p) { return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); }
         function px(n) { return n.toFixed(2) + 'px'; }
-
-        /* ══ 효과음 — 레이어드 신스 + 마스터 컴프레서 + 컨볼루션 리버브 ════
-           릴스 오디오를 대역별로 분석해 다시 설계한 8종.
-           (서브 20–60Hz 임팩트 · 60–250Hz 바디 · 2–8k 트랜지언트 · 8k+ 에어)
-           합성음은 정현/삼각/필터드 노이즈만 쓰고 스퀘어·비프는 쓰지 않는다. */
-        var A = (function () {
-          var ctx = null, dead = false, unlocked = false;
-          var bus, comp, limiter, wetIn, verb, master;
-          var noiseBuf = null, verbBuf = null, meterNode = null, meterBuf = null;
-          var state = { on: true, fired: 0, log: [], peak: 0, rmsSum: 0, rmsN: 0, over: 0 };
-          var BED_ON = true, bed = null;
-
-          function makeNoise(c, seconds) {
-            var n = Math.floor(c.sampleRate * seconds);
-            var b = c.createBuffer(1, n, c.sampleRate);
-            var d = b.getChannelData(0);
-            for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-            return b;
-          }
-          /* 룸 IR — 지수 감쇠 노이즈를 저역으로 깎아 만든 짧은 홀 */
-          function makeIR(c, seconds, decay) {
-            var n = Math.floor(c.sampleRate * seconds);
-            var b = c.createBuffer(2, n, c.sampleRate);
-            for (var ch = 0; ch < 2; ch++) {
-              var d = b.getChannelData(ch); var last = 0;
-              for (var i = 0; i < n; i++) {
-                var t = i / n;
-                var white = Math.random() * 2 - 1;
-                last = last * 0.62 + white * 0.38;        /* 살짝 깎인 노이즈 */
-                d[i] = last * Math.pow(1 - t, decay) * (i < 60 ? i / 60 : 1);
-              }
-            }
-            return b;
-          }
-          function limiterCurve() {
-            var n = 2048, c = new Float32Array(n), k = 0.94;
-            for (var i = 0; i < n; i++) {
-              var x = (i / (n - 1)) * 2 - 1;
-              c[i] = Math.tanh(x / k) * 0.985;
-            }
-            return c;
-          }
-          function build(c) {
-            master = c.createGain(); master.gain.value = 1;
-            limiter = c.createWaveShaper(); limiter.curve = limiterCurve(); limiter.oversample = '2x';
-            comp = c.createDynamicsCompressor();
-            comp.threshold.value = -6; comp.knee.value = 8; comp.ratio.value = 2.0;
-            comp.attack.value = 0.006; comp.release.value = 0.22;
-            bus = c.createGain(); bus.gain.value = 1;
-            verb = c.createConvolver(); verb.buffer = makeIR(c, 1.7, 2.6);
-            wetIn = c.createGain(); wetIn.gain.value = 0.17;
-            bus.connect(comp); comp.connect(limiter); limiter.connect(master); master.connect(c.destination);
-            bus.connect(wetIn); wetIn.connect(verb); verb.connect(comp);
-            try {
-              meterNode = c.createAnalyser(); meterNode.fftSize = 2048;
-              meterBuf = new Float32Array(meterNode.fftSize);
-              limiter.connect(meterNode);
-            } catch (e) {}
-            noiseBuf = makeNoise(c, 4.0);
-          }
-          function ensure() {
-            if (dead) return null;
-            try {
-              if (!ctx) {
-                var AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) { dead = true; return null; }
-                ctx = new AC(); build(ctx);
-              }
-              return ctx;
-            } catch (e) { dead = true; return null; }
-          }
-          function unlock() {
-            var c = ensure();
-            if (!c) return Promise.resolve(false);
-            return (c.state === 'running' ? Promise.resolve() : c.resume()).then(function () {
-              unlocked = c.state === 'running';
-              return unlocked;
-            }).catch(function () { return false; });
-          }
-          function volume(on) {
-            if (master && ctx) master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .008);
-          }
-          function ok() { return state.on && unlocked && !dead && ctx && ctx.state === 'running'; }
-
-          /* ── 원자 재료 ── */
-          function noiseHit(t, dur, f0, f1, q, gain, type, pan) {
-            var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-            src.playbackRate.value = 1;
-            var f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.Q.value = q || 1;
-            f.frequency.setValueAtTime(f0, t);
-            f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
-            var g = ctx.createGain();
-            g.gain.setValueAtTime(0.00001, t);
-            g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.006, dur * 0.2));
-            g.gain.exponentialRampToValueAtTime(0.00001, t + dur);
-            var p = null;
-            if (pan !== undefined && ctx.createStereoPanner) {
-              p = ctx.createStereoPanner(); p.pan.value = pan;
-            }
-            src.connect(f); f.connect(g);
-            if (p) { g.connect(p); p.connect(bus); } else g.connect(bus);
-            src.start(t, Math.random() * 1.2, dur + 0.05);
-            state.fired++;
-          }
-          function tone(t, f0, f1, dur, type, gain, attack, pan) {
-            var o = ctx.createOscillator(); o.type = type || 'sine';
-            o.frequency.setValueAtTime(f0, t);
-            o.frequency.exponentialRampToValueAtTime(Math.max(18, f1), t + dur);
-            var g = ctx.createGain();
-            var a = attack || 0.004;
-            g.gain.setValueAtTime(0.00001, t);
-            g.gain.exponentialRampToValueAtTime(gain, t + a);
-            g.gain.exponentialRampToValueAtTime(0.00001, t + dur);
-            var p = null;
-            if (pan !== undefined && ctx.createStereoPanner) { p = ctx.createStereoPanner(); p.pan.value = pan; }
-            o.connect(g);
-            if (p) { g.connect(p); p.connect(bus); } else g.connect(bus);
-            o.start(t); o.stop(t + dur + 0.03);
-            state.fired++;
-          }
-          /* 금속/유리 배음 한 덩어리 */
-          function bell(t, base, dur, gain, spread) {
-            var parts = [1, 2.02, 2.98, 4.05];
-            for (var i = 0; i < parts.length; i++) {
-              var g = gain * (i === 0 ? 1 : 0.42 / i);
-              tone(t + i * 0.004, base * parts[i] * (1 + (Math.random() - 0.5) * 0.004),
-                base * parts[i], dur * (1 - i * 0.16), 'sine', g, 0.003,
-                spread === undefined ? undefined : (i % 2 ? spread : -spread * 0.6));
-            }
-          }
-
-          var cueTime = 0;
-          var SFX = {
-            /* 기계식 키 — 노이즈 트랜지언트 + 낮은 바디 + 아주 옅은 공명 */
-            key: function (i) {
-              var t = cueTime, v = 0.9 + Math.random() * 0.2;
-              noiseHit(t, 0.024, 3100, 1500, 1.1, 0.10 * v, 'bandpass', (Math.random() - 0.5) * 0.3);
-              tone(t, 172, 128, 0.045, 'sine', 0.055 * v, 0.002);
-              tone(t + 0.001, 2350, 2100, 0.02, 'triangle', 0.018 * v, 0.001);
-            },
-            /* 부제 타이핑(빠른 연타) — 더 여리고 촘촘하게 */
-            keySoft: function () {
-              var t = cueTime, v = 0.55 + Math.random() * 0.3;
-              noiseHit(t, 0.014, 4200, 2400, 1.4, 0.035 * v, 'bandpass', (Math.random() - 0.5) * 0.5);
-              tone(t, 240, 190, 0.022, 'sine', 0.016 * v, 0.001);
-            },
-            /* 가이드선 등장 — 아주 옅은 공기 */
-            line: function () {
-              noiseHit(cueTime, 0.22, 2200, 5200, 0.8, 0.018, 'highpass', 0);
-            },
-            /* 마침표 모프 — 작은 유리 틱 */
-            dot: function () {
-              var t = cueTime;
-              tone(t, 1180, 980, 0.12, 'sine', 0.055, 0.002);
-              noiseHit(t, 0.03, 5200, 3800, 2, 0.02, 'bandpass');
-            },
-            /* 배경 컷 — 필터드 후시 + 서브 스윕 (비프 없음) */
-            wipe: function (dir) {
-              var t = cueTime;
-              noiseHit(t, 0.34, dir > 0 ? 260 : 3200, dir > 0 ? 3800 : 240, 0.55, 0.085, 'bandpass', dir > 0 ? -0.25 : 0.25);
-              noiseHit(t + 0.02, 0.30, dir > 0 ? 900 : 1600, dir > 0 ? 2400 : 300, 0.9, 0.05, 'bandpass', dir > 0 ? 0.2 : -0.2);
-              tone(t, 92, 44, 0.36, 'sine', 0.075, 0.02);
-            },
-            /* 임팩트(막 전환) — 서브 킥 + 로우 패스 드롭 */
-            impact: function (big) {
-              var t = cueTime, s = big ? 1 : 0.62;
-              tone(t, 128, 34, 0.52 * s + 0.12, 'sine', 0.30 * s, 0.006);
-              noiseHit(t, 0.16 * s + 0.05, 1400, 180, 0.7, 0.10 * s, 'lowpass');
-              noiseHit(t, 0.012, 5600, 4200, 1.4, 0.05 * s, 'bandpass');
-              bell(t + 0.01, 880, 0.55, 0.028, 0.35);
-            },
-            /* 록온 틱 — 브래킷이 조여들 때 */
-            lockTick: function (i) {
-              var t = cueTime;
-              noiseHit(t, 0.012, 4600, 3600, 2.4, 0.038, 'bandpass', (i % 2 ? 0.12 : -0.12));
-              tone(t, 1480 - (i || 0) * 40, 1320, 0.03, 'sine', 0.022, 0.001);
-            },
-            /* 록온 히트 — 서브 + 유리 착지 */
-            lockHit: function () {
-              var t = cueTime;
-              tone(t, 160, 46, 0.40, 'sine', 0.26, 0.004);
-              noiseHit(t, 0.09, 2200, 420, 0.8, 0.09, 'lowpass');
-              bell(t + 0.004, 1046, 0.9, 0.055, 0.4);
-              bell(t + 0.012, 1568, 0.7, 0.028, 0.5);
-            },
-            /* 아이콘 팝 — 나무/플라스틱 톡 (음높이 랜덤) */
-            pop: function (i) {
-              var t = cueTime;
-              var f = 300 * Math.pow(1.09, (i || 0) * 0.6) * (1 + (Math.random() - 0.5) * 0.03);
-              tone(t, f * 1.6, f, 0.075, 'sine', 0.075, 0.003, ((i || 0) % 2 ? 0.18 : -0.18));
-              noiseHit(t, 0.028, f * 4.4, f * 2.2, 1.6, 0.032, 'bandpass');
-            },
-            /* 룰렛 진입 — 넓은 공기 */
-            spinIn: function () {
-              var t = cueTime;
-              noiseHit(t, 0.72, 180, 1800, 0.5, 0.075, 'bandpass', -0.2);
-              noiseHit(t + 0.06, 0.6, 2200, 5200, 0.7, 0.03, 'highpass', 0.25);
-            },
-            /* 룰렛 틱커 — 아주 작고 마른 틱 */
-            tick: function (soft) {
-              var t = cueTime, g = soft ? 0.012 : 0.021;
-              noiseHit(t, 0.008, 5200, 4600, 3, g * 1.4, 'bandpass');
-              tone(t, 2050, 1900, 0.016, 'sine', g, 0.001);
-            },
-            /* 착지 — 유리 벨 + 서브 */
-            land: function () {
-              var t = cueTime;
-              tone(t, 140, 52, 0.34, 'sine', 0.20, 0.004);
-              bell(t + 0.006, 784, 1.15, 0.070, 0.45);
-              bell(t + 0.02, 1175, 0.95, 0.040, 0.55);
-              noiseHit(t, 0.05, 3000, 700, 1.0, 0.045, 'lowpass');
-            },
-            /* 마무리 숨 — 저역으로 잦아드는 공기 */
-            air: function () {
-              var t = cueTime;
-              noiseHit(t, 1.3, 1600, 180, 0.55, 0.055, 'lowpass', 0);
-              tone(t, 78, 40, 1.4, 'sine', 0.05, 0.15);
-            }
-          };
-          /* 출력 피크 계측 — 클리핑(1.0 초과) 여부 확인용 */
-          function meter() {
-            if (!meterNode) return;
-            try {
-              meterNode.getFloatTimeDomainData(meterBuf);
-              var p = 0, s2 = 0;
-              for (var i = 0; i < meterBuf.length; i++) {
-                var v = meterBuf[i], a = v < 0 ? -v : v;
-                if (a > p) p = a;
-                s2 += v * v;
-              }
-              if (p > state.peak) state.peak = p;
-              if (p >= 0.999) state.over++;
-              state.rmsSum += Math.sqrt(s2 / meterBuf.length); state.rmsN++;
-            } catch (e) {}
-          }
-
-          function fire(name, arg, delay) {
-            if (!ok()) return;
-            var fn = SFX[name]; if (!fn) return;
-            try {
-              cueTime = ctx.currentTime + (delay || 0);
-              fn(arg);
-              state.log.push(name); if (state.log.length > 48) state.log.shift();
-            } catch (e) {}
-          }
-
-          /* ── 저역 패드(베드) — 릴스의 음악 자리를 대신하는 아주 낮은 지속음 ── */
-          function startBed() {
-            if (!BED_ON || bed || !ctx) return;
-            try {
-              var t = ctx.currentTime;
-              var g = ctx.createGain(); g.gain.value = 0.00001;
-              g.gain.exponentialRampToValueAtTime(0.042, t + 3.2);
-              var lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
-              lp.frequency.setValueAtTime(180, t); lp.Q.value = 0.6;
-              var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = 55;
-              var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = 82.5;
-              var lfo = ctx.createOscillator(); lfo.frequency.value = 0.06;
-              var lfoG = ctx.createGain(); lfoG.gain.value = 42;
-              lfo.connect(lfoG); lfoG.connect(lp.frequency);
-              o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bus);
-              o1.start(t); o2.start(t); lfo.start(t);
-              var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 22;
-              g.disconnect(); g.connect(hp); hp.connect(bus);
-              bed = { g: g, o1: o1, o2: o2, lfo: lfo };
-            } catch (e) {}
-          }
-          function stopAll() {
-            volume(false);
-            if (!bed) return;
-            [bed.o1, bed.o2, bed.lfo].forEach(function (o) { o.stop(ctx.currentTime + .05); });
-            bed = null;
-          }
-
-          return {
-            unlock: unlock, volume: volume, startBed: startBed, fire: fire, state: state, stop: stopAll, meter: meter,
-            get dead() { return dead; },
-            get unlocked() { return unlocked; },
-            get ctxState() { return ctx ? ctx.state : 'none'; },
-            get ctx() { return ctx; }
-          };
-        })();
-
-        /* ── 타임라인 큐(효과음) ─────────────────────────────────────────── */
-        var CUES = [];
-        (function () {
-          for (var g = 0; g < 4; g++) CUES.push([T.g0 + g * T.gGap, 'line']);
-          CUES.push([T.caret0, 'line']);
-          for (var i = 0; i < T.chars; i++) CUES.push([T.type0 + i * T.typeGap, 'key', i]);
-          CUES.push([T.bgFlip - 40, 'wipe', 1]);
-          CUES.push([T.dot0, 'dot']);
-          CUES.push([T.a2 - 30, 'impact', 0]);
-          CUES.push([T.a2 + T.name0 - 40, 'line']);
-          for (var n = 0; n < 'Prof. Kimcook'.length; n++) {
-            CUES.push([T.a2 + T.name0 + n * T.nameGap, 'key', n]);
-          }
-          for (var n = 0; n < 'UNIVERSITY AX · AI EDUCATION'.length; n += 2) {
-            CUES.push([T.a2 + T.sub0 + n * T.subGap, 'keySoft']);
-          }
-          CUES.push([T.a2 + T.silUp - 20, 'spinIn']);
-          for (var ch = 0; ch < 8; ch++) CUES.push([T.a2 + 3160 + ch*62, 'keySoft']);
-          CUES.push([T.a2 + T.a2out - 30, 'wipe', -1]);
-          CUES.push([T.a3 - 20, 'impact', 1]);
-          CUES.push([T.a3 + T.brk - 140, 'lockTick', 0]);
-          CUES.push([T.a3 + T.brk - 70, 'lockTick', 1]);
-          CUES.push([T.a3 + T.brk, 'lockHit']);
-          for (var j = 0; j < 8; j++) CUES.push([T.a3 + T.pop0 + j * T.popGap, 'pop', j]);
-          CUES.push([T.a3 + T.wheel, 'spinIn']);
-          CUES.push([T.spin1 + 30, 'land']);
-          CUES.push([T.a4 + 60, 'dot'], [T.a4 + 250, 'spinIn']);
-          for (var page = 1; page < pages.length; page++) {
-            CUES.push([T.a4 + pages[page][0], 'wipe', page % 2 ? 1 : -1]);
-            CUES.push([T.a4 + pages[page][0] + 185, 'tick']);
-          }
-          CUES.push([T.a5 - 20, 'impact', 1]);
-          CUES.push([T.a5 + 480, 'pop', 1], [T.a5 + 980, 'wipe', -1], [T.a5 + 1550, 'dot']);
-          CUES.push([T.fade0 + 40, 'air']);
-          CUES.sort(function (a, b) { return a[0] - b[0]; });
-        })();
-        function fireCues(a, b, now) {
-          for (var i = 0; i < CUES.length; i++) {
-            var c = CUES[i];
-            if (c[0] > Math.max(a, now - 35) && c[0] <= b) A.fire(c[1], c[2], Math.max(0, c[0] - now) / 1000);
-          }
-        }
 
         /* ── 측정 ─────────────────────────────────────────────────────────── */
         function measure() {
@@ -1765,7 +1443,6 @@
           if (n === curAct) return;
           curAct = n;
           intro.setAttribute('data-act', String(n));
-          if (n !== 5) delete intro.dataset.finish;
           for (var i = 0; i < acts.length; i++) {
             acts[i].classList.toggle('is-on', +acts[i].getAttribute('data-act') === n);
           }
@@ -1797,7 +1474,6 @@
 
           /* 진행바 */
           bar.style.width = (100 * clamp01(t / DUR)).toFixed(2) + '%';
-          if (!silent) A.meter();
 
           /* 마지막 페이드아웃 → 본문 */
           var fade = seg(t, T.fade0, DUR);
@@ -1930,15 +1606,6 @@
               A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
               A3.items[m].style.fontWeight = bright > 0.9 ? '400' : '300';
             }
-            var bucket = Math.floor(Math.abs(angle) / 30);
-            if (bucket !== lastBucket) {
-              if (!silent && t > T.spin0 && t < T.spin1) {
-                /* 속도에 따라 틱 세기를 줄인다 */
-                var spd = Math.max(0, Math.cos(Math.PI * clamp01(sp)));
-                A.fire('tick', spd < 0.45);
-              }
-              lastBucket = bucket;
-            }
             return;
           }
 
@@ -1965,157 +1632,158 @@
             return;
           }
 
-          /* 5막 — 피그마 스펙 엔딩 */
-          var u5 = t - T.a5;
-          var finishStyle = u5 < 480 ? 'leaf' : u5 < 980 ? 'plate' : 'signature';
-          if (intro.dataset.finish !== finishStyle) intro.dataset.finish = finishStyle;
-          A5.spec.style.opacity = (.62 * seg(u5, 1380, 1880) * (1-seg(u5, 2600, 3300))).toFixed(3);
-          var e5 = outQuart(seg(u5, 60, 760));
-          A5.end.style.opacity = seg(u5, 60, 400).toFixed(3);
-          A5.end.style.transform = 'translateY(-50%) scale(' + (.93 + .07*e5) + ')';
-          var s5 = 'UNIVERSITY AX · AI EDUCATION';
-          var i5 = u5 < 1350 ? 0 : Math.min(s5.length, Math.floor((u5 - 1350) / 16.7) + 1);
-          if (A5.sub && A5.sub.__n !== i5) { A5.sub.__n = i5; A5.sub.textContent = s5.slice(0, i5); }
+          // Each sheet settles on a recorded card hit. Earlier cards remain fanned beneath it.
+          var angles = [-7, 5, -3, 0], top = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var enter = seg(t, landings[i]-320, landings[i]);
+            var next = i+1 < cards.length ? seg(t, landings[i+1]-320, landings[i+1]) : 0;
+            var depth = Math.max(0, Math.min(cards.length-1-i, (t-landings[i])/860));
+            var travel = 1-outQuart(enter), bounce = Math.sin(Math.PI * seg(t, landings[i], landings[i]+150));
+            var dir = i % 2 ? 1 : -1;
+            cards[i].style.visibility = enter > 0 ? 'visible' : 'hidden';
+            cards[i].style.transform = 'translate3d(' + (dir*travel*91-depth*1.2) + '%,'
+              + (-travel*63-depth*2-bounce*.8) + '%,0) rotate(' + (angles[i]+dir*travel*29)
+              + 'deg) rotateX(' + travel*36 + 'deg) scale(' + (1+travel*.16-.038*next) + ')';
+            if (enter > 0) top = i;
+          }
+          intro.dataset.card = String(top+1);
         }
 
-        /* ── 재생 제어 ─────────────────────────────────────────────────────── */
+        // With sound enabled, the media clock drives every cut, even after a dropped frame.
+        var score = q('introScore'), mode = 'silent', run = 0, startOffset = 0;
+        var preferSound = true, stalledAt = 0, previousAudioTime = -1;
+        var context, output, clip, loadingClip, voice, clockZero = 0, muted = false;
+        function loadClip() {
+          if (!loadingClip) {
+            loadingClip = fetch(score.src).then(function (response) {
+              if (!response.ok) throw new Error('Soundtrack unavailable');
+              return response.arrayBuffer();
+            }).then(function (bytes) { return context.decodeAudioData(bytes); })
+              .then(function (decoded) { clip = decoded; return decoded; })
+              .catch(function (error) { loadingClip = null; throw error; });
+          }
+          return loadingClip;
+        }
+        function stopVoice() {
+          if (!voice) return;
+          voice.stop(); voice.disconnect(); voice = null;
+        }
+        async function playScore(offset, thisRun) {
+          try {
+            if (!context) {
+              var AudioEngine = window.AudioContext || window.webkitAudioContext;
+              context = new AudioEngine(); output = context.createGain(); output.connect(context.destination);
+            }
+            await Promise.all([context.resume(), loadClip()]);
+            if (run !== thisRun || mode !== 'loading') return;
+            muted = false;
+            output.gain.setValueAtTime(1, context.currentTime);
+            voice = context.createBufferSource(); voice.buffer = clip; voice.connect(output);
+            var at = context.currentTime + .025;
+            clockZero = at - offset / 1000;
+            voice.start(at, offset / 1000);
+            mode = 'audio'; stalledAt = performance.now(); paintSound();
+          } catch (error) {
+            if (run === thisRun && mode === 'loading') silentFallback(performance.now());
+          }
+        }
+        function paintSound() {
+          var audible = mode === 'audio' && !muted;
+          soundBtn.classList.toggle('is-off', !audible);
+          soundBtn.setAttribute('aria-pressed', String(audible));
+          soundTxt.textContent = mode === 'loading' ? 'Loading sound…' :
+            mode === 'audio' ? (audible ? 'Mute' : 'Unmute') :
+            mode === 'failed' ? 'Retry sound' : 'Play with sound';
+        }
+        function silentFallback(now) {
+          stopVoice();
+          mode = 'failed';
+          startStamp = now - lastT;
+          paintSound();
+        }
         function loop(now) {
           if (!playing) return;
-          var t = (now - startStamp) * SPEED;
+          var t = now - startStamp;
+          if (mode === 'loading') {
+            t = startOffset;
+            if (now - stalledAt > 5000) silentFallback(now);
+          } else if (mode === 'audio') {
+            t = Math.max(startOffset, (context.currentTime - clockZero)*1000);
+            if (t !== previousAudioTime) { previousAudioTime = t; stalledAt = now; }
+            else if (now - stalledAt > 3500) silentFallback(now);
+          }
           if (t >= DUR) { render(DUR); finish(); return; }
-          var horizon = Math.min(DUR, t + 85);
-          if (!silent) fireCues(prevT, horizon, t);
-          prevT = horizon;
           render(t);
           rafId = requestAnimationFrame(loop);
         }
-
         function show() {
           closing = false;
           intro.style.display = 'block';
           intro.style.transition = '';
-          intro.style.transform = 'translate3d(0,0,0)';
           intro.style.opacity = '1';
           root.classList.add('intro-on');
         }
-
-        function hide() {
-          cancelAnimationFrame(rafId);
+        function stop() {
+          run++;
           playing = false;
-          A.stop();
+          cancelAnimationFrame(rafId);
+          stopVoice();
+        }
+        function hide() {
+          stop();
           intro.style.display = 'none';
-          intro.style.opacity = '';
-          intro.style.transform = '';
           root.classList.remove('intro-on', 'intro-hold');
         }
-
-        function start(now) {
-          measure();
-          cancelAnimationFrame(rafId);
-          show();
+        function start(offset, withSound) {
+          stop();
+          var thisRun = run;
+          show(); measure();
           root.classList.add('intro-hold');
-          playing = true; silent = true; prevT = 0; lastBucket = 0; lastChars = -1; curAct = 0;
           window.__introStarted = true;
-          if (A.unlocked && A.state.on) { A.volume(true); A.startBed(); }
-          startStamp = now;
-          render(0);
-          silent = false;
+          startOffset = offset; lastChars = -1; curAct = 0; playing = true;
+          startStamp = performance.now() - offset;
+          mode = withSound ? 'loading' : 'silent';
+          stalledAt = performance.now(); previousAudioTime = -1;
+          render(offset); paintSound();
+          if (withSound) playScore(offset, thisRun);
           rafId = requestAnimationFrame(loop);
         }
-
-        function play(fresh) {
-          if (fresh) root.classList.add('intro-hold');
-          start(performance.now());
-        }
-
         function finish() {
           if (closing) return;
+          stop();
+          var thisRun = run;
           closing = true;
-          cancelAnimationFrame(rafId);
-          playing = false;
-          A.stop();
           root.classList.remove('intro-hold');
-          intro.style.transition = 'opacity .45s ease';
+          intro.style.transition = 'opacity .28s ease';
           intro.style.opacity = '0';
-          setTimeout(function () {
-            closing = false;
-            if (playing) return;
-            intro.style.display = 'none';
-            intro.style.opacity = '';
-            intro.style.transition = '';
-            root.classList.remove('intro-on');
-          }, 470);
+          setTimeout(function () { if (thisRun === run) hide(); }, 300);
         }
-
-        /* ── 사운드 UI ────────────────────────────────────────────────────── */
-        function paintSound() {
-          var audible = A.unlocked && A.state.on;
-          soundBtn.classList.toggle('is-off', !audible);
-          soundBtn.setAttribute('aria-pressed', audible ? 'true' : 'false');
-          soundTxt.textContent = !A.unlocked ? 'Play with sound' : audible ? 'Mute' : 'Unmute';
-        }
-        soundBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          if (!A.unlocked) {
-            A.unlock().then(function (ok) {
-              if (ok && playing) { A.state.on = true; play(true); }
-              paintSound();
-              if (!ok) soundTxt.textContent = 'Retry sound';
-            });
-          } else {
-            A.state.on = !A.state.on;
-            A.volume(A.state.on);
-            if (A.state.on) A.startBed();
-            paintSound();
-          }
+        soundBtn.addEventListener('click', function () {
+          if (mode === 'loading') return;
+          if (mode === 'audio') {
+            muted = !muted; preferSound = !muted;
+            output.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .008); paintSound();
+          } else { preferSound = true; start(startOffset, true); }
         });
-        paintSound();
-        skipBtn.addEventListener('click', function (ev) { ev.stopPropagation(); finish(); });
-        document.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Escape' && playing) finish();
-        });
+        skipBtn.addEventListener('click', finish);
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && playing) finish(); });
+        document.addEventListener('visibilitychange', function () { if (document.hidden && playing) hide(); });
+        q('introReplay').addEventListener('click', function () { start(0, preferSound); });
+        q('cardsReplay').addEventListener('click', function () { start(T.a5, preferSound); });
+        window.addEventListener('resize', function () { if (intro.style.display === 'block') { measure(); render(lastT); } });
+        if (root.classList.contains('intro-on')) start(new URLSearchParams(location.search).get('intro') === 'cards' ? T.a5 : 0, false);
+        else hide();
 
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden && playing) hide();
-        });
-        var replay = document.getElementById('introReplay');
-        if (replay) replay.addEventListener('click', function () {
-          play(true);
-          A.unlock().then(function (ok) {
-            if (ok && playing && A.state.on) { A.volume(true); A.startBed(); }
-            paintSound();
-          });
-        });
-        window.addEventListener('resize', function () { measure(); if (intro.style.display === 'block') render(lastT); });
-
-        var skipNow = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!location.hash || /[?&]nointro\b/.test(location.search);
-        if (skipNow) hide();
-        else play(true);
-
-        /* 확인용 핸들 — 장면 고정(seek)·오디오 상태 점검 */
         window.__intro = {
-          duration: DUR,
-          timeline: T,
-          play: function () { if (replay) replay.click(); else play(true); },
-          skip: finish,
-          pause: function () { playing = false; cancelAnimationFrame(rafId); A.stop(); },
+          duration: DUR, timeline: T,
+          play: function () { start(0, true); },
+          skip: finish, pause: stop,
           seek: function (ms) {
-            silent = true;
-            playing = false;
-            cancelAnimationFrame(rafId);
-            measure();
-            show();
-            curAct = 0; lastChars = -1; lastBucket = 0;
+            stop(); show(); measure(); curAct = 0; lastChars = -1;
             render(Math.max(0, Math.min(DUR, ms)));
-            if (ms < T.fade0) root.classList.add('intro-hold'); else root.classList.remove('intro-hold');
+            root.classList.toggle('intro-hold', ms < T.fade0);
           },
-          audio: function () {
-            var s2 = A.state;
-            return { dead: A.dead, context: A.ctxState, unlocked: A.unlocked, on: s2.on,
-              fired: s2.fired, peak: +s2.peak.toFixed(4), over: s2.over,
-              rmsAvg: s2.rmsN ? +(s2.rmsSum / s2.rmsN).toFixed(4) : 0, log: s2.log.slice(-24) };
-          },
-          beep: function (name) { return A.unlock().then(function (ok) { if (ok && A.state.on) { A.volume(true); A.fire(name); } return ok; }); },
+          audio: function () { return { mode: mode, muted: muted, time: voice ? Math.max(startOffset/1000, context.currentTime-clockZero) : 0 }; },
           state: function () { return { t: lastT, act: curAct, S: S, R: R, playing: playing }; }
         };
       })();
