@@ -481,6 +481,7 @@
       /* ── 2·4막: I'm Prof. Kimcook + 실루엣 ──────────────────────── */
       .in-act--two, .in-act--four { color: var(--ink); }
       .in-me { position: absolute; inset: 0; }
+      .in-me__im, .in-me__name { color: var(--ink); }
       .in-me__im { position: absolute; left: 0; right: 0; top: 36.6%; transform: translateY(-50%); margin: 0;
         text-align: center; font-size: calc(var(--S) * .071); font-weight: 700; letter-spacing: -.012em; }
       .in-me__name { position: absolute; left: 0; right: 0; top: 49.4%; transform: translateY(-50%); margin: 0;
@@ -507,8 +508,9 @@
 
       .in-lock { position: absolute; left: 50%; top: 48.6%; transform: translate(-50%, -50%);
         margin: 0; white-space: nowrap; }
-      .in-lock p { margin: 0; font-size: calc(var(--S) * .0855); font-weight: 300; line-height: 1.32;
+      .in-lock { font-size: calc(var(--S) * .0855); font-weight: 300; line-height: 1.32;
         letter-spacing: -.005em; color: #fff; }
+      .in-lock p { margin: 0; color: inherit; font: inherit; }
       .in-lock .mask { display: block; overflow: hidden; padding: .04em 0; margin: -.04em 0; }
       .in-lock .mask > span { display: block; }
       .in-word { position: relative; display: inline-block; color: var(--orange); }
