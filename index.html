@@ -562,9 +562,9 @@
 
       /* ── 컨트롤 · 진행바 ────────────────────────────────────────── */
       .intro__sound, .intro__skip { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 8px;
-        font: inherit; font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.82); cursor: pointer;
-        padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24);
-        background: rgba(255,255,255,.07); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        font: inherit; font-size: 11px; letter-spacing: .1em; color: rgba(255,255,255,.86); cursor: pointer;
+        padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.26);
+        background: rgba(12,12,12,.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
         transition: background .18s ease, border-color .18s ease, color .18s ease; }
       .intro__sound:hover, .intro__skip:hover, .intro__sound:focus-visible, .intro__skip:focus-visible {
         background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.5); color: #fff; outline: none; }
@@ -572,12 +572,12 @@
       .intro__sound svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.7;
         stroke-linecap: round; stroke-linejoin: round; }
       .intro__sound.is-off .wv, .intro__sound.is-off .wv2 { opacity: .16; }
-      .intro[data-act="2"] .intro__sound, .intro[data-act="2"] .intro__skip,
-      .intro[data-act="4"] .intro__sound, .intro[data-act="4"] .intro__skip {
-        color: rgba(17,17,17,.76); border-color: rgba(17,17,17,.24); background: rgba(17,17,17,.06); }
-      .intro[data-act="2"] .intro__sound:hover, .intro[data-act="2"] .intro__skip:hover,
-      .intro[data-act="4"] .intro__sound:hover, .intro[data-act="4"] .intro__skip:hover {
-        color: #111; border-color: rgba(17,17,17,.5); background: rgba(17,17,17,.12); }
+      .intro__sound.is-hint { border-color: rgba(255,107,44,.72); background: rgba(255,107,44,.22);
+        animation: introHint 1.8s ease-in-out infinite; }
+      @keyframes introHint {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,44,0); }
+        50% { box-shadow: 0 0 0 6px rgba(255,107,44,.16); }
+      }
       .intro__skip { right: clamp(16px, 3.4vw, 40px); bottom: clamp(18px, 3.8vh, 40px); }
       .intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.13);
         z-index: 5; }
@@ -594,7 +594,6 @@
 
       @media (max-width: 640px) {
         .intro { --S: min(100vw, 74vh); }
-        .in-hello { left: 12%; }
         .in-me__name { font-size: calc(var(--S) * .132); }
         .in-lock p { font-size: calc(var(--S) * .0835); }
         .in-hold { font-size: calc(var(--S) * .095); }
@@ -1491,7 +1490,7 @@
           var w = intro.clientWidth || window.innerWidth;
           var h = intro.clientHeight || window.innerHeight;
           S = Math.min(w, h * (w <= 640 ? 0.74 : 0.70));
-          R = S * 0.155;
+          R = S * 0.235;
         }
 
         /* ── 렌더 ─────────────────────────────────────────────────── */
@@ -1591,8 +1590,8 @@
               var d = ((a % 360) + 540) % 360 - 180;
               var bright = Math.max(0, Math.cos(d * Math.PI / 180));
               A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
-              A3.items[m].style.opacity = (0.10 + 0.90 * Math.pow(bright, 2.2)).toFixed(3);
-              A3.items[m].style.filter = bright > 0.93 ? 'none' : 'blur(' + ((1 - bright) * 2.1).toFixed(2) + 'px)';
+              A3.items[m].style.opacity = (0.06 + 0.94 * Math.pow(bright, 2.8)).toFixed(3);
+              A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
               A3.items[m].style.fontWeight = bright > 0.9 ? '400' : '300';
             }
             var bucket = Math.floor(Math.abs(angle) / 30);
@@ -1682,11 +1681,12 @@
           intro.style.transition = 'opacity .45s ease';
           intro.style.opacity = '0';
           setTimeout(function () {
+            closing = false;
+            if (playing) return;            /* 그 사이 '다시 보기'로 재생이 시작됐으면 숨기지 않는다 */
             intro.style.display = 'none';
             intro.style.opacity = '';
             intro.style.transition = '';
             root.classList.remove('intro-on');
-            closing = false;
           }, 470);
         }
 
