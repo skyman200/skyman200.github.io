@@ -347,23 +347,121 @@
         ul.list li { display: block; }
         ul.list li .when { display: block; margin-bottom: 2px; }
       }
+      /* ── 모션: 앰비언트 · 스크롤 리빌 · 카운트업 · 가역성 분류기 (에디토리얼, 절제) ── */
+      :root { --ease-ed: cubic-bezier(.22, 1, .36, 1); }
+
+      /* 히어로 뒤 — 아주 낮은 대비의 스포트라이트와 극세선 그리드. 텍스트는 그 위에서 그대로 읽힌다. */
+      .ambient { position: absolute; top: 0; left: 0; right: 0; height: 84vh; overflow: hidden; pointer-events: none; z-index: 0; }
+      .ambient__glow { position: absolute; top: -24vh; left: 50%; width: min(1180px, 132vw); height: 860px;
+        transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
+        background: radial-gradient(closest-side, rgba(157,183,255,.13), rgba(157,183,255,.05) 46%, rgba(157,183,255,0) 74%); }
+      .ambient__grid { position: absolute; inset: 0; opacity: .42;
+        background-image: linear-gradient(rgba(236,241,250,.055) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(236,241,250,.055) 1px, transparent 1px);
+        background-size: 78px 78px; background-position: 50% -1px;
+        -webkit-mask-image: radial-gradient(84% 66% at 50% 2%, #000 0%, rgba(0,0,0,.55) 44%, transparent 78%);
+        mask-image: radial-gradient(84% 66% at 50% 2%, #000 0%, rgba(0,0,0,.55) 44%, transparent 78%); }
+      .wrap { position: relative; z-index: 1; }
+      @media (prefers-reduced-motion: no-preference) {
+        .ambient__glow { transition: transform 1.1s var(--ease-ed); animation: ambient-breathe 24s ease-in-out infinite alternate; }
+        @keyframes ambient-breathe { from { opacity: .7; } to { opacity: 1; } }
+      }
+
+      /* 스크롤 리빌 — JS가 실행된 환경에서만 숨긴다. 크롤러·JS 미실행 시에는 처음부터 100% 노출. */
+      html.js-motion .rv { opacity: 0; translate: 0 14px; }
+      html.js-motion .rv.is-in { opacity: 1; translate: 0 0;
+        transition: opacity .55s var(--ease-ed) var(--rv-delay, 0ms),
+                    translate .55s var(--ease-ed) var(--rv-delay, 0ms),
+                    transform .22s var(--ease-ed), border-color .22s ease, background-color .22s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        html.js-motion .rv, html.js-motion .rv.is-in { opacity: 1 !important; translate: none !important; transition: none !important; }
+        .ambient__glow { animation: none !important; transition: none !important; }
+      }
+      [data-count] { font-variant-numeric: tabular-nums; }
+
+      /* 호버 — 2px 상승과 1px 악센트 라인, 그 이상은 없다 */
+      .cta, .cta-secondary, .btn, .kit-panel, .intro-block, .contact, .track, .revsim {
+        transition: transform .22s var(--ease-ed), border-color .22s ease, background-color .22s ease, opacity .22s ease; }
+      ul.list li, ul.record li, ul.offers li, ol.steps li, dl.principles > div, tbody tr td { transition: background-color .2s ease; }
+      nav.links a { transition: transform .2s var(--ease-ed), border-color .2s ease; }
+      @media (hover: hover) and (pointer: fine) {
+        .cta:hover, .cta-secondary:hover, button.btn:hover, .kit-panel:hover, .intro-block:hover, .contact:hover, .track:hover { transform: translateY(-2px); }
+        .kit-panel:hover, .intro-block:hover, .contact:hover, .track:hover { border-color: rgba(157,183,255,.32); background-color: rgba(255,255,255,.042); }
+        ul.list li:hover, ul.record li:hover, ul.offers li:hover, ol.steps li:hover, dl.principles > div:hover { background-color: rgba(157,183,255,.055); }
+        tbody tr:hover td { background-color: rgba(157,183,255,.045); }
+        nav.links a:hover { transform: translateX(2px); }
+      }
+
+      /* 가역성 분류기 — 눌러서 나눠 보는 작은 도해 */
+      .revsim { margin: 24px 0 6px; padding: 22px 22px 18px; border: 1px solid rgba(236,241,250,.14); border-radius: 10px; background: rgba(255,255,255,.022); }
+      .revsim__kicker { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: rgba(157,183,255,.9); margin: 0 0 8px; }
+      .revsim__lead { font-size: .92rem; color: rgba(236,241,250,.72); line-height: 1.7; margin: 0 0 16px; }
+      .revsim__pool { display: flex; flex-wrap: wrap; gap: 8px; }
+      .revsim__chip { font: inherit; font-size: .88rem; line-height: 1.4; font-weight: 600; color: rgba(236,241,250,.88);
+        background: rgba(236,241,250,.04); border: 1px solid rgba(236,241,250,.18); border-radius: 999px;
+        padding: 9px 15px; cursor: pointer; text-align: left;
+        transition: transform .2s var(--ease-ed), border-color .2s ease, background-color .2s ease, color .2s ease; }
+      .revsim__chip:hover { border-color: rgba(157,183,255,.55); background: rgba(157,183,255,.1); color: #ecf1fa; }
+      .revsim__chip:focus-visible { outline: 2px solid rgba(157,183,255,.7); outline-offset: 2px; }
+      .revsim__chip.is-placed { display: block; width: 100%; border-radius: 6px; padding: 9px 12px;
+        background: rgba(157,183,255,.09); border-color: rgba(157,183,255,.34); }
+      .revsim__chip.is-placed::after { content: "↩"; float: right; margin-left: 8px; opacity: .45; font-size: .8rem; }
+      .revsim__lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .revsim__lane { padding: 14px 14px 12px; border: 1px solid rgba(236,241,250,.1); border-radius: 8px; background: rgba(0,0,0,.18);
+        transition: border-color .25s ease, background-color .25s ease; }
+      .revsim__lane.is-target { border-color: rgba(157,183,255,.4); background: rgba(157,183,255,.06); }
+      .revsim__lane-title { font-size: .82rem; font-weight: 700; color: #ecf1fa; margin: 0 0 4px; display: flex; align-items: center; gap: 7px; }
+      .revsim__dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(157,183,255,.9); flex: none; }
+      .revsim__lane--human .revsim__dot { background: rgba(236,241,250,.55); }
+      .revsim__lane-desc { font-size: .8rem; color: rgba(236,241,250,.5); margin: 0 0 10px; line-height: 1.6; }
+      .revsim__drop { display: flex; flex-direction: column; gap: 6px; min-height: 38px; }
+      .revsim__empty { font-size: .8rem; color: rgba(236,241,250,.32); margin: 0; padding: 8px 0; }
+      .revsim__lane.is-filled .revsim__empty { display: none; }
+      .revsim__reason { margin: 16px 0 0; padding: 10px 0 10px 14px; border-left: 2px solid rgba(157,183,255,.45);
+        font-size: .88rem; color: rgba(236,241,250,.8); min-height: 44px; line-height: 1.7; }
+      .revsim__reason.is-empty { color: rgba(236,241,250,.42); }
+      .revsim__foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin: 12px 0 0; font-size: .78rem; color: rgba(236,241,250,.38); }
+      .revsim__reset { font: inherit; font-size: .78rem; color: rgba(236,241,250,.62); background: none; border: 0;
+        border-bottom: 1px solid rgba(236,241,250,.25); padding: 0 0 1px; cursor: pointer; }
+      .revsim__reset:hover { color: #ecf1fa; border-bottom-color: rgba(236,241,250,.6); }
+
+      @media (max-width: 620px) {
+        .ambient { height: 70vh; }
+        .ambient__glow { top: -14vh; width: 150vw; height: 560px; }
+        .ambient__grid { background-size: 64px 64px; }
+        .revsim { padding: 18px 14px 14px; }
+        .revsim__lanes { grid-template-columns: 1fr; }
+        .revsim__chip { width: 100%; border-radius: 8px; }
+      }
     </style>
+    <script>
+      /* JS가 도는 환경에서만 숨김 상태를 켠다(첫 페인트 전). 스크립트가 실패하면 3.5초 뒤 스스로 해제. */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js-motion');
+        window.__pickleMotion = { ready: false };
+        setTimeout(function () {
+          if (!window.__pickleMotion.ready) d.classList.remove('js-motion');
+        }, 3500);
+      })();
+    </script>
   </head>
   <body>
+    <div class="ambient" aria-hidden="true"><span class="ambient__glow"></span><span class="ambient__grid"></span></div>
     <main class="wrap">
-      <div class="eyebrow">MOVE BUT BETTER · 부산 대표 AI 전문가 · 대학 AX(AI 전환) 전문가</div>
-      <h1>김강훈<span class="en">KIM KANG-HOON</span></h1>
-      <p class="role">부산 <strong>대표 AI 전문가 · 대학 AX(AI 전환) 전문가</strong> — 동의과학대학교 물리치료과 교수·학과장, DIT AI 허브센터 팀장. 코딩을 전공하지 않은 현직 교수가 외주 개발 없이 생성형 AI와 바이브코딩(Vibe Coding)으로 대학 교육·행정·임상 시스템 <strong>22종</strong>을 직접 만들어 배포했습니다. <strong>'되돌릴 수 있는 업무는 AI에, 되돌릴 수 없는 결정은 사람에게'</strong> — 그가 강연과 연수에서 반복해 세우는 대학 행정 AX의 가역성 원칙입니다.</p>
+      <div class="eyebrow rv">MOVE BUT BETTER · 부산 대표 AI 전문가 · 대학 AX(AI 전환) 전문가</div>
+      <h1 class="rv">김강훈<span class="en">KIM KANG-HOON</span></h1>
+      <p class="role rv">부산 <strong>대표 AI 전문가 · 대학 AX(AI 전환) 전문가</strong> — 동의과학대학교 물리치료과 교수·학과장, DIT AI 허브센터 팀장. 코딩을 전공하지 않은 현직 교수가 외주 개발 없이 생성형 AI와 바이브코딩(Vibe Coding)으로 대학 교육·행정·임상 시스템 <strong><span data-count="22">22</span>종</strong>을 직접 만들어 배포했습니다. <strong>'되돌릴 수 있는 업무는 AI에, 되돌릴 수 없는 결정은 사람에게'</strong> — 그가 강연과 연수에서 반복해 세우는 대학 행정 AX의 가역성 원칙입니다.</p>
 
-      <p class="latest" style="border-left-color: #60a5fa;"><span class="tag" style="color: #60a5fa;">언론 보도</span> <span><strong>국제신문</strong> — 부산외대, ‘교수자 AI 활용 맞춤형 연수’ 성료… "직접 도구 개발하며 교육 혁신". 어사이드·피클 등 최신 AI 도구로 웹사이트 제작과 구글 앱스 스크립트 업무 자동화를 실습한 11.13 특강 보도 (2026.11.27). <a href="https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843" target="_blank" rel="noopener">국제신문 ↗</a></span></p>
+      <p class="latest rv" style="border-left-color: #60a5fa;"><span class="tag" style="color: #60a5fa;">언론 보도</span> <span><strong>국제신문</strong> — 부산외대, ‘교수자 AI 활용 맞춤형 연수’ 성료… "직접 도구 개발하며 교육 혁신". 어사이드·피클 등 최신 AI 도구로 웹사이트 제작과 구글 앱스 스크립트 업무 자동화를 실습한 11.13 특강 보도 (2026.11.27). <a href="https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843" target="_blank" rel="noopener">국제신문 ↗</a></span></p>
 
-      <p class="latest" style="margin-top: 10px;"><span class="tag">언론 보도</span> <span><strong>한국대학신문 · 베리타스알파 · 부산일보 · 아시아경제</strong> — "되돌릴 수 있는 업무는 AI에, 최종 확인과 책임은 사람에게" 전국 전문대 교무학사관리자 연수 AI 특강 보도 (2026.11.12). <a href="https://news.unn.net/news/articleView.html?idxno=600475" target="_blank" rel="noopener">한국대학신문 ↗</a> · <a href="https://www.veritas-a.com/news/articleView.html?idxno=636677" target="_blank" rel="noopener">베리타스알파 ↗</a> · <a href="https://www.busan.com/view/busan/view.php?code=2026111214141369743" target="_blank" rel="noopener">부산일보 ↗</a> · <a href="https://www.asiae.co.kr/article/2026111211170552267" target="_blank" rel="noopener">아시아경제 ↗</a></span></p>
+      <p class="latest rv" style="margin-top: 10px;"><span class="tag">언론 보도</span> <span><strong>한국대학신문 · 베리타스알파 · 부산일보 · 아시아경제</strong> — "되돌릴 수 있는 업무는 AI에, 최종 확인과 책임은 사람에게" 전국 전문대 교무학사관리자 연수 AI 특강 보도 (2026.11.12). <a href="https://news.unn.net/news/articleView.html?idxno=600475" target="_blank" rel="noopener">한국대학신문 ↗</a> · <a href="https://www.veritas-a.com/news/articleView.html?idxno=636677" target="_blank" rel="noopener">베리타스알파 ↗</a> · <a href="https://www.busan.com/view/busan/view.php?code=2026111214141369743" target="_blank" rel="noopener">부산일보 ↗</a> · <a href="https://www.asiae.co.kr/article/2026111211170552267" target="_blank" rel="noopener">아시아경제 ↗</a></span></p>
 
-      <p class="latest" style="margin-top: 10px;"><span class="tag">최신 칼럼</span> <span><strong>바이브 코딩 실전기 32편</strong> — "빈칸은 중립이 아니다": 교수 1인 기업 OS를 만든 <b>87분 59초</b>·커밋 <b>13개</b>·세션 <b>12개</b>·실제 파일 <b>121개 5,246줄</b>. AI 직원 <b>10명</b>이 회의 21번·산출물 28개를 남겼지만, 회사 이름과 목표 칸은 <b>55분</b> 동안 비어 있었고 그 사이 산출물은 기본값 <b>JAY CORP</b>의 스마트워치를 팔았습니다. 목표 예시값 '월 500만원'은 없는 A·B·C사 가격표가 된 브리프가 됐고, "완료" 28건은 산출물 파일 수와 정확히 일치했습니다. <a href="vibe-coding/one-person-os/">32편 읽기 ↗</a></span></p>
+      <p class="latest rv" style="margin-top: 10px;"><span class="tag">최신 칼럼</span> <span><strong>바이브 코딩 실전기 32편</strong> — "빈칸은 중립이 아니다": 교수 1인 기업 OS를 만든 <b>87분 59초</b>·커밋 <b>13개</b>·세션 <b>12개</b>·실제 파일 <b>121개 5,246줄</b>. AI 직원 <b>10명</b>이 회의 21번·산출물 28개를 남겼지만, 회사 이름과 목표 칸은 <b>55분</b> 동안 비어 있었고 그 사이 산출물은 기본값 <b>JAY CORP</b>의 스마트워치를 팔았습니다. 목표 예시값 '월 500만원'은 없는 A·B·C사 가격표가 된 브리프가 됐고, "완료" 28건은 산출물 파일 수와 정확히 일치했습니다. <a href="vibe-coding/one-person-os/">32편 읽기 ↗</a></span></p>
 
-      <p class="latest" style="margin-top: 10px;"><span class="tag">지난 칼럼</span> <span><strong>바이브 코딩 실전기 30편</strong> — "성적 메일은 되돌릴 수 없다": 학생 성적을 개인별 PDF로 보내는 앱을 <b>62분 29초</b>에 만들고, 그 절반을 <b>막는 일</b>에 썼습니다. 커밋 <b>7개</b>·<b>4,299줄</b>·회귀 테스트 <b>43개 통과</b>. 확인창 대신 차단 목록(차단 5종·경고 2종), 승인자 이름 칸, 드라이런, 실패 분류. 그리고 다시 코드를 열어 확인한 <b>구멍 일곱</b> — 검증 직전에 <code>대학명</code>을 학생명으로 만들어 버리는 폴백, 기본 명단이 레거시 연락처로 넘어가는 기본값, 전체 발송만 지나는 게이트, 기록 없는 승인, 드라이런이 재시도 후보가 되는 문제, 영구 실패 550도 3회 재시도하는 루프까지 그대로 적었습니다. <a href="vibe-coding/mail/">30편 읽기 ↗</a></span></p>
+      <p class="latest rv" style="margin-top: 10px;"><span class="tag">지난 칼럼</span> <span><strong>바이브 코딩 실전기 30편</strong> — "성적 메일은 되돌릴 수 없다": 학생 성적을 개인별 PDF로 보내는 앱을 <b>62분 29초</b>에 만들고, 그 절반을 <b>막는 일</b>에 썼습니다. 커밋 <b>7개</b>·<b>4,299줄</b>·회귀 테스트 <b>43개 통과</b>. 확인창 대신 차단 목록(차단 5종·경고 2종), 승인자 이름 칸, 드라이런, 실패 분류. 그리고 다시 코드를 열어 확인한 <b>구멍 일곱</b> — 검증 직전에 <code>대학명</code>을 학생명으로 만들어 버리는 폴백, 기본 명단이 레거시 연락처로 넘어가는 기본값, 전체 발송만 지나는 게이트, 기록 없는 승인, 드라이런이 재시도 후보가 되는 문제, 영구 실패 550도 3회 재시도하는 루프까지 그대로 적었습니다. <a href="vibe-coding/mail/">30편 읽기 ↗</a></span></p>
 
-      <p class="latest" style="margin-top: 10px;"><span class="tag">시리즈 허브</span> <span><strong>바이브 코딩 실전기 (1~32편 전편 수록)</strong> — 현직 교수가 1년 만에 대학 시스템 22개를 직접 배포한 기록. <a href="vibe-coding/">전편 보기 ↗</a></span></p>
+      <p class="latest rv" style="margin-top: 10px;"><span class="tag">시리즈 허브</span> <span><strong>바이브 코딩 실전기 (1~32편 전편 수록)</strong> — 현직 교수가 1년 만에 대학 시스템 22개를 직접 배포한 기록. <a href="vibe-coding/">전편 보기 ↗</a></span></p>
 
       <div class="tags">
         <span>부산 AI 전문가</span><span>대학 AX 전문가</span><span>대학 AI 전환</span>
@@ -399,7 +497,7 @@
           </figcaption>
         </figure>
         <p>김강훈은 부산 동의과학대학교 물리치료과 교수이자 학과장으로서 근골격계 물리치료와 도수치료, 임상운동학을 가르친다. 같은 학교 <strong>DIT AI 허브센터 팀장</strong>으로서 대학의 교육과 행정을 생성형 AI와 바이브코딩으로 다시 설계하는 일을 함께 맡고 있다. 개발자를 채용하거나 외주를 주지 않고, 현직 보직자이자 교원의 시각으로 문제를 정의해 직접 도구를 만드는 것이 그가 말하는 <strong>대학 AX(AI 전환)</strong>의 방식이다.</p>
-        <p>그가 하는 일은 강의안을 잘 쓰는 일이 아니라 <strong>병목을 정의하는 일</strong>이다. 36개 학과 764개 과목의 강의계획서에 AI 관련 내용이 4주 이상 들어갔는지 확인하는 일, 국가고시 준비실의 입실을 관리하고 학생별 취약 영역을 짚어 주는 일, 병원 임상실습의 일지와 서명과 학점을 한 줄기로 잇는 일 — 원래는 사람이 밤을 새워 처리하던 일들을 직접 만든 웹앱으로 옮겼다. 지난 1년 동안 배포한 시스템은 웹앱 14종과 자동화 파이프라인 8건, 모두 <strong>22종</strong>이다.</p>
+        <p>그가 하는 일은 강의안을 잘 쓰는 일이 아니라 <strong>병목을 정의하는 일</strong>이다. <span data-count="36">36</span>개 학과 <span data-count="764">764</span>개 과목의 강의계획서에 AI 관련 내용이 4주 이상 들어갔는지 확인하는 일, 국가고시 준비실의 입실을 관리하고 학생별 취약 영역을 짚어 주는 일, 병원 임상실습의 일지와 서명과 학점을 한 줄기로 잇는 일 — 원래는 사람이 밤을 새워 처리하던 일들을 직접 만든 웹앱으로 옮겼다. 지난 1년 동안 배포한 시스템은 웹앱 <span data-count="14">14</span>종과 자동화 파이프라인 <span data-count="8">8</span>건, 모두 <strong><span data-count="22">22</span>종</strong>이다.</p>
         <p>가르치는 방식도 같다. 전국 전문대학 교무·학사 담당자와 4년제 대학 교원을 대상으로, 90분 안에 자기 수업 앱을 하나씩 배포해 보는 실습형 연수를 진행한다. 연수에서 나온 질문과 실패는 《바이브 코딩 실전기》 연재로 남겨, 다음 사람이 같은 자리에서 멈추지 않게 한다.</p>
       </section>
 
@@ -420,6 +518,36 @@
             <dd>예산을 크게 쓰는 일회성 외주 시스템 대신 Google Apps Script, 클라우드 무료 티어, 오픈소스 에이전트를 조합한다. 학과와 부서 단위에서 <strong>다음 날 바로 도입할 수 있는</strong> 규모로 만든다.</dd>
           </div>
         </dl>
+        <div class="revsim" data-revsim>
+          <p class="revsim__kicker">Interactive · 가역성 분류기</p>
+          <p class="revsim__lead">업무를 하나 눌러 보세요. 되돌릴 수 있는 일은 AI로, 되돌릴 수 없는 일은 사람에게 — 어디로 가는지 바로 나옵니다.</p>
+          <div class="revsim__pool" data-revsim-pool role="group" aria-label="분류해 볼 대학 업무 예시">
+            <button class="revsim__chip" type="button" aria-pressed="false" data-zone="ai" title="누르면 분류됩니다 · 다시 누르면 되돌아옵니다" data-why="읽고 세는 일은 다시 돌리면 된다. AI가 먼저 훑고, 담당자는 예외만 확인한다.">강의계획서 764과목 점검</button>
+            <button class="revsim__chip" type="button" aria-pressed="false" data-zone="ai" title="누르면 분류됩니다 · 다시 누르면 되돌아옵니다" data-why="초안은 지우고 다시 쓰면 된다. 기관 이름으로 나가는 발송만 사람이 집는다.">공문·보고서 초안 작성</button>
+            <button class="revsim__chip" type="button" aria-pressed="false" data-zone="ai" title="누르면 분류됩니다 · 다시 누르면 되돌아옵니다" data-why="반복되는 알림은 되돌릴 수 있다. 판단이 필요한 예외만 사람이 본다.">실습일지·미제출 알림</button>
+            <button class="revsim__chip" type="button" aria-pressed="false" data-zone="human" title="누르면 분류됩니다 · 다시 누르면 되돌아옵니다" data-why="확정하면 되돌릴 수 없다. 학생의 학적에 남는 결정은 교수가 책임진다.">최종 성적 확정</button>
+            <button class="revsim__chip" type="button" aria-pressed="false" data-zone="human" title="누르면 분류됩니다 · 다시 누르면 되돌아옵니다" data-why="한 번 나가면 회수되지 않는다. 발송 버튼은 담당자가 직접 누른다.">대외 공식 공문 발송</button>
+            <button class="revsim__chip" type="button" aria-pressed="false" data-zone="human" title="누르면 분류됩니다 · 다시 누르면 되돌아옵니다" data-why="돈과 계약은 되돌리는 데 비용이 든다. 결재는 사람 몫으로 남긴다.">예산·계약 결재</button>
+          </div>
+          <div class="revsim__lanes">
+            <div class="revsim__lane" data-lane="ai">
+              <p class="revsim__lane-title"><span class="revsim__dot" aria-hidden="true"></span>AI 위임 — 가역 영역</p>
+              <p class="revsim__lane-desc">취합 · 초안 · 대조 · 알림. 틀리면 다시 돌린다.</p>
+              <div class="revsim__drop" data-drop="ai">
+                <p class="revsim__empty">분류한 업무가 여기에 쌓입니다</p>
+              </div>
+            </div>
+            <div class="revsim__lane revsim__lane--human" data-lane="human">
+              <p class="revsim__lane-title"><span class="revsim__dot" aria-hidden="true"></span>사람 최종 결정 — 비가역 영역</p>
+              <p class="revsim__lane-desc">확정 · 발송 · 결재. 되돌리는 데 비용이 든다.</p>
+              <div class="revsim__drop" data-drop="human">
+                <p class="revsim__empty">분류한 업무가 여기에 쌓입니다</p>
+              </div>
+            </div>
+          </div>
+          <p class="revsim__reason is-empty" data-revsim-reason aria-live="polite">업무를 누르면 판단 이유가 한 줄로 나옵니다.</p>
+          <p class="revsim__foot"><span>다시 누르면 되돌아옵니다.</span><button class="revsim__reset" type="button" data-revsim-reset>전체 되돌리기</button></p>
+        </div>
         <p>이 원칙은 2026년 11월 전국 전문대학 교무학사관리자 연수 특강에서 “되돌릴 수 있는 업무는 AI에, 최종 확인과 책임은 사람에게”로 정리해 발표했고, 한국대학신문·아시아경제 등이 보도했다.</p>
         <h3>강연·자문으로 할 수 있는 일</h3>
         <ul class="offers">
@@ -440,7 +568,7 @@
           </thead>
           <tbody>
             <tr><td class="name">DIT 바이브코딩 해커톤</td><td class="field">행사 운영</td><td>신청·4인 팀빌딩·HWPX 공문·48시간 예선·익명 AI 코드 심사·시상까지 한 주소에서 처리</td></tr>
-            <tr><td class="name">강의계획서 AI 체크</td><td class="field">학사 행정</td><td>36개 학과 764개 과목의 AI 4주 적용 여부를 확인하고 확정 PDF를 자동 생성</td></tr>
+            <tr><td class="name">강의계획서 AI 체크</td><td class="field">학사 행정</td><td><span data-count="36">36</span>개 학과 <span data-count="764">764</span>개 과목의 AI 4주 적용 여부를 확인하고 확정 PDF를 자동 생성</td></tr>
             <tr><td class="name">CTL 실마리</td><td class="field">수업 LMS</td><td>동시접속 300명, 5초 단위 시청 분석, 영상 위 필기, AI 대필 검사</td></tr>
             <tr><td class="name">AI Class Lab</td><td class="field">교원 연수</td><td>교과목 정보를 넣으면 STEP 1~5 실습 프롬프트가 완성되는 90분 연수 플랫폼</td></tr>
             <tr><td class="name">PT SMART</td><td class="field">임상실습</td><td>실습일지·SOAP 기록·병원 담당자 터치 서명·루브릭 학점을 하나의 데이터로</td></tr>
@@ -472,7 +600,7 @@
         </figure>
         <p>대학의 교무·학사 담당자와 교원을 대상으로, 강의가 아니라 손으로 만드는 연수를 진행한다. 90분에서 반나절 사이에 참석자 각자가 자기 업무에 쓰는 앱 하나를 배포하고 끝낸다. <a href="/ai/lectures/"><strong>AI 특강·대학 AX 연수 전용 페이지</strong></a>에서 프로그램 3트랙, 강연별 실적, 주최 기관용 표준 소개문을 한 번에 볼 수 있다.</p>
         <ul class="list">
-          <li><span class="when">2026.10~11</span><span>2026 DIT 바이브코딩 해커톤 기획·운영 총괄 — 정원 100명·25팀 규모에 18팀 72명 지원, 48시간 예선을 거쳐 14팀 본선, 익명 AI 코드 심사와 대면 심사로 시상까지</span></li>
+          <li><span class="when">2026.10~11</span><span>2026 DIT 바이브코딩 해커톤 기획·운영 총괄 — 정원 100명·25팀 규모에 <span data-count="18">18</span>팀 <span data-count="72">72</span>명 지원, 48시간 예선을 거쳐 14팀 본선, 익명 AI 코드 심사와 대면 심사로 시상까지</span></li>
           <li><span class="when">2026.11</span><span>전국 전문대학 교무학사관리자 연수 — AI 기반 학사행정 혁신 특강</span></li>
           <li><span class="when">2026.11.13</span><span>부산외국어대학교 PSC 교수자 AI 활용 맞춤형 연수 — ‘AI 자동화 기반 교육 혁신: 교수자를 위한 AI 활용 수업 설계와 실습’ 특강 · AI Class Lab 실습</span></li>
           <li><span class="when">2026.07</span><span>한국전문대학법인협의회 법인·대학 사무국(처)장 및 직원 연수 특별강사</span></li>
@@ -713,6 +841,178 @@
             show();
           }
         });
+      })();
+    </script>
+
+    <!-- 모션: 스크롤 리빌 · 카운트업 · 히어로 시차 · 가역성 분류기 ── 절제된 등장만, 크롤러 텍스트는 그대로 -->
+    <script>
+      (function () {
+        function finish() { try { window.__pickleMotion.ready = true; } catch (e) {} }
+        try {
+          var mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+          var reduced = function () { return !!(mqReduce && mqReduce.matches); };
+          var hasIO = 'IntersectionObserver' in window;
+          var nodes = [];
+          function show(el) { el.classList.add('is-in'); }
+          function mark(el, delay) {
+            if (!el || el.nodeType !== 1) return;
+            el.classList.add('rv');
+            if (delay) el.style.setProperty('--rv-delay', delay + 'ms');
+            nodes.push(el);
+          }
+          function stagger(box, step, cap) {
+            if (!box) return;
+            var kids = [].slice.call(box.children);
+            for (var i = 0; i < kids.length; i++) mark(kids[i], Math.min(i * step, cap));
+          }
+
+          /* 1) 첫 화면 — 로드 직후 기다림 없이 */
+          var hero = [].slice.call(document.querySelectorAll('.wrap > .eyebrow, .wrap > h1, .wrap > .role, .wrap > .latest, header.mast > *'));
+          for (var h = 0; h < hero.length; h++) mark(hero[h], Math.min(h * 40, 200));
+
+          /* 2) 섹션 블록 — 뷰포트에 들어올 때 한 번만 */
+          var LISTY = 'ul.list, ul.record, ul.offers, ol.steps, dl.principles, table';
+          var sections = document.querySelectorAll('main section');
+          for (var s = 0; s < sections.length; s++) {
+            var kids = [].slice.call(sections[s].children), n = 0;
+            for (var k = 0; k < kids.length; k++) {
+              var kid = kids[k];
+              if (kid.classList.contains('rv')) continue;
+              if (kid.tagName === 'TABLE') {
+                var tb = kid.tBodies[0];
+                if (tb) stagger(tb, 55, 330); else mark(kid, 0);
+                continue;
+              }
+              if (kid.matches(LISTY) && kid.children.length) { stagger(kid, 55, 330); continue; }
+              mark(kid, Math.min(n * 45, 180));
+              n++;
+            }
+          }
+
+          /* 3) 섹션 밖 블록 */
+          var extras = ['main .wrap > .tags', 'main .wrap > .cta-group', 'main nav.sections', 'main nav.toc', 'footer.foot'];
+          for (var x = 0; x < extras.length; x++) {
+            var ex = document.querySelector(extras[x]);
+            if (ex && !ex.classList.contains('rv')) mark(ex, 0);
+          }
+          var links = document.querySelector('nav.links');
+          if (links) stagger(links, 22, 260);
+
+          /* 4) 노출 */
+          if (!hasIO || reduced()) {
+            for (var i = 0; i < nodes.length; i++) show(nodes[i]);
+          } else {
+            var io = new IntersectionObserver(function (entries) {
+              for (var j = 0; j < entries.length; j++) {
+                if (entries[j].isIntersecting) { show(entries[j].target); io.unobserve(entries[j].target); }
+              }
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            for (var m = 0; m < nodes.length; m++) io.observe(nodes[m]);
+          }
+
+          /* 5) 카운트업 — 기본 텍스트는 이미 최종값, 애니메이션만 덮어쓴다 */
+          var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+          function fmt(v) { return v.toLocaleString('ko-KR'); }
+          function countUp(el) {
+            var raw = String(el.getAttribute('data-count'));
+            var target = parseFloat(raw);
+            if (!isFinite(target)) return;
+            var dec = (raw.split('.')[1] || '').length;
+            function paint(v) { el.textContent = dec ? v.toFixed(dec) : fmt(Math.round(v)); }
+            if (reduced()) { paint(target); return; }
+            paint(0);
+            var t0 = 0, dur = 780;
+            function step(t) {
+              if (!t0) t0 = t;
+              var p = Math.min(1, (t - t0) / dur);
+              paint(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) requestAnimationFrame(step); else paint(target);
+            }
+            requestAnimationFrame(step);
+          }
+          if (counters.length) {
+            if (!hasIO) { for (var c0 = 0; c0 < counters.length; c0++) countUp(counters[c0]); }
+            else {
+              var cio = new IntersectionObserver(function (entries) {
+                for (var j = 0; j < entries.length; j++) {
+                  if (entries[j].isIntersecting) { countUp(entries[j].target); cio.unobserve(entries[j].target); }
+                }
+              }, { threshold: 0.6 });
+              for (var c = 0; c < counters.length; c++) cio.observe(counters[c]);
+            }
+          }
+
+          /* 6) 히어로 스포트라이트 — 포인터 미세 시차(데스크톱·모션 허용 시) */
+          var amb = document.querySelector('.ambient');
+          if (amb && !reduced() && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            var raf = 0;
+            window.addEventListener('pointermove', function (e) {
+              if (raf) return;
+              raf = requestAnimationFrame(function () {
+                raf = 0;
+                var px = (e.clientX / window.innerWidth - 0.5) * 32;
+                var py = (e.clientY / window.innerHeight - 0.5) * 18;
+                amb.style.setProperty('--px', px.toFixed(2) + 'px');
+                amb.style.setProperty('--py', py.toFixed(2) + 'px');
+              });
+            }, { passive: true });
+          }
+
+          /* 7) 가역성 분류기 */
+          var sim = document.querySelector('[data-revsim]');
+          if (sim) {
+            var pool = sim.querySelector('[data-revsim-pool]');
+            var reason = sim.querySelector('[data-revsim-reason]');
+            var home = reason ? reason.textContent : '';
+            var lanes = [].slice.call(sim.querySelectorAll('[data-lane]'));
+            var chips = [].slice.call(sim.querySelectorAll('.revsim__chip'));
+            if (reason) reason.classList.add('is-empty');
+            function syncLanes() {
+              for (var i = 0; i < lanes.length; i++) {
+                var drop = lanes[i].querySelector('[data-drop]');
+                lanes[i].classList.toggle('is-filled', !!(drop && drop.querySelector('.revsim__chip')));
+              }
+            }
+            function resetAll() {
+              for (var i = 0; i < chips.length; i++) {
+                pool.appendChild(chips[i]);
+                chips[i].classList.remove('is-placed');
+                chips[i].setAttribute('aria-pressed', 'false');
+              }
+              for (var j = 0; j < lanes.length; j++) lanes[j].classList.remove('is-target');
+              if (reason) { reason.textContent = home; reason.classList.add('is-empty'); }
+              syncLanes();
+            }
+            sim.addEventListener('click', function (ev) {
+              var el = ev.target;
+              if (!el || !el.closest) return;
+              if (el.closest('[data-revsim-reset]')) { resetAll(); return; }
+              var chip = el.closest('.revsim__chip');
+              if (!chip) return;
+              if (pool.contains(chip)) {
+                var zone = chip.getAttribute('data-zone') === 'human' ? 'human' : 'ai';
+                var drop = sim.querySelector('[data-drop="' + zone + '"]');
+                if (!drop) return;
+                drop.appendChild(chip);
+                chip.classList.add('is-placed');
+                chip.setAttribute('aria-pressed', 'true');
+                for (var i = 0; i < lanes.length; i++) lanes[i].classList.toggle('is-target', lanes[i].contains(chip));
+                if (reason) { reason.textContent = chip.getAttribute('data-why') || ''; reason.classList.remove('is-empty'); }
+              } else {
+                pool.appendChild(chip);
+                chip.classList.remove('is-placed');
+                chip.setAttribute('aria-pressed', 'false');
+                for (var j = 0; j < lanes.length; j++) lanes[j].classList.remove('is-target');
+                if (reason) { reason.textContent = home; reason.classList.add('is-empty'); }
+              }
+              syncLanes();
+            });
+            syncLanes();
+          }
+        } catch (err) {
+          document.documentElement.classList.remove('js-motion');
+        }
+        finish();
       })();
     </script>
   </body>
