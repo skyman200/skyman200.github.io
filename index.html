@@ -558,8 +558,7 @@
         window.__pickleMotion = { ready: false };
         /* 인트로 오버레이 — 첫 페인트 전에 켠다(본문 깜빡임 방지). 스크립트가 실패하면 3초 뒤 스스로 해제. */
         (function () {
-          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (reduce || location.hash || /[?&]nointro\b/.test(location.search)) return;
+          if (location.hash || /[?&]nointro\b/.test(location.search)) return;
           d.classList.add('intro-on', 'intro-hold');
           setTimeout(function () {
             if (!window.__introStarted) d.classList.remove('intro-on', 'intro-hold');
@@ -1387,7 +1386,7 @@
         window.addEventListener('resize', measure);
         if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches && playing) finish(); });
 
-        var skipNow = !!(mq && mq.matches) || !!location.hash || /[?&]nointro\b/.test(location.search);
+        var skipNow = !!location.hash || /[?&]nointro\b/.test(location.search);
         if (skipNow) hide();
         else play(true);
 
