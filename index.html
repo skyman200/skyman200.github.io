@@ -52,9 +52,12 @@
       "mainEntityOfPage": "https://skyman200.github.io/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "@id": "https://skyman200.github.io/#person-image",
+        "url": "https://skyman200.github.io/media/kanghoon-kim-ai-professor.jpg",
+        "contentUrl": "https://skyman200.github.io/media/kanghoon-kim-ai-professor.jpg",
         "width": 1200,
-        "height": 630
+        "height": 900,
+        "caption": "김강훈 교수 · 동의과학대학교 물리치료과 학과장 / DIT AI 허브센터 팀장 · 부산 AI·대학 AX 전문가"
       },
       "email": "cdi3477@dit.ac.kr",
       "knowsAbout": [
@@ -115,6 +118,21 @@
         "https://pt.dit.ac.kr/pt/",
         "https://www.dit.ac.kr/"
       ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "https://skyman200.github.io/#profile",
+      "url": "https://skyman200.github.io/",
+      "name": "김강훈 교수 프로필 — 부산 AI·대학 AX 전문가",
+      "mainEntity": { "@id": "https://skyman200.github.io/#person" },
+      "primaryImageOfPage": { "@id": "https://skyman200.github.io/#person-image" },
+      "dateModified": "2026-12-08",
+      "inLanguage": "ko",
+      "isPartOf": { "@id": "https://skyman200.github.io/#website" }
     }
     </script>
 
@@ -299,6 +317,11 @@
       .views__label { font-size: 0.6rem; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(236,241,250,.26); }
       .views__num { font-size: 0.84rem; letter-spacing: 0.06em; color: rgba(236,241,250,.66); font-weight: 600; }
 
+      /* 인물 사진 — 강연 현장 원본을 4:3으로 잘라 얇은 테두리만 두른 에디토리얼 프레임 */
+      .portrait { margin: 0 0 26px; }
+      .portrait__img { display: block; width: 100%; height: auto; background: #111;
+        border: 1px solid rgba(236,241,250,.14); border-radius: 6px; }
+
       /* 소개 영상 — 16:9 가로형, 본문 너비에 맞춘 플레이어 + 인쇄물 톤 캡션 */
       .film { margin: 0 0 26px; }
       .film__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000;
@@ -366,6 +389,15 @@
 
       <section id="work">
         <h2>하는 일</h2>
+        <figure class="portrait">
+          <img class="portrait__img" src="media/kanghoon-kim-ai-professor.jpg" width="1200" height="900"
+               alt="동의과학대학교 물리치료과 교수 · DIT AI 허브센터 팀장 김강훈 · 부산 AI·대학 AX 전문가"
+               loading="lazy" decoding="async" />
+          <figcaption class="film__caption">
+            <span class="film__kicker">2026.11.02 · 부산 코모도호텔</span>
+            <span class="film__desc">한국전문대학(교) 교무학사관리자협의회 제29회 고등직업교육정책 연수 — ‘전문대 행정직원을 위한 실무 AI 활용법’ 특강. 되돌릴 수 있는 업무는 AI에, 최종 확인과 책임은 사람에게.</span>
+          </figcaption>
+        </figure>
         <p>김강훈은 부산 동의과학대학교 물리치료과 교수이자 학과장으로서 근골격계 물리치료와 도수치료, 임상운동학을 가르친다. 같은 학교 <strong>DIT AI 허브센터 팀장</strong>으로서 대학의 교육과 행정을 생성형 AI와 바이브코딩으로 다시 설계하는 일을 함께 맡고 있다. 개발자를 채용하거나 외주를 주지 않고, 현직 보직자이자 교원의 시각으로 문제를 정의해 직접 도구를 만드는 것이 그가 말하는 <strong>대학 AX(AI 전환)</strong>의 방식이다.</p>
         <p>그가 하는 일은 강의안을 잘 쓰는 일이 아니라 <strong>병목을 정의하는 일</strong>이다. 36개 학과 764개 과목의 강의계획서에 AI 관련 내용이 4주 이상 들어갔는지 확인하는 일, 국가고시 준비실의 입실을 관리하고 학생별 취약 영역을 짚어 주는 일, 병원 임상실습의 일지와 서명과 학점을 한 줄기로 잇는 일 — 원래는 사람이 밤을 새워 처리하던 일들을 직접 만든 웹앱으로 옮겼다. 지난 1년 동안 배포한 시스템은 웹앱 14종과 자동화 파이프라인 8건, 모두 <strong>22종</strong>이다.</p>
         <p>가르치는 방식도 같다. 전국 전문대학 교무·학사 담당자와 4년제 대학 교원을 대상으로, 90분 안에 자기 수업 앱을 하나씩 배포해 보는 실습형 연수를 진행한다. 연수에서 나온 질문과 실패는 《바이브 코딩 실전기》 연재로 남겨, 다음 사람이 같은 자리에서 멈추지 않게 한다.</p>
