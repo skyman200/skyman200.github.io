@@ -485,6 +485,11 @@
       .in-signal { position: absolute; z-index: 3; top: 0; left: 0; width: clamp(9px,1.1vw,15px); aspect-ratio: 1;
         border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px #66341426, 0 0 14px #ffb37650;
         pointer-events: none; opacity: 0; will-change: transform; }
+      .in-role-index { display: flex; gap: 12px; align-items: center; justify-content: center; }
+      .in-role-index i, .in-register { width: 10px; height: 10px; border: 1px solid currentColor; border-radius: 50%; opacity: .45; box-sizing: border-box; }
+      .in-register { position: absolute; top: 10%; right: 7%; width: 16px; height: 16px; }
+      .in-callout { position: absolute; top: 0; left: 0; height: 1px; background: #946444;
+        z-index: 2; transform-origin: left center; pointer-events: none; opacity: 0; }
       .has-signal .in-hello__caret { visibility: hidden; }
       .in-book__pin, .in-wheel__anchor i { visibility: hidden; }
       .in-act--two, .in-act--four { color: var(--ink); }
@@ -654,6 +659,9 @@
       .intro-replay:hover, .intro-replay:focus-visible { color: rgba(236,241,250,.92); border-bottom-color: rgba(236,241,250,.5); outline: none; }
       .intro-replay .tri { font-size: .62em; line-height: 1; }
 
+      .intro.sound-prompt .intro__sound { top: 50%; left: 50%; bottom: auto; transform: translate(-50%,-50%);
+        min-height: 46px; justify-content: center; padding: 11px 18px; white-space: nowrap;
+        color: #fff8eb; background: #1c242dec; border: 1px solid #e6c1a3; box-shadow: 0 2px 12px #0003; }
       @media (orientation: portrait) {
         .in-act--two .in-me { left: 0; right: 0; }
         .in-me__im { top: 14%; } .in-me__name { top: 26%; } .in-me__sub { top: 33%; }
@@ -682,7 +690,11 @@
         window.__pickleMotion = { ready: false };
         /* 인트로 오버레이 — 첫 페인트 전에 켠다(본문 깜빡임 방지). 스크립트가 실패하면 3초 뒤 스스로 해제. */
         (function () {
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || /[?&]nointro\b/.test(location.search)) return;
+          var phone = matchMedia('(pointer: coarse) and (max-width: 800px), (pointer: coarse) and (max-height: 600px)').matches;
+          var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!phone && (reduced || location.hash || /[?&]nointro\b/.test(location.search))) return;
+          d.dataset.introEntry = phone ? 'phone' : 'desktop';
+          d.toggleAttribute('data-intro-stills', phone && reduced);
           d.classList.add('intro-on', 'intro-hold');
           setTimeout(function () {
             if (!window.__introStarted) d.classList.remove('intro-on', 'intro-hold');
@@ -696,7 +708,7 @@
   </head>
   <body>
     <!-- 교수 소개 인트로 -->
-    <div id="intro" class="intro" lang="en" role="region" aria-label="Profile introduction" data-act="1">
+    <div id="intro" class="intro sound-prompt" lang="en" role="region" aria-label="Profile introduction" data-act="1">
       <!-- 1막 · Hello. 타이핑 -->
       <section aria-hidden="true" class="in-act in-act--one is-on" data-act="1">
         <div class="in-frame">
@@ -721,7 +733,7 @@
         <div class="in-frame">
         <div class="in-me">
           <p class="in-me__im" id="a2im">I&rsquo;m</p>
-          <p class="in-me__name" id="a2name"><span class="thin">Prof.</span> <b>Kimcook</b></p>
+          <p class="in-me__name" id="a2name"><span id="nameRun"><span class="thin">Prof.</span> <b>Kimcook</b></span></p>
           <p class="in-me__sub" id="a2sub">UNIVERSITY AX &middot; AI EDUCATION</p>
         </div>
         <div class="in-sil" id="a2sil">
@@ -789,26 +801,28 @@
           <div class="in-notebook__type" id="bookType">
             <small id="bookField"></small><p id="bookTitle"></p>
           </div>
+          <div class="in-role-index"><i></i><i></i><i></i></div>
         </div></div>
       </section>
 
       <section aria-hidden="true" class="in-act in-act--five" data-act="5">
         <div class="in-deck">
           <div class="in-sheet in-sheet--clinical">
-            <small>CLINICAL PRACTICE</small><strong>Movement<br>Science.</strong><span>Physical Therapy</span>
+            <i class="in-register"></i><small>CLINICAL PRACTICE</small><strong>Movement<br>Science.</strong><span>Physical Therapy</span>
             <img src="media/intro-silhouette.png" alt="" width="1257" height="1271">
           </div>
           <div class="in-sheet in-sheet--studio">
-            <small>AI EDUCATION</small><strong>Build<br>to Learn.</strong><span>Applied AI Workshops</span>
+            <i class="in-register"></i><small>AI EDUCATION</small><strong>Build<br>to Learn.</strong><span>Applied AI Workshops</span>
           </div>
           <div class="in-sheet in-sheet--campus">
-            <small>UNIVERSITY AX</small><strong>Campus<br>Systems.</strong><span>Education &amp; Operations</span>
+            <i class="in-register"></i><small>UNIVERSITY AX</small><strong>Campus<br>Systems.</strong><span>Education &amp; Operations</span>
           </div>
           <div class="in-sheet in-sheet--name">
-            <small>MOVE BUT BETTER</small><strong>Prof.<br>Kimcook</strong><span>Kanghoon Kim · Busan</span>
+            <i class="in-register"></i><small>MOVE BUT BETTER</small><strong>Prof.<br>Kimcook</strong><span>Kanghoon Kim · Busan</span>
           </div>
         </div>
       </section>
+      <i class="in-callout" id="portraitLeader" aria-hidden="true"></i>
       <i class="in-signal" id="storyDot" aria-hidden="true"></i>
       <audio id="introScore" src="media/profile-intro-score.mp3?v=signal-cut-4" preload="none" aria-hidden="true"></audio>
 
@@ -819,6 +833,550 @@
       <button class="intro__skip" id="introSkip" type="button">Skip →</button>
       <div class="intro__bar" aria-hidden="true"><b id="introBar"></b></div>
     </div>
+
+    <!-- 장면과 효과음은 동일한 타임라인을 사용한다. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var intro = document.getElementById('intro');
+        if (!intro) { root.classList.remove('intro-on', 'intro-hold'); return; }
+
+        var q = function (id) { return document.getElementById(id); };
+        var acts = [].slice.call(intro.querySelectorAll('.in-act'));
+        var hello = q('helloTxt'), caret = q('helloCaret'), spec1 = q('a1spec');
+        var A2 = { im: q('a2im'), name: q('a2name'), sub: q('a2sub'), sil: q('a2sil') };
+        var nameRun = q('nameRun');
+        var book = { left: q('bookLeft'), right: q('bookRight'), turn: q('bookTurn'),
+          pin: q('bookPin'), type: q('bookType'), field: q('bookField'), title: q('bookTitle') };
+        var A3 = {
+          ret: q('a3ret'), r1: q('a3r1'), r2: q('a3r2'), hx: q('a3hx'), vy: q('a3vy'),
+          lock: q('a3lock'), l1: q('a3l1'), l2: q('a3l2'), built: q('a3built'), brk: q('a3brk'),
+          hold: q('a3hold'),
+          icons: [].slice.call(intro.querySelectorAll('#a3icons .ic')),
+          wheel: q('a3wheel'),
+          items: [].slice.call(intro.querySelectorAll('#a3drum .in-drum__i'))
+        };
+        var cards = intro.querySelectorAll('.in-sheet');
+        var landings = [18420, 19150, 19690, 20080];
+        var flights = [260, 215, 170, 145];
+        var angles = [-7, 5, -3, 0];
+        var deck = intro.querySelector('.in-deck');
+        var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
+
+        var DUR = 22100;
+        var T = {
+          g0: 100, gGap: 100, caret0: 460, type0: 700, typeGap: 125, chars: 5,
+          bgFlip: 1010, dot0: 1450, dotDur: 200, helloOut: 2240,
+          a2: 2450, imIn: 50, imSettle: 170, imMove0: 350, imMove1: 500,
+          name0: 500, nameGap: 66.7, sub0: 1400, subGap: 16.7,
+          silUp: 1780, silUpDur: 200, a2out: 3840, a2outDur: 200,
+          a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
+          hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
+          wheel: 2910, spin0: 13160, spin1: 18160,
+          a4: 6430, a5: 18160, expand0: 20470, expand1: 21337, fade0: 21420
+        };
+        // Page starts also drive the matching short brush sounds.
+        var pages = [
+          [0, 'CLINICAL PRACTICE', 'Clinical Educator'],
+          [1190, 'AI EDUCATION', 'AI Builder'],
+          [2250, 'UNIVERSITY AX', 'Campus AX Lead']
+        ];
+
+        var S = 390, R = 60, curAct = 0, lastT = 0, lastChars = -1;
+        var playing = false, rafId = 0, startStamp = 0, closing = false;
+
+        /* ── 수치 헬퍼 ───────────────────────────────────────────────────── */
+        function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+        function seg(t, a, b) { return b <= a ? (t >= a ? 1 : 0) : clamp01((t - a) / (b - a)); }
+        function outQuart(p) { return 1 - Math.pow(1 - p, 4); }
+        function outQuint(p) { return 1 - Math.pow(1 - p, 5); }
+        function inCubic(p) { return p * p * p; }
+        function outBack(p) { var c = 1.70158, s = p - 1; return 1 + (c + 1) * s * s * s + c * s * s; }
+        function outExpo(p) { return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); }
+        function px(n) { return n.toFixed(2) + 'px'; }
+
+        /* ── 측정 ─────────────────────────────────────────────────────────── */
+        var coverX = 0, coverY = 0;
+        function measure() {
+          var w = intro.clientWidth || window.innerWidth;
+          var h = intro.clientHeight || window.innerHeight;
+          S = Math.min(w, h * (w <= 640 ? 0.74 : 0.70));
+          R = S * 0.235;
+          // The deck keeps its original size while the signature card grows out from its center.
+          coverX = Math.max(0, (w - deck.offsetWidth) / 2 + 2);
+          coverY = Math.max(0, (h - deck.offsetHeight) / 2 + 2);
+        }
+
+        /* ── 렌더 ─────────────────────────────────────────────────────────── */
+        function setAct(n) {
+          if (n === curAct) return;
+          curAct = n;
+          intro.setAttribute('data-act', String(n));
+          for (var i = 0; i < acts.length; i++) {
+            acts[i].classList.toggle('is-on', +acts[i].getAttribute('data-act') === n);
+          }
+        }
+
+        /* 이름 조판 — 'Prof.'(얇게) + 'Kimcook'(굵게) 를 글자수만큼만 */
+        function nameHTML(n) {
+          var pre = 'Prof. Kimcook'.slice(0, n);
+          if (n <= 5) return '<span class="thin">' + pre + '</span>';
+          return '<span class="thin">Prof.</span> <b>' + pre.slice(6) + '</b>';
+        }
+
+        /* 실루엣 상승/이탈 — 실측 곡선(170ms 이징아웃 + 완만한 크리프) */
+        function silY(p, creep) {
+          var e = outQuint(clamp01(p));
+          return (1 - e) * 0.34 * S + (creep || 0) * S * 0.012;
+        }
+
+        function renderWheel(t) {
+          // Three four-beat bars at 144 BPM: sixteenths, eighths, then quarters.
+          var beat = 12 * seg(t, T.spin0, T.spin1);
+          var slots = 4 * Math.min(beat, 4) + 2 * Math.min(Math.max(beat-4, 0), 4) + Math.max(beat-8, 0);
+          var angle = -30 * slots;
+          for (var m = 0; m < A3.items.length; m++) {
+            var a = (m - 9) * 30 + angle;
+            var d = ((a % 360) + 540) % 360 - 180;
+            var bright = Math.max(0, Math.cos(d * Math.PI / 180));
+            A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
+            A3.items[m].style.opacity = (0.05 + 0.95 * Math.pow(bright, 3.8)).toFixed(3);
+            A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
+            var selected = t >= T.spin1 && Math.abs(d) < .001;
+            A3.items[m].classList.toggle('is-selected', selected);
+            A3.items[m].style.fontWeight = selected ? '700' : bright > 0.9 ? '400' : '300';
+          }
+        }
+
+        var specLines = [].slice.call(intro.querySelectorAll('#a1spec .in-spec__v, #a1spec .in-spec__h, #a1spec .in-spec__dot, #a1spec .in-spec__num'));
+
+        var signal = q('storyDot'), eye = intro.querySelector('.in-wheel__anchor i');
+        var leader = q('portraitLeader');
+        var pageMarks = Array.from(intro.querySelectorAll('.in-role-index i'));
+        var registers = Array.from(intro.querySelectorAll('.in-register'));
+        function mark(el, x, y) {
+          var r = el.getBoundingClientRect();
+          return [r.left + r.width*x, r.top + r.height*y];
+        }
+        function center(el) { return mark(el,.5,.5); }
+        function connect(a,b,t,start,end) {
+          var k = seg(t,start,end);
+          var u = k*k*(3-2*k);
+          return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+        }
+        function renderSignal(t) {
+          var born = T.dot0 + T.dotDur;
+          var visible = t >= born;
+          signal.style.opacity = visible ? '1' : '0';
+          intro.classList.toggle('has-signal', visible);
+          leader.style.opacity = '0';
+          if (!visible) return;
+          var point, pulse = 0;
+          if (t < T.a2 + T.name0) {
+            point = connect(center(caret), mark(A2.name,.5,.78), t, T.helloOut, T.a2+T.name0);
+          } else if (t < T.a4) {
+            // End the typed name, then draw its leader to the subject's shoulder.
+            var origin = mark(nameRun,1,.80);
+            origin[0] += S*.017;
+            var shoulder = mark(A2.sil,.685,.53);
+            var reveal = T.a2+T.silUp;
+            point = connect(origin,shoulder,t,reveal,reveal+320);
+            if (t >= reveal && t < T.a2+3090) {
+              var dx = point[0]-origin[0], dy = point[1]-origin[1];
+              leader.style.width = px(Math.hypot(dx,dy));
+              leader.style.transform = 'translate('+px(origin[0])+','+px(origin[1])+') rotate('+Math.atan2(dy,dx)+'rad)';
+              leader.style.opacity = String(.65*(1-seg(t,T.a2+2870,T.a2+3090)));
+            }
+            point = connect(point,center(pageMarks[0]),t,T.a4-320,T.a4);
+          } else if (t < T.a3) {
+            // Only advance the page indicator when its matching title changes.
+            var idx = t >= T.a4+pages[2][0] ? 2 : t >= T.a4+pages[1][0] ? 1 : 0;
+            var turn = T.a4+pages[idx][0];
+            point = connect(center(pageMarks[Math.max(0,idx-1)]),center(pageMarks[idx]),t,turn,turn+185);
+          } else if (t < T.spin1) {
+            // The dot closes the "built" bracket, then becomes the fixed selection pointer.
+            var keyword = mark(A3.built,1,1);
+            point = connect(center(pageMarks[2]),keyword,t,T.a3,T.a3+T.brk);
+            if (t >= T.a3+T.hold) point = connect(keyword,mark(A3.hold,1,.94),t,T.a3+T.hold,T.a3+T.hold+250);
+            point = connect(point,center(eye),t,T.a3+T.wheel-250,T.a3+T.wheel);
+          } else {
+            // Each sheet carries a printed registration ring. Transfer the ink at contact.
+            point = center(eye);
+            for (var j = 0; j < cards.length; j++) {
+              var at = landings[j];
+              if (t < at-95) break;
+              point = connect(point,center(registers[j]),t,at-95,at);
+              if (t >= at) pulse = Math.max(0,1-(t-at)/145);
+            }
+          }
+          signal.style.transform = 'translate('+px(point[0])+','+px(point[1])+') translate(-50%,-50%) scale('+(1+.30*pulse)+')';
+        }
+        function render(t) {
+          var sample = t;
+          if (root.hasAttribute('data-intro-stills') && t < T.expand1) {
+            // Preserve the entrance on reduced-motion phones using still compositions.
+            var stills = [1800, 4650, 7200, 8100, 9200, 11100, 12400, 16500, 18165, 18650, 19370, 19900, 20300];
+            var cuts = [0,T.a2,T.a4,T.a4+1190,T.a4+2250,T.a3,T.a3+T.hold,T.spin0,T.spin1].concat(landings);
+            var index = cuts.length-1;
+            while (index > 0 && t < cuts[index]) index--;
+            sample = stills[index];
+          }
+          renderScene(sample); renderSignal(sample); lastT = t;
+        }
+        function renderScene(t) {
+          lastT = t;
+          var act = t < T.a2 ? 1 : t < T.a4 ? 2 : t < T.a3 ? 4 : t < T.a5 ? 3 : 5;
+          var lock = t >= T.spin1 && t < landings[0];
+          if (lock && (curAct !== 5 || !intro.classList.contains('wheel-lock'))) renderWheel(T.spin1);
+          intro.classList.toggle('wheel-lock', lock);
+          setAct(act);
+
+          /* 1막 후반: 종이 배경 (릴스 1.067s 컷) */
+          var paper = (act === 1 && t >= T.bgFlip);
+          if (paper !== intro.classList.contains('is-paper')) intro.classList.toggle('is-paper', paper);
+
+          /* 진행바 */
+          bar.style.width = (100 * clamp01(t / DUR)).toFixed(2) + '%';
+
+          /* 마지막 페이드아웃 → 본문 */
+          var fade = seg(t, T.fade0, DUR);
+          intro.style.opacity = (1 - fade).toFixed(3);
+          if (t >= T.fade0) root.classList.remove('intro-hold');
+
+          if (act === 1) {
+            /* 1막 — 가이드선 4단 스태거 → 캐럿 → 타이핑 → 마침표 모프 */
+            var n = t < T.type0 ? 0 : Math.min(T.chars, Math.floor((t - T.type0) / T.typeGap) + 1);
+            if (n !== lastChars) { hello.textContent = 'Hello'.slice(0, n); lastChars = n; }
+            for (var li = 0; li < specLines.length; li++) {
+              var k = Math.min(3, Math.floor(li / 2));
+              specLines[li].style.opacity = seg(t, T.g0 + k * T.gGap, T.g0 + k * T.gGap + 220).toFixed(3);
+            }
+            spec1.style.opacity = '1';
+
+            var blink0 = T.type0 + T.chars * T.typeGap;
+            var dotP = seg(t, T.dot0, T.dot0 + T.dotDur);
+            if (dotP <= 0) {
+              caret.style.opacity = t < T.caret0 ? '0'
+                : (t < blink0 ? '1' : (Math.floor((t - blink0) / 480) % 2 ? '0.08' : '1'));
+              caret.style.width = 'calc(var(--S) * .0155)';
+              caret.style.height = 'calc(var(--S) * .152)';
+              caret.style.borderRadius = '0';
+              caret.style.transform = 'none';
+            } else {
+              /* 캐럿 → 오렌지 마침표 (180ms) */
+              var e = outBack(dotP);
+              var w = 0.0155 + (0.030 - 0.0155) * e;
+              var hh = 0.152 + (0.030 - 0.152) * e;
+              caret.style.opacity = '1';
+              caret.style.width = 'calc(var(--S) * ' + w.toFixed(4) + ')';
+              caret.style.height = 'calc(var(--S) * ' + Math.max(0.02, hh).toFixed(4) + ')';
+              caret.style.borderRadius = '50%';
+              caret.style.transform = 'translateY(' + ((0.152 - Math.max(0.02, hh)) * 0.5).toFixed(3) + 'em)';
+            }
+            var ho = seg(t, T.helloOut, T.helloOut + 180);
+            hello.parentNode.style.opacity = (1 - ho).toFixed(3);
+            return;
+          }
+
+          if (act === 2) {
+            /* 2막 — I'm(1.06→1.00) → 위로 이동·축소 → 이름/부제 타이핑 → 실루엣 */
+            var u = t - T.a2;
+            var imIn = outQuart(seg(u, T.imIn, T.imIn + T.imSettle));
+            var mv = seg(u, T.imMove0, T.imMove1);
+            var d1 = seg(u, T.a2out, T.a2out + T.a2outDur);
+            A2.im.style.opacity = (seg(u, T.imIn, T.imIn + 120) * (1 - d1)).toFixed(3);
+            A2.im.style.transform = 'translateY(-50%) translateY(' + px((1 - mv) * (0.22 * S) + (1 - imIn) * 6) +
+              ') scale(' + (1 + (1 - imIn) * 0.06).toFixed(3) + ')';
+            A2.im.style.fontSize = 'calc(var(--S) * ' + (0.071 + (1 - mv) * 0.055).toFixed(4) + ')';
+
+            /* 이름 — 67ms/자 */
+            var nm = 'Prof. Kimcook';
+            var ni = u < T.name0 ? 0 : Math.min(nm.length, Math.floor((u - T.name0) / T.nameGap) + 1);
+            if (u >= 3160) {
+              var bridge = "I’m your".slice(0, Math.min(8, Math.floor((u-3160)/62)+1));
+              if (nameRun.textContent !== bridge) nameRun.textContent = bridge;
+              A2.name.__n = -1;
+            } else if (A2.name.__n !== ni) { A2.name.__n = ni; nameRun.innerHTML = nameHTML(ni); }
+            var e2 = outBack(seg(u, T.name0 - 40, T.name0 + 340));
+            A2.name.style.opacity = seg(u, T.name0 - 60, T.name0 + 180).toFixed(3);
+            A2.name.style.transform = 'translateY(-50%) translateY(' + px((1 - e2) * 18) + ')';
+
+            /* 부제 — 프레임당 1자 */
+            var sub = 'UNIVERSITY AX · AI EDUCATION';
+            var si = u < T.sub0 ? 0 : Math.min(sub.length, Math.floor((u - T.sub0) / T.subGap) + 1);
+            if (A2.sub.__n !== si) { A2.sub.__n = si; A2.sub.textContent = sub.slice(0, si); }
+            A2.sub.style.opacity = (seg(u, T.sub0 - 40, T.sub0 + 200) * (1 - d1)).toFixed(3);
+
+            /* 실루엣 — 상승 170ms + 크리프 */
+            var up = seg(u, T.silUp, T.silUp + T.silUpDur);
+            var dn = seg(u, T.a2out + 20, T.a2out + 20 + T.a2outDur);
+            var creep = Math.min(1, Math.max(0, (u - T.silUp) / 2600));
+            A2.sil.style.opacity = (seg(u, T.silUp - 40, T.silUp + 60) * (1 - seg(u, T.a2out + 20, T.a2out + 140))).toFixed(3);
+            A2.sil.style.transform = 'translateX(-50%) translateY(' +
+              px(silY(up, creep) + inCubic(dn) * 0.42 * S) + ')';
+            return;
+          }
+
+          if (act === 3) {
+            /* 3막 — 레티클 → 록온(브래킷) → 8아이콘 → 3D 원통 룰렛 */
+            var v = t - T.a3;
+
+            var rr = seg(v, T.ret0, T.retDur);
+            var retFade = 1 - 0.65 * seg(v, T.wheel - 200, T.wheel + 500);   /* 룰렛 구간에선 옅게 */
+            A3.ret.style.opacity = (rr * retFade).toFixed(3);
+            A3.r1.style.transform = 'scale(' + (1.16 - 0.16 * outQuart(rr)).toFixed(3) + ')';
+
+            var lockOut = seg(v, T.hold - 40, T.hold + 180);
+            var l1 = outQuart(seg(v, T.lock1, T.lock1 + 480));
+            var l2 = outQuart(seg(v, T.lock1 + 140, T.lock1 + 620));
+            A3.l1.style.transform = 'translateY(' + ((1 - l1) * 112).toFixed(1) + '%)';
+            A3.l2.style.transform = 'translateY(' + ((1 - l2) * 112).toFixed(1) + '%)';
+
+            var lk = seg(t, T.a3 + T.brk, T.a3 + T.brk + T.brkDur);
+            var settle = 1 + 0.018 * Math.sin(Math.PI * lk) * (1 - lk);
+            A3.lock.style.opacity = (1 - lockOut).toFixed(3);
+            A3.lock.style.transform = 'translate(-50%,-50%) scale(' + settle.toFixed(4) + ')';
+            A3.built.style.color = lk > 0.02 ? '#f5a765' : '#ffffff';
+            var bk = 1 + 1.12 * (1 - outBack(lk));
+            A3.brk.style.opacity = (0.3 + 0.7 * lk).toFixed(3);
+            A3.brk.style.transform = 'scale(' + (lk > 0 ? bk : 2.12).toFixed(3) + ')';
+            A3.r2.style.transform = 'scale(' + (1.9 - 0.9 * outQuart(seg(v, T.brk, T.brk + 520))).toFixed(3) + ')';
+
+            /* 8개 아이콘 팝업 — 100ms 간격 */
+            var holdIn = outBack(seg(v, T.hold + 40, T.hold + 420));
+            var holdOut = seg(v, T.wheel - 30, T.wheel + 320);
+            A3.hold.style.opacity = (seg(v, T.hold + 40, T.hold + 330) * (1 - holdOut)).toFixed(3);
+            A3.hold.style.transform = 'translate(-50%,-50%) scale(' + (1.13 - 0.13 * holdIn).toFixed(3) + ')';
+            for (var k2 = 0; k2 < A3.icons.length; k2++) {
+              var p = outBack(seg(v, T.pop0 + k2 * T.popGap, T.pop0 + k2 * T.popGap + T.popDur));
+              var floatY = Math.sin(v / 760 + k2 * 1.7) * 2.4;
+              var floatX = Math.cos(v / 940 + k2 * 1.3) * 1.8;
+              A3.icons[k2].style.opacity = (seg(v, T.pop0 + k2 * T.popGap, T.pop0 + k2 * T.popGap + 200) * (1 - holdOut)).toFixed(3);
+              A3.icons[k2].style.transform = 'translate(' + px(floatX) + ',' + px(floatY + (1 - p) * 12) + ') scale(' + Math.max(0, p).toFixed(3) + ')';
+            }
+
+            A3.wheel.style.opacity = seg(v, T.wheel, T.wheel + 280).toFixed(3);
+            renderWheel(t);
+            return;
+          }
+
+          if (act === 4) {
+            var u4 = t - T.a4;
+            var entry = outQuart(seg(u4, 240, 930));
+            var idx = u4 < pages[1][0] ? 0 : u4 < pages[2][0] ? 1 : 2;
+            var local = u4 - pages[idx][0];
+            var flip = seg(local, 0, 470);
+            book.left.style.transform = 'rotateY(' + (-88 * (1 - entry)) + 'deg)';
+            book.right.style.transform = 'rotateY(' + (88 * (1 - entry)) + 'deg)';
+            book.left.style.opacity = book.right.style.opacity = String(entry);
+            book.pin.style.transform = 'translate(-50%,50%) scale(' + (1 + (1-entry)*.7) + ')';
+            book.turn.style.opacity = idx && flip < 1 ? '1' : '0';
+            book.turn.style.transform = 'rotateY(' + (-178*outQuart(flip)) + 'deg)';
+            if (book.title.textContent !== pages[idx][2]) {
+              book.field.textContent = pages[idx][1];
+              book.title.textContent = pages[idx][2];
+            }
+            var appear = idx ? seg(local, 90, 355) : seg(u4, 360, 800);
+            var next = idx + 1 < pages.length ? pages[idx+1][0] : T.a3 - T.a4;
+            book.type.style.opacity = String(appear * (1-seg(u4, next-140, next)));
+            book.type.style.transform = 'translateY(' + px((1-outQuart(appear))*S*.055) + ')';
+            return;
+          }
+
+          // Keep momentum all the way to contact. Compress and release only after the hit.
+          var top = 0, landed = -1;
+          for (var i = 0; i < cards.length; i++) {
+            var enter = seg(t, landings[i] - flights[i], landings[i]);
+            var travel = 1 - (.37 * enter + .63 * enter * enter);
+            var age = t - landings[i];
+            var finalCard = i === cards.length - 1;
+            var press = age < 0 ? 0 : Math.exp(-age / 75) * Math.sin(age / 29);
+            var depth = 0;
+            for (var j = i + 1; j < cards.length; j++) depth += seg(t, landings[j]-flights[j], landings[j]);
+            var dir = i % 2 ? 1 : -1;
+            var x = dir * travel * (finalCard ? 45 : 94) - depth * 1.35;
+            var y = -travel * (finalCard ? 105 : 60) - depth * 2.1;
+            var scale = 1 + travel * (finalCard ? .38 : .12) - .027 * depth;
+            var compression = press * (finalCard ? .087 : .035);
+            cards[i].style.visibility = enter > 0 ? 'visible' : 'hidden';
+            cards[i].style.transform = 'translate3d(' + x + '%,' + y + '%,0) rotate('
+              + (angles[i]+dir*travel*23) + 'deg) rotateX(' + travel*32 + 'deg) scale('
+              + (scale+compression*.55) + ',' + (scale-compression) + ')';
+            if (enter > 0) top = i;
+            if (age >= 0) landed = i;
+          }
+          var expand = seg(t, T.expand0, T.expand1);
+          expand = expand * expand * (3 - 2 * expand);
+          var signature = cards[cards.length-1];
+          signature.style.inset = px(-coverY * expand) + ' ' + px(-coverX * expand);
+          signature.style.borderRadius = expand ? px((1-expand)*14) : '';
+          signature.style.setProperty('--footer-shift', px(-expand * 54));
+          var sinceHit = landed < 0 ? 0 : t-landings[landed];
+          var recoil = landed < 0 ? 0 : Math.exp(-sinceHit/67) * Math.sin(sinceHit/23);
+          var force = landed === cards.length-1 ? 10 : 2 + Math.max(0, landed);
+          deck.style.transform = 'translate(-50%,-50%) translateY(' + px(force*recoil) + ')';
+          intro.dataset.card = String(top+1);
+        }
+
+        // The visual clock never waits for audio permission or a network response.
+        var score = q('introScore'), mode = 'silent', run = 0, startOffset = 0;
+        var preferSound = false, audioRequest = 0;
+        var context, output, clip, loadingClip, voice, clockZero = 0, muted = false;
+        function prepareAudio() {
+          if (!context) {
+            var AudioEngine = window.AudioContext || window.webkitAudioContext;
+            context = new AudioEngine(); output = context.createGain(); output.connect(context.destination);
+          }
+          return loadClip();
+        }
+        function loadClip() {
+          if (!loadingClip) {
+            loadingClip = fetch(score.src).then(function (response) {
+              if (!response.ok) throw new Error('Soundtrack unavailable');
+              return response.arrayBuffer();
+            }).then(function (bytes) { return context.decodeAudioData(bytes); })
+              .then(function (decoded) { clip = decoded; return decoded; })
+              .catch(function (error) { loadingClip = null; throw error; });
+          }
+          return loadingClip;
+        }
+        function stopVoice() {
+          if (!voice) return;
+          voice.stop(); voice.disconnect(); voice = null;
+        }
+        async function joinSound() {
+          if (!playing) return;
+          var thisRun = run, request = ++audioRequest;
+          preferSound = true; mode = 'loading'; paintSound();
+          try {
+            var ready = prepareAudio();
+            await Promise.all([context.resume(), ready]);
+            if (!playing || run !== thisRun || request !== audioRequest) return;
+            // Sample the visual clock AFTER resuming/decoding, including output latency.
+            var delay = .012, at = context.currentTime + delay;
+            var offset = (performance.now() - startStamp)/1000 + delay + (context.outputLatency || 0);
+            if (offset >= clip.duration) { mode = 'silent'; paintSound(); return; }
+            muted = false; output.gain.setValueAtTime(1,context.currentTime);
+            stopVoice(); voice = context.createBufferSource(); voice.buffer = clip; voice.connect(output);
+            clockZero = at-offset;
+            voice.start(at,offset);
+            mode = 'audio'; paintSound();
+          } catch (err) {
+            if (run !== thisRun || request !== audioRequest) return;
+            mode = 'failed'; paintSound();
+          }
+        }
+        function paintSound() {
+          var audible = mode === 'audio' && !muted;
+          intro.classList.toggle('sound-prompt', !audible);
+          soundBtn.classList.toggle('is-off', !audible);
+          soundBtn.setAttribute('aria-pressed', String(audible));
+          soundTxt.textContent = mode === 'audio' ? (audible ? 'Mute' : 'Unmute') :
+            mode === 'loading' ? 'Loading sound…' : mode === 'failed' ? 'Retry sound' :
+            window.matchMedia('(pointer: coarse)').matches ? 'Tap for sound' : 'Enable sound';
+        }
+        function loop(now) {
+          if (!playing) return;
+          var t = Math.max(lastT,now-startStamp);
+          if (mode === 'audio' && context.state !== 'running') {
+            stopVoice(); mode = 'silent'; paintSound();
+          }
+          if (t >= DUR) { render(DUR); finish(); return; }
+          if (t !== lastT) render(t);
+          rafId = requestAnimationFrame(loop);
+        }
+        function show() {
+          closing = false;
+          intro.style.display = 'block';
+          intro.style.transition = '';
+          intro.style.opacity = '1';
+          root.classList.add('intro-on');
+        }
+        function stop() {
+          run++;
+          playing = false;
+          cancelAnimationFrame(rafId);
+          stopVoice();
+        }
+        function hide() {
+          stop();
+          intro.style.display = 'none';
+          root.classList.remove('intro-on', 'intro-hold');
+        }
+        function start(offset, withSound) {
+          stop();
+          show(); measure();
+          root.classList.add('intro-hold');
+          window.__introStarted = true;
+          startOffset = offset; lastChars = -1; curAct = 0; playing = true;
+          startStamp = performance.now() - offset;
+          mode = 'silent';
+          render(offset); paintSound();
+          if (withSound) joinSound();
+          else { try { prepareAudio().catch(function () {}); } catch (err) {} }
+          rafId = requestAnimationFrame(loop);
+        }
+        function finish() {
+          if (closing) return;
+          stop();
+          var thisRun = run;
+          closing = true;
+          root.classList.remove('intro-hold');
+          intro.style.transition = 'opacity .28s ease';
+          intro.style.opacity = '0';
+          setTimeout(function () { if (thisRun === run) hide(); }, 300);
+        }
+        soundBtn.addEventListener('click', function () {
+          if (mode === 'audio') {
+            muted = !muted; preferSound = !muted;
+            output.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .008); paintSound();
+          } else joinSound();
+        });
+        intro.addEventListener('click', function (ev) {
+          if (playing && (mode === 'silent' || mode === 'failed' || mode === 'loading') && !ev.target.closest('button')) joinSound();
+        });
+        skipBtn.addEventListener('click', finish);
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && playing) finish(); });
+        var phoneEntry = root.dataset.introEntry === 'phone', pendingOffset = null;
+        function enter(offset) {
+          if (document.hidden) { pendingOffset = offset; return; }
+          pendingOffset = null; start(offset,false);
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden && playing) {
+            if (phoneEntry) pendingOffset = lastT;
+            hide();
+          } else if (!document.hidden && pendingOffset !== null) enter(pendingOffset);
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+          q('introReplay').addEventListener('click', function () { start(0, preferSound); });
+          q('cardsReplay').addEventListener('click', function () { start(T.a5, preferSound); });
+        }, {once:true});
+        window.addEventListener('resize', function () { if (intro.style.display === 'block') { measure(); render(lastT); } });
+        if (root.hasAttribute('data-intro-entry')) {
+          var entry = new URLSearchParams(location.search).get('intro');
+          var offset = entry === 'cards' ? T.a5 : entry === 'wheel' ? T.a3 + T.wheel : 0;
+          enter(offset);
+          if (phoneEntry) window.addEventListener('pageshow', function (ev) {
+            if (ev.persisted) enter(offset);
+          });
+        }
+        else hide();
+
+        window.__intro = {
+          duration: DUR, timeline: T,
+          play: function () { start(0, true); },
+          skip: finish, pause: stop,
+          seek: function (ms) {
+            stop(); show(); measure(); curAct = 0; lastChars = -1;
+            render(Math.max(0, Math.min(DUR, ms)));
+            root.classList.toggle('intro-hold', ms < T.fade0);
+          },
+          audio: function () { return { mode: mode, muted: muted, time: voice ? Math.max(startOffset/1000, context.currentTime-clockZero) : 0 }; },
+          state: function () { return { t: lastT, act: curAct, S: S, R: R, playing: playing }; }
+        };
+      })();
+    </script>
 
     <div class="ambient" aria-hidden="true"><span class="ambient__glow"></span><span class="ambient__grid"></span></div>
     <main class="wrap">
@@ -1390,505 +1948,6 @@
       })();
     </script>
 
-    <!-- 장면과 효과음은 동일한 타임라인을 사용한다. -->
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var intro = document.getElementById('intro');
-        if (!intro) { root.classList.remove('intro-on', 'intro-hold'); return; }
 
-        var q = function (id) { return document.getElementById(id); };
-        var acts = [].slice.call(intro.querySelectorAll('.in-act'));
-        var hello = q('helloTxt'), caret = q('helloCaret'), spec1 = q('a1spec');
-        var A2 = { im: q('a2im'), name: q('a2name'), sub: q('a2sub'), sil: q('a2sil') };
-        var book = { left: q('bookLeft'), right: q('bookRight'), turn: q('bookTurn'),
-          pin: q('bookPin'), type: q('bookType'), field: q('bookField'), title: q('bookTitle') };
-        var A3 = {
-          ret: q('a3ret'), r1: q('a3r1'), r2: q('a3r2'), hx: q('a3hx'), vy: q('a3vy'),
-          lock: q('a3lock'), l1: q('a3l1'), l2: q('a3l2'), built: q('a3built'), brk: q('a3brk'),
-          hold: q('a3hold'),
-          icons: [].slice.call(intro.querySelectorAll('#a3icons .ic')),
-          wheel: q('a3wheel'),
-          items: [].slice.call(intro.querySelectorAll('#a3drum .in-drum__i'))
-        };
-        var cards = intro.querySelectorAll('.in-sheet');
-        var landings = [18420, 19150, 19690, 20080];
-        var flights = [260, 215, 170, 145];
-        var angles = [-7, 5, -3, 0];
-        var deck = intro.querySelector('.in-deck');
-        var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
-
-        var DUR = 22100;
-        var T = {
-          g0: 100, gGap: 100, caret0: 460, type0: 700, typeGap: 125, chars: 5,
-          bgFlip: 1010, dot0: 1450, dotDur: 200, helloOut: 2240,
-          a2: 2450, imIn: 50, imSettle: 170, imMove0: 350, imMove1: 500,
-          name0: 500, nameGap: 66.7, sub0: 1400, subGap: 16.7,
-          silUp: 1780, silUpDur: 200, a2out: 3840, a2outDur: 200,
-          a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
-          hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
-          wheel: 2910, spin0: 13160, spin1: 18160,
-          a4: 6430, a5: 18160, expand0: 20470, expand1: 21337, fade0: 21420
-        };
-        // Page starts also drive the matching short brush sounds.
-        var pages = [
-          [0, 'CLINICAL PRACTICE', 'Clinical Educator'],
-          [1190, 'AI EDUCATION', 'AI Builder'],
-          [2250, 'UNIVERSITY AX', 'Campus AX Lead']
-        ];
-
-        var S = 390, R = 60, curAct = 0, lastT = 0, lastChars = -1;
-        var playing = false, rafId = 0, startStamp = 0, closing = false;
-
-        /* ── 수치 헬퍼 ───────────────────────────────────────────────────── */
-        function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-        function seg(t, a, b) { return b <= a ? (t >= a ? 1 : 0) : clamp01((t - a) / (b - a)); }
-        function outQuart(p) { return 1 - Math.pow(1 - p, 4); }
-        function outQuint(p) { return 1 - Math.pow(1 - p, 5); }
-        function inCubic(p) { return p * p * p; }
-        function outBack(p) { var c = 1.70158, s = p - 1; return 1 + (c + 1) * s * s * s + c * s * s; }
-        function outExpo(p) { return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); }
-        function px(n) { return n.toFixed(2) + 'px'; }
-
-        /* ── 측정 ─────────────────────────────────────────────────────────── */
-        var coverX = 0, coverY = 0;
-        function measure() {
-          var w = intro.clientWidth || window.innerWidth;
-          var h = intro.clientHeight || window.innerHeight;
-          S = Math.min(w, h * (w <= 640 ? 0.74 : 0.70));
-          R = S * 0.235;
-          // The deck keeps its original size while the signature card grows out from its center.
-          coverX = Math.max(0, (w - deck.offsetWidth) / 2 + 2);
-          coverY = Math.max(0, (h - deck.offsetHeight) / 2 + 2);
-        }
-
-        /* ── 렌더 ─────────────────────────────────────────────────────────── */
-        function setAct(n) {
-          if (n === curAct) return;
-          curAct = n;
-          intro.setAttribute('data-act', String(n));
-          for (var i = 0; i < acts.length; i++) {
-            acts[i].classList.toggle('is-on', +acts[i].getAttribute('data-act') === n);
-          }
-        }
-
-        /* 이름 조판 — 'Prof.'(얇게) + 'Kimcook'(굵게) 를 글자수만큼만 */
-        function nameHTML(n) {
-          var pre = 'Prof. Kimcook'.slice(0, n);
-          if (n <= 5) return '<span class="thin">' + pre + '</span>';
-          return '<span class="thin">Prof.</span> <b>' + pre.slice(6) + '</b>';
-        }
-
-        /* 실루엣 상승/이탈 — 실측 곡선(170ms 이징아웃 + 완만한 크리프) */
-        function silY(p, creep) {
-          var e = outQuint(clamp01(p));
-          return (1 - e) * 0.34 * S + (creep || 0) * S * 0.012;
-        }
-
-        function renderWheel(t) {
-          // Three four-beat bars at 144 BPM: sixteenths, eighths, then quarters.
-          var beat = 12 * seg(t, T.spin0, T.spin1);
-          var slots = 4 * Math.min(beat, 4) + 2 * Math.min(Math.max(beat-4, 0), 4) + Math.max(beat-8, 0);
-          var angle = -30 * slots;
-          for (var m = 0; m < A3.items.length; m++) {
-            var a = (m - 9) * 30 + angle;
-            var d = ((a % 360) + 540) % 360 - 180;
-            var bright = Math.max(0, Math.cos(d * Math.PI / 180));
-            A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
-            A3.items[m].style.opacity = (0.05 + 0.95 * Math.pow(bright, 3.8)).toFixed(3);
-            A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
-            var selected = t >= T.spin1 && Math.abs(d) < .001;
-            A3.items[m].classList.toggle('is-selected', selected);
-            A3.items[m].style.fontWeight = selected ? '700' : bright > 0.9 ? '400' : '300';
-          }
-        }
-
-        var specLines = [].slice.call(intro.querySelectorAll('#a1spec .in-spec__v, #a1spec .in-spec__h, #a1spec .in-spec__dot, #a1spec .in-spec__num'));
-
-        var signal = q('storyDot'), eye = intro.querySelector('.in-wheel__anchor i');
-        // Each stop is a real landmark. Control points lift the path between them;
-        // the same dot survives cuts and remains on the signature through the zoom.
-        function mark(el, x, y) {
-          var r = el.getBoundingClientRect();
-          return [r.left + r.width*x, r.top + r.height*y];
-        }
-        var dotStops = [
-          [1650, () => mark(caret,.5,.5), 0],
-          [1960, () => mark(caret,.5,.5), 0],
-          [2800, () => mark(A2.im,.67,.65), -.18],
-          [4070, () => mark(A2.name,.80,.83), .11],
-          [4560, () => mark(A2.sil,.52,.12), -.16],
-          [5620, () => mark(A2.sil,.72,.45), .08],
-          [6550, () => mark(book.pin,.5,.5), -.23],
-          [7420, () => mark(book.pin,.5,.5), 0],
-          [7750, () => mark(book.right,.83,.38), -.085],
-          [8550, () => mark(book.pin,.5,.5), .02],
-          [8940, () => mark(book.left,.17,.35), -.075],
-          [9980, () => mark(A3.r1,.5,0), -.19],
-          [10900, () => mark(A3.r1,1,.5), -.11],
-          [11700, () => mark(A3.icons[0],.5,.15), -.06],
-          [12400, () => mark(A3.icons[3],.5,.15), -.11],
-          [T.spin0, () => mark(eye,.5,.5), .10],
-          [T.spin1, () => mark(eye,.5,.5), 0],
-          [landings[0], () => mark(deck,.15,.22), -.12],
-          [landings[1], () => mark(deck,.85,.22), -.14],
-          [landings[2], () => mark(deck,.16,.74), -.09],
-          [landings[3], () => lastT >= landings[3] ? mark(cards[3],.88,.15) : mark(deck,.88,.15), -.15],
-          [DUR, () => mark(cards[3],.88,.15), 0]
-        ];
-        function renderSignal(t) {
-          var visible = t >= dotStops[0][0];
-          signal.style.opacity = visible ? '1' : '0';
-          intro.classList.toggle('has-signal', visible);
-          if (!visible) return;
-          var i = 1;
-          while (i < dotStops.length-1 && t > dotStops[i][0]) i++;
-          var from = dotStops[i-1], to = dotStops[i];
-          var k = seg(t,from[0],to[0]);
-          var u = k*k*(3-2*k), a = from[1](), b = to[1]();
-          var x = a[0]+(b[0]-a[0])*u;
-          var y = a[1]+(b[1]-a[1])*u+S*to[2]*4*u*(1-u);
-          var scale = 1 + .24*Math.exp(-Math.abs(t-from[0])/100);
-          signal.style.transform = 'translate('+px(x)+','+px(y)+') translate(-50%,-50%) scale('+scale+')';
-        }
-        function render(t) { renderScene(t); renderSignal(t); }
-        function renderScene(t) {
-          lastT = t;
-          var act = t < T.a2 ? 1 : t < T.a4 ? 2 : t < T.a3 ? 4 : t < T.a5 ? 3 : 5;
-          var lock = t >= T.spin1 && t < landings[0];
-          if (lock && (curAct !== 5 || !intro.classList.contains('wheel-lock'))) renderWheel(T.spin1);
-          intro.classList.toggle('wheel-lock', lock);
-          setAct(act);
-
-          /* 1막 후반: 종이 배경 (릴스 1.067s 컷) */
-          var paper = (act === 1 && t >= T.bgFlip);
-          if (paper !== intro.classList.contains('is-paper')) intro.classList.toggle('is-paper', paper);
-
-          /* 진행바 */
-          bar.style.width = (100 * clamp01(t / DUR)).toFixed(2) + '%';
-
-          /* 마지막 페이드아웃 → 본문 */
-          var fade = seg(t, T.fade0, DUR);
-          intro.style.opacity = (1 - fade).toFixed(3);
-          if (t >= T.fade0) root.classList.remove('intro-hold');
-
-          if (act === 1) {
-            /* 1막 — 가이드선 4단 스태거 → 캐럿 → 타이핑 → 마침표 모프 */
-            var n = t < T.type0 ? 0 : Math.min(T.chars, Math.floor((t - T.type0) / T.typeGap) + 1);
-            if (n !== lastChars) { hello.textContent = 'Hello'.slice(0, n); lastChars = n; }
-            for (var li = 0; li < specLines.length; li++) {
-              var k = Math.min(3, Math.floor(li / 2));
-              specLines[li].style.opacity = seg(t, T.g0 + k * T.gGap, T.g0 + k * T.gGap + 220).toFixed(3);
-            }
-            spec1.style.opacity = '1';
-
-            var blink0 = T.type0 + T.chars * T.typeGap;
-            var dotP = seg(t, T.dot0, T.dot0 + T.dotDur);
-            if (dotP <= 0) {
-              caret.style.opacity = t < T.caret0 ? '0'
-                : (t < blink0 ? '1' : (Math.floor((t - blink0) / 480) % 2 ? '0.08' : '1'));
-              caret.style.width = 'calc(var(--S) * .0155)';
-              caret.style.height = 'calc(var(--S) * .152)';
-              caret.style.borderRadius = '0';
-              caret.style.transform = 'none';
-            } else {
-              /* 캐럿 → 오렌지 마침표 (180ms) */
-              var e = outBack(dotP);
-              var w = 0.0155 + (0.030 - 0.0155) * e;
-              var hh = 0.152 + (0.030 - 0.152) * e;
-              caret.style.opacity = '1';
-              caret.style.width = 'calc(var(--S) * ' + w.toFixed(4) + ')';
-              caret.style.height = 'calc(var(--S) * ' + Math.max(0.02, hh).toFixed(4) + ')';
-              caret.style.borderRadius = '50%';
-              caret.style.transform = 'translateY(' + ((0.152 - Math.max(0.02, hh)) * 0.5).toFixed(3) + 'em)';
-            }
-            var ho = seg(t, T.helloOut, T.helloOut + 180);
-            hello.parentNode.style.opacity = (1 - ho).toFixed(3);
-            return;
-          }
-
-          if (act === 2) {
-            /* 2막 — I'm(1.06→1.00) → 위로 이동·축소 → 이름/부제 타이핑 → 실루엣 */
-            var u = t - T.a2;
-            var imIn = outQuart(seg(u, T.imIn, T.imIn + T.imSettle));
-            var mv = seg(u, T.imMove0, T.imMove1);
-            var d1 = seg(u, T.a2out, T.a2out + T.a2outDur);
-            A2.im.style.opacity = (seg(u, T.imIn, T.imIn + 120) * (1 - d1)).toFixed(3);
-            A2.im.style.transform = 'translateY(-50%) translateY(' + px((1 - mv) * (0.22 * S) + (1 - imIn) * 6) +
-              ') scale(' + (1 + (1 - imIn) * 0.06).toFixed(3) + ')';
-            A2.im.style.fontSize = 'calc(var(--S) * ' + (0.071 + (1 - mv) * 0.055).toFixed(4) + ')';
-
-            /* 이름 — 67ms/자 */
-            var nm = 'Prof. Kimcook';
-            var ni = u < T.name0 ? 0 : Math.min(nm.length, Math.floor((u - T.name0) / T.nameGap) + 1);
-            if (u >= 3160) {
-              var bridge = "I’m your".slice(0, Math.min(8, Math.floor((u-3160)/62)+1));
-              if (A2.name.textContent !== bridge) A2.name.textContent = bridge;
-              A2.name.__n = -1;
-            } else if (A2.name.__n !== ni) { A2.name.__n = ni; A2.name.innerHTML = nameHTML(ni); }
-            var e2 = outBack(seg(u, T.name0 - 40, T.name0 + 340));
-            A2.name.style.opacity = seg(u, T.name0 - 60, T.name0 + 180).toFixed(3);
-            A2.name.style.transform = 'translateY(-50%) translateY(' + px((1 - e2) * 18) + ')';
-
-            /* 부제 — 프레임당 1자 */
-            var sub = 'UNIVERSITY AX · AI EDUCATION';
-            var si = u < T.sub0 ? 0 : Math.min(sub.length, Math.floor((u - T.sub0) / T.subGap) + 1);
-            if (A2.sub.__n !== si) { A2.sub.__n = si; A2.sub.textContent = sub.slice(0, si); }
-            A2.sub.style.opacity = (seg(u, T.sub0 - 40, T.sub0 + 200) * (1 - d1)).toFixed(3);
-
-            /* 실루엣 — 상승 170ms + 크리프 */
-            var up = seg(u, T.silUp, T.silUp + T.silUpDur);
-            var dn = seg(u, T.a2out + 20, T.a2out + 20 + T.a2outDur);
-            var creep = Math.min(1, Math.max(0, (u - T.silUp) / 2600));
-            A2.sil.style.opacity = (seg(u, T.silUp - 40, T.silUp + 60) * (1 - seg(u, T.a2out + 20, T.a2out + 140))).toFixed(3);
-            A2.sil.style.transform = 'translateX(-50%) translateY(' +
-              px(silY(up, creep) + inCubic(dn) * 0.42 * S) + ')';
-            return;
-          }
-
-          if (act === 3) {
-            /* 3막 — 레티클 → 록온(브래킷) → 8아이콘 → 3D 원통 룰렛 */
-            var v = t - T.a3;
-
-            var rr = seg(v, T.ret0, T.retDur);
-            var retFade = 1 - 0.65 * seg(v, T.wheel - 200, T.wheel + 500);   /* 룰렛 구간에선 옅게 */
-            A3.ret.style.opacity = (rr * retFade).toFixed(3);
-            A3.r1.style.transform = 'scale(' + (1.16 - 0.16 * outQuart(rr)).toFixed(3) + ')';
-
-            var lockOut = seg(v, T.hold - 40, T.hold + 180);
-            var l1 = outQuart(seg(v, T.lock1, T.lock1 + 480));
-            var l2 = outQuart(seg(v, T.lock1 + 140, T.lock1 + 620));
-            A3.l1.style.transform = 'translateY(' + ((1 - l1) * 112).toFixed(1) + '%)';
-            A3.l2.style.transform = 'translateY(' + ((1 - l2) * 112).toFixed(1) + '%)';
-
-            var lk = seg(t, T.a3 + T.brk, T.a3 + T.brk + T.brkDur);
-            var settle = 1 + 0.018 * Math.sin(Math.PI * lk) * (1 - lk);
-            A3.lock.style.opacity = (1 - lockOut).toFixed(3);
-            A3.lock.style.transform = 'translate(-50%,-50%) scale(' + settle.toFixed(4) + ')';
-            A3.built.style.color = lk > 0.02 ? '#f5a765' : '#ffffff';
-            var bk = 1 + 1.12 * (1 - outBack(lk));
-            A3.brk.style.opacity = (0.3 + 0.7 * lk).toFixed(3);
-            A3.brk.style.transform = 'scale(' + (lk > 0 ? bk : 2.12).toFixed(3) + ')';
-            A3.r2.style.transform = 'scale(' + (1.9 - 0.9 * outQuart(seg(v, T.brk, T.brk + 520))).toFixed(3) + ')';
-
-            /* 8개 아이콘 팝업 — 100ms 간격 */
-            var holdIn = outBack(seg(v, T.hold + 40, T.hold + 420));
-            var holdOut = seg(v, T.wheel - 30, T.wheel + 320);
-            A3.hold.style.opacity = (seg(v, T.hold + 40, T.hold + 330) * (1 - holdOut)).toFixed(3);
-            A3.hold.style.transform = 'translate(-50%,-50%) scale(' + (1.13 - 0.13 * holdIn).toFixed(3) + ')';
-            for (var k2 = 0; k2 < A3.icons.length; k2++) {
-              var p = outBack(seg(v, T.pop0 + k2 * T.popGap, T.pop0 + k2 * T.popGap + T.popDur));
-              var floatY = Math.sin(v / 760 + k2 * 1.7) * 2.4;
-              var floatX = Math.cos(v / 940 + k2 * 1.3) * 1.8;
-              A3.icons[k2].style.opacity = (seg(v, T.pop0 + k2 * T.popGap, T.pop0 + k2 * T.popGap + 200) * (1 - holdOut)).toFixed(3);
-              A3.icons[k2].style.transform = 'translate(' + px(floatX) + ',' + px(floatY + (1 - p) * 12) + ') scale(' + Math.max(0, p).toFixed(3) + ')';
-            }
-
-            A3.wheel.style.opacity = seg(v, T.wheel, T.wheel + 280).toFixed(3);
-            renderWheel(t);
-            return;
-          }
-
-          if (act === 4) {
-            var u4 = t - T.a4;
-            var entry = outQuart(seg(u4, 240, 930));
-            var idx = u4 < pages[1][0] ? 0 : u4 < pages[2][0] ? 1 : 2;
-            var local = u4 - pages[idx][0];
-            var flip = seg(local, 0, 470);
-            book.left.style.transform = 'rotateY(' + (-88 * (1 - entry)) + 'deg)';
-            book.right.style.transform = 'rotateY(' + (88 * (1 - entry)) + 'deg)';
-            book.left.style.opacity = book.right.style.opacity = String(entry);
-            book.pin.style.transform = 'translate(-50%,50%) scale(' + (1 + (1-entry)*.7) + ')';
-            book.turn.style.opacity = idx && flip < 1 ? '1' : '0';
-            book.turn.style.transform = 'rotateY(' + (-178*outQuart(flip)) + 'deg)';
-            if (book.title.textContent !== pages[idx][2]) {
-              book.field.textContent = pages[idx][1];
-              book.title.textContent = pages[idx][2];
-            }
-            var appear = idx ? seg(local, 90, 355) : seg(u4, 360, 800);
-            var next = idx + 1 < pages.length ? pages[idx+1][0] : T.a3 - T.a4;
-            book.type.style.opacity = String(appear * (1-seg(u4, next-140, next)));
-            book.type.style.transform = 'translateY(' + px((1-outQuart(appear))*S*.055) + ')';
-            return;
-          }
-
-          // Keep momentum all the way to contact. Compress and release only after the hit.
-          var top = 0, landed = -1;
-          for (var i = 0; i < cards.length; i++) {
-            var enter = seg(t, landings[i] - flights[i], landings[i]);
-            var travel = 1 - (.37 * enter + .63 * enter * enter);
-            var age = t - landings[i];
-            var finalCard = i === cards.length - 1;
-            var press = age < 0 ? 0 : Math.exp(-age / 75) * Math.sin(age / 29);
-            var depth = 0;
-            for (var j = i + 1; j < cards.length; j++) depth += seg(t, landings[j]-flights[j], landings[j]);
-            var dir = i % 2 ? 1 : -1;
-            var x = dir * travel * (finalCard ? 45 : 94) - depth * 1.35;
-            var y = -travel * (finalCard ? 105 : 60) - depth * 2.1;
-            var scale = 1 + travel * (finalCard ? .38 : .12) - .027 * depth;
-            var compression = press * (finalCard ? .087 : .035);
-            cards[i].style.visibility = enter > 0 ? 'visible' : 'hidden';
-            cards[i].style.transform = 'translate3d(' + x + '%,' + y + '%,0) rotate('
-              + (angles[i]+dir*travel*23) + 'deg) rotateX(' + travel*32 + 'deg) scale('
-              + (scale+compression*.55) + ',' + (scale-compression) + ')';
-            if (enter > 0) top = i;
-            if (age >= 0) landed = i;
-          }
-          var expand = seg(t, T.expand0, T.expand1);
-          expand = expand * expand * (3 - 2 * expand);
-          var signature = cards[cards.length-1];
-          signature.style.inset = px(-coverY * expand) + ' ' + px(-coverX * expand);
-          signature.style.borderRadius = expand ? px((1-expand)*14) : '';
-          signature.style.setProperty('--footer-shift', px(-expand * 54));
-          var sinceHit = landed < 0 ? 0 : t-landings[landed];
-          var recoil = landed < 0 ? 0 : Math.exp(-sinceHit/67) * Math.sin(sinceHit/23);
-          var force = landed === cards.length-1 ? 10 : 2 + Math.max(0, landed);
-          deck.style.transform = 'translate(-50%,-50%) translateY(' + px(force*recoil) + ')';
-          intro.dataset.card = String(top+1);
-        }
-
-        // The visual clock never waits for audio permission or a network response.
-        var score = q('introScore'), mode = 'silent', run = 0, startOffset = 0;
-        var preferSound = false, audioRequest = 0;
-        var context, output, clip, loadingClip, voice, clockZero = 0, muted = false;
-        function prepareAudio() {
-          if (!context) {
-            var AudioEngine = window.AudioContext || window.webkitAudioContext;
-            context = new AudioEngine(); output = context.createGain(); output.connect(context.destination);
-          }
-          return loadClip();
-        }
-        function loadClip() {
-          if (!loadingClip) {
-            loadingClip = fetch(score.src).then(function (response) {
-              if (!response.ok) throw new Error('Soundtrack unavailable');
-              return response.arrayBuffer();
-            }).then(function (bytes) { return context.decodeAudioData(bytes); })
-              .then(function (decoded) { clip = decoded; return decoded; })
-              .catch(function (error) { loadingClip = null; throw error; });
-          }
-          return loadingClip;
-        }
-        function stopVoice() {
-          if (!voice) return;
-          voice.stop(); voice.disconnect(); voice = null;
-        }
-        async function joinSound() {
-          if (!playing) return;
-          var thisRun = run, request = ++audioRequest;
-          preferSound = true; mode = 'loading'; paintSound();
-          try {
-            var ready = prepareAudio();
-            await Promise.all([context.resume(), ready]);
-            if (!playing || run !== thisRun || request !== audioRequest) return;
-            // Sample the visual clock AFTER resuming/decoding, including output latency.
-            var delay = .012, at = context.currentTime + delay;
-            var offset = (performance.now() - startStamp)/1000 + delay + (context.outputLatency || 0);
-            if (offset >= clip.duration) { mode = 'silent'; paintSound(); return; }
-            muted = false; output.gain.setValueAtTime(1,context.currentTime);
-            stopVoice(); voice = context.createBufferSource(); voice.buffer = clip; voice.connect(output);
-            clockZero = at-offset;
-            voice.start(at,offset);
-            mode = 'audio'; paintSound();
-          } catch (err) {
-            if (run !== thisRun || request !== audioRequest) return;
-            mode = 'failed'; paintSound();
-          }
-        }
-        function paintSound() {
-          var audible = mode === 'audio' && !muted;
-          soundBtn.classList.toggle('is-off', !audible);
-          soundBtn.setAttribute('aria-pressed', String(audible));
-          soundTxt.textContent = mode === 'audio' ? (audible ? 'Mute' : 'Unmute') :
-            mode === 'loading' ? 'Loading sound…' : mode === 'failed' ? 'Retry sound' :
-            window.matchMedia('(pointer: coarse)').matches ? 'Tap for sound' : 'Enable sound';
-        }
-        function loop(now) {
-          if (!playing) return;
-          var t = Math.max(lastT,now-startStamp);
-          if (mode === 'audio' && context.state !== 'running') {
-            stopVoice(); mode = 'silent'; paintSound();
-          }
-          if (t >= DUR) { render(DUR); finish(); return; }
-          if (t !== lastT) render(t);
-          rafId = requestAnimationFrame(loop);
-        }
-        function show() {
-          closing = false;
-          intro.style.display = 'block';
-          intro.style.transition = '';
-          intro.style.opacity = '1';
-          root.classList.add('intro-on');
-        }
-        function stop() {
-          run++;
-          playing = false;
-          cancelAnimationFrame(rafId);
-          stopVoice();
-        }
-        function hide() {
-          stop();
-          intro.style.display = 'none';
-          root.classList.remove('intro-on', 'intro-hold');
-        }
-        function start(offset, withSound) {
-          stop();
-          show(); measure();
-          root.classList.add('intro-hold');
-          window.__introStarted = true;
-          startOffset = offset; lastChars = -1; curAct = 0; playing = true;
-          startStamp = performance.now() - offset;
-          mode = 'silent';
-          render(offset); paintSound();
-          if (withSound) joinSound();
-          else { try { prepareAudio().catch(function () {}); } catch (err) {} }
-          rafId = requestAnimationFrame(loop);
-        }
-        function finish() {
-          if (closing) return;
-          stop();
-          var thisRun = run;
-          closing = true;
-          root.classList.remove('intro-hold');
-          intro.style.transition = 'opacity .28s ease';
-          intro.style.opacity = '0';
-          setTimeout(function () { if (thisRun === run) hide(); }, 300);
-        }
-        soundBtn.addEventListener('click', function () {
-          if (mode === 'audio') {
-            muted = !muted; preferSound = !muted;
-            output.gain.setTargetAtTime(muted ? 0 : 1, context.currentTime, .008); paintSound();
-          } else joinSound();
-        });
-        intro.addEventListener('click', function (ev) {
-          if (playing && (mode === 'silent' || mode === 'failed' || mode === 'loading') && !ev.target.closest('button')) joinSound();
-        });
-        skipBtn.addEventListener('click', finish);
-        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && playing) finish(); });
-        document.addEventListener('visibilitychange', function () { if (document.hidden && playing) hide(); });
-        q('introReplay').addEventListener('click', function () { start(0, preferSound); });
-        q('cardsReplay').addEventListener('click', function () { start(T.a5, preferSound); });
-        window.addEventListener('resize', function () { if (intro.style.display === 'block') { measure(); render(lastT); } });
-        if (root.classList.contains('intro-on')) {
-          var entry = new URLSearchParams(location.search).get('intro');
-          var offset = entry === 'cards' ? T.a5 : entry === 'wheel' ? T.a3 + T.wheel : 0;
-          start(offset, false);
-        }
-        else hide();
-
-        window.__intro = {
-          duration: DUR, timeline: T,
-          play: function () { start(0, true); },
-          skip: finish, pause: stop,
-          seek: function (ms) {
-            stop(); show(); measure(); curAct = 0; lastChars = -1;
-            render(Math.max(0, Math.min(DUR, ms)));
-            root.classList.toggle('intro-hold', ms < T.fade0);
-          },
-          audio: function () { return { mode: mode, muted: muted, time: voice ? Math.max(startOffset/1000, context.currentTime-clockZero) : 0 }; },
-          state: function () { return { t: lastT, act: curAct, S: S, R: R, playing: playing }; }
-        };
-      })();
-    </script>
   </body>
 </html>
