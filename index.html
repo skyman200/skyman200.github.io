@@ -585,6 +585,11 @@
         letter-spacing: -.065em; line-height: 1.15; font-weight: 650; color: var(--ink); }
 
       .intro[data-act="5"] { background: radial-gradient(ellipse at 49% 45%, #314252, #19232d 61%, #121a23); }
+      .intro.wheel-lock { background: var(--blue); }
+      .intro.wheel-lock .in-act--three { visibility: visible; opacity: 1; }
+      .intro.wheel-lock .in-act--three .in-frame > :not(.in-wheel) { visibility: hidden; }
+      .intro.wheel-lock .in-wheel { opacity: 1 !important; }
+      .in-drum__i.is-selected { color: #ffbf86; }
       .in-deck { position: absolute; left: 50%; top: 50%; width: min(81vw,82vh,720px);
         aspect-ratio: 1.64; transform: translate(-50%,-50%); perspective: 1200px; }
       .in-sheet { position: absolute; inset: 0; box-sizing: border-box; padding: 5.6% 7%; overflow: hidden;
@@ -607,7 +612,8 @@
         color: transparent; -webkit-text-stroke: 1px #65391c70; font: 800 53cqw/.95 Arial,sans-serif; letter-spacing: -.12em; z-index: -1; }
       .in-sheet--name { background: linear-gradient(115deg,#18232a 0 63%, #1a2933 63% 74%,#21323e 74% 79%,#192630 79%);
         color: #fff3dc; border: 1px solid #ac9c827a; }
-      .in-sheet--name strong { font-size: 12.8cqw; }
+      .in-sheet--name strong { font-size: min(12.8cqw, 20vh); }
+      .in-sheet--name span { transform: translateY(var(--footer-shift, 0px)); }
       .in-sheet--name small { color: #f3ae76; }
       .intro-replay-row { display: flex; flex-wrap: wrap; gap: 18px; }
       /* ── 컨트롤 · 진행바 ────────────────────────────────────────── */
@@ -793,7 +799,7 @@
           </div>
         </div>
       </section>
-      <audio id="introScore" src="media/profile-intro-score.mp3?v=accelerando-1" preload="none" aria-hidden="true"></audio>
+      <audio id="introScore" src="media/profile-intro-score.mp3?v=wheel-release-2" preload="none" aria-hidden="true"></audio>
 
       <button class="intro__sound" id="introSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.1L12.2 5.6v12.8L7.1 14.6H4z"/><path class="wv" d="M15.2 9.4a3.9 3.9 0 0 1 0 5.2"/><path class="wv2" d="M17.6 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
@@ -1401,7 +1407,7 @@
         var deck = intro.querySelector('.in-deck');
         var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
 
-        var DUR = 21650;
+        var DUR = 22100;
         var T = {
           g0: 100, gGap: 100, caret0: 460, type0: 700, typeGap: 125, chars: 5,
           bgFlip: 1010, dot0: 1450, dotDur: 200, helloOut: 2240,
@@ -1410,8 +1416,8 @@
           silUp: 1780, silUpDur: 200, a2out: 3840, a2outDur: 200,
           a3: 9950, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
           hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
-          wheel: 3220, spin0: 13250, spin1: 18000,
-          a4: 6430, a5: 18160, fade0: 21230
+          wheel: 2910, spin0: 13160, spin1: 18160,
+          a4: 6430, a5: 18160, expand0: 20470, expand1: 21410, fade0: 21480
         };
         // Page starts also drive the matching short brush sounds.
         var pages = [
@@ -1434,11 +1440,15 @@
         function px(n) { return n.toFixed(2) + 'px'; }
 
         /* ── 측정 ─────────────────────────────────────────────────────────── */
+        var coverX = 0, coverY = 0;
         function measure() {
           var w = intro.clientWidth || window.innerWidth;
           var h = intro.clientHeight || window.innerHeight;
           S = Math.min(w, h * (w <= 640 ? 0.74 : 0.70));
           R = S * 0.235;
+          // The deck keeps its original size while the signature card grows out from its center.
+          coverX = Math.max(0, (w - deck.offsetWidth) / 2 + 2);
+          coverY = Math.max(0, (h - deck.offsetHeight) / 2 + 2);
         }
 
         /* ── 렌더 ─────────────────────────────────────────────────────────── */
@@ -1464,11 +1474,32 @@
           return (1 - e) * 0.34 * S + (creep || 0) * S * 0.012;
         }
 
+        function renderWheel(t) {
+          // Three four-beat bars at 144 BPM: sixteenths, eighths, then quarters.
+          var beat = 12 * seg(t, T.spin0, T.spin1);
+          var slots = 4 * Math.min(beat, 4) + 2 * Math.min(Math.max(beat-4, 0), 4) + Math.max(beat-8, 0);
+          var angle = -30 * slots;
+          for (var m = 0; m < A3.items.length; m++) {
+            var a = (m - 9) * 30 + angle;
+            var d = ((a % 360) + 540) % 360 - 180;
+            var bright = Math.max(0, Math.cos(d * Math.PI / 180));
+            A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
+            A3.items[m].style.opacity = (0.05 + 0.95 * Math.pow(bright, 3.8)).toFixed(3);
+            A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
+            var selected = t >= T.spin1 && Math.abs(d) < .001;
+            A3.items[m].classList.toggle('is-selected', selected);
+            A3.items[m].style.fontWeight = selected ? '700' : bright > 0.9 ? '400' : '300';
+          }
+        }
+
         var specLines = [].slice.call(intro.querySelectorAll('#a1spec .in-spec__v, #a1spec .in-spec__h, #a1spec .in-spec__dot, #a1spec .in-spec__num'));
 
         function render(t) {
           lastT = t;
           var act = t < T.a2 ? 1 : t < T.a4 ? 2 : t < T.a3 ? 4 : t < T.a5 ? 3 : 5;
+          var lock = t >= T.spin1 && t < landings[0];
+          if (lock && (curAct !== 5 || !intro.classList.contains('wheel-lock'))) renderWheel(T.spin1);
+          intro.classList.toggle('wheel-lock', lock);
           setAct(act);
 
           /* 1막 후반: 종이 배경 (릴스 1.067s 컷) */
@@ -1595,20 +1626,8 @@
               A3.icons[k2].style.transform = 'translate(' + px(floatX) + ',' + px(floatY + (1 - p) * 12) + ') scale(' + Math.max(0, p).toFixed(3) + ')';
             }
 
-            /* 3D 원통 룰렛 — 시작 3.0칸/s → 끝 1.8칸/s 로 감속 */
-            A3.wheel.style.opacity = seg(v, T.wheel, T.wheel + 420).toFixed(3);
-            var sp = seg(t, T.spin0, T.spin1);
-            var angE = 1 - Math.pow(1 - sp, 2.2);
-            var angle = -540 * angE;
-            for (var m = 0; m < A3.items.length; m++) {
-              var a = (m - 9) * 30 + angle;
-              var d = ((a % 360) + 540) % 360 - 180;
-              var bright = Math.max(0, Math.cos(d * Math.PI / 180));
-              A3.items[m].style.transform = 'rotateX(' + d.toFixed(2) + 'deg) translateZ(' + R.toFixed(1) + 'px)';
-              A3.items[m].style.opacity = (0.05 + 0.95 * Math.pow(bright, 3.8)).toFixed(3);
-              A3.items[m].style.filter = bright > 0.95 ? 'none' : 'blur(' + ((1 - bright) * 2.4).toFixed(2) + 'px)';
-              A3.items[m].style.fontWeight = bright > 0.9 ? '400' : '300';
-            }
+            A3.wheel.style.opacity = seg(v, T.wheel, T.wheel + 280).toFixed(3);
+            renderWheel(t);
             return;
           }
 
@@ -1657,6 +1676,12 @@
             if (enter > 0) top = i;
             if (age >= 0) landed = i;
           }
+          var expand = seg(t, T.expand0, T.expand1);
+          expand = expand * expand * (3 - 2 * expand);
+          var signature = cards[cards.length-1];
+          signature.style.inset = px(-coverY * expand) + ' ' + px(-coverX * expand);
+          signature.style.borderRadius = expand ? px((1-expand)*14) : '';
+          signature.style.setProperty('--footer-shift', px(-expand * 54));
           var sinceHit = landed < 0 ? 0 : t-landings[landed];
           var recoil = landed < 0 ? 0 : Math.exp(-sinceHit/67) * Math.sin(sinceHit/23);
           var force = landed === cards.length-1 ? 10 : 2 + Math.max(0, landed);
@@ -1793,7 +1818,11 @@
         q('introReplay').addEventListener('click', function () { start(0, preferSound); });
         q('cardsReplay').addEventListener('click', function () { start(T.a5, preferSound); });
         window.addEventListener('resize', function () { if (intro.style.display === 'block') { measure(); render(lastT); } });
-        if (root.classList.contains('intro-on')) start(new URLSearchParams(location.search).get('intro') === 'cards' ? T.a5 : 0, false);
+        if (root.classList.contains('intro-on')) {
+          var entry = new URLSearchParams(location.search).get('intro');
+          var offset = entry === 'cards' ? T.a5 : entry === 'wheel' ? T.a3 + T.wheel : 0;
+          start(offset, false);
+        }
         else hide();
 
         window.__intro = {
