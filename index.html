@@ -435,13 +435,7 @@
         .revsim__chip { width: 100%; border-radius: 8px; }
       }
 
-      /* ══ 인트로: 릴스 29.8초 5막 1:1 재현 (레퍼런스 릴스 DfDSGbLgV4r) ═══════════
-         1막 0.0–3.0   딥블랙 #111111 · 피그마 가이드선 · 주황 커서 타이핑 "Hello."
-         2막 3.0–9.0   웜그레이 #DCDAD5 · I'm / Prof. Kimcook / 부제 · 인물 실루엣
-         3막 9.0–22.0  코발트 #0953B3 · 레티클 록온 → 8아이콘 팝업 → 3D 원통 룰렛
-         4막 22.0–26.0 웜그레이 임팩트 재등장
-         5막 26.0–29.8 딥블랙 피그마 스펙 엔딩 → 본문(같은 검정)으로 페이드
-         효과음: Web Audio 실시간 합성(외부 오디오 파일 0KB) */
+      /* 개인 홈페이지 인트로 — 타이핑, 실루엣, 분야 룰렛, 노트, 서명 */
       .intro { position: fixed; inset: 0; z-index: 9999; display: none; overflow: hidden; opacity: 1;
         --S: min(100vw, 70vh);
         --paper: #e6e3db; --ink: #131922; --blue: #194c83; --orange: #f5a765;
@@ -565,6 +559,31 @@
         font-size: calc(var(--S) * .0585); font-weight: 300; letter-spacing: -.01em;
         color: #fff; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
 
+      /* A point from the wheel opens into a field notebook. */
+      .in-notebook { position: absolute; inset: 0; display: grid; place-content: center;
+        justify-items: center; gap: calc(var(--S)*.042); color: var(--ink); }
+      .in-book { position: relative; width: calc(var(--S)*.48); aspect-ratio: 2; perspective: 650px;
+        transform-origin: 50% 85%; }
+      .in-book__leaf { position: absolute; top: 0; bottom: 0; width: 51%;
+        background: #d4d7cf; }
+      .in-book__leaf::after { content: ""; position: absolute; inset: 21% 18% 24%;
+        background: repeating-linear-gradient(to bottom,transparent 0 22%,#65758580 22% 24%);
+        transform: skewY(-8deg); }
+      .in-book__left { left: 0; transform-origin: right center;
+        clip-path: polygon(0 15%,29% 7%,60% 7%,100% 22%,100% 100%,62% 86%,30% 86%,0 94%);
+        background: linear-gradient(105deg,#fffdf6,#f6f3e8 68%,#cccebf); }
+      .in-book__right { right: 0; transform-origin: left center;
+        clip-path: polygon(0 22%,40% 7%,70% 7%,100% 15%,100% 94%,70% 86%,38% 86%,0 100%);
+        background: linear-gradient(96deg,#adb5aa,#f8f6ed 15%,#fffdf6 87%,#d4d5c9); }
+      .in-book__left::after { transform: skewY(8deg); }
+      .in-book__turn { z-index: 1; backface-visibility: visible; background: #f3ead6; }
+      .in-book__pin { position: absolute; z-index: 2; left: 50%; bottom: 0; width: 7%; aspect-ratio: 1;
+        border-radius: 50%; background: var(--orange); transform: translate(-50%,50%); }
+      .in-notebook__type { text-align: center; min-width: 88%; }
+      .in-notebook__type small { color: #555d65; font: 500 calc(var(--S)*.023)/1.5 ui-monospace,monospace; letter-spacing: .15em; }
+      .in-notebook__type p { margin: .20em 0 0; font-size: calc(var(--S)*.111);
+        letter-spacing: -.065em; line-height: 1.15; font-weight: 650; color: var(--ink); }
+
       /* ── 5막: 피그마 스펙 엔딩 ──────────────────────────────────── */
       .in-end { position: absolute; left: 20.6%; top: 44.4%; }
       .in-end__name { margin: 0; font-size: calc(var(--S) * .091); letter-spacing: -.034em; line-height: 1;
@@ -643,7 +662,7 @@
     </script>
   </head>
   <body>
-    <!-- 인트로 오버레이 — 릴스 29.8초 5막(딥블랙 → 웜그레이 → 코발트 → 웜그레이 → 딥블랙). 장식 레이어(aria-hidden), 본문은 DOM에 그대로 있다. -->
+    <!-- 교수 소개 인트로 -->
     <div id="intro" class="intro" role="region" aria-label="홈페이지 인트로" data-act="1">
       <!-- 1막 · Hello. 타이핑 -->
       <section aria-hidden="true" class="in-act in-act--one is-on" data-act="1">
@@ -726,18 +745,18 @@
         </div>
       </section>
 
-      <!-- 4막 · 웜그레이 임팩트 재등장 -->
       <section aria-hidden="true" class="in-act in-act--four" data-act="4">
-        <div class="in-frame">
-        <div class="in-me">
-          <p class="in-me__im" id="a4im">I&rsquo;m</p>
-          <p class="in-me__name" id="a4name"><span class="thin">Prof.</span> <b>Kimcook</b></p>
-          <p class="in-me__sub" id="a4sub">UNIVERSITY AX &middot; AI EDUCATION</p>
-        </div>
-        <div class="in-sil" id="a4sil">
-          <img src="media/intro-silhouette.png" alt="" width="1257" height="1271" decoding="async">
-        </div>
-        </div>
+        <div class="in-frame"><div class="in-notebook">
+          <div class="in-book" id="a4book">
+            <i class="in-book__leaf in-book__left" id="bookLeft"></i>
+            <i class="in-book__leaf in-book__right" id="bookRight"></i>
+            <i class="in-book__leaf in-book__right in-book__turn" id="bookTurn"></i>
+            <i class="in-book__pin" id="bookPin"></i>
+          </div>
+          <div class="in-notebook__type" id="bookType">
+            <small id="bookField"></small><p id="bookTitle"></p>
+          </div>
+        </div></div>
       </section>
 
       <!-- 5막 · 피그마 스펙 엔딩 -->
@@ -1340,9 +1359,7 @@
       })();
     </script>
 
-    <!-- 인트로 타임라인 — 릴스 원본(downloads/reel_ref.mp4)을 60fps 프레임 단위로
-         실측해 옮긴 29.8초 5막. 효과음은 레이어드 신스 + 마스터 컴프레서 +
-         컨볼루션 리버브(외부 오디오 파일 0KB), 화면과 소리는 같은 타임라인에서 구동. -->
+    <!-- 장면과 효과음은 동일한 타임라인을 사용한다. -->
     <script>
       (function () {
         var root = document.documentElement;
@@ -1353,7 +1370,8 @@
         var acts = [].slice.call(intro.querySelectorAll('.in-act'));
         var hello = q('helloTxt'), caret = q('helloCaret'), spec1 = q('a1spec');
         var A2 = { im: q('a2im'), name: q('a2name'), sub: q('a2sub'), sil: q('a2sil') };
-        var A4 = { im: q('a4im'), name: q('a4name'), sub: q('a4sub'), sil: q('a4sil') };
+        var book = { left: q('bookLeft'), right: q('bookRight'), turn: q('bookTurn'),
+          pin: q('bookPin'), type: q('bookType'), field: q('bookField'), title: q('bookTitle') };
         var A3 = {
           ret: q('a3ret'), r1: q('a3r1'), r2: q('a3r2'), hx: q('a3hx'), vy: q('a3vy'),
           lock: q('a3lock'), l1: q('a3l1'), l2: q('a3l2'), built: q('a3built'), brk: q('a3brk'),
@@ -1365,40 +1383,24 @@
         var A5 = { spec: q('a5spec'), end: q('a5end'), sub: q('a5sub') };
         var bar = q('introBar'), soundBtn = q('introSound'), soundTxt = q('introSoundTxt'), skipBtn = q('introSkip');
 
-        /* ── 타임라인(ms) ───────────────────────────────────────────────────
-           릴스 원본(downloads/reel_ref.mp4, 1080×1920 60fps)을 60fps로 프레임
-           단위 계측해 옮긴 값. (단위: 릴스 실측 → 사이트 29.8초 타임라인)
-             · 배경 컷        1.067s(검정→종이) · 5.867(→검정) · 6.400(→주황)
-             · 타이핑 간격    133ms/자 (0.800·0.933·1.067·1.200·1.333)
-             · 마침표 모프    1.530s(180ms)  · 'I'm' 등장 스케일 1.06→1.00 (120ms)
-             · 이름 타이핑    67ms/자  · 부제 타이핑 16.7ms/자(프레임당 1자)
-             · 실루엣 상승    170ms 이징아웃 + 이후 완만한 크리프(≈20px/1.2s)
-             · 실루엣 이탈    150ms 이징인
-             · 아이콘 팝      100ms 간격 · 룰렛 감속 = 시작 3.0칸/s → 끝 1.8칸/s
-        ─────────────────────────────────────────────────────────────────── */
-        var DUR = 29800;
+        var DUR = 22700;
         var T = {
-          /* 1막 — Hello. 타이핑 (0–3.0) */
-          g0: 100, gGap: 100,                    /* 가이드선 0.1s 간격 4단 */
-          caret0: 500,
-          type0: 800, typeGap: 133.3, chars: 5,  /* "Hello" */
-          bgFlip: 1067,                          /* 검정 → 종이 (3번째 글자 순간) */
-          dot0: 1530, dotDur: 200,
-          helloOut: 2680,
-          /* 2막 — I'm Prof. Kimcook + 실루엣 (3.0–9.0) */
-          a2: 3000, imIn: 50, imSettle: 170, imMove0: 350, imMove1: 500,
-          name0: 500, nameGap: 66.7,
-          sub0: 1320, subGap: 16.7,
-          silUp: 1720, silUpDur: 170,
-          a2out: 4300, a2outDur: 160,
-          /* 3막 — 코발트 (9.0–22.0) */
-          a3: 9000, ret0: 0, retDur: 900,
-          lock1: 80, brk: 1280, brkDur: 460, hold: 2500,
-          pop0: 2740, popGap: 100, popDur: 420,
-          wheel: 5800, spin0: 15050, spin1: 20300,
-          /* 4막 — 실루엣 재등장 (22.0–26.0) */
-          a4: 22000, a5: 26000, fade0: 29350
+          g0: 100, gGap: 100, caret0: 460, type0: 700, typeGap: 125, chars: 5,
+          bgFlip: 1010, dot0: 1450, dotDur: 200, helloOut: 2240,
+          a2: 2450, imIn: 50, imSettle: 170, imMove0: 350, imMove1: 500,
+          name0: 500, nameGap: 66.7, sub0: 1400, subGap: 16.7,
+          silUp: 1780, silUpDur: 200, a2out: 3840, a2outDur: 200,
+          a3: 6650, ret0: 0, retDur: 650, lock1: 50, brk: 740, brkDur: 380,
+          hold: 1480, pop0: 1700, popGap: 95, popDur: 300,
+          wheel: 3300, spin0: 10160, spin1: 14600,
+          a4: 15050, a5: 19650, fade0: 22250
         };
+        // Page starts also drive the matching short brush sounds.
+        var pages = [
+          [0, 'CLINICAL PRACTICE', '임상 관찰'],
+          [1510, 'AI EDUCATION', '교육 설계'],
+          [2920, 'UNIVERSITY AX', '대학 AX']
+        ];
         var SPEED = 1;
 
         var S = 390, R = 60, curAct = 0, lastT = 0, lastChars = -1, lastBucket = 0;
@@ -1721,7 +1723,11 @@
           for (var j = 0; j < 8; j++) CUES.push([T.a3 + T.pop0 + j * T.popGap, 'pop', j]);
           CUES.push([T.a3 + T.wheel, 'spinIn']);
           CUES.push([T.spin1 + 30, 'land']);
-          CUES.push([T.a4 - 20, 'impact', 0]);
+          CUES.push([T.a4 + 60, 'dot'], [T.a4 + 250, 'spinIn']);
+          for (var page = 1; page < pages.length; page++) {
+            CUES.push([T.a4 + pages[page][0], 'wipe', page % 2 ? 1 : -1]);
+            CUES.push([T.a4 + pages[page][0] + 185, 'tick']);
+          }
           CUES.push([T.a5 - 20, 'impact', 1]);
           CUES.push([T.a5 + 300, 'dot']);
           CUES.push([T.fade0 + 40, 'air']);
@@ -1897,7 +1903,7 @@
             A3.wheel.style.opacity = seg(v, T.wheel, T.wheel + 420).toFixed(3);
             var sp = seg(t, T.spin0, T.spin1);
             var angE = 1 - Math.pow(1 - sp, 2.2);
-            var angle = -1080 * angE;
+            var angle = -540 * angE;
             for (var m = 0; m < A3.items.length; m++) {
               var a = (m - 9) * 30 + angle;
               var d = ((a % 360) + 540) % 360 - 180;
@@ -1920,18 +1926,25 @@
           }
 
           if (act === 4) {
-            /* 4막 — 실루엣 재등장(임팩트) */
             var u4 = t - T.a4;
-            var f1 = outBack(seg(u4, 0, 380));
-            A4.im.style.opacity = seg(u4, 30, 260).toFixed(3);
-            A4.im.style.transform = 'translateY(-50%) translateY(' + px((1 - f1) * 12) + ')';
-            var f2 = outBack(seg(u4, 70, 560));
-            A4.name.style.opacity = seg(u4, 70, 330).toFixed(3);
-            A4.name.style.transform = 'translateY(-50%) translateY(' + px((1 - f2) * 22) + ') scale(' + (1.035 - 0.035 * f2).toFixed(3) + ')';
-            A4.sub.style.opacity = (0.74 * seg(u4, 240, 620)).toFixed(3);
-            var fs = seg(u4, 0, 620);
-            A4.sil.style.opacity = seg(u4, 0, 260).toFixed(3);
-            A4.sil.style.transform = 'translateX(-50%) translateY(' + px(silY(fs, seg(u4, 0, 2200))) + ')';
+            var entry = outQuart(seg(u4, 240, 930));
+            var idx = u4 < pages[1][0] ? 0 : u4 < pages[2][0] ? 1 : 2;
+            var local = u4 - pages[idx][0];
+            var flip = seg(local, 0, 470);
+            book.left.style.transform = 'rotateY(' + (-88 * (1 - entry)) + 'deg)';
+            book.right.style.transform = 'rotateY(' + (88 * (1 - entry)) + 'deg)';
+            book.left.style.opacity = book.right.style.opacity = String(entry);
+            book.pin.style.transform = 'translate(-50%,50%) scale(' + (1 + (1-entry)*.7) + ')';
+            book.turn.style.opacity = idx && flip < 1 ? '1' : '0';
+            book.turn.style.transform = 'rotateY(' + (-178*outQuart(flip)) + 'deg)';
+            if (book.title.textContent !== pages[idx][2]) {
+              book.field.textContent = pages[idx][1];
+              book.title.textContent = pages[idx][2];
+            }
+            var appear = idx ? seg(local, 90, 355) : seg(u4, 360, 800);
+            var next = idx + 1 < pages.length ? pages[idx+1][0] : T.a5 - T.a4;
+            book.type.style.opacity = String(appear * (1-seg(u4, next-140, next)));
+            book.type.style.transform = 'translateY(' + px((1-outQuart(appear))*S*.055) + ')';
             return;
           }
 
@@ -2043,6 +2056,9 @@
           if (ev.key === 'Escape' && playing) finish();
         });
 
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden && playing) hide();
+        });
         var replay = document.getElementById('introReplay');
         if (replay) replay.addEventListener('click', function () {
           play(true);
