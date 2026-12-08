@@ -1456,10 +1456,10 @@
             return c;
           }
           function build(c) {
-            master = c.createGain(); master.gain.value = 1.25;
+            master = c.createGain(); master.gain.value = 1.35;
             limiter = c.createWaveShaper(); limiter.curve = limiterCurve(); limiter.oversample = '2x';
             comp = c.createDynamicsCompressor();
-            comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 3.2;
+            comp.threshold.value = -10; comp.knee.value = 10; comp.ratio.value = 2.8;
             comp.attack.value = 0.006; comp.release.value = 0.22;
             bus = c.createGain(); bus.gain.value = 1;
             verb = c.createConvolver(); verb.buffer = makeIR(c, 1.7, 2.6);
