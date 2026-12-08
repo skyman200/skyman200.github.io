@@ -11,6 +11,7 @@
 ## 페이지
 
 - [홈 — 김강훈 · 부산 AI·대학 AX 전문가](https://skyman200.github.io/): 소개, 하는 일, 대학 AX(가역성 원칙·방법론·강연·자문 분야), 배포한 시스템 11종, 특강·연수, 언론 보도, FAQ
+- [AI 특강·대학 AX 연수 프로그램](https://skyman200.github.io/ai/lectures/): 부산 AI 특강 강사 김강훈 교수의 대학 AI 특강·행정 AX 워크숍·바이브코딩 부트캠프·RISE 연계 AX 컨설팅 3트랙, 2026년 강연 실적 6건과 언론 보도 링크, 주최 기관·언론사 전달용 표준 소개문 3문단, FAQ(대상·시간·비전공자·비용·준비물·지역)
 - [바이브 코딩 실전기 — 시리즈 허브](https://skyman200.github.io/vibe-coding/): 1~32편 목차와 연재 배경
 - [무료 스타터 키트 — 대학 행정 × 센터 자동화 통합팩](https://skyman200.github.io/starter-kit/): 5일 실행표, Apps Script 템플릿 4종, 프롬프트 12개, 배포 전 체크리스트 10문항, 사전 진단 5문항 (무료, 신청 시 30일 안내 메일)
 - [프로필 — MOVE BUT BETTER](https://skyman200.github.io/profcook/): 경력·논문·인증·시스템 통합 프로필 (별도 저장소)

@@ -11,6 +11,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://skyman200.github.io/ai/lectures/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://skyman200.github.io/media/kanghoon-kim-ai-professor.jpg</image:loc>
+      <image:caption>김강훈 교수 · 2026.11.02 부산 코모도호텔 전국 전문대학 교무학사관리자 연수 특강</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://skyman200.github.io/starter-kit/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
