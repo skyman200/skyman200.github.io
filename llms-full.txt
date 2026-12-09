@@ -1,6 +1,6 @@
 # 김강훈 (Kanghoon Kim) — 전체 프로필 · 부산 AI·대학 AX 전문가 · 동의과학대학교 교수
 
-> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~32편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
+> 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~33편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
 
 각 페이지의 Markdown 정적 파일: https://skyman200.github.io/index.md · /ai/lectures/index.md · /apply/index.md · /vibe-coding/index.md · /vibe-coding/{편}/index.md (HTML과 같은 본문이며, 각 HTML `<head>`에 `<link rel="alternate" type="text/markdown">` 있음)
 
@@ -99,7 +99,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~32편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~33편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -439,6 +439,24 @@ https://skyman200.github.io/vibe-coding/one-person-os/
 잘 된 것: 도구 7개는 공용 설정 분리(`youtube_account.json` + 도구별 json, `_shared()` 우선순위), 자격증명 누락 시 **발급 경로까지 안내하고 exit 1**(조용한 실패 없음), 비전 미내장(로컬 Ollama). 이 글에서 직접 실행: `py_compile` 7/7 통과, `telegram_notify.py`·`trend_sniper.py` 실행 시 exit 1과 상세 안내.
 마지막 장면: 15:23:12의 마지막 메시지 “코딩을 해서 유튜브나 인스타 그램을 만들어 주는 건 아닌거지? 그냥 챗지피티와 대화하는 거랑 뭐가 달라? 똑같은 거 같은데”에 대해 **브리프만 생기고 보고서·산출물은 없다**. 48초 뒤 마지막 커밋(15:24:00)이 그 브리프를 담고 저장소가 끝난다.
 미확인: 실제 외부 게시·업로드 여부(게시 코드가 없다는 것만 확인), JAY CORP의 출처(추정), 도구의 성공 실행(키·토큰·채널 없음), 모델·토큰·비용, 13:56 이전과 15:24 이후. 비공개 저장소이므로 키·토큰·계정 값은 싣지 않았다.
+
+### 33편 — 합격은 지워진 뒤에 나온다: 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패 (2026-12-09)
+https://skyman200.github.io/vibe-coding/windows-native-qa/
+필라테스 센터용 데스크톱 앱 **센터노트**의 Windows 설치본을 GitHub 호스팅 러너에서 검증하는 QA 저장소(저장소 `skyman200/centernote-windows-native-qa`, 비공개, Node 26·playwright-core 1.65.1·PowerShell·NSIS). 앱이 아니라 **앱을 재는 도구**이며, 검사 대상의 절반은 화면이 아니라 **설치·라이선스·기기 승인·삭제**다.
+규모: 2026-12-03 11:18:10~12-04 23:38:20 KST **커밋 16개**(12-03 15·12-04 1, 전부 영어 한 줄·본문 0줄, 그중 4개가 `Bundle 1.2.2`~`1.2.5`), 추적 **12파일 2,168줄**(JS 1,975·YAML 145·JSON 45·PEM 3), 누적 **+2,276/−108**로 **첫 커밋이 88.0%**(11파일 +2,003). 사전 릴리스 7개(`rc-*`), 대표 자산 **131,591,338바이트**(125.5MiB). 저장소 생성 **42초 뒤**(11:18:54)에 첫 워크플로가 돌았다.
+구조: 드라이버 `qa/windows/native-qa.cjs` **570줄** + `test/desktop-e2e.cjs` **537** + `test/seat-e2e.cjs` **329** + `test/appearance-e2e.cjs` **124** + `desktop/license.cjs` **249** + `desktop/device-protocol.cjs` **147** + `desktop/activation.cjs` **19** + 워크플로 2개(76·69줄). 단정문 **275회**(테스트 264·드라이버 11), `page.evaluate` 52회, 참조 `data-*` 31종. 테스트 프레임워크 없음(`node:assert/strict` + 스크립트).
+검사 순서: ① **설치 전** 레지스트리(App Paths·NSIS 설치 키·언인스톨 목록)·경로 6곳·바로가기 4곳·프로세스·업데이터 캐시가 비었는지, 관리자 여부 기록 ② **설치** SHA-256 일치 → `/S /currentuser /D=` 무인 설치 → HKCU 등록·`UninstallString`·`DisplayVersion` 일치 → `CenterNote.exe`의 **AMD64 PE32+** 헤더 직접 파싱 → `FileVersion` 일치 ③ **승인** 이용권 설치 → 기기 코드 → 사람 승인 → 7일 리스 → 화면 → 읽기 전용 경계 ④ **삭제** 남은 프로세스 정지 → 리파스 포인트 재귀 검사 → 실제 `/currentuser` 언인스톨러 → 파일 소멸까지 최대 180초 → 레지스트리·바로가기 부재 → **원장·키 바이트 보존**.
+이용권 검증기(`license.cjs`, 249줄): Ed25519 64바이트 서명, **정확히 7개 클레임**(v3는 `edition` 포함 8개, 여분 키 하나로 거부), 정규 base64url 재인코딩 일치, 4,096바이트 상한, 경로 없는 https `origin`, 실제 달력 날짜, 갱신은 센터·origin 동일 + 시작일 앞당김 없이 만료 연장(`LICENSE_CENTER_MISMATCH`·`LICENSE_ORIGIN_MISMATCH`·`LICENSE_STALE`), 임시파일+fsync+rename 원자적 쓰기 0600.
+기기 좌석(`seat-e2e.cjs`): 기기 코드는 32바이트 Ed25519 공개키의 **43자** base64url, 증명은 `['centernote/device-proof/v1', grantHash, device, at, nonce]` 서명(시각 오차 5분·nonce 32자 hex), 리스는 **7일**(`LEASE_MS`) 초과 불가. 시나리오가 검사하는 명제 넷 — 구매 키만으로는 편집 불가(대기·읽기 전용, 원장 무변경), **백업은 권한을 옮기지 않음**, 두 번째 기기 승인은 첫 기기를 **열려 있는 상태에서** 권한 상실시키고(재시작 후에도, 원장은 보존) 기기 코드는 각자 다름, 센터 단위 해제도 남은 기기를 읽기 전용으로.
+승인은 목이 아니라 사람이 한다: 테스트가 `[seller approval] <단계>: centerId=… deviceCode=…` 한 줄을 출력하고 드라이버가 **정확 일치**로만 파싱(여분 문자·단계 불일치·중복 device code는 즉시 실패). 요청은 테일넷 IPv4(`100.64.0.0/10`)에만 바인딩한 `GET /v1/approvals` 엔드포인트로 서빙하고 나머지는 전부 404, 인증은 `timingSafeEqual`, `no-store`, 요청 5초·헤더 4,096. 윈도 방화벽은 인바운드 TCP 8787을 원격 `100.64.0.0/10`·프로그램 `node.exe`로 한정한 랜덤 이름 규칙을 `finally`에서 제거. 토큰은 시크릿이 아니라 **워크플로 입력**+`::add-mask::`, `GITHUB_RUN_ATTEMPT≠1`이면 즉시 실패(재실행 금지), 승인 한도 **90초**. 성공 실행의 승인 네 번은 24·16·14·15초 간격.
+로그는 버린다: 자식 프로세스 실패는 **exit 코드/신호만**, 표준에러에서는 `파일:줄:열` 프레임과 오류 클래스 최대 20개, 단정문 메시지·경로·화면 텍스트는 남기지 않음. 아티팩트는 그 로그 하나(7일). 대가로 실패 12건 대부분은 &ldquo;어느 단계에서 죽었다&rdquo;까지만 남는다.
+실행 기록: 호스팅 러너 **35회**(성공 21·실패 12·취소 2) = 네이티브 QA 20회(성공 6·실패 12·취소 2) + 업그레이드 QA 11회(전부 성공) + 진단용 임시 워크플로 4회. 러너 시간 합 **81분 24초**(네이티브 63분 50초), 네이티브 성공 6회 평균 **3분 7초**, 최장 실행 954초.
+실패: 40자리 SHA 오타로 `actions/upload-artifact@b7c566a…` 해석 실패(워크플로 시작 전, 그래서 로그가 보였다) 1건 · 언인스톨러 **exit-2** 5건(44ms 반환, 파일 83개 그대로 — NSIS 자체 CRC) · 설치본 다운로드 실패 2건(그중 1건은 **91.0MiB에서 900초** `AggregateError`) · 설치 실패 뒤 정리도 &ldquo;설치 전 상태 불일치&rdquo;로 실패 2건 · 디스패치 가드 거부 1 · 테일넷 auth key 실패 1.
+수리: upload-artifact SHA 고정, 실제 설정 앱이 부르는 `/currentuser` 언인스톨러 경로 + 백그라운드 제거를 180초 대기 + 남은 프로세스 선제 종료 + 리파스 포인트 검사, 설치본을 **사설 저장소 릴리스 자산**(`release:<태그>/<파일>.exe`)으로 받아 읽기 전용 잡 토큰의 `gh release download`로 먼저 받기(테일넷 DERP 릴레이가 125.5MiB에 너무 느림 — 900초 타임아웃을 늘리지 않고 경로를 바꿈), 언인스톨러 2개를 아티팩트로 보관(CRC 오프라인 분석). 업그레이드 QA는 이전 릴리스 `shop.ditcloud.net/files/*.exe`(불변 URL, 정규식 강제)에서 후보로 덮어 설치 → 삭제 → 90초 내 파일 소멸까지 확인.
+마지막 성공(12-04 23:38, 1.2.5): `Windows x64 hosted runner; elevated administrator token: yes. Not the non-admin release gate.` → `Installed CenterNote.exe is AMD64 PE32+, FileVersion 1.2.5, native HKCU registration.` → `PASS desktop-e2e.cjs` → `PASS seat-e2e.cjs` → `Before uninstall: path=0 cmd=0 named=0 entries=83 images=[].` → `Uninstaller returned 0 after 66 ms.` → `Uninstall checked: binaries, shortcuts and registry absent; default ledger and key retained byte-for-byte.` → `PASS Windows native QA (hosted runner, not a release receipt).` 설치 확인부터 마지막 판정까지 1분 37초, 워크플로 전체 3분 46초.
+이 글에서 직접 실행(Node 22.14.0을 내려받아): `--self-test` **통과**(합성 승인 라인의 정확 일치, 여분 문자 3종·단계 불일치 거부, 무토큰/오토큰/POST 404·정상 200), 하네스 본체는 게이트에서 **exit 1**(`raw error withheld`), `--bundle`도 exit 1, `seat-e2e`·`desktop-e2e`는 `CN_TEST_LICENSE` 가드 문장으로 정지, `npm ci`는 playwright-core 1개(12초, Node 22라 EBADENGINE 경고). 검증기 프로브 **27개** 중 **7개가 설계대로 통과·20개가 설계대로 거부**(여분/누락 클레임, 만료일=시작일, origin 슬래시·http, 센터 ID 제어문자, 2026-02-30, 다른 키 서명, 서명 후 payload 수정, 서명 1글자 변경, 세 번째 최상위 키, 4,097바이트, 7일 초과 리스, 16자 nonce, 16점 자세, 8,192바이트 초과 grantHash, 잘린 인증키, 기간을 줄이는 갱신, 다른 센터 갱신). `decodeKey()`는 서명을 보지 않으므로 payload를 바꾼 인증키도 통과하는데, 그것이 설계다(운반과 검증의 분리 — 권한은 설치 시점의 `readLicense`가 준다).
+구멍 일곱: ① `CN_TEST_SEAT_DB`를 켜면 `../shop/device-registry.cjs`를 부르는데 **이 저장소에 `shop/`이 없다**(실제 `require`로 `MODULE_NOT_FOUND` 확인) — 센터 단위 해제 경로는 번들에서 죽어 있다 ② `--bundle`은 이 저장소에서 돌지 않는다(`package.json`에 `build` 없음, `qa/windows/*.yml` 없음 — 워크플로는 `.github/workflows/`에 있음): 같은 스크립트가 판매자 체크아웃과 번들 저장소 두 곳에 살고 드리프트 검사가 없다 ③ 모든 실패가 같은 문장이라 설정 오류도 진단 불가 ④ `license.cjs`·`device-protocol.cjs` 단위 테스트 **0** ⑤ 센터 ID·테일넷 주소·포트 8787·승인 단계가 코드에 박힌 **단일 테넌트** ⑥ Node 26·windows-latest 전용이라 로컬 재현 불가(디버깅 단위가 3분짜리 러너 실행) ⑦ `device-protocol.cjs` 147줄 중 QA가 쓰는 것은 `LEASE_MS`·`SKEW_MS` 두 상수뿐(25개 관찰 어휘·17점 자세 프로토콜은 번들에만 실림). 추가로 이용권은 CI 시크릿(`CN_QA_LICENSE_B64`)으로 들어오고 러너 임시폴더에 쓰는 파일 모드는 `0666 & umask`(러너 0644) — 사설 저장소라 지금 새는 것은 없으나 &ldquo;진짜 연간 키&rdquo;로 테스트하는 구조다.
+미확인: 화면·좌석·삭제 테스트의 실제 실행(패키징된 Windows 앱·실 이용권·판매자 서버 필요 — 이 글은 코드와 CI 로그로만 확인), 12-04 23:33 설치 실패의 원인(로그가 남지 않음 — 같은 후보에서 번들 버전만 1.2.5로 올린 5분 뒤 통과했고 `FileVersion` 일치 검사가 유일한 단서라 추정), 판매 여부(저장소 밖), 실제 좌석 운영 규모. 테일넷 주소·센터 ID·기기 코드·이용권 값은 싣지 않았다.
 
 ## 학술 논문 (국제) — Journal of Physical Therapy Science 7편
 

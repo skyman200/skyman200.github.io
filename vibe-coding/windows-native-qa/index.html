@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브코딩 33편] 합격은 '지워진 뒤'에 나온다 — 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패 | 김강훈 교수</title>
+    <meta name="description" content="필라테스 센터 데스크톱 앱의 Windows 네이티브 QA 저장소(저장소 skyman200/centernote-windows-native-qa, 비공개, Node 26·Playwright·PowerShell·NSIS). 2026-12-03 11:18~12-04 23:38 KST 커밋 16개·추적 12파일 2,168줄(JS 1,975)·누적 +2,276/-108, GitHub 호스팅 러너 실행 35회(성공 21·실패 12·취소 2, 러너 81분 24초). 검사 순서는 설치 전 상태 → SHA-256 설치 → HKCU/PE32+/FileVersion → 이용권(Ed25519 7필드) → 사람이 승인하는 기기 리스(7일) → 화면 기능 → 삭제 → 잔존물 0 → 원장 바이트 보존. 이 글에서 직접 실행: self-test 통과, 하네스 게이트 거부(exit 1), 번들 모드 실패, 라이선스·리스 검증기 27개 프로브 전부 설계대로. 미실행: 화면·좌석·삭제 테스트(패키지 앱·실이용권·판매자 서버 필요)." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, Windows QA, 네이티브 QA, Playwright, Electron, NSIS, GitHub Actions, Tailscale, Ed25519, 라이선스 검증, 기기 승인, 소프트웨어진행 검증, 센터노트, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/windows-native-qa/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/windows-native-qa/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/windows-native-qa/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브코딩 33편] 합격은 '지워진 뒤'에 나온다 — 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패" />
+    <meta property="og:description" content="저장소 생성 42초 뒤 첫 워크플로. 이틀에 35회 실행, 12번 실패. 앱을 설치하고, 사람이 기기를 승인하고, 지운 뒤 남은 원장이 바이트 단위로 같은지 확인하는 QA입니다." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브코딩 33편] 합격은 '지워진 뒤'에 나온다 — 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패" />
+    <meta name="twitter:description" content="마지막 통과 문장은 '바이너리·바로가기·레지스트리가 없다; 기본 원장과 키는 바이트 단위로 남았다'. 35회 중 성공 6회, 실패 12회. exit-2 다섯 번, 91MiB에서 멈춘 900초, 그리고 번들에 없는 모듈 하나." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/windows-native-qa/#article",
+      "headline": "[바이브코딩 33편] 합격은 '지워진 뒤'에 나온다 — 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패",
+      "alternativeHeadline": "센터노트 Windows 네이티브 QA — 설치·라이선스·기기 승인·삭제를 GitHub 호스팅 러너에서 검증하는 2,168줄. 실패 12건 중 5건이 언인스톨러 exit-2, 1건이 40자리 SHA 오타, 1건이 91MiB에서 끝난 900초",
+      "description": "필라테스 센터 데스크톱 앱의 Windows 네이티브 QA 저장소(저장소 skyman200/centernote-windows-native-qa, 비공개, Node 26·Playwright·PowerShell·NSIS). 2026-12-03 11:18~12-04 23:38 KST 커밋 16개·추적 12파일 2,168줄(JS 1,975)·누적 +2,276/-108, GitHub 호스팅 러너 실행 35회(성공 21·실패 12·취소 2, 러너 81분 24초). 검사 순서는 설치 전 상태 → SHA-256 설치 → HKCU/PE32+/FileVersion → 이용권(Ed25519 7필드) → 사람이 승인하는 기기 리스(7일) → 화면 기능 → 삭제 → 잔존물 0 → 원장 바이트 보존. 이 글에서 직접 실행: self-test 통과, 하네스 게이트 거부(exit 1), 번들 모드 실패, 라이선스·리스 검증기 27개 프로브 전부 설계대로. 미실행: 화면·좌석·삭제 테스트(패키지 앱·실이용권·판매자 서버 필요).",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "AI와 만든 데스크톱 앱에서 설치·승인·삭제를 검사하는 이유"
+        },
+        {
+          "@type": "Thing",
+          "name": "출력을 남기지 않는 테스트의 장점과 비용"
+        },
+        {
+          "@type": "Thing",
+          "name": "사람이 승인하는 기기 좌석과 7일 오프라인 리스"
+        },
+        {
+          "@type": "Thing",
+          "name": "언인스톨러 exit-2와 NSIS 자체 CRC"
+        },
+        {
+          "@type": "Thing",
+          "name": "테스트 하네스도 버전을 들고 있다"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://skyman200.github.io/vibe-coding/windows-native-qa/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "33편 — 합격은 지워진 뒤에 나온다",
+          "item": "https://skyman200.github.io/vibe-coding/windows-native-qa/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://skyman200.github.io/vibe-coding/windows-native-qa/#webpage",
+      "url": "https://skyman200.github.io/vibe-coding/windows-native-qa/",
+      "name": "바이브코딩 33편 — 합격은 지워진 뒤에 나온다",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://skyman200.github.io/vibe-coding/windows-native-qa/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 앱을 실제로 팔고 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "저장소 기록만으로는 확인할 수 없습니다. 업그레이드 QA가 shop.ditcloud.net의 불변 파일 URL을 요구하고 동시성 그룹 이름에 120석이 들어 있지만, 판매 사실 자체는 이 저장소 밖에 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실패가 12번이면 테스트가 부실한 것 아닌가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12건 중 9건이 첫 1시간 44분에 몰려 있고 그 9건이 커밋 9개를 만들었습니다. 테스트가 부실하면 실패가 아니라 통과가 나옵니다. 다만 5건이 언인스톨러 exit-2라는 같은 원인이었던 것은 로그를 남기지 않는 설계의 대가입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 QA가 출시 가능성을 증명하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 마지막 로그가 hosted runner, not a release receipt라고 스스로 밝힙니다. 관리자 권한이 있는 러너와 서명되지 않은 후보로 검사했고, 비관리자 설치 경로는 검사하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 기기 승인을 목으로 만들지 않았나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기기 승인과 이용권이 제품의 판매 조건이기 때문입니다. 목으로 바꾸면 테스트는 빨라지지만 통과가 의미를 잃습니다. 대신 실행마다 사람이 90초 안에 네 번 승인해야 하는 운영 비용을 받아들였습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>33편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 33 &middot; Windows Native QA</p>
+        <h1>[바이브코딩 33편] 합격은 &lsquo;지워진 뒤&rsquo;에 나온다 — 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패</h1>
+        <p class="subhead">2026년 12월 3일 11시 18분, 저장소가 만들어진 <b>42초 뒤</b>에 첫 워크플로가 돌았습니다. 이틀 동안 커밋 <b>16개</b>·파일 <b>12개</b>·<b>2,168줄</b>, 그리고 GitHub 호스팅 러너에서 <b>35번</b>의 실행 — 성공 21, 실패 12, 취소 2. 마지막 통과 문장은 &ldquo;바이너리·바로가기·레지스트리가 없다, 기본 원장은 바이트 단위로 남았다&rdquo;였습니다. 앱이 지워진 뒤에야 합격이 나오는 테스트입니다.</p>
+
+        <div class="meta">
+          <div><strong>작성자</strong> 김강훈 교수 (동의과학대학교 물리치료과 교수&middot;학과장 / DIT AI 허브센터 팀장)</div>
+          <div><strong>발행일</strong> 2026년 12월 9일</div>
+          <div><strong>읽는 시간</strong> 약 24분</div>
+        </div>
+
+        <p class="lede">서른세 번째 편입니다. 앞의 서른두 편은 대개 앱이었습니다. 이번 것은 앱이 아니라 <b>앱을 재는 도구</b>입니다. 필라테스 센터용 데스크톱 앱의 Windows 설치본을 GitHub 호스팅 러너에 설치하고, 연간 이용권을 넣고, 기기 승인을 받고, 화면 기능을 돌리고, 다시 지웁니다. 이 QA가 검사하는 것의 절반은 화면이 아니라 <b>설치·라이선스·기기 승인·삭제</b>입니다. 바이브코딩에서 가장 자주 빠지고, 가장 늦게 발견되는 네 단계입니다. 그리고 이 글은 제가 <b>직접 돌린 것과 돌리지 못한 것</b>을 나눠 적습니다 — 이 연재에서 그 구분을 지키지 않은 적은 없지만, 이번 편은 그 구분 자체가 주제입니다.</p>
+
+        <h2><span class="idx">01</span>42초 — 저장소가 생기고 첫 워크플로가 돈 시각</h2>
+        <p>저장소 <code>skyman200/centernote-windows-native-qa</code>는 비공개이고, GitHub가 기록한 생성 시각은 <b>2026-12-03 02:18:12 UTC</b>, 한국 시간 <b>11:18:12</b>입니다. 첫 커밋은 그보다 2초 앞선 <b>11:18:10</b>, 첫 워크플로 실행은 <b>11:18:54</b>입니다. 저장소를 만든 사람이 README를 쓰기 전에 이미 러너가 Windows를 부팅하고 있었습니다.</p>
+        <p>마지막 푸시는 다음 날 <b>12-04 23:38</b>입니다. 커밋 <b>16개</b> 중 15개가 12월 3일(11:18~22:01)에 몰려 있고, 12월 4일에는 하나뿐입니다. 커밋 제목 16개는 전부 영어 한 줄이고 본문은 0줄입니다. 그중 네 개가 <code>Bundle 1.2.2</code>~<code>1.2.5 QA driver</code> — QA 꾸러미를 앱 버전에 맞춰 다시 묶은 커밋입니다.</p>
+        <table>
+          <tr><td>첫 커밋</td><td>2026-12-03 11:18:10 KST · 11파일 <b>+2,003줄</b></td></tr>
+          <tr><td>마지막 커밋</td><td>2026-12-04 23:38:20 KST · 2파일 +3/−3</td></tr>
+          <tr><td>커밋</td><td><b>16개</b> (12-03 15개 · 12-04 1개)</td></tr>
+          <tr><td>누적 변경</td><td><b>+2,276 / −108</b> — 그중 첫 커밋이 <b>88.0%</b></td></tr>
+          <tr><td>추적 파일</td><td><b>12개</b> · <b>2,168줄</b> (JS 1,975 · YAML 145 · JSON 45 · PEM 3)</td></tr>
+          <tr><td>릴리스</td><td>사전 릴리스 <b>7개</b> <code>rc-*</code> · 대표 자산 <b>131,591,338바이트</b>(125.5MiB)</td></tr>
+        </table>
+        <p>첫 커밋이 전체 추가 줄의 88%라는 것은 이 저장소가 <b>한 번에 써지고, 이후에는 고쳐진</b> 저장소라는 뜻입니다. 실제로 남은 15개 커밋이 더한 줄은 273줄, 지운 줄은 108줄입니다. 2,168줄짜리 도구를 만든 시간은 첫 커밋 한 번이고, 나머지 이틀은 <b>그 도구가 틀렸다는 사실을 확인하고 고치는 시간</b>이었습니다.</p>
+
+        <h2><span class="idx">02</span>무엇을 검증하는가 — 설치 &rarr; 승인 &rarr; 기능 &rarr; 삭제</h2>
+        <p>드라이버 <code>qa/windows/native-qa.cjs</code>(570줄)는 순서를 지킵니다. 순서 자체가 설계입니다. 앞 단계가 실패하면 뒤 단계는 시작되지 않고, 뒤 단계가 실패하면 앞 단계의 흔적을 지우지 않습니다.</p>
+        <table>
+          <tr><td><b>1. 설치 전</b></td><td>레지스트리 <code>App Paths</code>·NSIS 설치 키·언인스톨 목록, 설치 경로 6곳, 바로가기 4곳, 실행 중 프로세스, 업데이터 캐시가 <b>전부 비어 있는지</b>. 관리자 토큰 여부를 로그에 남김</td></tr>
+          <tr><td><b>2. 설치</b></td><td>SHA-256 일치 &rarr; <code>/S /currentuser /D=</code> 무인 설치 &rarr; HKCU 등록·<code>UninstallString</code>·<code>DisplayVersion</code> 일치 &rarr; <code>CenterNote.exe</code>가 <b>AMD64 PE32+</b>인지 헤더 직접 파싱 &rarr; <code>FileVersion</code>이 QA 꾸러미 버전과 같은지</td></tr>
+          <tr><td><b>3. 승인</b></td><td>연간 이용권 파일 설치 &rarr; 기기 코드 생성 &rarr; <b>사람의 승인</b> &rarr; 7일 리스 &rarr; 기능 테스트 &rarr; 권한 경계(읽기 전용) 확인</td></tr>
+          <tr><td><b>4. 삭제</b></td><td>남은 프로세스 정지 &rarr; 설치 트리 리파스 포인트 검사 &rarr; 실제 언인스톨러(<code>/currentuser</code>) &rarr; 파일이 사라질 때까지 최대 180초 &rarr; 레지스트리·바로가기 부재 &rarr; <b>원장·키는 바이트 단위로 보존</b></td></tr>
+        </table>
+        <p>이 네 단계에서 화면은 3번의 일부일 뿐입니다. 나머지 셋은 운영체제·설치 프로그램·레지스트리·서명 키의 세계이고, AI와 함께 만든 앱이 조용히 무너지는 곳도 대개 여기입니다. 화면은 눈에 보이지만 <code>UninstallString</code>은 보이지 않습니다.</p>
+
+        <h2><span class="idx">03</span>12파일 2,168줄의 내역 — 절반이 검사 대상이고 절반이 검사기</h2>
+        <table>
+          <tr><td>qa/windows/native-qa.cjs</td><td><b>570</b></td><td>드라이버 — 설치·승인 엔드포인트·삭제·정리, PowerShell 8회 호출</td></tr>
+          <tr><td>test/desktop-e2e.cjs</td><td><b>537</b></td><td>화면 기능 — 탭 5개·다이얼로그 4개·정산·백업/복원/CSV·좁은 화면</td></tr>
+          <tr><td>test/seat-e2e.cjs</td><td><b>329</b></td><td>기기 좌석 — 2대 PC·복사 키·교체·해제·재시작</td></tr>
+          <tr><td>desktop/license.cjs</td><td><b>249</b></td><td>이용권 검증 — Ed25519·클레임 7필드·원자적 저장</td></tr>
+          <tr><td>desktop/device-protocol.cjs</td><td><b>147</b></td><td>리스·기기 증명·자세 판정 프로토콜</td></tr>
+          <tr><td>test/appearance-e2e.cjs</td><td><b>124</b></td><td>테마·폰트 로드·대비·키보드 포커스·폴백</td></tr>
+          <tr><td>.github/workflows/windows-native-qa.yml</td><td><b>76</b></td><td>9단계 — 문맥 검사·토큰 마스킹·체크아웃·Node 26·Playwright만 설치·후보 받기·테일넷·실행·로그 업로드</td></tr>
+          <tr><td>.github/workflows/windows-upgrade-qa.yml</td><td><b>69</b></td><td>이전 릴리스 &rarr; 후보 &rarr; 삭제, 언인스톨러 2개 보관</td></tr>
+          <tr><td>package.json · package-lock.json · desktop/public.pem · desktop/activation.cjs</td><td><b>67</b></td><td>매니페스트·잠금·공개키·이메일 인증키 전송</td></tr>
+        </table>
+        <p>검사는 <code>assert</code> 호출 <b>275회</b>(테스트 264 &middot; 드라이버 11), <code>page.evaluate</code> <b>52회</b>, 참조하는 <code>data-*</code> 속성 <b>31종</b>입니다. 테스트 프레임워크는 없습니다 — <code>node:assert/strict</code>, <code>playwright-core</code> 하나, 그리고 <code>node:test</code>도 아닌 그냥 스크립트. 실패하면 프로세스가 0이 아닌 코드로 끝나는 것이 전부입니다.</p>
+
+        <h2><span class="idx">04</span>이 하네스는 아무 데서나 돌지 않는다</h2>
+        <p>드라이버 첫 줄들의 검사는 이렇습니다. <code>win32</code>가 아니거나, <code>x64</code>가 아니거나, Node가 <code>26.</code>으로 시작하지 않거나, <code>GITHUB_ACTIONS</code>가 <code>true</code>가 아니거나, <code>RUNNER_ENVIRONMENT</code>가 <code>github-hosted</code>가 아니면 <b>거부</b>합니다. 이유는 코드에 한 줄로 적혀 있습니다 — &ldquo;Only GitHub-hosted Windows x64 under Node 26 may run this harness.&rdquo;</p>
+        <p>이 거부가 겸손이 아니라 설계라는 것은 <code>withProfile()</code>을 보면 압니다. 앱을 띄운 직후 <code>app.getPath('userData')</code>의 실제 경로가 넘겨준 임시 프로필과 <b>같은지</b>를 <code>realpathSync</code>로 비교하고 다르면 즉시 실패합니다. 개발자나 운영자의 진짜 센터노트 프로필에 테스트가 손을 대는 일을 막는 장치입니다. 그래서 로컬 편의 실행이라는 것이 없습니다.</p>
+        <p>제 환경(Linux)에서 실제로 돌려 본 결과입니다.</p>
+        <table>
+          <tr><td><code>node qa/windows/native-qa.cjs --self-test</code></td><td><b>통과</b> — 합성 승인 라인의 정확 일치·여분 문자 3종 거부·단계 불일치 거부, 엔드포인트의 무토큰/오토큰/POST 404와 정상 200을 확인. 실서비스·실비밀 0</td></tr>
+          <tr><td><code>node qa/windows/native-qa.cjs</code></td><td>종료 코드 <b>1</b>, 출력은 한 줄 — &ldquo;Windows QA driver failed; raw error withheld.&rdquo;</td></tr>
+          <tr><td><code>node qa/windows/native-qa.cjs --bundle &lt;빈 폴더&gt;</code></td><td>종료 코드 <b>1</b>, <b>같은 한 줄</b>. 이 저장소에서는 번들이 만들어지지 않습니다(16절 ②)</td></tr>
+          <tr><td><code>node test/seat-e2e.cjs</code> · <code>desktop-e2e.cjs</code></td><td>가드 문장으로 정지 — &ldquo;Set CN_TEST_LICENSE to a currently valid registered-annual/v2 .cnlicense …&rdquo;</td></tr>
+          <tr><td><code>npm ci --ignore-scripts</code></td><td>패키지 <b>1개</b>(<code>playwright-core</code> 1.65.1), 12초. Node 22라 <code>EBADENGINE</code> 경고 1건</td></tr>
+        </table>
+        <p><b>실행하지 못한 것</b>은 분명합니다. 화면·좌석·삭제 테스트는 <b>패키징된 Windows 앱</b>과 실 이용권, 그리고 판매자 서버가 있어야 합니다. 이 환경에는 셋 다 없으므로, 이 글의 3~4단계는 <b>코드와 CI 로그로만</b> 확인했습니다.</p>
+
+        <h2><span class="idx">05</span>이용권 검증기 249줄 — 제가 직접 넣은 27개</h2>
+        <p>이 저장소에서 가장 단단한 부분은 <code>desktop/license.cjs</code>입니다. 249줄이 하는 일은 하나입니다. <b>위조된 이용권이 설치되지 않게 하는 것</b>. 서명은 Ed25519 64바이트, 문서는 4,096바이트 이하, 인코딩은 <b>정규 base64url</b>(디코드 후 재인코딩이 원문과 같은지 확인), 클레임은 <b>정확히 7개 필드</b>이고 여분 키 하나만 있어도 거부합니다. 날짜는 <code>YYYY-MM-DD</code> 형식과 실제 달력 날짜를 모두 검사하고, <code>origin</code>은 <b>경로가 없는 https</b>여야 합니다.</p>
+        <p>검증기가 실제로 그렇게 동작하는지 확인하려고, 제가 공개키를 직접 만들어 27가지 경우를 넣었습니다. 저장소에는 이 모듈을 직접 부르는 테스트가 하나도 없으므로(16절 ④), 이 27개가 이 저장소의 첫 단위 검증입니다.</p>
+        <table>
+          <tr><td>정상 v2 문서</td><td><b>통과</b></td></tr>
+          <tr><td>클레임에 여분 키 1개 추가</td><td>거부 — &ldquo;센터노트 연간 이용권이 아닙니다.&rdquo;</td></tr>
+          <tr><td>클레임 1개 누락</td><td>거부 — 같은 문장</td></tr>
+          <tr><td>만료일 = 시작일</td><td>거부 — &ldquo;만료일은 시작일보다 뒤여야 합니다.&rdquo;</td></tr>
+          <tr><td><code>origin</code> 끝에 슬래시 하나</td><td>거부 — &ldquo;경로가 없는 정식 HTTPS 서비스 주소가 필요합니다.&rdquo;</td></tr>
+          <tr><td><code>origin</code>이 <code>http</code></td><td>거부 — 같은 문장</td></tr>
+          <tr><td>센터 ID에 줄바꿈</td><td>거부 — 제어문자 검사</td></tr>
+          <tr><td><code>2026-02-30</code></td><td>거부 — &ldquo;올바른 달력 날짜가 아닙니다.&rdquo;</td></tr>
+          <tr><td>다른 키로 서명</td><td>거부 — &ldquo;이용권 서명을 확인할 수 없습니다.&rdquo;</td></tr>
+          <tr><td>서명 후 payload 수정(만료 2099년)</td><td>거부 — 같은 문장</td></tr>
+          <tr><td>서명 마지막 글자 1개 변경</td><td>거부 — 같은 문장</td></tr>
+          <tr><td>문서에 세 번째 최상위 키</td><td>거부 — &ldquo;파일 형식이 올바르지 않습니다.&rdquo;</td></tr>
+          <tr><td>4,097바이트 문서</td><td>거부 — 길이 상한</td></tr>
+        </table>
+        <p>기기 리스와 인증키 전송까지 합쳐 <b>27개 중 7개가 설계대로 통과, 20개가 설계대로 거부</b>였습니다. 한 가지는 설명이 필요합니다. 이메일 인증키를 푸는 <code>activation.cjs</code>의 <code>decodeKey()</code>는 <b>서명을 보지 않습니다</b>. 본문 글자 하나를 바꾼 키도 &ldquo;통과&rdquo;합니다. 그것이 정상입니다 — 인증키 해제는 운반이고, 서명 검증은 설치 시점에 <code>license.cjs</code>가 합니다. 검사를 두 곳에 두지 않은 대신, 검사를 건너뛴 곳에서 <b>권한을 주지 않는</b> 구조입니다.</p>
+        <p>갱신 규칙도 검사합니다. 센터가 다르면 <code>LICENSE_CENTER_MISMATCH</code>, 서비스 주소가 다르면 <code>LICENSE_ORIGIN_MISMATCH</code>, 기간을 줄이거나 시작일을 앞당기면 <code>LICENSE_STALE</code>. 그리고 저장은 임시 파일에 쓰고 <code>fsync</code> 후 <code>rename</code>하는 원자적 쓰기, 권한 <code>0600</code>. 1년짜리 이용권을 파일 하나로 관리하면서 가장 중요한 것은 암호가 아니라 <b>반쯤 쓰인 파일이 남지 않는 것</b>입니다.</p>
+
+        <h2><span class="idx">06</span>기기 승인 — 43자, 7일, 두 대</h2>
+        <p>구매 키와 편집 권한은 다릅니다. 이 앱에서 이용권은 &ldquo;이 센터의 사람&rdquo;임을 증명하고, 편집 권한은 &ldquo;이 PC&rdquo;에 따로 붙습니다. 기기 코드는 <b>32바이트 Ed25519 공개키</b>를 base64url로 인코딩한 <b>43자</b>이고, 기기 증명은 <code>['centernote/device-proof/v1', grantHash, device, at, nonce]</code>를 정규 JSON으로 서명한 것입니다. 시각 오차 허용은 <b>5분</b>, nonce는 32자 hex, 리스는 <b>7일</b>을 넘을 수 없습니다.</p>
+        <p><code>seat-e2e.cjs</code>가 검사하는 명제는 네 개입니다.</p>
+        <ul>
+          <li><b>구매 키만으로는 편집할 수 없다</b> — 이용권을 넣으면 상태는 &ldquo;기기 승인 대기 · 읽기 전용&rdquo;이고, 원장(revision)은 한 바이트도 바뀌지 않습니다.</li>
+          <li><b>백업은 권한을 옮기지 않는다</b> — 다른 PC에서 백업을 복원해도 읽기 전용이고, 기기 코드는 새로 생깁니다.</li>
+          <li><b>기기 교체는 즉시다</b> — 두 번째 PC가 승인되면 첫 번째 PC는 <b>열려 있는 상태에서</b> 다음 접속에 권한을 잃고(<code>DEVICE_REVOKED</code>), 재시작해도 그대로이며, <b>원장은 그대로</b> 남습니다.</li>
+          <li><b>센터 단위 해제도 된다</b> — 격리된 좌석 DB를 켠 경우, 센터를 해제하면 남은 기기도 다음 접속에 읽기 전용이 됩니다.</li>
+        </ul>
+        <p>이 네 문장이 이 제품의 판매 조건입니다. 코드가 아니라 <b>문장</b>을 테스트하는 쪽이 맞습니다.</p>
+
+        <h2><span class="idx">07</span>승인은 사람이 한다 — 테일넷 8787 포트의 단일 엔드포인트</h2>
+        <p>여기서 이 QA가 다른 자동화와 갈립니다. <b>기기 승인을 목으로 만들지 않았습니다.</b> 테스트가 승인을 요청하면 표준출력에 정확히 한 줄이 나옵니다.</p>
+        <blockquote>[seller approval] file profile: centerId=… deviceCode=…</blockquote>
+        <p>드라이버는 이 줄을 <b>정확 일치</b>로만 받습니다(앞뒤 공백·여분 문자·다른 단계 이름은 전부 거부하고 즉시 테스트를 죽입니다). 받은 요청은 테일넷 IPv4(<code>100.64.0.0/10</code>)에만 바인딩한 HTTP 엔드포인트가 <code>GET /v1/approvals</code> 한 경로로 내보냅니다. 나머지는 전부 <b>404</b>. 인증은 64자 hex 토큰의 <code>timingSafeEqual</code> 비교, 응답 헤더는 <code>no-store</code>, 요청 타임아웃 5초·헤더 4,096바이트. 방화벽 규칙은 인바운드 TCP 8787번을 원격 <code>100.64.0.0/10</code>에서만, 프로그램은 그 러너의 node.exe로 한정하고, 규칙 이름은 매번 랜덤 UUID이며 <code>finally</code>에서 지웁니다.</p>
+        <p>토큰은 GitHub 시크릿이 아니라 <b>워크플로 입력</b>입니다(사람이 그때 입력하고, 첫 단계에서 <code>::add-mask::</code>로 가립니다). 재실행 공격을 막으려고 <code>GITHUB_RUN_ATTEMPT != 1</code>이면 그 자리에서 실패하고, 동시성 그룹으로 두 실행이 겹치지 않게 합니다. 승인 대기 한도는 <b>90초</b>입니다.</p>
+        <p>성공한 실행의 승인 네 번은 <b>24초·16초·14초·15초</b> 간격으로 지나갔습니다. 다시 말해 이 테스트를 돌리려면 <b>사람이 맥 앞에 앉아 있어야</b> 합니다. 자동화가 사람을 기다리는 구조이고, 그 대가로 &ldquo;승인 경로가 실제로 동작한다&rdquo;는 증거를 얻습니다. 목을 쓰면 그 증거는 사라집니다.</p>
+
+        <h2><span class="idx">08</span>출력을 남기지 않는 테스트</h2>
+        <p>이 QA의 가장 논쟁적인 결정은 로그를 버린다는 것입니다. 자식 프로세스는 <code>spawnSync</code>로 띄우고 실패하면 <b>exit 코드와 신호 이름만</b> 남깁니다. 테스트 스크립트의 표준에러에서는 <b>파일:줄:열 프레임</b>과 <b>오류 클래스 이름</b>만, 최대 20개까지 뽑습니다. 단정문 메시지, 기대값과 실제값, 경로, 화면 텍스트는 로그에 남지 않습니다.</p>
+        <p>이유는 분명합니다. 이 테스트는 실 연간 이용권, 43자 기기 코드, 화면에 입력한 회원 이름, 설치 경로를 만집니다. 아티팩트로 업로드되는 로그는 <b>러너 밖으로 나가는 파일</b>이고, 공유될 수 있습니다. 그래서 실패 12건의 로그에서 우리가 보는 것은 대개 이런 한 줄입니다.</p>
+        <blockquote>FAIL uninstall verification at: silent NSIS uninstall (exit-2); not deleting an unverified installation.</blockquote>
+        <p>좋은 설계이고, 비싼 설계입니다. <b>원인은 로그에 없습니다.</b> 12번의 실패 중 대부분은 &ldquo;어느 단계에서 죽었다&rdquo;까지만 말해 주고, 무엇이 왜 그랬는지는 다시 돌려서 재현해야 알 수 있습니다. 이 QA가 러너 밖에서 실행을 거부하기 때문에, 재현은 곧 <b>또 한 번의 3분</b>입니다. 그 3분이 아까워서 로그를 늘리면, 이번에는 지워야 할 것이 로그에 남습니다. 이 저장소는 전자를 택했습니다.</p>
+
+        <h2><span class="idx">09</span>삭제 검증 — 마지막 검사가 진짜 마지막</h2>
+        <p>정리(<code>cleanup</code>)는 실패해도 그냥 지나가지 않습니다. 검증이 실패하면 작업 폴더를 <b>지우지 않고</b> 남깁니다. 코드의 문장이 그것을 말합니다 — &ldquo;not deleting an unverified installation.&rdquo; 지우면 증거가 사라지기 때문입니다.</p>
+        <p>성공한 실행의 삭제 로그는 이렇습니다. 삭제 직전 설치 트리에 <b>파일 83개</b>, 관련 프로세스 <b>0개</b>. 실제 언인스톨러를 <code>/S /currentuser</code>로 실행하니 <b>66밀리초</b> 만에 0을 반환하고, 그 뒤 파일이 사라지는 것을 180초까지 기다립니다. 그리고 레지스트리·바로가기 부재를 다시 세고, 마지막으로 <b>기본 프로필의 원장</b>을 확인합니다.</p>
+        <blockquote>Uninstall checked: binaries, shortcuts and registry absent; default ledger and key retained byte-for-byte.</blockquote>
+        <p>여기서 검사 대상이 하나 더 있습니다. 앱을 지워도 <code>centernote.db</code>와 <code>centernote.key</code>는 <b>바이트 단위로 그대로</b> 남아야 합니다. 회원·수업·정산 기록이 삭제로 사라지면 그건 기능이 아니라 사고이기 때문입니다. 삭제 테스트의 절반은 &ldquo;무엇이 없어졌는가&rdquo;이고, 나머지 절반은 &ldquo;무엇이 남았는가&rdquo;입니다.</p>
+
+        <h2><span class="idx">10</span>업그레이드 QA 69줄 — 두 개의 언인스톨러를 보관한다</h2>
+        <p>두 번째 워크플로는 더 짧고 더 노골적입니다. 이전 릴리스는 <code>shop.ditcloud.net/files/*.exe</code>라는 <b>불변 URL</b>에서만 받습니다(정규식으로 강제). 후보는 릴리스 자산에서 받습니다. 무인 설치 &rarr; 후보로 덮어 설치 &rarr; 버전 확인 &rarr; 삭제 &rarr; 90초 안에 파일이 사라지는지. 라이선스도 기기 승인도 없는, &ldquo;설치와 삭제만&rdquo; 보는 시험입니다.</p>
+        <p>특이한 것은 <b>두 언인스톨러를 모두 아티팩트로 남긴다</b>는 점입니다(3일 보관). 이유가 주석에 적혀 있습니다 — &ldquo;NSIS self-CRC mismatch(무인 실행 시 exit 2)는 오프라인에서 몇 초 만에 드러난다.&rdquo; 이 워크플로는 11회 실행 전부 성공했습니다. 실패가 한 번도 나지 않은 테스트는 좋은 테스트가 아니라 <b>아직 아무것도 증명하지 않은 테스트</b>입니다. 그 판단은 11절의 다른 숫자가 대신합니다.</p>
+
+        <h2><span class="idx">11</span>35회의 실행, 12번의 실패</h2>
+        <p>이틀 동안 워크플로 실행은 <b>35회</b>입니다. 네이티브 QA 20회(성공 6 &middot; 실패 12 &middot; 취소 2), 업그레이드 QA 11회(전부 성공), 그리고 진단용 임시 워크플로 4회(모두 성공, 그중 2개는 나중에 삭제·개명). 호스팅 러너를 쓴 시간은 합계 <b>81분 24초</b>이고, 그중 네이티브 QA가 <b>63분 50초</b>입니다. 성공한 네이티브 실행 6회의 평균은 <b>3분 7초</b>입니다.</p>
+        <table>
+          <tr><td>12-03 11:18</td><td>10초</td><td><code>upload-artifact</code>의 40자리 SHA가 존재하지 않음 — 워크플로가 시작도 못 함</td></tr>
+          <tr><td>12-03 11:25 / 11:31</td><td>120 / 149초</td><td>취소 2건</td></tr>
+          <tr><td>12-03 11:34</td><td>155초</td><td>삭제·원장 보존·레지스트리 검증 단계 실패</td></tr>
+          <tr><td>12-03 11:38</td><td>174초</td><td>무인 언인스톨 단계 실패(오류 클래스만 기록)</td></tr>
+          <tr><td>12-03 11:48</td><td>168초</td><td>언인스톨러 <b>exit-2</b></td></tr>
+          <tr><td>12-03 11:54</td><td>245초</td><td>설치본 HTTPS 다운로드·SHA-256 단계 실패</td></tr>
+          <tr><td>12-03 12:01</td><td><b>954초</b></td><td>91.0MiB에서 900초 타임아웃(<code>AggregateError</code>)</td></tr>
+          <tr><td>12-03 12:23</td><td>166초</td><td>exit-2 · 파일 83개 그대로</td></tr>
+          <tr><td>12-03 12:30</td><td>173초</td><td>exit-2 · 44ms 만에 반환</td></tr>
+          <tr><td>12-03 13:02</td><td>180초</td><td><b>첫 성공</b></td></tr>
+          <tr><td>12-03 13:40</td><td>41초</td><td>디스패치 문맥 검사 단계에서 거부</td></tr>
+          <tr><td>12-03 14:53</td><td>80초</td><td>설치 실패 &rarr; 정리도 &ldquo;설치 전 상태 불일치&rdquo;로 실패(2줄)</td></tr>
+          <tr><td>12-04 23:23</td><td>87초</td><td>테일넷 접속 액션 실패(auth key)</td></tr>
+          <tr><td>12-04 23:33</td><td>188초</td><td>설치 실패 &rarr; 정리 실패(2줄)</td></tr>
+          <tr><td>12-04 23:38</td><td>226초</td><td><b>마지막 성공</b>(1.2.5)</td></tr>
+        </table>
+        <p>첫 실행에서 첫 성공까지 <b>1시간 44분</b>, 그 사이 커밋 9개. 실패 12건 중 9건이 이 1시간 44분 안에 있습니다. 이 저장소의 커밋 제목은 대개 <b>직전 실패의 이름</b>입니다.</p>
+
+        <h2><span class="idx">12</span>첫 실패는 40자리 SHA였다</h2>
+        <p>가장 먼저 죽은 것은 코드가 아니라 <b>워크플로의 인용</b>이었습니다.</p>
+        <blockquote>Unable to resolve action <code>actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250479d7789f</code>, unable to find version</blockquote>
+        <p>40자리 16진수는 커밋 해시처럼 보이지만 그런 커밋은 없습니다. 액션을 태그(<code>v6</code>)가 아니라 커밋 SHA로 고정하는 것은 옳은 습관이지만, <b>존재하는 SHA</b>여야 합니다. 6분 뒤 커밋 제목이 &ldquo;Pin upload-artifact v6 by full commit SHA&rdquo;입니다. 그럴듯한 40자리는 검증된 값이 아니라는 것 — AI와 함께 쓰는 파일에서 이 실수는 특히 자주 나옵니다. 그리고 이 실패는 <b>raw output withheld</b>의 예외입니다. 워크플로가 시작되기 전, GitHub 자신이 남긴 오류라서 그대로 보였습니다.</p>
+
+        <h2><span class="idx">13</span>91.0MiB에서 멈춘 900초</h2>
+        <p>12시 1분 실행은 <b>954초</b>를 쓰고 죽었습니다. 로그는 정확했습니다 — &ldquo;Installer download stopped after 91.0 MiB in 900 s (AggregateError).&rdquo; 후보 설치본은 <b>131,591,338바이트</b>(125.5MiB)이고, 그날 그것을 <b>테일넷 너머</b>에서 받고 있었습니다. 91MB까지는 갔고, 나머지 34MB에서 900초가 끝났습니다.</p>
+        <p>수리는 타임아웃을 늘리는 것이 아니었습니다. <b>경로를 바꿨습니다.</b> 후보 설치본을 같은 사설 저장소의 릴리스 자산으로 올려 두고, <code>release:&lt;태그&gt;/&lt;파일&gt;.exe</code> 형식의 입력을 받으면 워크플로가 <b>읽기 전용 잡 토큰</b>으로 <code>gh release download</code>를 실행해 러너 임시 폴더에 먼저 받아 둡니다. 드라이버는 그 파일을 복사하고 해시만 확인합니다. 그 뒤로 다운로드 실패는 <b>0건</b>입니다. 코드에는 그 이유가 주석으로 남았습니다 — &ldquo;a tailnet relay is too slow for a 130 MB candidate.&rdquo; 900초 타임아웃과 512MiB 상한은 지우지 않았습니다. 우회로가 아니라 <b>정문</b>을 만들고, 예전 문은 잠그지 않은 것입니다.</p>
+
+        <h2><span class="idx">14</span>exit-2 — 언인스톨러가 스스로를 못 믿을 때</h2>
+        <p>실패 12건 중 <b>5건</b>이 삭제 단계에서 났습니다. 그중 마지막 두 건의 로그가 가장 많은 것을 말합니다.</p>
+        <blockquote>Uninstaller exit exit-2 after 44 ms; path=0 cmd=0 named=0 entries=83 images=[]</blockquote>
+        <p>44밀리초 만에 실패했고, 관련 프로세스는 없고(<code>path=0 cmd=0 named=0</code>), 설치 트리에는 파일이 <b>83개 그대로</b> 있습니다. 삭제가 시작조차 하지 않은 것입니다. 원인은 NSIS 언인스톨러의 <b>자체 CRC 불일치</b>입니다. 무인 모드(<code>/S</code>)에서 이 오류는 exit 2로 나오고, 사람이 보는 화면 없이 조용히 끝납니다. 업그레이드 워크플로가 두 언인스톨러를 아티팩트로 남기는 이유가 바로 이 번호입니다.</p>
+        <p>수리는 네 가지를 함께 바꿨습니다. ① Windows 설정이 실제로 부르는 경로(<code>/currentuser</code> 언인스톨러)로 실행하고, ② 그 프로세스가 <b>즉시 반환하고 백그라운드에서 지우는</b> 성질을 인정해 파일이 사라질 때까지 최대 180초 기다리고, ③ 그 전에 남은 앱 프로세스를 세어 죽이고, ④ 설치 트리에 리파스 포인트(정션·심볼릭 링크)가 없는지 재귀로 검사합니다. 그리고 ⑤ 그래도 지워지지 않으면 <b>지우지 않습니다</b>.</p>
+        <p>12시 30분 이후, 같은 exit-2는 다시 나오지 않았습니다. 원인을 고친 것인지, 우회한 것인지 — 다음 실패가 나올 때까지는 알 수 없습니다. 이 QA는 그 판정을 사람에게 미룹니다.</p>
+
+        <h2><span class="idx">15</span>2분 18초 — 마지막 통과의 전문</h2>
+        <p>12월 4일 23시 38분 실행의 로그에서, 판정 문장만 옮겼습니다.</p>
+        <blockquote>
+          Windows x64 hosted runner; elevated administrator token: yes. Not the non-admin release gate.<br />
+          Installed CenterNote.exe is AMD64 PE32+, FileVersion 1.2.5, native HKCU registration.<br />
+          Read-only approval endpoint listening on Tailscale IPv4.<br />
+          PASS desktop-e2e.cjs<br />
+          PASS seat-e2e.cjs<br />
+          Before uninstall: path=0 cmd=0 named=0 entries=83 images=[].<br />
+          Uninstaller returned 0 after 66 ms.<br />
+          Uninstall checked: binaries, shortcuts and registry absent; default ledger and key retained byte-for-byte.<br />
+          PASS Windows native QA (hosted runner, not a release receipt).
+        </blockquote>
+        <p>설치 확인(23:40:37)부터 마지막 판정(23:42:14)까지 <b>1분 37초</b>, 워크플로 생성부터는 <b>3분 46초</b>. 앱을 설치하고, 네 번 승인받고, 화면 열 개 남짓을 돌리고, 지우고, 남은 것을 세는 시간입니다.</p>
+        <p>마지막 줄을 다시 읽을 필요가 있습니다. &ldquo;PASS&rdquo; 뒤에 붙은 문장이 <b>&ldquo;릴리스 영수증이 아니다&rdquo;</b>입니다. 관리자 토큰이 있는 GitHub 러너에서, 서명 없는 후보로, 비관리자 설치 경로를 검증하지 않았다는 뜻입니다. 이 QA는 &ldquo;팔아도 된다&rdquo;를 증명하지 않습니다. &ldquo;이 후보가 이 절차를 통과했다&rdquo;만 증명합니다.</p>
+
+        <h2><span class="idx">16</span>이 하네스의 구멍 일곱</h2>
+        <p><b>① 번들에 없는 모듈을 부른다.</b> <code>test/seat-e2e.cjs</code>는 <code>CN_TEST_SEAT_DB</code>가 있으면 <code>../shop/device-registry.cjs</code>를 부릅니다. 이 저장소에 <code>shop/</code> 디렉터리는 없습니다. 실제로 <code>require</code>해 보니 <code>MODULE_NOT_FOUND</code>. 즉 &ldquo;격리된 좌석 DB&rdquo; 경로는 번들에서 <b>죽어 있고</b>, 사람이 승인하는 경로만 삽니다. 06절의 네 번째 명제(센터 단위 해제)는 이 저장소에서 실행될 수 없습니다.</p>
+        <p><b>② <code>--bundle</code>은 이 저장소에서 돌지 않는다.</b> 번들 함수는 <code>package.json</code>의 <code>build.appId</code>를 읽고, <code>qa/windows/windows-native-qa.yml</code>을 복사합니다. 이 저장소의 <code>package.json</code>에는 <code>build</code>가 없고, 워크플로는 <code>.github/workflows/</code>에 있습니다. 같은 스크립트가 <b>판매자 체크아웃</b>과 <b>번들 저장소</b> 두 곳에 살고, 복사본은 판매자 쪽에서만 만들 수 있습니다. 드리프트를 잡아 주는 검사는 없습니다.</p>
+        <p><b>③ 모든 실패가 같은 문장이다.</b> 빈 폴더가 아니어서 번들을 거부하는 설정 오류도 &ldquo;raw error withheld&rdquo;입니다. 러너 밖에서는 진단이 0이고, 러너 안에서도 단계 이름까지만 나옵니다. 08절의 비용입니다.</p>
+        <p><b>④ 검증기 단위 테스트가 0개다.</b> 249줄 <code>license.cjs</code>와 147줄 <code>device-protocol.cjs</code>는 패키지 앱을 통해서만 검증됩니다. 05절의 27개 프로브가 이 저장소의 첫 단위 검증이었고, 그것은 저장소 밖에 있습니다.</p>
+        <p><b>⑤ 단일 테넌트 상수.</b> 센터 ID, 테일넷 서비스 주소, 포트 8787, 승인 단계 목록(네 개)이 코드에 박혀 있습니다. 다른 센터나 다른 제품을 검사하려면 파일을 고쳐 다시 묶어야 합니다. QA 센터 하나를 위한 QA입니다.</p>
+        <p><b>⑥ Node 26 &middot; windows-latest 전용.</b> 의도이고, 04절의 이유도 타당합니다. 대신 실패를 로컬에서 재현할 수 없습니다. 이 QA의 디버깅 단위는 &ldquo;3분짜리 러너 실행&rdquo;입니다.</p>
+        <p><b>⑦ 147줄 중 쓰는 것은 두 상수.</b> <code>device-protocol.cjs</code>에는 25개 관찰 어휘와 17점 자세 판정 프로토콜이 들어 있지만, 이 저장소의 테스트가 가져다 쓰는 것은 <code>LEASE_MS</code>와 <code>SKEW_MS</code> 둘입니다. 나머지는 번들에 실려 오지만 여기서 실행되지 않습니다. 복사해 온 코드와 실행하는 코드가 다른 것입니다.</p>
+        <p>여기에 하나 더. <b>이용권은 CI 시크릿으로 들어옵니다.</b> 워크플로가 <code>CN_QA_LICENSE_B64</code>를 넘기고 드라이버는 환경변수에서 읽은 즉시 지웁니다. 좋은 습관이지만 그 값은 <b>실제 연간 이용권</b>이고, 러너 임시 폴더에 쓰는 파일의 모드는 <code>0666 &amp; umask</code>입니다(러너 기본 umask에서 0644). 사설 저장소의 시크릿이므로 지금 새는 것은 없습니다. 다만 &ldquo;테스트용 가짜 키&rdquo;가 아니라 &ldquo;진짜 키&rdquo;로 테스트하는 구조라는 점은 알아야 합니다.</p>
+
+        <h2><span class="idx">17</span>Q&amp;A</h2>
+        <div class="qa">
+          <h3><span>Q1</span>이 앱을 실제로 팔고 있나?</h3>
+          <p>저장소 기록만으로는 확인할 수 없습니다. 다만 업그레이드 QA가 <code>shop.ditcloud.net</code>의 불변 파일 URL을 요구하고, 동시성 그룹 이름에 &ldquo;120석&rdquo;이 들어 있습니다. 판매 사실은 이 저장소 밖에 있고, 이 글은 그 부분을 확인했다고 쓰지 않습니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>실패가 12번이면 테스트가 부실한 것 아닌가?</h3>
+          <p>반대로 읽어야 합니다. 12건 중 9건이 첫 1시간 44분에 몰려 있고, 그 9건이 커밋 9개를 만들었습니다. 테스트가 부실하면 실패가 아니라 <b>통과</b>가 나옵니다. 이 저장소에서 실패는 비용이었고, 커밋은 그 비용의 영수증입니다. 다만 실패 12건 중 5건이 같은 원인(언인스톨러 exit-2)이었다는 점은, 원인 분석이 로그로 되지 않는 구조의 대가이기도 합니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>그럼 이 QA가 &ldquo;출시 가능&rdquo;을 증명하나?</h3>
+          <p>아닙니다. 마지막 줄이 스스로 부인합니다 — &ldquo;hosted runner, not a release receipt.&rdquo; 관리자 권한이 있는 러너, 서명되지 않은 후보, 그리고 비관리자 설치 시나리오는 검사하지 않습니다. 이 QA가 증명하는 것은 <b>이 후보가 이 절차를 통과했다</b>는 사실 하나입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>왜 승인을 목으로 만들지 않았나?</h3>
+          <p>기기 승인과 이용권이 이 제품의 판매 조건이기 때문입니다. 목으로 바꾸면 테스트는 빨라지고 통과는 의미를 잃습니다. 대신 운영 비용을 받아들였습니다 — 실행마다 사람이 90초 안에 네 번 승인해야 하고, 그래서 이 QA는 &ldquo;아무 때나 돌리는 테스트&rdquo;가 아니라 <b>릴리스 후보를 낼 때 부르는 의식</b>입니다.</p>
+        </div>
+
+        <h2><span class="idx">18</span>에필로그 — 테스트가 증명하는 것은 앱이 아니라 절차</h2>
+        <p>이 저장소에서 가장 좋은 문장은 코드가 아니라 로그에 있습니다. &ldquo;바이너리·바로가기·레지스트리가 없다; 기본 원장과 키는 바이트 단위로 남았다.&rdquo; 앱이 사라진 자리에서 무엇이 남아야 하는지를 아는 테스트입니다.</p>
+        <p>바이브코딩 앱이 무너지는 곳은 대개 화면이 아닙니다. 설치가 반쯤 되고, 이용권이 두 대에 붙고, 삭제가 조용히 실패하고, 지워지면 안 되는 것이 지워집니다. 그 네 곳은 눈에 보이지 않아서, 화면을 아무리 많이 만들어도 발견되지 않습니다. 발견하는 방법은 하나뿐입니다. <b>순서를 세우고, 그 순서를 기계에 시키는 것</b>. 설치 전 &rarr; 설치 &rarr; 승인 &rarr; 기능 &rarr; 삭제 &rarr; 잔존물 0 &rarr; 원장 보존.</p>
+        <p>그래서 이 편의 결론은 기능 목록이 아니라 순서입니다. 그리고 이 QA도 완성되지 않았습니다. 번들에 없는 모듈 하나, 두 곳에 사는 스크립트 하나, 단위 테스트 0개, 그리고 &ldquo;릴리스 영수증이 아니다&rdquo;라는 자기 고백. 다음 커밋의 목록은 16절에 적었습니다. 일곱 개, 순서는 그대로.</p>
+        <p><b>합격은 지워진 뒤에 나옵니다.</b></p>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../one-person-os/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[32편] 빈칸은 중립이 아니다 — 회사 이름이 비어 있던 55분, AI 직원 10명과 88분</span>
+          <span class="d">AI 직원 10명이 회의 21번·산출물 28개를 남겼지만, 회사 이름과 목표 칸은 55분 동안 비어 있었습니다. 그 사이 산출물은 기본값 JAY CORP의 스마트워치를 팔았고, 완료 28건은 산출물 파일 수와 정확히 일치했습니다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#WindowsQA</span>
+          <span>#Playwright</span><span>#Electron</span><span>#NSIS</span><span>#GitHubActions</span>
+          <span>#Ed25519</span><span>#소프트웨어품질</span><span>#센터노트</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
