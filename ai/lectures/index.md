@@ -122,7 +122,7 @@ Interactive · 가역성 분류기
 - **2026.07** — **동의과학대학교 교수학습개발센터 초청 강연** 교내 초청 강연
 - **2026.05** — **한국전문대교육협의회(KCCE) 초청 강연** AI·자동화 기반 교육 혁신
 
-강연에 쓴 실습 자료와 시스템은 《바이브 코딩 실전기》 1~33편에 시스템별 개발 기록으로 남아 있다. [연재 목차 보기 →](https://skyman200.github.io/vibe-coding/)
+강연에 쓴 실습 자료와 시스템은 《바이브 코딩 실전기》 1~34편에 시스템별 개발 기록으로 남아 있다. [연재 목차 보기 →](https://skyman200.github.io/vibe-coding/)
 
 ## 05 강연 현장
 
@@ -185,7 +185,7 @@ Interactive · 가역성 분류기
 
 - **신청서** — [상담·프로젝트 신청 →](https://skyman200.github.io/apply/)
 - **이메일** — [cdi3477@dit.ac.kr](mailto:cdi3477@dit.ac.kr)
-- **자료** — [무료 스타터 키트](https://skyman200.github.io/starter-kit/) · [《바이브 코딩 실전기》 1~33편](https://skyman200.github.io/vibe-coding/)
+- **자료** — [무료 스타터 키트](https://skyman200.github.io/starter-kit/) · [《바이브 코딩 실전기》 1~34편](https://skyman200.github.io/vibe-coding/)
 - **프로필** — [경력·논문·인증 통합 프로필](https://skyman200.github.io/profcook/)
 
 [강연·자문 신청하기 →](https://skyman200.github.io/apply/) [홈에서 대학 AX 방법론 보기](https://skyman200.github.io/)
