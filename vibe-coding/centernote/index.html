@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브코딩 35편] 테스트가 앱보다 길다 — 91커밋·1.2.16, 코드 11만 줄 중 5만 6,892줄이 테스트인 센터노트 | 김강훈 교수</title>
+    <meta name="description" content="운동 센터가 실제로 돈을 내고 쓰는 데스크톱 장부 '센터노트'(저장소 skyman200/centernote, 비공개·Electron 45.5.0·React 19.2.4·SQLCipher WASM·Cloudflare Workers·토스페이먼츠). 2026-12-05 11:16~12-11 16:33 KST 6일 5시간 17분·커밋 91개(Claude 28)·추적 7,579파일. 저장소 391.0MiB 중 367.7MiB가 미디어(webp 6,498장 215.8MiB, 그중 6,325장이 홈 스크롤 영상 무대), 코드 110,230줄. 이 글에서 직접 실행: 부분 클론(--filter=blob:none)으로 702파일 67MB만 받아(전체 클론은 HTTP 413), npm ci 329패키지 설치, 테스트 86파일 1,100개를 돌려 1,093개 통과(99.36%) — 실패 7건은 모두 내 실행 환경(128MB tmpfs·워커 스레드·영상 200MB 미수신·Node에 없는 Uint8Array.fromBase64)이었고, npm run build:ui는 502.1kb를 512ms에 만들며 추적 중인 번들과 SHA-256이 같았습니다. 실제 판매 중인 서비스의 1.2.16 설치본은 공증된 Mac DMG와 서명 없는 Windows EXE의 쌍이고, 다운로드 페이지가 그 사실을 직접 적습니다. 팔기 전에 스스로를 반증한 모의 이사회(2 FUND IF·1 PASS·4.3/10)와 모의 패널(20명 중 4명, 20%)도 함께 읽습니다." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, Electron, SQLCipher, React, CloudflareWorkers, TossPayments, 토스페이먼츠, 코드사이닝, 공증, notarization, 테스트, node:test, 센터노트, centernote, 유료 소프트웨어, 1인 개발, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/centernote/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/centernote/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/centernote/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브코딩 35편] 테스트가 앱보다 길다 — 91커밋·1.2.16, 코드 11만 줄 중 5만 6,892줄이 테스트인 센터노트" />
+    <meta property="og:description" content="6일 5시간 17분, 커밋 91개. 저장소 391MB 중 367.7MB는 그림이고, 코드 11만 줄 중 5만 6,892줄은 테스트입니다. 1,100개를 돌려 1,093개 통과 — 실패 7건은 전부 내 환경이었습니다. 서명 없는 Windows 설치본까지, 실제로 파는 앱의 실측." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브코딩 35편] 테스트가 앱보다 길다 — 91커밋·1.2.16, 코드 11만 줄 중 5만 6,892줄이 테스트인 센터노트" />
+    <meta name="twitter:description" content="86파일 1,100개 테스트 중 1,093개 통과. 실패 7건은 전부 내 실행 환경이었다 — 128MB tmpfs, 워커 스레드, 받지 못한 200MB 영상, Node에 없는 fromBase64. 빌드는 512ms에 끝나고 추적 중인 번들과 해시가 같았습니다." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/centernote/#article",
+      "headline": "[바이브코딩 35편] 테스트가 앱보다 길다 — 91커밋·1.2.16, 코드 11만 줄 중 5만 6,892줄이 테스트인 센터노트",
+      "alternativeHeadline": "운동 센터용 유료 데스크톱 장부 센터노트 — 6일 5시간 17분·커밋 91개, 저장소 391MiB 중 367.7MiB가 미디어. 직접 돌린 테스트 1,100개 중 1,093개 통과, 실패 7건은 전부 실행 환경 몫. 그리고 팔기 전에 스스로를 반증한 모의 이사회 4.3/10과 모의 패널 구매 의향 20%",
+      "description": "운동 센터가 실제로 돈을 내고 쓰는 데스크톱 장부 '센터노트'(저장소 skyman200/centernote, 비공개·Electron 45.5.0·React 19.2.4·SQLCipher WASM·Cloudflare Workers·토스페이먼츠). 2026-12-05 11:16~12-11 16:33 KST 6일 5시간 17분·커밋 91개(Claude 28)·추적 7,579파일. 저장소 391.0MiB 중 367.7MiB가 미디어(webp 6,498장 215.8MiB), 코드 110,230줄. 이 글에서 직접 실행: 부분 클론으로 702파일 67MB만 수신(전체 클론은 HTTP 413), npm ci 329패키지, 테스트 86파일 1,100개 중 1,093개 통과(99.36%), npm run build:ui 502.1kb·512ms·추적 번들과 SHA-256 동일. 실패 7건은 전부 실행 환경(128MB tmpfs·워커 스레드·영상 200MB 미수신·Node에 없는 Uint8Array.fromBase64). 1.2.16 설치본은 공증된 Mac DMG와 서명 없는 Windows EXE의 쌍이며 다운로드 페이지가 그 사실을 적는다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Electron, SQLCipher, Cloudflare Workers, 토스페이먼츠, 코드서명, 테스트, 센터노트, 김강훈"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "김강훈 교수", "item": "https://skyman200.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "바이브 코딩 실전기", "item": "https://skyman200.github.io/vibe-coding/" },
+        { "@type": "ListItem", "position": 3, "name": "35편 센터노트", "item": "https://skyman200.github.io/vibe-coding/centernote/" }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>35편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 35 &middot; 센터노트 (centernote)</p>
+        <h1>[바이브코딩 35편] 테스트가 앱보다 길다 — 91커밋·1.2.16, 코드 11만 줄 중 5만 6,892줄이 테스트인 센터노트</h1>
+        <p class="subhead">2026년 12월 5일 11시 16분부터 12월 11일 16시 33분까지, <b>6일 5시간 17분</b>에 커밋 <b>91개</b>. 추적 파일 <b>7,579개</b>·저장소 <b>391.0MiB</b>, 그중 <b>367.7MiB가 그림과 영상</b>입니다. 코드 <b>110,230줄</b> 가운데 <b>56,892줄(51.6%)이 테스트</b>입니다. 이 글은 그 저장소를 실제로 받아 <b>테스트 1,100개를 돌려 1,093개 통과</b>를 확인하고, 남은 7건이 <b>제품이 아니라 내 실행 환경</b> 때문임을 하나씩 밝힌 기록입니다.</p>
+
+        <div class="meta">
+          <div><strong>작성자</strong> 김강훈 교수 (동의과학대학교 물리치료과 교수&middot;학과장 / DIT AI 허브센터 팀장)</div>
+          <div><strong>발행일</strong> 2026년 12월 11일</div>
+          <div><strong>읽는 시간</strong> 약 26분</div>
+        </div>
+
+        <p class="lede">서른다섯 번째 편입니다. 앞의 서른네 편 중 스물아홉 편은 &ldquo;만든 기록&rdquo;이었습니다. 이번 편은 다릅니다. <b>이미 팔고 있는 앱의 저장소</b>이고, 33편에서 QA 하네스로 감쌌던 그 앱의 본체입니다. 운동 센터(필라테스&middot;PT)가 한 PC에 장부를 두고 출석&middot;회차&middot;강사료&middot;매출을 관리하는 데스크톱 프로그램 <b>센터노트</b>, 그 앱과 판매 사이트와 릴리스 도구와 폰 화면이 한 저장소에 있습니다. 그래서 이 글의 숫자는 &ldquo;어디까지 갔나&rdquo;가 아니라 <b>&ldquo;무엇을 팔고 있고, 그 물건이 어디까지 증명됐나&rdquo;</b>입니다. 결론을 먼저 적으면 — <b>테스트는 앱 코드보다 길고, 서명은 Mac에만 있으며, 그 사실을 다운로드 페이지가 직접 적습니다.</b></p>
+
+        <p class="note">이 글의 모든 수치는 비공개 저장소 <code>skyman200/centernote</code>의 <b>커밋 <code>81f13e6</code>(2026-12-11 16:33:45 KST)</b>에서 읽었습니다. 저장소가 지금도 움직이고 있으므로, 숫자는 그 시점의 값입니다. 원장&middot;회원&middot;결제에 관한 개인정보와 비밀값은 이 글에 쓰지 않았습니다.</p>
+
+        <h2><span class="idx">01</span>6일 5시간 17분 — 커밋 91개, 그 사이 이틀은 비어 있다</h2>
+        <p>첫 커밋은 <b>12월 5일 11:16:06</b>, 제목이 &ldquo;백업: 톡톡 자동 발송 작업 전 상태&rdquo;입니다. 마지막 커밋은 <b>12월 11일 16:33:45</b>, &ldquo;사이트: 다운로드 페이지 3D 그림을 Worker 공개 파일 목록에 추가&rdquo;입니다. 그 사이 <b>6일 5시간 17분 39초</b>에 커밋 <b>91개</b>. 하루 평균 15개지만 고르지 않습니다.</p>
+        <table>
+          <tr><td>12-05 (금)</td><td><b>19개</b> — 톡톡(네이버 알림톡) 자동 발송, 11:16~13:53</td></tr>
+          <tr><td>12-06 (토)</td><td>14개</td></tr>
+          <tr><td>12-07 (일)</td><td><b>21개</b> — 서비스 주소 전환(도메인 이전) 준비와 인계 문서</td></tr>
+          <tr><td>12-08 (월)</td><td><b>0개</b></td></tr>
+          <tr><td>12-09 (화)</td><td><b>0개</b> — 이틀은 이 저장소에 아무 일도 없었다</td></tr>
+          <tr><td>12-10 (수)</td><td>20개 — 1.2.9~1.2.13 누적분 이관, 3D 디자인, 폰 일정 서버</td></tr>
+          <tr><td>12-11 (목)</td><td>17개 — 1.2.15&rarr;1.2.16, 3D 기본 전환, 기본형만 판매</td></tr>
+        </table>
+        <p>커밋 시각을 시간대로 접으면 <b>밤 10시대가 18개</b>로 가장 많고, 새벽 1시 5개&middot;4시 7개가 뒤를 잇습니다. 이 제품은 낮에 만든 것이 아니라 <b>수업과 학과 일이 끝난 뒤</b> 만들어졌습니다. 작성자는 <code>skyman200</code> 63개, <code>Claude</code> 28개 — <b>세 개 중 하나는 제가 누른 커밋이 아닙니다.</b></p>
+        <p>여기서 한 가지를 먼저 밝혀야 합니다. GitHub가 말하는 이 저장소의 생성 시각은 <b>2026-12-10 09:20 UTC(한국시간 18:20)</b>입니다. 첫 커밋보다 <b>5일 늦습니다</b>. 원격 저장소를 12월 10일 저녁에 만들고, 그 전에 로컬에 쌓여 있던 12월 5~7일의 이력을 그대로 올렸다는 뜻입니다. 실제로 12월 10일 17:22 커밋 <code>007a9bb</code>의 제목은 &ldquo;<b>1.2.9–1.2.13 누적 변경</b>: 새 서비스 주소, 스튜디오 디자인, 할인코드 관리자, 톡톡 리포트, 영상 홈&rdquo;입니다. <b>다섯 개 버전이 커밋 하나로 접혀</b> 있습니다. 이 저장소는 &ldquo;새로 시작한 저장소&rdquo;가 아니라 <b>&ldquo;이미 있던 제품이 이사 온 저장소&rdquo;</b>이고, 그래서 12-05~07의 이력과 12-10~11의 이력은 밀도가 다릅니다.</p>
+
+        <h2><span class="idx">02</span>무엇을 만들었나 — 장부 하나에 다섯 개의 몸</h2>
+        <p>저장소를 열면 최상위에 <code>desktop</code>&middot;<code>ui</code>&middot;<code>shop</code>&middot;<code>seller</code>&middot;<code>test</code>&middot;<code>founder</code>&middot;<code>qa</code>&middot;<code>design</code>&middot;<code>1</code>이 있습니다. 이름만 보면 어수선하지만, 실제로는 <b>하나의 제품이 다섯 개의 몸</b>으로 나뉜 구조입니다.</p>
+        <table>
+          <tr><td><code>desktop/</code> 31파일 <b>10,858줄</b></td><td>Electron 메인 프로세스 — 암호화 장부, 이용권, 기기 좌석, 알림, 폰 동기화</td></tr>
+          <tr><td><code>ui/</code> 55파일 <b>20,526줄</b></td><td>화면 — React <code>operations.tsx</code> 4,149줄, 자세 정적 평가 2,084줄, CSS 7,769줄</td></tr>
+          <tr><td><code>shop/</code> 75파일 <b>16,934줄</b></td><td>판매 사이트&middot;Cloudflare Worker — 신청, 결제, 다운로드, 약관, 폰 릴레이</td></tr>
+          <tr><td><code>seller/</code> 26파일 <b>4,926줄</b></td><td>릴리스&middot;이용권 발급 도구 — 서명, 공증, 설치본 고정, 정산 대조</td></tr>
+          <tr><td><code>test/</code> 144파일 <b>56,892줄</b></td><td>회귀 테스트 86개 + 고정 픽스처 — <b>앱 코드 53,244줄보다 많다</b></td></tr>
+        </table>
+        <p>스택은 <b>Electron 45.5.0</b>&middot;<b>React 19.2.4</b>&middot;<b>esbuild 0.27.4</b>&middot;<b>TypeScript 5.9.3</b>, 장부 암호화는 <code>@7mind.io/sqlcipher-wasm 1.4.0</code>, 패키징은 <code>electron-builder 26.18.0</code>입니다. 이 앱은 화면을 브라우저에 띄우는 웹앱이 아니라 <b>PC 안에서 도는 프로그램</b>이라, 웹 개발과 다른 결정이 줄줄이 붙습니다. 그중 네 줄을 소개합니다.</p>
+        <pre><code>"electronFuses": {
+  "runAsNode": false,
+  "enableNodeOptionsEnvironmentVariable": false,
+  "enableEmbeddedAsarIntegrityValidation": true,
+  "onlyLoadAppFromAsar": true
+}</code></pre>
+        <p>Electron을 &ldquo;그냥 Node 실행기&rdquo;로 쓰지 않겠다는 선언입니다. <code>runAsNode</code>를 끄면 <code>electron</code> 바이너리로 임의 스크립트를 돌릴 수 없고, <code>NODE_OPTIONS</code> 환경변수로 실행을 가로챌 수 없으며, 앱 번들(<code>asar</code>)의 무결성을 검증하고, <b>asar 밖의 코드는 아예 로드하지 않습니다</b>. 3만 줄짜리 웹앱에서는 필요 없는 네 줄이, 남의 PC에 설치되는 프로그램에서는 첫 줄입니다.</p>
+        <p>기능 쪽에서 이 글이 확인한 것은 이 정도입니다. 장부는 <b>SQLCipher</b>로 암호화되고 <b>주인 비밀번호</b>로 잠깁니다(&ldquo;원장 모드&rdquo;와 &ldquo;선생님 화면&rdquo;이 나뉘고, 선생님 화면에는 자기 수업 회원 이름만 보입니다). 이용권은 <b>Ed25519 서명 문서</b>이고, 기기 좌석은 판매자 서버가 승인합니다. 결제는 <b>토스페이먼츠</b>, 체험은 <b>14일</b>, 할인코드는 <b>코드 묶음 단위</b>로 발급됩니다. 1.2.15에서 <b>폰 화면</b>(<code>m.</code> 서브도메인 PWA)이 붙어 수업 일정을 폰에서 보고 출석&middot;결석을 누를 수 있게 됐고, 1.2.16에서 <b>3D 장부</b>가 기본 화면이 됐습니다.</p>
+
+        <h2><span class="idx">03</span>391MB 중 367.7MB가 그림이다 — 내가 clone에 실패한 기록</h2>
+        <p>이 저장소를 처음 받을 때 <b>실패</b>했습니다.</p>
+        <blockquote>error: RPC failed; HTTP 413 … fatal: expected 'packfile'</blockquote>
+        <p>전체 클론이 <b>HTTP 413</b>으로 끊겼습니다. 그래서 <code>--depth 50 --filter=blob:none</code>으로 <b>blob 없는 부분 클론</b>을 만들고, sparse-checkout으로 필요한 경로만 골라 받았습니다. 그렇게 받은 것이 <b>702파일 67MB</b>입니다. 왜 이렇게 됐는지는 파일 목록을 세면 바로 나옵니다.</p>
+        <table>
+          <tr><td>전체</td><td><b>7,579파일 391.0MiB</b></td></tr>
+          <tr><td>미디어(png&middot;webp&middot;jpg&middot;mp4&middot;pdf&middot;ttf&middot;woff2)</td><td><b>6,843파일 367.7MiB (94.0%)</b></td></tr>
+          <tr><td>&nbsp;&nbsp;그중 webp</td><td>6,498장 215.8MiB</td></tr>
+          <tr><td>&nbsp;&nbsp;그중 <code>1/pear-stage/</code> (홈 스크롤 영상 무대)</td><td>6,325장</td></tr>
+          <tr><td>&nbsp;&nbsp;<code>qa/</code> (QA 캡처)</td><td>98.2MiB</td></tr>
+          <tr><td>코드(cjs&middot;js&middot;mjs&middot;tsx&middot;css&middot;html&middot;py&middot;md&middot;json)</td><td>702파일 22.7MiB</td></tr>
+        </table>
+        <p>홈페이지의 스크롤 영상을 <b>프레임 단위 webp 6,325장</b>으로 저장소에 넣었기 때문입니다. 이건 틀린 결정이 아니라 <b>비용을 지불한 결정</b>입니다. 대가는 두 가지입니다. 하나는 저장소를 받는 사람과 AI가 코드 22MB를 보려고 <b>391MB를 감당</b>해야 한다는 것. 다른 하나는 <b>내가 이 글에서 그 대가를 냈다</b>는 것입니다 — 영상 무대를 받지 못해, 그 프레임을 필요로 하는 테스트 <b>3건</b>은 끝내 실행하지 못했습니다(04절).</p>
+
+        <h2><span class="idx">04</span>이 글에서 직접 돌린 것 — 1,100개 중 1,093개</h2>
+        <p>이 연재에서 &ldquo;테스트는 있다&rdquo;와 &ldquo;테스트가 돈다&rdquo;는 다른 문장이었습니다. 22편 <code>physioexam</code>은 테스트 197개를 <b>한 번도 돌리지 못했고</b>(Node.js가 없었습니다), 34편 <code>event-note</code>는 <b>테스트 러너가 0개</b>였습니다. 이번에는 Node를 <b>직접 내려받아</b> 돌렸습니다. 방법과 결과를 그대로 적습니다.</p>
+        <table>
+          <tr><td>실행 환경</td><td>Linux x86_64 / <b>Node v24.11.0</b>(내려받음, v22.14.0으로도 교차 확인) / <code>npm ci</code> <b>329패키지 2분</b></td></tr>
+          <tr><td>테스트 파일</td><td><b>86개</b> (<code>node --test test/*.test.cjs</code>)</td></tr>
+          <tr><td>테스트 수</td><td><b>1,100개</b> (하위 테스트 포함, 파일별 개별 실행 합계)</td></tr>
+          <tr><td>통과</td><td><b>1,093개 — 99.36%</b></td></tr>
+          <tr><td>실패</td><td><b>7개</b> (아래 표)</td></tr>
+        </table>
+        <p>처음엔 숫자가 훨씬 나빴습니다. 의존성을 설치하지 않은 첫 실행은 861개 중 <b>122개 실패</b>였고, 임시 폴더를 작업 공간(virtiofs)에 두자 <code>ENOTEMPTY</code>가 쏟아졌습니다. <b>같은 코드, 같은 커밋인데 환경만 바꿔도 통과율이 72%에서 99.4%로 움직입니다.</b> 그래서 실패 7건을 원인별로 갈라 적습니다.</p>
+        <table>
+          <tr><td><code>dual-seat-registry</code> 1건<br /><code>issuance-discord</code> 1건</td><td>워커 스레드 생성 중 프로세스가 <b>SIGTRAP</b>으로 죽었다 — V8 isolate 생성 실패. 샌드박스의 스레드&middot;메모리 한도 문제로 보이며, 코드 오류 메시지가 아니라 스택 덤프만 남았다. <b>제품 결함 아님(내 환경)</b></td></tr>
+          <tr><td><code>pilot-edge</code> 2건<br /><code>studio-design</code> 1건</td><td><b>ENOSPC</b> — 임시 공간이 128MB(tmpfs)뿐인데 이 테스트들은 홈 영상 무대와 판매 사이트 전체를 임시 폴더에 스테이징한다. <code>studio-design</code>은 더 큰 임시 폴더에서 다시 돌려 <b>3/3 통과</b>했다. <b>내 환경</b></td></tr>
+          <tr><td><code>scene-stage</code> 1건</td><td><code>1/pear-stage/scene/pages.json</code> <b>없음</b> — 영상 무대(200MB)를 받지 못해 파일이 없다. <b>내 환경</b></td></tr>
+          <tr><td><code>inbound-support</code> 1건</td><td>지원 메일 본문 미리보기가 실패해 &ldquo;미리보기를 만들지 못했습니다&rdquo;로 떨어졌다. 원인을 파고들어 확인: <code>Uint8Array.fromBase64</code>가 <b>Node 22.14에도 24.11에도 없다</b>(Workers 런타임에는 있다). 8KB 넘는 base64 본문을 네이티브 한 번에 푸는 경로라, 이 환경에서만 실패한다. <b>런타임 차이</b></td></tr>
+        </table>
+        <p>즉 <b>7건 모두 제품 코드의 결함이 아니라 내 실행 환경의 몫</b>입니다. 다만 이 사실이 &ldquo;제품은 무결하다&rdquo;는 뜻은 아닙니다. <b>테스트가 환경에 이만큼 민감하다</b>는 뜻이고, 그것은 테스트를 쓴 사람과 돌리는 사람이 다를 때 반드시 문제가 됩니다. 이 저장소는 CI 워크플로를 두지 않았습니다(33편의 QA 저장소에는 있었습니다). 회귀 1,100개를 <b>매번 같은 환경에서 돌리는 장치</b>가 아직 없다는 것이 이 저장소의 가장 큰 구멍입니다.</p>
+        <p>빌드도 직접 돌렸습니다. <code>npm run build:ui</code>는 esbuild로 React 화면을 한 파일로 묶습니다.</p>
+        <blockquote>ui/operations.bundle.js <b>502.1kb</b> — ⚡ Done in <b>512ms</b> (전체 명령 1.42초)<br />SHA-256 <code>266b4e85…6af6c5fa5f</code> — <b>추적 중인 파일과 바이트가 같다</b></blockquote>
+        <p>이 저장소는 빌드 산출물(<code>ui/operations.bundle.js</code>, 514,194바이트)을 <b>git에 넣어 둡니다</b>. 보통은 나쁜 습관입니다 — 소스와 산출물이 어긋나기 때문입니다. 그런데 여기서는 <b>다시 빌드한 결과가 추적본과 SHA-256까지 같았습니다.</b> esbuild가 결정적이고, 커밋한 사람이 산출물을 갱신한 상태를 유지했다는 뜻입니다. &ldquo;산출물을 커밋하지 말라&rdquo;는 규칙보다 <b>&ldquo;커밋했으면 같게 유지하라&rdquo;는 검사</b>가 이 저장소에는 맞습니다. (그 검사는 아직 테스트에 없습니다 — 제안으로 남깁니다.)</p>
+        <p>배포 도구도 돌려 봤습니다. <code>npm run shop:check</code>는 <b>환경값 8개가 없다</b>며 멈췄고(판매자 연락처, 약관&middot;개인정보&middot;환불 URL, 발급 키 파일, 데이터 경로, 쿠키 비밀, 현장 대조 폴더), <code>npm run release:check</code>는 이렇게 거부했습니다.</p>
+        <blockquote>고객용 배포 중단: 고객용 설치 파일은 대상 OS에서 발행하세요: Windows x64 → EXE, macOS → Universal DMG.</blockquote>
+        <p>리눅스에서 고객용 설치본을 만들지 못하게 <b>막아 둔</b> 것입니다. 서명&middot;공증이 OS마다 다르기 때문에, &ldquo;어디서든 빌드되는 척&rdquo;하지 않겠다는 선택입니다. 실패하는 것이 정상인 검사를 실패로 확인한 셈입니다.</p>
+
+        <h2><span class="idx">05</span>서명 없는 Windows 설치본 — 다운로드 페이지가 그렇게 적는다</h2>
+        <p>이 제품은 지금 <b>팔리고 있습니다.</b> 영업일 기준으로 라이브 사이트(<code>centernote.co.kr</code>)는 <b>HTTP 200</b>이고, 다운로드 페이지에는 <b>1.2.16</b>이 아홉 번 나옵니다. 설치본 이름은 이렇게 고정돼 있습니다.</p>
+        <pre><code>CenterNote-1.2.16-mac-universal-a0989dc2.dmg
+CenterNote-1.2.16-win-x64-904c0e0e-setup.exe</code></pre>
+        <p>파일명 끝의 <b>8자리 해시</b>(<code>a0989dc2</code>&middot;<code>904c0e0e</code>)는 장식이 아닙니다. 설치본을 다시 만들면 이름이 바뀌므로, 다운로드 페이지&middot;업데이트 목록&middot;고정값(<code>SHA256SUMS</code>)이 <b>같은 파일을 가리키는지</b> 서로 대조할 수 있습니다. 릴리스 커밋도 &ldquo;설치 파일 고정&rdquo;이라는 이름으로 따로 남습니다(12-11 09:48, 13:14).</p>
+        <p>그런데 <b>Windows 설치본에는 게시자 서명이 없습니다.</b> 다운로드 페이지가 그렇게 적습니다.</p>
+        <blockquote>이 설치 파일에는 게시자 Authenticode 서명이 없습니다. 이 버전은 Windows 실기기에서 설치&middot;실행&middot;제거를 아직 확인하지 않았습니다. Windows에서 게시자를 확인할 수 없다는 경고나 Microsoft Defender SmartScreen 경고가 표시될 수 있습니다.</blockquote>
+        <p>이 문장을 쓴 이유는 변명이 아니라 <b>안내</b>입니다. 같은 페이지는 &lsquo;Windows의 PC 보호&rsquo; 경고 창에서 <b>추가 정보 &rarr; 실행</b>을 누르는 두 단계를 <b>그림으로</b> 그려 두었습니다(12-11 11:10 커밋, Mac 첫 설치 두 단계도 30분 뒤에 추가). 비용 문서에는 그 이유가 숫자로 남아 있습니다 — &ldquo;<b>Windows 코드서명 및 키 보관 월 환산(미구매&middot;예산 추정) 37,337.5원</b>&rdquo;. Mac은 Apple Developer Program(월 환산 11,962.5원)으로 공증까지 하지만, Windows 인증서는 <b>아직 사지 않았다</b>고 스스로 적었습니다.</p>
+        <p>여기서 33편이 이어집니다. 그 편의 QA 하네스는 <b>서명 없는 설치본</b>을 SHA-256으로 검증하고, 설치&middot;기기 승인&middot;삭제&middot;원장 바이트 보존까지 확인하는 장치였습니다. 서명이 없으니 신뢰를 <b>해시와 절차</b>로 대신하는 구조입니다. 다만 33편에서 확인했듯 그 하네스는 <b>실기기 설치를 끝까지 통과하지 못했습니다</b>(네이티브 20회 중 성공 6회). 그래서 다운로드 페이지의 &ldquo;실기기에서 확인하지 않았습니다&rdquo;는 문장은 <b>지금도 참</b>입니다.</p>
+
+        <h2><span class="idx">06</span>팔기 전에 스스로를 반증한 113개 파일</h2>
+        <p>저장소에 <code>founder/</code>가 있습니다. 113파일, 사업계획&middot;가격&middot;경쟁사&middot;브랜드&middot;출시 계획, 그리고 <b>모의 이사회</b>와 <b>모의 구매자 패널</b>입니다. 이 폴더는 제품을 자랑하려고 만든 것이 아니라 <b>반증하려고</b> 만들었습니다. 12월 3일 이사회 요약의 표결은 이렇습니다.</p>
+        <table>
+          <tr><td><b>Offers</b> 4/10</td><td>FUND IF — &ldquo;고통은 정확한데 믿을 근거(증거)가 없고, 시장 4요소는 하나도 확인되지 않았다&rdquo;</td></tr>
+          <tr><td><b>Monopoly</b> 3/10</td><td><b>PASS</b> — &ldquo;경쟁 속 개선품이고, 유통이 없으며, 지속성의 원천이 없다. 지배할 작은 시장이 정의되지 않았다&rdquo;</td></tr>
+          <tr><td><b>Product</b> 6/10</td><td>FUND IF — &ldquo;한 문장으로 설명되는 하나의 일&hellip; 첫 5분과 이음새가 그 약속을 깬다&rdquo;</td></tr>
+          <tr><td>합계</td><td><b>조건부 투자 2 &middot; 투자하지 않음 1 &middot; 평균 4.3/10</b></td></tr>
+        </table>
+        <p>구매자 패널은 더 냉정합니다. 가상 인물 20명에게 피치를 읽히고 구매 의향을 물은 결과 <b>구매 4 &middot; 거절 16 = 20%</b>. 문서 첫 줄이 스스로 못 박습니다 — &ldquo;<b>카드별 모의 조사이며 구매율은 낙관적 상한으로만 해석한다. 동일 실행자가 각 카드와 피치만 읽고 작성했다. 인용은 실제 고객 후기나 추천사가 아니다.</b>&rdquo; 이사회 세 렌즈도 &ldquo;공개된 책의 틀을 우리 말로 요약한 것&rdquo;이고 &ldquo;이사회 구성원은 그 저자나 인물이 아니며 어떤 내용도 그들의 발언이나 지지가 아니다&rdquo;라고 적혀 있습니다.</p>
+        <p>숫자 문서(<code>founder/numbers.json</code>)는 12개월차 <b>유료 센터 30곳</b>을 기준 시나리오로 두고, 센터-월 단가 <b>14,000원</b>, 변동비에 토스 카드 수수료 <b>523.6원</b>, 고정비에 Apple <b>11,962.5원</b>&middot;Windows 서명 <b>37,337.5원</b>&middot;토스 연관리비 <b>8,333.3원</b>&middot;전기료 <b>7,200원</b>을 넣습니다. 카탈로그 가격은 기본형 <b>11,000원/월&middot;120,000원/년</b>, 프리미엄형 <b>33,000원/월&middot;360,000원/년</b>, 3~5개월 3%&middot;6~11개월 5% 할인입니다.</p>
+        <p>바이브코딩 이야기에서 이 폴더가 중요한 이유는 따로 있습니다. <b>AI로 앱을 만드는 일은 빨라졌지만, AI로 시장을 만드는 일은 빨라지지 않습니다.</b> 그래서 이 저장소는 코드보다 <b>문서에서 더 자주 &ldquo;모른다&rdquo;고 적습니다</b>. 사업계획 889줄 중 상당 부분이 &ldquo;확인되지 않음&rdquo;이고, 패널 결과는 &ldquo;모의&rdquo;이며, 이사회는 &ldquo;PASS&rdquo;입니다. 그 위에서 1.2.16을 냈습니다. <b>반증을 지우지 않고 출시한 기록</b>입니다.</p>
+
+        <h2><span class="idx">07</span>오너의 결정은 코드 한 줄로 남는다</h2>
+        <p>12월 11일 12:57, 서로 붙어 있는 커밋 두 개가 올라갑니다.</p>
+        <pre><code>cd505f6 12:57  3D 디자인을 기본으로 (사장님 결정 2026-12-11)
+50dbbb5 12:57  1.2.16: 3D 장부 기본 — 홈에 3D 장부 소개, 다운로드 페이지 바뀐 점</code></pre>
+        <p>결정한 사람이 커밋 메시지에 있습니다. 코드를 쓴 사람은 저지만, <b>기본 화면을 3D로 바꾸는 결정은 현장 사장님</b>의 것입니다. 같은 날 16:06 커밋은 판매 범위를 줄입니다.</p>
+        <pre><code>// shop/editions.cjs
+// The one switch for what the public may apply for or buy
+// (owner, 2026-12-11: only 기본형 for now; 프리미엄형 opens once the service is stable).
+const onSale = Object.freeze(['basic']);</code></pre>
+        <p>프리미엄형은 가격표(33,000원/월)가 이미 있는데도 <b>판매 목록에서 빠져</b> 있고, 신청 화면에는 &ldquo;프리미엄형은 준비 중입니다&rdquo;라고 답합니다. 이사회가 &ldquo;지배할 작은 시장이 정의되지 않았다&rdquo;고 했던 제품이 <b>팔 것을 하나로 줄인</b> 것입니다.</p>
+        <p>기능 플래그도 같은 방식입니다. <code>desktop/main.cjs</code> 첫 부분에 두 줄이 있습니다.</p>
+        <pre><code>// Enable only after the real-account Solapi checks pass.
+const AUTO_SEND_RELEASED = false;
+// TalkTalk ships in 1.2.5; the terms and privacy amendments take effect on 2026-12-11.
+const TALK_RELEASED = true;</code></pre>
+        <p>문자(SMS) 자동 발송은 <b>코드가 다 있고 꺼져 있습니다</b>(<code>talk-service</code> 2,537줄, <code>reminder-engine</code> 777줄, <code>reminder-vendor</code> 321줄). 실계정으로 검증하기 전에는 고객에게 열지 않는다는 뜻입니다. 반대로 네이버 톡톡은 <b>약관 시행일(2026-12-11)에 맞춰</b> 켰습니다. 오늘이 그날입니다.</p>
+        <p>이 습관의 값은 <b>나중에</b> 나옵니다. 6개월 뒤 &ldquo;왜 프리미엄이 안 팔리지?&rdquo;라고 물을 때 답은 코드 주석에 있고, &ldquo;왜 문자는 안 가지?&rdquo;의 답도 한 줄로 남습니다. <b>결정을 사람의 기억에서 떼어 코드에 붙이는 일</b> — 이 저장소에서 가장 어른스러운 부분이라고 생각합니다.</p>
+
+        <h2><span class="idx">08</span>폰이 장부를 보는 방법 — 서버가 내용을 모르게 474줄</h2>
+        <p>1.2.15의 폰 일정은 이 제품에서 가장 야심찬 부분입니다. 센터 PC의 장부를 <b>선생님 폰</b>에서 보게 하면서, <b>서버는 내용을 볼 수 없게</b> 만들었습니다. <code>desktop/phone-crypto.cjs</code> 첫 주석이 설계를 그대로 말합니다.</p>
+        <blockquote>폰 하나에 32바이트 열쇠를 이 PC에서 만들어 <b>QR 주소의 fragment</b>로만 보냅니다. 그 열쇠에서 HKDF-SHA256으로 두 가지를 나눕니다 — <b>내용 열쇠</b>(AES-256-GCM, 서버는 갖지 않음)와 <b>인증 토큰</b>(서버는 SHA-256 해시만 보관). 상자는 <code>iv(12) || 암호문 || tag(16)</code>이고, 부가 인증 데이터에 폰&middot;종류&middot;버전을 넣어 <b>다른 폰으로 옮기거나 다른 종류로 속이거나 다른 스냅샷으로 재생</b>할 수 없게 했습니다.</blockquote>
+        <p>여기에 규칙이 더 붙습니다. 폰은 <b>물어보기만</b> 합니다(&ldquo;출석&rdquo; &middot; &ldquo;결석&rdquo; 두 가지). 요청마다 임의 번호가 붙고 PC가 답한 번호를 기억해 <b>한 번만</b> 수행합니다. QR은 <b>부트스트랩 열쇠만</b> 담고, 폰은 첫 실행에서 자기 열쇠를 만들어 보냅니다. QR 열쇠는 <b>24시간 보관 후 폐기</b>하고, 같은 QR이 두 번 열리면 <b>폰 연결을 끊고 설정 화면에 알립니다</b>(<code>PHONE_TAKEN</code>). 한 센터의 PC 두 대는 서버의 같은 방을 쓰되 <b>자기가 등록한 폰만</b> 다룹니다. 선생님 폰에는 자기 수업 회원 이름만 보이고, 금액&middot;연락처&middot;메모는 어느 폰에도 가지 않습니다.</p>
+        <p>이 기능은 12월 10일 <b>22:01~22:43, 42분에 커밋 11개</b>로 들어왔습니다(앱&middot;PC&middot;서버 3층을 4번의 묶음으로). 다음 날 아침 1.2.15로 나갔습니다. 야간 42분의 결과가 <b>다음 날 배포</b>까지 간 셈입니다.</p>
+
+        <h2><span class="idx">09</span>남은 것 — 문서는 코드보다 느리다</h2>
+        <p>이 저장소에서 확인한 구멍과 한계를 그대로 적습니다.</p>
+        <p><b>1. 문서가 코드를 못 따라갑니다.</b> 최상위 <code>centernote-macbook-handoff.md</code>(48줄, 12-07 기준)는 &ldquo;다음 앱 버전 <b>1.2.10</b>&hellip; <b>현재 상태는 배포 전</b>&rdquo;이라고 적습니다. 그런데 오늘 라이브는 <b>1.2.16</b>이고 다운로드가 열려 있습니다. 인계 문서는 <b>다른 사람이 이어받기 위한 문서</b>인데, 그 문서의 첫 문장이 이미 틀렸습니다. 이건 제가 가장 자주 내는 실수입니다.</p>
+        <p><b>2. 영상 무대가 저장소의 절반을 먹습니다.</b> 6,325장 프레임(200MB) 때문에 전체 클론이 413으로 실패했고, 그 프레임에 의존하는 테스트 3건은 이 글에서 실행하지 못했습니다. 프레임을 릴리스 자산이나 CDN에 두고 저장소에는 <b>해시와 생성 스크립트</b>만 두는 편이 맞습니다. 이사회가 &ldquo;유통이 없다&rdquo;고 지적한 제품이 <b>유통 비용을 저장소에 넣은</b> 셈입니다.</p>
+        <p><b>3. CI가 없습니다.</b> 회귀 테스트 1,100개가 있는데 <b>매번 같은 환경에서 도는 장치</b>가 없습니다. 이 글의 실패 7건이 그 증거입니다 — 사람마다 환경이 다르면 99.4%가 72%도 됩니다.</p>
+        <p><b>4. Windows는 아직 반쪽입니다.</b> 서명 없음, 실기기 설치&middot;제거 미확인(페이지가 명시). Mac은 공증까지 되어 있습니다.</p>
+        <p><b>5. 꺼둔 기능이 큽니다.</b> SMS 자동 발송 3,600여 줄이 플래그로 멈춰 있습니다. 켜지 않으면 <b>유지비용만 드는 코드</b>이고, 켜려면 실계정 검증이라는 <b>사람의 시간</b>이 필요합니다.</p>
+        <p><b>6. 이틀은 비어 있습니다.</b> 12-08&middot;09에 커밋이 없습니다. 그 이틀에 33편의 QA 하네스가 돌고 있었으니 게을렀던 것은 아니지만, <b>제품과 QA가 번갈아 멈춘다</b>는 것은 1인 개발의 실제 리듬입니다.</p>
+
+        <h2><span class="idx">10</span>에필로그 — 테스트가 앱보다 긴 이유</h2>
+        <p>코드 110,230줄 중 56,892줄이 테스트입니다. 앱 코드(데스크톱+화면+판매+릴리스)는 53,244줄이니, <b>테스트가 앱보다 3,648줄(6.9%) 깁니다.</b> 이 비율은 자랑이 아닙니다. 이 앱이 다루는 것이 <b>남의 돈과 남의 장부</b>이기 때문입니다. 회원권 잔여 횟수를 잘못 깎으면 고객과 다투고, 강사료 정산이 틀리면 신뢰를 잃고, 백업이 안 되면 장부가 사라집니다. 웹앱처럼 &ldquo;다시 배포하면 되지&rdquo;가 통하지 않는 자리입니다.</p>
+        <p>그래서 이 저장소의 테스트 이름은 기능 이름이 아닙니다. &ldquo;한 승인은 한 번만 쓰인다&rdquo;, &ldquo;결제가 거절되면 신청자를 잊는다&rdquo;, &ldquo;지운 기록은 사진을 열지 않고 지운다&rdquo;, &ldquo;한 대의 PC가 두 번 발송하지 않는다&rdquo;. <b>사고의 이름</b>입니다. 그 이름들을 1,093번 통과시키고 나서야 1.2.16을 냈습니다.</p>
+        <p>이 글을 쓰면서 가장 오래 걸린 일은 코드를 읽는 것이 아니라 <b>내 환경에서 실패한 7건의 정체를 밝히는 일</b>이었습니다. 실패를 지우고 &ldquo;1,100개 통과&rdquo;라고 쓰는 것이 훨씬 빨랐을 것입니다. 그런데 그렇게 쓰면 <b>다음 사람이 같은 곳에서 같은 7건을 만납니다</b>. 이 연재에서 제가 계속 지켜 온 규칙이 있습니다. <b>숫자는 내가 돌린 그대로, 실패는 원인과 함께.</b></p>
+        <p><b>만든 것보다 센 것이 오래 남습니다.</b></p>
+
+        <div class="qa">
+          <h3><span>Q1</span>비공개 저장소인데 무엇을 공개한 것인가?</h3>
+          <p>구조와 숫자만입니다. 코드 조각은 설계를 보여 주는 <b>주석과 설정</b>에 한정했고, 회원&middot;결제&middot;상담 데이터, 서버 주소의 비밀값, 개인키는 쓰지 않았습니다. 추적 파일 7,579개를 훑어 개인키&middot;API 토큰&middot;<code>.env</code>가 <b>0건</b>임을 확인했습니다(공개키 <code>desktop/public.pem</code> 1개, 테스트용 고정 키 <code>test_ck_Fixture…</code>만 테스트 파일에 있습니다). 판매 가격은 이미 공개된 사이트 값입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>테스트 1,100개는 누가 썼나?</h3>
+          <p>커밋 작성자는 <code>skyman200</code> 63개&middot;<code>Claude</code> 28개입니다. 테스트 파일 144개 56,892줄도 같은 비율로 나뉘었다고 보는 것이 자연스럽습니다. AI가 쓴 테스트의 문제는 <b>통과하기 쉬운 테스트</b>를 쓴다는 점인데, 이 저장소의 테스트는 &ldquo;동시에 두 번 결제&rdquo;&middot;&ldquo;재시작 뒤 같은 요청&rdquo;처럼 <b>일부러 실패하게 만드는 조건</b>을 먼저 세웁니다. 그래도 7건이 환경에 걸렸으니, 테스트를 쓴 자와 돌린 자가 다르면 <b>여전히 흔들립니다</b>.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>실패 7건을 &ldquo;환경 탓&rdquo;이라고 하는 건 변명 아닌가?</h3>
+          <p>각 건의 원인을 <b>재현해서</b> 적었습니다 — <code>studio-design</code>은 더 큰 임시 폴더에서 3/3 통과, <code>inbound-support</code>는 예외 메시지(<code>Uint8Array.fromBase64 is not a function</code>)를 직접 출력해 확인, <code>scene-stage</code>는 없는 파일 경로를 확인했습니다. 변명과 구분되는 지점은 <b>다시 돌려 결과가 달라지는지</b>입니다. 다만 &ldquo;환경 탓&rdquo;이 곧 &ldquo;괜찮다&rdquo;는 아닙니다. CI가 없는 제품은 <b>고객 PC마다 이 7건을 다시 만날 수 있습니다</b>.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>이 앱은 실제로 팔리나?</h3>
+          <p>지금은 <b>기본형만</b> 신청&middot;구매할 수 있고(월 11,000원&middot;연 120,000원), 프리미엄형은 준비 중입니다. 판매 실적은 이 저장소에 없습니다. 모의 패널의 구매 의향 20%는 <b>가상 인물 20명의 답</b>이고, 문서 스스로 &ldquo;낙관적 상한&rdquo;이라고 적습니다. 실제 매출&middot;전환&middot;이탈은 <b>아직 모릅니다</b>. 이 연재에서 그 숫자가 생기면 그때 다시 쓰겠습니다.</p>
+        </div>
+
+      </article>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../event-note/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[34편] &lsquo;더 예쁘고 세련되게&rsquo;는 디자인 지시가 아니었다 — 5시간 7분·16커밋, 디자인 위반 23건을 0건으로 만든 행사신청노트 5,452줄</span>
+          <span class="d">12시 16분 &lsquo;더 예쁘고 세련되게&rsquo; 한 줄이 남긴 디자인 위반 23건. 33분 뒤 규칙 171줄과 검사기 두 개로 다시 세우고, 다섯 시간 뒤 41개 파일에서 0건. 그 사이에 제가 만든 구멍 하나도 함께 막았습니다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#바이브코딩</span><span>#VibeCoding</span><span>#Electron</span><span>#SQLCipher</span>
+          <span>#CloudflareWorkers</span><span>#토스페이먼츠</span><span>#코드서명</span><span>#공증</span>
+          <span>#테스트</span><span>#센터노트</span><span>#1인개발</span><span>#김강훈교수</span>
+        </div>
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
