@@ -5,7 +5,7 @@ Markdown: "https://skyman200.github.io/ai/lectures/index.md"
 Author: "김강훈 (동의과학대학교 교수 · DIT AI 허브센터 팀장)"
 Description: "동의과학대학교 물리치료과 교수·학과장 겸 DIT AI 허브센터 팀장 김강훈 교수의 대학 AI 특강·바이브코딩 부트캠프·행정 AX 워크숍 안내 및 실제 강연 이력. 코딩을 전공하지 않은 현직 교수가 외주 없이 만든 대학 시스템 22종을 사례로, 보직자·교직원·교수진이 자기 자리에서 쓰는 앱 하나를 배포하고 끝내는 실습형 연수를 진행합니다."
 Published: "2026-12-08"
-Updated: "2026-12-08"
+Updated: "2026-12-11"
 Site: "https://skyman200.github.io"
 ---
 
@@ -115,6 +115,7 @@ Interactive · 가역성 분류기
 
 2026년에 진행한 주요 강연과 연수다. 보도가 난 자리는 기사 링크를 함께 두었다.
 
+- **2026.12.04** — **한국전문대학교육협의회 역량개발연수원 ‘12월 교직원 연수’** 서울 중구 하이플렉스 강연장 — 백일훈 DIT AI 허브센터 단장과 공동 특강 ‘교직원을 위한 바이브 코딩 — Claude Code로 직접 만드는 대학 업무 자동화’, 14:00~17:00 3시간 · [부산일보 2026.12.11 ↗](https://www.busan.com/view/busan/view.php?code=2026121113563969009) [아시아경제 ↗](https://view.asiae.co.kr/article/2026121109271354540) [베리타스알파 ↗](https://www.veritas-a.com/news/articleView.html?idxno=642428)
 - **2026.11.13** — **부산외국어대학교 PSC 교수자 AI 활용 맞춤형 연수** ‘AI 자동화 기반 교육 혁신: 교수자를 위한 AI 활용 수업 설계와 실습’ — 교원 60인, AI Class Lab 실습 · [국제신문 2026.11.27 ↗](https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843)
 - **2026.11.02** — **한국전문대학(교) 교무학사관리자협의회 제29회 고등직업교육정책 연수** 부산 코모도호텔 — ‘전문대 행정직원을 위한 실무 AI 활용법’ 특강 · [한국대학신문 ↗](https://news.unn.net/news/articleView.html?idxno=600475) [베리타스알파 ↗](https://www.veritas-a.com/news/articleView.html?idxno=636677) [부산일보 ↗](https://www.busan.com/view/busan/view.php?code=2026111214141369743) [아시아경제 ↗](https://www.asiae.co.kr/article/2026111211170552267)
 - **2026.10~11** — **2026 DIT 바이브코딩 해커톤 기획·운영 총괄** 정원 100명·25팀 규모에 18팀 72명 지원, 48시간 예선을 거쳐 14팀 본선, 익명 AI 코드 심사와 대면 심사로 시상
