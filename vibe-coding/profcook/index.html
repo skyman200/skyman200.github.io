@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 38편] 사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄 — 내 이름을 색인시키려고 만든 사이트, 154일·73커밋 | 김강훈 교수</title>
+    <meta name="description" content="김강훈 교수의 프로필 사이트 skyman200/profcook(공개·비포크·Vite/React 19/three.js). 2026-07-09 23:36:50~12-11 15:35:44 KST 154일 15시간 58분 54초·커밋 73개(머지 0·작성자 표기 3종)·추적 163파일 19,708,573바이트. 저장소의 96.2%(18,954,982바이트)가 사진·영상이고, index.html 1,076줄 중 1,001줄(93.0%)이 JSON-LD 17블록(Person·ProfilePage·FAQ ko 61+en 14·ScholarlyArticle 13)이다. 이 글에서 직접 빌드: npm ci 120패키지 3초(audit 6건 전부 개발 의존성, --omit=dev 0건), npm run build 5초 — Vite 2.53초·422모듈, index.html 72.55kB(gzip 17.52)·CSS 38.23kB·앱 JS 434.87kB·BullScene 625.98kB, 근거 노트 14편 재생성·sitemap 16 URL·프리렌더 정적 레이어 45,482자. 배포본과 SHA-256 대조: HTML 1c04b9b1…·JS 3d02e746…·CSS e3758481… 세 파일 모두 라이브와 동일. 커밋→서비스 38초, 워크플로 74회 중 성공 49·취소 25. 라이브 /profcook/api/instagram·api/youtube는 404(배포는 Pages, 함수는 Vercel용), IG 핸들러는 reason no-token을 남기고 YT는 실패를 빈 배열로 삼킨다. 빌드가 public/sitemap.xml의 lastmod를 빌드 날짜로 덮어써 작업 트리를 더럽힌다. 결함 11개(og:image 중복·GIF 1.75MB, hreflang 0, 소유확인 메타 주석, jobTitle 표기 불일치, 오타 실진가, hasCredential 8 vs 증명서 11, 강연 4회 vs 5건, sameAs에 LinkedIn 없음, 인스타 수치 고정, 저장소 설명·topics·README 0, 테스트 0)와 민감정보 0건 점검까지." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 근거노트, GEO, AEO, JSON-LD, 구조화데이터, schema.org, Person, FAQPage, ScholarlyArticle, 프리렌더, prerender, GitHub Pages, Vite, React, three.js, 프로필사이트, 검색최적화, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/profcook/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/profcook/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/profcook/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 38편] 사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄 — 내 이름을 색인시키려고 만든 사이트, 154일·73커밋" />
+    <meta property="og:description" content="index.html 1,076줄 중 1,001줄이 기계용 구조화 데이터, 저장소 19.7MB 중 18.95MB가 사진·영상. 화면에 보이는 텍스트 13,511자, 숨은 크롤러 레이어 35,742자. 이 글에서 빌드해 배포본과 SHA-256으로 대조했고, 라이브 /api가 404인 것과 빌드가 sitemap을 덮어쓰는 것까지 확인했습니다." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 38편] 사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄" />
+    <meta name="twitter:description" content="73커밋·154일·163파일 19.7MB. 코드는 1만 줄, index.html의 93%가 JSON-LD. 직접 빌드해 라이브와 바이트 대조, 라이브 /api 404, lastmod가 빌드 날짜가 되는 문제까지." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Article", "TechArticle"],
+      "@id": "https://skyman200.github.io/vibe-coding/profcook/#article",
+      "headline": "[바이브 코딩 실전기 38편] 사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄 — 내 이름을 색인시키려고 만든 사이트, 154일·73커밋",
+      "alternativeHeadline": "프로필 사이트 skyman200/profcook — 163파일 19.7MB 중 96.2%가 사진·영상, index.html 1,076줄 중 1,001줄이 JSON-LD. 화면 텍스트 13,511자 vs 숨은 크롤러 레이어 35,742자. 오늘 빌드한 산출물이 라이브와 SHA-256으로 동일했다",
+      "description": "김강훈 교수의 프로필 사이트 skyman200/profcook(공개·비포크·Vite/React 19/three.js). 2026-07-09 23:36:50~12-11 15:35:44 KST 154일 15시간 58분 54초·커밋 73개(머지 0·작성자 표기 3종)·추적 163파일 19,708,573바이트. 저장소의 96.2%(18,954,982바이트)가 사진·영상이고, index.html 1,076줄 중 1,001줄(93.0%)이 JSON-LD 17블록(Person·ProfilePage·FAQ ko 61+en 14·ScholarlyArticle 13)이다. 이 글에서 직접 빌드: npm ci 120패키지 3초(audit 6건 전부 개발 의존성, --omit=dev 0건), npm run build 5초 — Vite 2.53초·422모듈, index.html 72.55kB(gzip 17.52)·CSS 38.23kB·앱 JS 434.87kB·BullScene 625.98kB, 근거 노트 14편 재생성·sitemap 16 URL·프리렌더 정적 레이어 45,482자. 배포본과 SHA-256 대조: HTML 1c04b9b1…·JS 3d02e746…·CSS e3758481… 세 파일 모두 라이브와 동일. 커밋→서비스 38초, 워크플로 74회 중 성공 49·취소 25. 라이브 /profcook/api/instagram·api/youtube는 404(배포는 Pages, 함수는 Vercel용), IG 핸들러는 reason no-token을 남기고 YT는 실패를 빈 배열로 삼킨다. 빌드가 public/sitemap.xml의 lastmod를 빌드 날짜로 덮어써 작업 트리를 더럽힌다. 결함 11개(og:image 중복·GIF 1.75MB, hreflang 0, 소유확인 메타 주석, jobTitle 표기 불일치, 오타 실진가, hasCredential 8 vs 증명서 11, 강연 4회 vs 5건, sameAs에 LinkedIn 없음, 인스타 수치 고정, 저장소 설명·topics·README 0, 테스트 0)와 민감정보 0건 점검까지.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, GEO, JSON-LD, schema.org, 프리렌더, GitHub Pages, Vite, React, 프로필 사이트, 김강훈"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "38편 프로필 사이트",
+          "item": "https://skyman200.github.io/vibe-coding/profcook/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>38편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 38 &middot; 프로필 사이트 (profcook)</p>
+        <h1>[바이브 코딩 실전기 38편] 사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄 — 내 이름을 색인시키려고 만든 사이트, 154일·73커밋</h1>
+        <p class="subhead">이 저장소는 앱이 아니라 <b>색인 장치</b>입니다. <code>index.html</code> 1,076줄 중 <b>1,001줄(93.0%)</b>이 기계가 읽는 구조화 데이터이고, 저장소 19.7MB 중 <b>18.95MB(96.2%)</b>가 사진과 영상입니다. 화면에 보이는 본문 텍스트는 <b>13,511자</b>, React가 숨기는 크롤러용 레이어는 <b>35,742자</b>. 이 글은 그 두 겹을 직접 빌드해 배포본과 <b>SHA-256으로 대조</b>한 기록입니다.</p>
+
+        <div class="meta">
+          <div><strong>저장소</strong> skyman200/profcook (공개·비포크)</div>
+          <div><strong>기간</strong> 2026-07-09 23:36 ~ 12-11 15:35 KST</div>
+          <div><strong>커밋</strong> 73개</div>
+          <div><strong>읽는 시간</strong> 약 17분</div>
+        </div>
+
+        <p class="lede">서른여덟 번째 편입니다. 앞의 서른일곱 편은 대부분 <b>하나의 앱</b>이었습니다. 이번 저장소는 다릅니다. 그 앱들을 소개하는 <b>홈페이지 그 자체</b>, <code>skyman200/profcook</code>입니다. 154일에 커밋 <b>73개</b>, 추적 <b>163파일</b>, <b>19,708,573바이트</b>. 코드는 1만 줄이 채 안 됩니다.</p>
+
+        <p>그런데 이 저장소에서 가장 중요한 파일은 <code>index.html</code>도 <code>src/App.jsx</code>도 아닙니다. <code>scripts/prerender-seo.mjs</code>입니다. 이 사이트는 <b>사람과 기계에게 서로 다른 두 겹</b>으로 만들어져 있기 때문입니다. 브라우저로 라이브 페이지를 열어 세어 봤습니다. <code>document.body.textContent</code>가 <b>49,253자</b>, 그중 <b>35,742자(72.6%)</b>는 화면에 보이지 않습니다. React가 붙는 순간 <code>#seo-static</code> 레이어가 <code>display:none</code>이 되기 때문입니다. 그 숨은 35,742자가 검색엔진과 AI가 읽는 본문입니다.</p>
+
+        <p>&ldquo;검색에서 AI 전문가로 나오고 싶다&rdquo;는 목표를 위해 만든 사이트라면, 정작 <b>사람이 보는 화면</b>보다 <b>기계가 읽는 층</b>이 더 큰 것은 이상한 일이 아닙니다. 이상한 것은 그 층이 <b>어디서 어긋나는지</b> 아무도 세어 본 적이 없다는 것입니다. 이 글에서 셉니다.</p>
+
+        <h2><span class="idx">01</span>154일 15시간 58분 54초 — 73커밋, 커밋이 있던 날은 12일</h2>
+        <p>첫 커밋은 <b>2026년 7월 9일 23시 36분 50초</b>, 제목은 &ldquo;김강훈 교수 소개 웹앱 (스크롤리텔링) — Vite+React+Framer+Lenis&rdquo;. 22개 파일 <b>+2,789줄</b>로 시작합니다. 마지막 커밋은 <b>12월 11일 15시 35분 44초</b>, &ldquo;lectures: 2026.12.04 한국전문대학교육협의회 역량개발연수원 공동 특강을 초청 연수 목록에 추가&rdquo; — <b>1줄</b>입니다. 그 사이 <b>154일 15시간 58분 54초</b>, 커밋 <b>73개</b>(머지 0), 누적 <b>+11,861 / −1,420줄</b>.</p>
+
+        <table>
+          <tr><th>날짜</th><th>커밋</th><th>그날 한 일</th></tr>
+          <tr><td>07-09</td><td>2</td><td>첫 커밋(Vite+React 스크롤리텔링)·파비콘</td></tr>
+          <tr><td>07-10</td><td>10</td><td>실사 사진·영상·인스타 반영, Hirst 구조, 다크 시네마틱 커버</td></tr>
+          <tr><td>07-11</td><td>1</td><td>마무리 커밋</td></tr>
+          <tr><td>08-26</td><td>12</td><td>재개 — 그 뒤 46일 공백</td></tr>
+          <tr><td>09-11</td><td>2</td><td>—</td></tr>
+          <tr><td>09-13</td><td>17</td><td>GEO 확장(FAQ 다국어)</td></tr>
+          <tr><td>09-14</td><td>17</td><td>FAQ 한국어 47·영어 14 확장</td></tr>
+          <tr><td>09-17</td><td>2</td><td>근거 노트 13편 + ACSM 포지션 스탠드</td></tr>
+          <tr><td>11-03</td><td>1</td><td>시스템 14→22종</td></tr>
+          <tr><td>11-14</td><td>5</td><td>언론 보도 5건·부산외대 연수·방문자 카운터</td></tr>
+          <tr><td>12-01</td><td>2</td><td>국제신문 보도 카드·썸네일 교체</td></tr>
+          <tr><td>12-11</td><td>2</td><td>보도 3건(부산일보·아시아경제·베리타스알파)·공동 특강 1건</td></tr>
+        </table>
+
+        <p>하루 평균은 <b>0.47커밋</b>이지만 그렇게 일하지 않았습니다. 커밋이 있던 날은 <b>12일</b>뿐이고, 그 12일에 73개가 몰려 있습니다. <b>9월 13~14일 이틀에 34개</b>(전체의 46.6%), <b>7월 10일 하루에 10개</b>. 나머지는 한두 개씩입니다. 가장 긴 공백은 <b>46일</b>(7월 11일→8월 26일)과 <b>47일</b>(9월 17일→11월 3일)입니다.</p>
+
+        <p>이 공백은 게으름의 기록이 아닙니다. 이 사이트는 <b>한 번 만들고 나면 손댈 일이 없는 종류</b>입니다. 바뀌는 것은 코드가 아니라 <b>데이터</b>입니다 — 새 보도, 새 강연, 새 시스템. 그래서 커밋 메시지의 절반이 <code>press:</code>·<code>lectures:</code>로 시작하고, 실제로 12월 11일 커밋은 <b>목록에 한 줄 추가</b>였습니다. 사이트를 다시 만든 것이 아니라 <b>사실을 한 줄 더한</b> 것입니다.</p>
+
+        <div class="note">
+          <p>작성자 이름이 셋입니다. <code>Kim Kanghoon</code> 45개, <code>skyman200</code> 27개, <code>Kanghoon Kim</code> 1개. 같은 사람이고, GitHub이 커밋마다 다른 표기를 쌓은 것입니다. 사람에게는 문제가 아니지만 <b>기계에게는 서로 다른 기여자</b>입니다. 저장소 하나에 이름이 셋이면, &ldquo;이 사람이 무엇을 만들었나&rdquo;를 세는 쪽은 셋을 따로 셉니다.</p>
+        </div>
+
+        <p>한 가지 대비가 있습니다. 앞 편들(35·36편)에서는 <b>저장소가 첫 커밋보다 며칠 늦게 만들어졌습니다</b> — 로컬에서 작업하고 나중에 한꺼번에 올린 흔적입니다. 이 저장소는 반대입니다. 저장소 생성이 <b>2026-07-09 23:40:15 KST</b>, 첫 커밋보다 <b>3분 25초 뒤</b>. 처음부터 공개할 생각으로 만든 사이트였습니다.</p>
+
+        <h2><span class="idx">02</span>19,708,573바이트 — 96.2%가 그림이다</h2>
+        <p>추적 파일 163개, 합계 <b>19,708,573바이트(18.79MiB)</b>. 확장자별로 세면 이렇게 됩니다.</p>
+
+        <table>
+          <tr><th>종류</th><th>파일</th><th>바이트</th><th>내용</th></tr>
+          <tr><td>사진(jpg)</td><td>93</td><td><b>11,735,811</b></td><td>보도 18·증명서 11·앱 화면 15·인스타 8·논문 표지 7·유튜브 6·현장·인물</td></tr>
+          <tr><td>영상(mp4)</td><td>1</td><td>3,031,107</td><td>히어로 배경 — 1280×720·30fps·16.6초·498프레임</td></tr>
+          <tr><td>3D 모델(glb)</td><td>1</td><td>1,875,720</td><td>소 조형물(Big Fat Bull, CC BY 4.0)</td></tr>
+          <tr><td>OG 카드(gif)</td><td>1</td><td>1,836,732</td><td>1200×630 — 링크 미리보기용 움직이는 카드</td></tr>
+          <tr><td>이미지(png)</td><td>1</td><td>475,612</td><td>포스터</td></tr>
+          <tr><td>HTML</td><td>16</td><td>307,807</td><td>index + 근거 노트 14편 + 허브</td></tr>
+          <tr><td>JS·JSX·MJS</td><td>40</td><td>306,897</td><td>화면 23·데이터 6·라이브러리 5·스크립트 5·API 2</td></tr>
+          <tr><td>CSS</td><td>1</td><td>45,367</td><td>styles.css</td></tr>
+        </table>
+
+        <p>미디어 다섯 종을 더하면 <b>18,954,982바이트</b>, 전체의 <b>96.18%</b>입니다. 코드와 문서를 다 합쳐도 <b>753,591바이트(3.8%)</b>입니다. 이 사이트의 무게는 로직이 아니라 <b>얼굴</b>입니다. 맞는 선택이라고 봅니다. 프로필 사이트에서 사람이 먼저 판단하는 것은 &ldquo;이 사람이 어떤 사람인가&rdquo;이고, 그 판단은 문장보다 사진에서 먼저 옵니다.</p>
+
+        <p>대신 대가가 있습니다. 클론하면 20MB를 받습니다(<code>.git</code> 21MB). 빌드 산출물 <code>dist</code>는 <b>120파일 20MB</b>이고, 그대로 배포됩니다. 히어로 영상 3MB와 3D 모델 1.9MB는 첫 화면에서 바로 필요하지 않지만, 저장소에는 끝까지 남습니다. 이 저장소에는 이미지 최적화 파이프라인이 없습니다 — <b>사진은 한 번 넣으면 그 크기 그대로</b>입니다.</p>
+
+        <h2><span class="idx">03</span>index.html 1,076줄 중 1,001줄이 JSON-LD다</h2>
+        <p>원본 <code>index.html</code>은 <b>1,076줄 72,450바이트</b>. 그중 <code>&lt;script type="application/ld+json"&gt;</code> 블록이 <b>17개</b>, 블록 안쪽 줄을 세면 <b>1,001줄</b> — 파일의 <b>93.0%</b>입니다. 나머지 75줄이 <code>&lt;head&gt;</code>의 메타태그와 <code>&lt;body&gt;</code>의 <code>&lt;div id="root"&gt;&lt;/div&gt;</code> 한 줄입니다.</p>
+
+        <table>
+          <tr><th>줄</th><th>블록</th><th>담긴 것</th></tr>
+          <tr><td>52–250</td><td><code>Person</code></td><td>이름·직함·소속·학위·자격 8개·ORCID·Wikidata·Google Scholar·sameAs 10개·동명이인 구분 문장</td></tr>
+          <tr><td>251–267</td><td><code>ProfilePage</code></td><td>이 페이지가 &lsquo;인물 페이지&rsquo;임을 선언</td></tr>
+          <tr><td>268–656</td><td><code>FAQPage</code> (ko)</td><td>질문 <b>61개</b> — 요통·디스크·근막통증·DNS·물리치료사 진로·강의계획서 시스템</td></tr>
+          <tr><td>657–781</td><td><code>FAQPage</code> (en)</td><td>질문 <b>14개</b></td></tr>
+          <tr><td>782–1069</td><td><code>ScholarlyArticle</code> ×13</td><td>논문 13편 — 저자 역할·저널·권호·DOI</td></tr>
+        </table>
+
+        <p>질문은 모두 <b>75개</b>(한국어 61 + 영어 14)입니다. 그 답변에는 &ldquo;김강훈은 부산 동의과학대학교 물리치료과 조교수이자 학과장입니다&rdquo;, &ldquo;아닙니다. 아역배우 김강훈과는 동명이인입니다&rdquo; 같은 문장이 들어 있습니다. 이 사이트의 핵심 산출물이 무엇인지 이 표가 그대로 말합니다. <b>사람이 읽는 페이지를 만든 것이 아니라, 기계가 인용할 문장 75개를 미리 써 둔 것</b>입니다.</p>
+
+        <p>왜 이렇게까지 하는가. 생성형 AI는 답을 만들 때 <b>문장 단위로 인용</b>합니다. 그 문장이 구조화 데이터에 있으면 모델은 &ldquo;누가 말했는지&rdquo;를 함께 가져갈 수 있고, 없으면 가져가지 않습니다. 13편의 논문이 <code>ScholarlyArticle</code>로 들어간 이유도 같습니다 — 논문 목록을 <b>텍스트 목록</b>으로 두면 &ldquo;논문이 있다&rdquo;로 끝나지만, <code>ScholarlyArticle</code>로 두면 &ldquo;이 사람이 이 DOI의 이 저자&rdquo;로 읽힙니다.</p>
+
+        <h2><span class="idx">04</span>SPA의 빈 몸통 — 크롤러에게 45,429자를 따로 써 준다</h2>
+        <p>React SPA라 빌드된 HTML의 <code>&lt;body&gt;</code>는 사실상 비어 있습니다. 스크립트 주석이 그 이유를 적어 두었습니다. 구글은 JS를 실행해 보지만 불안정하고, 네이버(Yeti)·다음·일부 AI 크롤러는 JS를 거의 실행하지 않아 <b>&ldquo;백지&rdquo;로 인식</b>합니다. 그래서 <code>scripts/prerender-seo.mjs</code>가 <code>src/data/</code>의 실제 데이터로 사람이 읽는 정적 HTML을 만들어 <code>dist/index.html</code>의 body에 넣습니다.</p>
+
+        <table>
+          <tr><th>측정</th><th>값</th></tr>
+          <tr><td>원본 index.html</td><td>72,450바이트</td></tr>
+          <tr><td>빌드 산출물 dist/index.html</td><td><b>145,170바이트</b> (gzip 17.52kB)</td></tr>
+          <tr><td>정적 레이어(<code>#seo-static</code>)</td><td><b>45,429자</b> — 전체 문자 99,778자의 <b>45.5%</b></td></tr>
+          <tr><td>레이어 안의 요소</td><td><code>&lt;section&gt;</code> 76 · <code>&lt;h3&gt;</code> 65 · <code>&lt;li&gt;</code> 123 · 링크 69</td></tr>
+          <tr><td>프리렌더 로그</td><td><code>body length now: 45482</code></td></tr>
+          <tr><td>브라우저에서 잰 텍스트</td><td>body 전체 <b>49,253자</b> 중 숨은 레이어 <b>35,742자</b>(72.6%)</td></tr>
+        </table>
+
+        <p>숨기는 방법이 흥미롭습니다. 인라인 스크립트가 <code>DOMContentLoaded</code>에서 <code>#root</code>를 <code>MutationObserver</code>로 지켜보다가, React가 자식을 하나라도 그리면 그때 <code>#seo-static</code>에 <code>display:none</code>과 <code>aria-hidden="true"</code>를 답니다. 실측으로 확인했습니다 — 마운트 뒤 <code>display</code>가 <code>none</code>, <code>aria-hidden</code>이 <code>true</code>. 만약 React가 실패하면 <b>정적 레이어가 그대로 보입니다</b>. 즉 이 구조는 크롤러 대응이면서 동시에 <b>JS 실패 시의 폴백</b>입니다.</p>
+
+        <p>대가는 정직하게 적습니다. ① DOM에 같은 내용이 두 겹 있고, 숨기는 판단을 <b>클라이언트 JS</b>가 합니다(JS를 끄면 중복이 보입니다) ② 화면 텍스트의 72.6%가 숨은 층이라, 사람에게 이 사이트는 &ldquo;사진과 큰 글씨 몇 줄&rdquo;로 기억됩니다 ③ 검색엔진 입장에서 숨은 텍스트는 <b>가중치가 깎일 수 있는</b> 형태입니다(내용이 화면과 같으므로 클로킹은 아닙니다). 그런데도 이 설계를 유지할 이유가 있습니다 — <b>SPA에서 크롤러에게 문장을 주는 가장 싼 방법</b>이기 때문입니다. 서버 렌더링(SSR)으로 바꾸면 서버가 필요하고, 이 사이트는 <b>서버가 0원</b>입니다.</p>
+
+        <h2><span class="idx">05</span>근거 노트 14편 — 논문 하나에 URL 하나</h2>
+        <p><code>public/evidence/</code>에 폴더 <b>15개</b>(허브 1 + 노트 14), HTML <b>16파일 2,782줄</b>. 노트 데이터는 <code>scripts/evidence-data*.mjs</code> 3파일 <b>845줄</b>에 있고, 빌드 때 <code>build-evidence.mjs</code>가 페이지를 다시 씁니다(빌드 로그: <code>evidence notes: 14 pages + index</code>).</p>
+
+        <p>왜 <code>public/</code>에 직접 쓰는지도 그 스크립트 주석에 있습니다. 이 사이트는 <b>라우터가 없는 한 장짜리 SPA</b>입니다. <code>public/</code>은 빌드 시 그대로 사이트 루트로 복사되므로, 라우터를 도입하지 않고도 <b>노트마다 독립 URL과 독립 &lt;head&gt;</b>를 가질 수 있습니다. 독립 URL이 필요한 이유는 하나입니다 — <b>LLM과 검색엔진은 &ldquo;페이지&rdquo;를 인용하지, SPA 내부의 스크롤 위치를 인용하지 않습니다.</b></p>
+
+        <table>
+          <tr><th>항목</th><th>값</th></tr>
+          <tr><td>노트</td><td>14편(요통 진단정확도·근력운동과 사망률·러닝 부상·회복 영양·근감소·말초신경병증 등)</td></tr>
+          <tr><td>노트당 구조화 데이터</td><td><code>ScholarlyArticle</code> 1 + <code>FAQPage</code> 1 (14편 전부 확인)</td></tr>
+          <tr><td>sitemap</td><td><b>16 URL</b> — 홈 + 허브 + 14편</td></tr>
+          <tr><td>관련 파일</td><td><code>public/llms.txt</code>·<code>robots.txt</code>(AI 크롤러 12종 허용)</td></tr>
+        </table>
+
+        <p>이 14편이 이 사이트에서 <b>유일하게 검색으로 유입될 수 있는 부분</b>입니다. &ldquo;허리디스크 신전 운동&rdquo;, &ldquo;필라테스 요통 메타분석&rdquo; 같은 질문은 사람이 검색창에 넣는 문장이고, 그 답이 <b>독립 URL의 제목과 FAQ</b>로 존재합니다. 홈페이지는 누가 뭘 검색해도 1등이 될 수 없지만, 근거 노트는 <b>질문 하나에 페이지 하나</b>로 겨냥할 수 있습니다.</p>
+
+        <h2><span class="idx">06</span>이 글에서 직접 빌드했다</h2>
+        <p>이 연재의 규칙은 &ldquo;숫자는 내가 돌린 그대로, 실패는 원인과 함께&rdquo;입니다. 환경은 리눅스 x86_64, <b>Node 24.11.0</b>(이 작업 환경에 node가 없어 배포판을 내려받아 PATH에 걸었습니다).</p>
+
+        <table>
+          <tr><th>한 일</th><th>결과</th></tr>
+          <tr><td>클론</td><td>163파일 19.7MB, <code>.git</code> 21MB</td></tr>
+          <tr><td><code>npm ci</code></td><td><b>120패키지 · 3초</b>. audit <b>6건</b>(moderate 1·high 5) — 전부 개발 의존성 트리(vite·postcss·nanoid·browserslist·source-map-js·baseline-browser-mapping). <code>npm audit --omit=dev</code>는 <b>0건</b>: 화면에 실려 나가는 런타임 의존성 5개(react·react-dom·three·framer-motion·lenis)에는 없습니다</td></tr>
+          <tr><td><code>npm run build</code></td><td><b>성공</b>. 근거 노트 14편 + 허브 재생성, sitemap 16 URL, llms.txt 갱신. Vite <b>2.53초</b>·422모듈. 명령 전체 <b>5초</b></td></tr>
+          <tr><td>산출물 크기</td><td><code>index.html</code> 72.55kB(gzip 17.52) · <code>index.css</code> 38.23kB(gzip 8.55) · 앱 <code>index.js</code> 434.87kB(gzip 139.79) · <code>BullScene.js</code> 625.98kB(gzip 160.43) → 500kB 초과 경고 2건</td></tr>
+          <tr><td>프리렌더</td><td><code>body length now: 45482</code></td></tr>
+          <tr><td><code>dist</code></td><td>120파일 <b>20MB</b> · woff2 0개(글꼴은 jsDelivr CDN에서 받음)</td></tr>
+          <tr><td>API 핸들러 직접 호출</td><td>IG → 200 <code>{"items":[],"reason":"no-token"}</code> · YT → 200 <code>{"videos":[]}</code></td></tr>
+        </table>
+
+        <p>빌드가 <b>5초</b>라는 점을 따로 적습니다. 이 사이트는 &ldquo;고치고 5초 뒤에 확인&rdquo;이 가능한 구조입니다. 앞 편들 중에는 빌드만 25초, 테스트가 4분 걸리는 저장소도 있었습니다. <b>짧은 빌드는 수정 횟수를 늘립니다</b> — 이 사이트가 154일에 73커밋으로 끝난 이유이기도 합니다.</p>
+
+        <p>반대로 <b>테스트는 0개</b>입니다. <code>package.json</code>에 <code>test</code>·<code>lint</code> 스크립트가 없고, 테스트 파일도 없습니다. 이 저장소에서 유일한 검사는 &ldquo;빌드가 되는가&rdquo;입니다. 데이터가 깨져도(예: 강연 목록에 항목을 하나 더하고 숫자를 안 고침) 빌드는 성공합니다. 실제로 그런 어긋남을 뒤에서 세 개 찾았습니다.</p>
+
+        <h2><span class="idx">07</span>빌드한 것이 라이브와 바이트까지 같다</h2>
+        <p>이번 편에서 가장 먼저 확인하고 싶었던 것입니다. 오늘 저장소를 빌드한 결과가 <b>지금 서비스 중인 파일과 같은가</b>. 세 파일의 SHA-256을 비교했습니다.</p>
+
+        <table>
+          <tr><th>파일</th><th>로컬 빌드</th><th>라이브</th><th>일치</th></tr>
+          <tr><td><code>index.html</code></td><td><code>1c04b9b1…d3d970</code></td><td>같음</td><td><b>일치</b></td></tr>
+          <tr><td><code>index-D__vmQqU.js</code></td><td><code>3d02e746…26be9aa</code></td><td>같음</td><td><b>일치</b></td></tr>
+          <tr><td><code>index-ceFSTqnu.css</code></td><td><code>e3758481…ff44c4af</code></td><td>같음</td><td><b>일치</b></td></tr>
+        </table>
+
+        <p>바이트 단위로 같습니다(<code>cmp</code> 통과). 이건 두 가지를 뜻합니다. 첫째, <code>package-lock.json</code>이 실제로 고정되어 있다(내가 받은 120패키지가 배포할 때와 같다). 둘째, <b>빌드가 결정적</b>이다 — 같은 소스에서 같은 바이트가 나온다. 앞 편에서 &ldquo;다시 빌드해도 같다&rdquo;를 해시로 확인한 저장소가 하나 더 있었는데(35편 센터노트), 그때는 <b>산출물을 커밋하는</b> 저장소였고 이번은 <b>커밋하지 않는</b> 저장소입니다. 어느 쪽이든 확인 방법은 같습니다.</p>
+
+        <p>배포 타임라인도 쟀습니다.</p>
+
+        <table>
+          <tr><th>시각 (KST)</th><th>사건</th></tr>
+          <tr><td>12-11 15:35:44</td><td>마지막 커밋 <code>5ef1adc</code></td></tr>
+          <tr><td>15:35:48</td><td>워크플로 실행 생성(<b>4초</b> 뒤)</td></tr>
+          <tr><td>15:35:52 → 15:36:14</td><td>build 잡 <b>22초</b></td></tr>
+          <tr><td>15:36:18 → 15:36:37</td><td>deploy 잡 <b>19초</b></td></tr>
+          <tr><td>15:36:22</td><td>서버 <code>last-modified</code> — 커밋에서 <b>38초</b></td></tr>
+        </table>
+
+        <p>커밋하고 <b>38초</b> 뒤에 세상이 새 버전을 받습니다. 이 속도가 이 사이트의 성격을 만듭니다 — 오타 하나를 발견하면 고치고 1분 안에 확인할 수 있습니다. 실제로 12월 1일에는 썸네일 캡션이 헤드라인을 가리는 문제를 발견하고 <b>2분 22초 간격으로 두 커밋</b>을 올렸습니다(14:57:11 카드 추가 → 14:59:33 썸네일 교체).</p>
+
+        <p>워크플로 실행은 총 <b>74회</b>입니다. 성공 <b>49</b>, 취소 <b>25</b>. 실패는 없습니다. 취소 25건은 <code>concurrency: pages / cancel-in-progress: true</code> 때문입니다 — 같은 그룹의 실행이 겹치면 <b>앞 실행을 취소</b>하고 뒤 커밋을 배포합니다. 짧은 간격으로 여러 번 커밋하면 자연히 이렇게 됩니다. 낭비가 아니라 <b>마지막 커밋만 배포되게 하는 장치</b>이고, 대신 &ldquo;실행 74회&rdquo;라는 숫자는 실제 배포 횟수(49회)보다 큽니다. CI 통계를 읽을 때 이 차이를 모르면 실패율을 잘못 계산합니다.</p>
+
+        <h2><span class="idx">08</span>배포 대상이 둘이다 — Pages에서는 /api가 404다</h2>
+        <p>저장소에는 배포 설정이 <b>두 벌</b> 있습니다. <code>.github/workflows/deploy.yml</code>(GitHub Pages)과 <code>vercel.json</code>(Vercel). 그리고 <code>api/</code> 폴더에 서버리스 함수 <b>2개</b> — <code>instagram.js</code>(Instagram Graph API)와 <code>youtube.js</code>(채널 RSS 파싱, 63줄).</p>
+
+        <p>지금 이 사이트가 서 있는 곳은 <b>Pages</b>입니다. 그러면 Vercel 전용 함수는 그 자리에 없습니다. 확인했습니다.</p>
+
+        <table>
+          <tr><th>주소</th><th>응답</th></tr>
+          <tr><td><code>/profcook/</code></td><td><b>200</b> · 145,170바이트</td></tr>
+          <tr><td><code>/profcook/evidence/</code></td><td><b>200</b> · 16,046바이트</td></tr>
+          <tr><td><code>/profcook/api/instagram</code></td><td><b>404</b>(9,379바이트 HTML)</td></tr>
+          <tr><td><code>/profcook/api/youtube</code></td><td><b>404</b></td></tr>
+        </table>
+
+        <p>사이트는 멀쩡합니다. 프런트가 <code>r.ok ? r.json() : null</code>로 조용히 넘어가고, 실패하면 <b>번들에 들어 있는 데이터</b>를 그대로 씁니다. 사진 8장과 영상 5편은 <code>src/data/content.js</code>에 하드코딩되어 있습니다. 문제는 <b>방문마다 404 요청 2건</b>이 나간다는 것, 그리고 <b>연동이 살아날 수 없다</b>는 것입니다. 함수를 쓰려면 배포 대상을 Vercel로 바꾸거나 Pages에 맞는 다른 경로를 만들어야 하는데, 지금은 <b>둘 다 하지 않은 상태</b>로 4년 치 코드가 남아 있습니다.</p>
+
+        <div class="note">
+          <p>이건 흔한 &ldquo;죽은 코드&rdquo;가 아닙니다. <b>성공한 것처럼 보이는 죽은 코드</b>입니다. 빌드는 통과하고, 화면에는 인스타 사진이 나오고, 콘솔에도 빨간 오류가 없습니다(404는 <code>fetch</code>가 정상 응답으로 돌려주고 코드가 삼킵니다). 그래서 아무도 모릅니다. <b>404를 200처럼 처리하는 코드는 실패를 숨기는 가장 조용한 방법</b>입니다.</p>
+        </div>
+
+        <h2><span class="idx">09</span>실패를 빈 배열로 바꾸는 두 함수, 한쪽만 이유를 남긴다</h2>
+        <p>두 핸들러를 직접 불러 봤습니다(mock <code>res</code>). 결과가 서로 다릅니다.</p>
+
+        <table>
+          <tr><th>함수</th><th>응답</th><th>캐시 헤더</th></tr>
+          <tr><td>instagram</td><td>200 <code>{"items":[],"reason":"no-token"}</code></td><td><code>s-maxage=3600, stale-while-revalidate=86400</code></td></tr>
+          <tr><td>youtube</td><td>200 <code>{"videos":[]}</code></td><td><code>s-maxage=1800, stale-while-revalidate=86400</code></td></tr>
+        </table>
+
+        <p>인스타 쪽은 <b>토큰이 없다</b>는 사실을 응답에 남깁니다. 유튜브 쪽은 <b>어떤 실패든 빈 배열</b>로 바꿉니다. 이 환경에서 채널 RSS를 직접 요청하니 <b>503</b>이 왔습니다(Google이 데이터센터 IP를 막는 것으로 보입니다 — 이건 내 환경의 사정이므로 코드 결함으로 단정하지 않습니다). 그러나 그 503이 핸들러 안에서는 <b>&ldquo;영상이 없음&rdquo;과 구분되지 않습니다</b>. 운영에서 같은 일이 나도 로그에 이유가 남지 않습니다.</p>
+
+        <p>같은 파일 두 개에서 배운 것이 갈렸습니다. <b>실패를 삼키는 것은 좋은 설계</b>입니다 — 사이트가 죽지 않으니까. 하지만 <b>이유까지 삼키면</b> 나중에 고칠 수 없습니다. <code>reason</code> 필드 하나가 그 차이를 만듭니다.</p>
+
+        <p>방문자 카운터도 같은 성격입니다. <code>src/components/Visitors.jsx</code>는 <code>abacus.jasoncameron.dev</code>의 공개 JSON 카운터를 씁니다. 조회 시점 값은 <b>317</b>(메인 사이트와 네임스페이스를 공유해 두 사이트 방문이 합산됩니다). 무료 서비스이고, <b>키가 공개</b>라 누구나 값을 올릴 수 있으며, 서비스가 멈추면 조용히 <b>0</b>으로 표시됩니다(<code>.catch(() =&gt; null)</code>). 숫자를 자산으로 쓰지 않는다면 문제 없는 선택입니다.</p>
+
+        <h2><span class="idx">10</span>빌드가 저장소를 고친다 — lastmod가 빌드 날짜가 된다</h2>
+        <p>빌드를 끝내고 <code>git status</code>를 보면 파일 하나가 수정됨으로 남습니다.</p>
+
+        <pre><code> M public/sitemap.xml
+
+-    &lt;lastmod&gt;2026-12-11&lt;/lastmod&gt;     (홈)
++    &lt;lastmod&gt;2026-12-14&lt;/lastmod&gt;
+-    &lt;lastmod&gt;2026-11-03&lt;/lastmod&gt;     (근거 노트 허브)
++    &lt;lastmod&gt;2026-12-14&lt;/lastmod&gt;</code></pre>
+
+        <p>빌드 스크립트가 sitemap의 <code>lastmod</code>를 <b>&lsquo;오늘&rsquo;</b>로 다시 쓰기 때문입니다. <code>lastmod</code>는 크롤러에게 &ldquo;이 페이지가 마지막으로 바뀐 날&rdquo;을 알리는 값입니다. 지금 이 저장소에서는 <b>&ldquo;내가 마지막으로 빌드한 날&rdquo;</b>이 됩니다. 내용이 한 글자도 안 바뀌었는데 매번 갱신되는 셈입니다.</p>
+
+        <p>결과가 셋입니다. ① <b>내용이 그대로여도</b> 빌드할 때마다 작업 트리가 더러워집니다 ② 크롤러에 <b>거짓 신호</b>가 갑니다(자주 바뀌는 페이지로 보이다가, 신뢰를 잃으면 lastmod 자체를 무시합니다 — 구글은 이미 그렇게 합니다) ③ CI는 이 변경을 커밋하지 않으므로, 다음 로컬 빌드와 저장소가 계속 어긋납니다.</p>
+
+        <p>해법은 간단합니다. <code>lastmod</code>를 빌드 시각이 아니라 <b>데이터가 마지막으로 바뀐 날짜</b>로 계산하거나(보도·강연의 최신 날짜가 이미 데이터에 있습니다), sitemap을 <b>산출물(dist)로만</b> 두고 저장소에서는 빼는 것. 지금 구조에서 sitemap은 &ldquo;소스&rdquo;이면서 &ldquo;산출물&rdquo;이라 두 정체가 싸우고 있습니다.</p>
+
+        <h2><span class="idx">11</span>찾은 결함 열한 개</h2>
+
+        <div class="item">
+          <h3>① og:image가 두 번 선언되어 있다 — GIF 1.75MB, JPG 57KB</h3>
+          <p><code>index.html</code>에 <code>og:image</code>가 두 번 있습니다. 먼저 <code>og-bull.gif</code>(1200×630·<b>1,836,732바이트</b>), 다음에 <code>og-bull.jpg</code>(1200×630·<b>57,494바이트</b>). 크롤러마다 어느 것을 쓰는지가 달라, 어떤 곳은 <b>코드보다 2.4배 무거운 GIF</b>를 카드로 받습니다. 둘 다 규격(1200×630)은 맞습니다. 하나만 남기거나, GIF를 <code>og:video</code>로 돌리는 편이 맞습니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>② hreflang 0개 — 영어 콘텐츠에 주소가 없다</h3>
+          <p>사이트에는 KO/EN 토글이 있고, 정적 레이어에는 <b>영어 FAQ 14개</b>가 들어갑니다. 그런데 <code>hreflang</code>은 <b>0개</b>이고 언어별 주소도 없습니다. 언어 전환이 React 상태라서, 크롤러가 보는 영어는 &ldquo;한국어 페이지 안의 영어 문단&rdquo;입니다. 영어 질의로 인용되려면 <code>/en/</code> 같은 주소나 최소한 <code>hreflang</code>이 필요합니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>③ 검색 소유확인 메타가 주석으로 비어 있다</h3>
+          <p><code>index.html</code> 14~18줄에 <code>naver-site-verification</code>과 <code>google-site-verification</code> 자리가 <b>주석</b>으로 있습니다(값은 <code>여기에_네이버_코드</code>). 이 저장소에는 소유확인 흔적이 없습니다. 다른 경로로 등록했을 수 있으나, <b>저장소만 보면 미등록</b>입니다. 사이트맵이 아무리 잘 만들어져도 <b>제출되지 않으면</b> 아무 일도 일어나지 않습니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>④ 직함 표기가 구조화 데이터와 본문에서 다르다</h3>
+          <p><code>Person.jobTitle</code>에는 <b>&ldquo;AID HUB 센터 팀장&rdquo;</b>, 본문 설명과 FAQ에는 <b>&ldquo;DIT AI 허브센터 팀장&rdquo;</b>이 쓰입니다. 사람에게는 같은 자리지만, 기계에게는 다른 기관 이름입니다. <code>Person</code>은 인물 식별의 기준점이라 이런 표기 차이가 그대로 &ldquo;다른 사람&rdquo;의 근거가 됩니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 기계가 읽는 자기소개에 오타가 하나 있다</h3>
+          <p><code>Person.description</code>에 <b>&ldquo;바이브코딩 실진가&rdquo;</b>가 있습니다(&ldquo;실전가&rdquo;의 오타). 화면에 보이지 않는 문장이라 아무도 고치지 않았습니다. 그런데 이 문장은 <b>AI가 이 사람을 소개할 때 인용할 1순위 후보</b>입니다. 숨은 층일수록 교정이 늦습니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑥ 자격은 8개, 증명서는 11장, FAQ 문장은 11개</h3>
+          <p><code>Person.hasCredential</code>에 <b>8개</b>, 화면의 DNS 인증 카드는 <b>11개</b>(<code>certs.js</code> 11건·이미지 11장), FAQ 답변 문장은 &ldquo;총 <b>11개</b> 과정 141시간&rdquo;입니다. 구조화 데이터가 3개 뒤처져 있습니다. 자격은 이 사이트에서 가장 강한 신뢰 신호인데, 그중 셋이 기계에게 없습니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑦ 강연은 5건인데 화면 숫자는 4회다</h3>
+          <p><code>content.js</code>의 <code>lectures</code> 배열은 <b>5건</b>(2026.05·07·07·11·12)입니다. 그런데 같은 파일의 <code>ledger</code>는 &ldquo;Invited Lectures — 2026 한 시즌에만 <b>4</b>회&rdquo;로 적혀 있습니다. 12월 11일 커밋이 강연 1건을 추가하면서 <b>숫자를 고치지 않았습니다</b>(그 커밋은 정확히 1줄 삽입). 테스트가 0개라 빌드가 이걸 잡아 주지 않습니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑧ <code>sameAs</code>에 LinkedIn이 없다</h3>
+          <p>이 사이트의 <code>Person.sameAs</code> 10개(ORCID·Scholar·Wikidata·블로그·인스타·유튜브·GitHub 등)에 <b>LinkedIn이 없습니다</b>. 반대로 이 연재의 글 페이지들에는 <code>linkedin.com/in/prof-kimkanghoon</code>이 들어 있습니다. 인물 동일성(엔티티)을 묶는 목록에서 <b>직업 프로필 하나가 빠진</b> 상태입니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑨ 인스타 수치가 번들 데이터에 고정되어 있다</h3>
+          <p>화면의 &ldquo;<b>812</b> 게시물 · <b>1,215</b> 팔로워&rdquo;는 <code>content.js</code>에 적힌 값입니다. 연동 API가 Pages에서 404이므로 <b>갱신될 경로가 없습니다</b>. 숫자가 틀렸다는 뜻은 아니고, <b>그날의 스냅숏이 영원히 남는다</b>는 뜻입니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑩ 저장소에는 라이브 사이트로 가는 길이 없다</h3>
+          <p>GitHub 저장소의 <b>description·homepage·topics가 모두 비어 있고</b>, README와 LICENSE도 <b>0개</b>입니다. 라이브는 <code>skyman200.github.io/profcook/</code>이지만, GitHub에서 이 저장소를 발견한 사람(AI 포함)이 <b>사이트로 넘어올 링크가 없습니다</b>. 코드는 &ldquo;사람을 소개하는 사이트&rdquo;인데 저장소는 &ldquo;소개되지 않는 코드&rdquo;입니다.</p>
+        </div>
+
+        <div class="item">
+          <h3>⑪ 테스트 0 · 린트 0 — 빌드가 유일한 검사</h3>
+          <p><code>package.json</code>에는 <code>dev</code>·<code>build</code>·<code>preview</code>·<code>build:evidence</code>만 있습니다. 테스트 파일 0개, ESLint 0개. 위의 ⑥⑦ 같은 데이터 어긋남을 잡아 줄 장치가 <b>구조적으로 없습니다</b>. 데이터가 곧 콘텐츠인 사이트에서는 &ldquo;숫자와 목록이 맞는가&rdquo;를 확인하는 30줄짜리 스크립트 하나가 테스트보다 값어치가 큽니다.</p>
+        </div>
+
+        <h2><span class="idx">12</span>민감정보 점검 — 비밀값 0건</h2>
+        <p>공개 저장소이므로 한 번은 확인해야 할 부분입니다. 추적 163파일의 텍스트(HTML·JS·JSX·MJS·JSON·YML·TXT·XML)를 스캔했습니다.</p>
+
+        <table>
+          <tr><th>항목</th><th>결과</th></tr>
+          <tr><td>API 키·토큰·비밀번호 값</td><td><b>0건</b>. 인스타 장기 토큰은 <code>process.env.IG_ACCESS_TOKEN</code>이라는 <b>이름만</b> 있고 값은 없습니다</td></tr>
+          <tr><td>이메일</td><td><code>cdi3477@dit.ac.kr</code> <b>150회</b> — 공개 연락처로 의도된 값. 그 외는 라이브러리 저작자·예제 주소(three.js·dotenvx)</td></tr>
+          <tr><td>전화번호·주민등록번호 패턴</td><td><b>0건</b></td></tr>
+          <tr><td>증명서 이미지 11장</td><td>표본 확인(cert1): <b>이름과 과정·기간·시간만</b> 있고 생년월일·발급번호는 없음</td></tr>
+          <tr><td>임상·현장 사진</td><td>표본 확인(clinic-1): 환자 <b>얼굴이 나오지 않는 구도</b>. 보도 사진 18장은 언론이 배포한 기사 사진</td></tr>
+        </table>
+
+        <p>정직하게 한계도 적습니다. <b>93장 전부를 눈으로 확인하지는 않았습니다</b> — 폴더별로 보도 18·증명서 11·앱 화면 15·인스타 8·논문 표지 7·유튜브 6·현장·인물 사진이 섞여 있고, 표본 두 장과 파일명·용도를 근거로 판단했습니다. 앱 화면 15장은 이 연재에서 이미 다룬 시스템들의 화면입니다.</p>
+
+        <p>비밀값이 없다는 사실은 이 저장소의 성격과 맞습니다. 여기에는 <b>가짜 결제 키도, 테스트 계정도, 실습용 비밀번호도 없습니다</b>. 실제로 쓰는 사이트이고, 실제로 쓰는 것에는 비밀이 없어야 합니다. 앞 편들에서 찾은 구멍들(소스에 적힌 PIN, 번들에 남은 관리자 비밀번호)은 <b>실습·교재 저장소</b>에서 나왔습니다. 이 사이트는 그런 종류의 실수를 할 여지가 없는 구조입니다 — 대신 <b>틀린 숫자</b>를 남기는 실수를 하고 있습니다.</p>
+
+        <h2><span class="idx">13</span>Q&amp;A</h2>
+        <div class="qa">
+          <h3><span>Q1</span>왜 이 저장소인가? 앱도 아니잖아.</h3>
+          <p>1편의 대상이 <b>이 사이트</b>였습니다. 1~37편에서 저장소 서른 개 남짓을 다뤘지만, 그 모든 편의 <b>목적지</b>는 여기였고 정작 이 저장소는 한 번도 실측한 적이 없었습니다. 공개·비포크·실커밋 73개(전부 제 것)·지금 HTTP 200. 조건을 다 만족하면서 &ldquo;아직 안 쓴 것&rdquo;은 이것 하나였습니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>코드가 1만 줄도 안 되는데 한 편이 되나?</h3>
+          <p>이 저장소의 산출물은 코드가 아닙니다. <b>index.html의 93%가 JSON-LD</b>이고, <b>본문 텍스트의 72.6%가 크롤러용</b>입니다. 37편에서 &ldquo;171줄짜리 저장소&rdquo;를 한 편으로 쓴 것과 같은 이유입니다 — <b>줄 수가 아니라 그 저장소가 무엇을 하는지</b>가 기준입니다. 이 사이트가 하는 일은 하나입니다. <b>기계가 나를 정확히 읽게 만드는 것.</b></p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>이 사이트 덕분에 &lsquo;AI 전문가&rsquo;로 검색되나?</h3>
+          <p>이 글은 그 질문에 답하지 않습니다. 순위는 이 저장소 <b>밖</b>에서 정해집니다 — 도메인 권위, 언론 보도, 다른 사이트의 링크, 그리고 무엇보다 <b>이름이 붙은 활동</b>. 저장소가 보장할 수 있는 것은 <b>&ldquo;읽히는 것&rdquo;까지</b>입니다. 읽히게 만드는 일과 1등이 되게 만드는 일은 다르고, 후자는 여기서 측정할 수 없습니다. 다만 하나는 말할 수 있습니다 — 오타와 표기 불일치(④⑤)를 고치는 것은 <b>순위와 무관하게 지금 당장 옳은 일</b>입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>사진이 96%인 사이트의 유지비는?</h3>
+          <p>호스팅 <b>0원</b>(GitHub Pages), 빌드 <b>5초</b>, 커스텀 도메인 없음(<code>github.io</code> 서브패스). 대신 저장소가 20MB, 클론이 21MB이고, 사진을 추가할 때마다 그만큼 늘어납니다. 지금 크기에서는 문제가 되지 않습니다. 다만 Pages는 배포 용량 상한(1GB)이 있어, 사진을 계속 이 방식으로 쌓으면 <b>10년 뒤에 문제</b>가 됩니다. 그때는 이미지 최적화 파이프라인 하나를 붙이면 됩니다.</p>
+        </div>
+
+        <h2><span class="idx">14</span>에필로그 — 사람에게 보이는 것과 기계가 읽는 것</h2>
+        <p>이 사이트에서 사람이 보는 것은 히어로 영상 16.6초, 큰 세리프 두 단어(CAN YOU REHABILITATE A SYSTEM?), 사진, 그리고 스크롤에 따라 흐르는 짧은 문단입니다. 텍스트는 <b>13,511자</b>. 기계가 읽는 것은 그 아래 숨은 <b>35,742자</b>입니다 — 질문 75개, 논문 13편, 자격 8개, 경력, 강연, 보도, 시스템 22종의 설명.</p>
+
+        <p>처음 이 사이트를 만들 때는 이렇게 될 줄 몰랐습니다. 7월 9일 첫 커밋은 &ldquo;소개 웹앱&rdquo;이었습니다. 9월 13~14일 이틀에 34커밋이 몰린 구간이 <b>성격이 바뀐 지점</b>입니다 — 그때 들어온 것이 <code>FAQPage</code>와 다국어 질문이고, 그 뒤로 이 저장소의 커밋은 대부분 <b>사실을 기계가 읽을 형태로 더하는 일</b>이었습니다. 사이트를 예쁘게 만드는 일은 7월에 끝났고, 9월 이후는 <b>색인 작업</b>입니다.</p>
+
+        <p>그래서 이 편의 결론은 디자인이 아니라 <b>정합성</b>입니다. 사이트가 두 겹이 되면, <b>두 겹이 서로 다른 말을 하는 순간</b>이 반드시 옵니다. 자격은 8개인데 증명서는 11장이고, 강연은 5건인데 화면은 4회이고, 직함은 두 이름이고, 자기소개에는 오타가 있습니다. 전부 <b>사람이 보지 않는 층</b>에서 일어난 일입니다. 보이지 않으니 아무도 고치지 않았고, 테스트가 없으니 빌드도 잡지 않았습니다.</p>
+
+        <p>한 가지는 분명히 해 두겠습니다. 이 사이트는 <b>작동합니다</b>. 커밋 38초 뒤에 배포되고, 오늘 빌드한 산출물이 라이브와 바이트까지 같고, 크롤러에게 줄 문장 45,429자가 매 빌드마다 새로 만들어집니다. 73커밋으로 154일을 버틴 사이트이고, 그 사이 코드는 거의 바뀌지 않았습니다. <b>바뀐 것은 사실이고, 사실을 옮기는 일은 이 사이트가 가장 잘하는 일</b>입니다.</p>
+
+        <p><b>프로필 사이트를 만든다는 것은, 나에 대해 기계가 인용할 문장을 미리 써 두는 일입니다. 그 문장이 틀리면, 나는 틀린 채로 인용됩니다.</b></p>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../vrsurvey/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[37편] 링크 미리보기 한 장이 페이지를 만들었다 — 22시간 56분·3커밋·171줄, 방문재활 설문 배포와 소스에 남은 4자리</span>
+          <span class="d">설문은 27문항·15분·익명. 그 링크가 카드로 열리게 하려고 만든 정적 페이지 51줄, 운영자 키패드 120줄. 저장소 무게의 98.75%는 코드가 아니라 OG 이미지 두 장이었고, 그 171줄 안에 공개 저장소 소스와 커밋 메시지에 그대로 적힌 4자리 PIN이 있었습니다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#GEO</span>
+          <span>#JSONLD</span><span>#schema.org</span><span>#프리렌더</span><span>#검색최적화</span>
+          <span>#프로필사이트</span><span>#GitHubPages</span><span>#1인개발</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
