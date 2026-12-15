@@ -99,7 +99,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~37편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~39편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -527,6 +527,23 @@ https://skyman200.github.io/vibe-coding/profcook/
 결함 11개: ① `og:image` 이중 선언 — GIF 1,836,732바이트 먼저, JPG 57,494 나중(둘 다 1200×630) ② `hreflang` 0·언어별 URL 없음(영어 FAQ 14는 정적 레이어 문단으로만) ③ naver/google 소유확인 메타가 주석(`여기에_네이버_코드`) ④ `Person.jobTitle` &ldquo;AID HUB 센터 팀장&rdquo; vs 본문 &ldquo;DIT AI 허브센터 팀장&rdquo; ⑤ `Person.description` 오타 &ldquo;실진가&rdquo; ⑥ `hasCredential` **8** vs 증명서 11장 vs FAQ &ldquo;11개 과정 141시간&rdquo; ⑦ `ledger` &ldquo;초청 강연 4회&rdquo; vs `lectures` **5건**(12-11 커밋이 1줄만 추가) ⑧ `sameAs` 10개에 LinkedIn 없음(글 페이지에는 있음) ⑨ 인스타 수치 번들 고정 ⑩ 저장소 description·homepage·topics 비어 있고 README·LICENSE 0개 ⑪ 테스트 0·lint 0 — 빌드가 유일한 검사.
 민감정보: 추적 163파일 텍스트 스캔 결과 키·토큰·비밀번호 값 **0건**(인스타 장기 토큰은 `process.env.IG_ACCESS_TOKEN` 이름만), 이메일 `cdi3477@dit.ac.kr` **150회**(의도된 공개 연락처), 전화·주민등록번호 패턴 **0건**, 증명서 표본(cert1)은 이름·과정·기간·시간만, 임상 사진 표본(clinic-1)은 환자 얼굴 미노출 — 93장 전수 확인은 아님.
 미실행·미확인: og 카드가 실제로 어떻게 뜨는지(카카오·텔레톡 등 클라이언트별), 검색엔진 색인·순위, 정적 레이어가 클로킹으로 평가되는지, 사진 93장 전수 육안 확인.
+
+### 39편 — 빌드는 성공했는데 화면이 없다: 51장 강의 덱 1,836줄과 빠진 한 줄, 커밋 2개·125초 (2026-12-15)
+https://skyman200.github.io/vibe-coding/kim-cook-ppt/
+강의 덱이다(저장소 `skyman200/kim-cook-ppt`, **비공개·비포크**, AI Studio에서 내보낸 React 19·Vite 6 앱, `@google/genai`·`lucide-react`, 라우터 없음). "통증의 기전과 임상 해부학" 51장 + Gemini 이미지 스튜디오.
+규모: 2025-11-28 15:38:41~15:40:49 KST. 저장소 생성 **15:38:41**, 첫 커밋 **15:38:43**(2초 뒤), 둘째 커밋 **15:40:48**(**125초** 뒤), 푸시 **15:40:49** — 전체 **2분 8초**. 커밋 2개: `cf8c859` "Initial commit"(README 11줄) → `f16dec7` "feat: Initialize project structure and dependencies"(15파일 **+1,830/−5**, 본문 12줄이 도구가 쓴 파일 목록). 작성자 표기 **1종**(`skyman200`), 커밋 작성자 이메일은 개인 주소 1종(값 미기재). 382일 동안 추가 커밋 0.
+구성: 추적 **15파일 83,038바이트·1,836줄**(코드 1,595·주석 92·공백 105) — `data/slides.tsx` **915줄 47,000바이트(56.6%)**, `IntroAnimation.tsx` 236·8,100, `ImageEditor.tsx` 192·11,206, `SlideDeck.tsx` 189·9,171, `geminiService.ts` 92·2,554, `index.html` 43·1,421, 나머지 9개 169·3,586. 슬라이드 51장(id 1~51), 레이아웃 `title` 3·`content` 35·`split` 13, `imagePrompt` **10**, `image:` **0**. 한국어 1,955자. Tailwind 클래스 429회·고유 토큰 277.
+빌드 실측(Linux x86_64·Node 22.14.0 내려받아 실행): `npm install` **105패키지 19초**, `npm run build`(vite 6.4.6) **exit 0** — "✓ 2 modules transformed", **101ms**, `dist/`는 `index.html` **1.42kB(gzip 0.68)** 1파일, **JS·CSS 0개**. `tsc --noEmit` **exit 0**. 원인: `index.html`의 `<body>`에 `<div id="root"></div>`만 있고 `<script type="module" src="/index.tsx">`가 없다(AI Studio 런타임이 직접 마운트하므로 미리보기는 뜬다). dev 서버 실측: `/` **200·1,673바이트**, `index.tsx` 참조 **0개**, `/index.tsx`는 **200**으로 변환 제공 — 아무도 부르지 않는다.
+수정 실험: 복사본에서 그 한 줄만 넣고 재빌드 → **1,699모듈**, **2.41초**, `dist/assets/index-DtndtTso.js` **340.80kB(gzip 101.72)**, `index.html` 1.50kB. 의존성: `package-lock.json` **미커밋**(`.gitignore`에도 없음) → `@google/genai ^1.30.0`→**1.52.0**, `react ^19.2.0`→**19.3.1**, `vite ^6.2.0`→**6.4.6**, `typescript ~5.8.2`→5.8.3, `@vitejs/plugin-react ^5.0.0`→5.2.0, `@types/node ^22.14.0`→22.20.8.
+인트로: canvas 4단계 **6,500ms**(scaleDuration 2,000·wait 1,000·fadeOut 1,000·explosion 2,500), 600px→120px 3차 이징, 클릭 시 건너뛰고 `showIntro`가 false로 고정되어 재생 1회. 입자는 2px 격자·alpha>128, 1920×1080 후보 518,400 → 같은 조건 래스터로 &ldquo;COOK&rdquo; 알파 픽셀 19,942·입자 **약 4,988개**(canvas 실측이 아닌 근사). Google Fonts는 Montserrat **400·600·800**만 로드하는데 canvas는 `900`을 요청 → 합성 굵기/폴백.
+이미지 스튜디오: `gemini-2.5-flash-image`, 함수 3개(`generateImage`·`editImageWithGemini`·`fileToGenerativePart`), Edit/Create 두 모드. 결과는 `slideImages` React 상태에만 존재 — 저장·다운로드 경로 없음, 새로고침 시 소멸. 업로드 크기 제한·리사이즈·형식 검사 없음(`image/*`만), 실패는 `alert()` 한 줄.
+보안: 추적 15파일 전수 검색에서 Gemini 키·토큰 값 **0건**, `.env` 0개. 다만 `vite.config.ts`의 `define`이 `process.env.API_KEY`/`GEMINI_API_KEY`를 **번들에 평문 인라인** — 배포하면 키가 클라이언트에 노출되고, 서버 프록시·요청 제한·사용량 상한이 없다. `.gitignore`는 `*.local`만 제외해 `.env`는 커밋될 수 있는 상태.
+UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 확인하지 않아(`if (showIntro) return`만) 스튜디오 textarea에서 **스페이스·Arrow가 슬라이드를 전환**; Tailwind Play CDN + `animate-in fade-in zoom-in`(`tailwindcss-animate` 미설치)으로 등장 애니메이션 무동작; Font Awesome 6.4.0 CSS를 로드하지만 `fa-` 사용 **0회**; lucide 미사용 import 3개(`Camera`·`Eraser`·`ImagePlus`); `IntroAnimation`의 `useEffect` 의존성에 인라인 `onComplete`가 들어가 부모 리렌더 시 타이머 리셋; 실패가 `alert()`뿐.
+정합성: 제목 번호 **14가 없다**(01~13 → &ldquo;PART II&rdquo; → 15~48, &ldquo;PART I&rdquo;도 없음), 하단 표기 **&ldquo;02 / 50&rdquo;~&ldquo;49 / 50&rdquo; 48장** vs 우하단 카운터 **&ldquo;SLIDE n / 51&rdquo;** — 같은 화면에 총 장수 두 개. 51번 슬라이드는 `content: null`이고 `slide.id === 51` 하드코딩이 3곳(본문 교체·툴바 findIndex·헤더 숨김).
+디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
+저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
+미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
 
 ## 학술 논문 (국제) — Journal of Physical Therapy Science 7편
 

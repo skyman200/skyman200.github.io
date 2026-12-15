@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 39편] 빌드는 성공했는데 화면이 없다 — 51장 강의 덱 1,836줄과 빠진 한 줄, 커밋 2개·125초 | 김강훈 교수</title>
+    <meta name="description" content="김강훈 교수의 강의 덱 저장소 skyman200/kim-cook-ppt(비공개·비포크·AI Studio 내보내기·React 19/Vite 6). 2025-11-28 15:38:41~15:40:49 KST 저장소 생성부터 마지막 푸시까지 2분 8초·커밋 2개(사이 125초)·추적 15파일 83,038바이트·1,836줄(data/slides.tsx 915줄 47,000바이트=56.6%). 슬라이드 51장 중 title 3·content 35·split 13, 이미지 파일 0장·생성 프롬프트 10개 — 4·25·42번 3장은 영원한 Visual Placeholder. 이 글에서 직접 실행(Node 22.14.0 내려받아): npm install 105패키지 19초, npm run build exit 0이지만 2모듈·101ms·dist/index.html 1.42kB·JS 0바이트 — index.html에 index.tsx를 부르는 모듈 스크립트가 없어 화면이 뜨지 않는다. dev 서버도 200·1,673바이트에 스크립트 0. 한 줄을 넣으면 1,699모듈·2.41초·앱 JS 340.80kB(gzip 101.72). tsc --noEmit 0. 의존성은 lockfile 미커밋으로 범위 드리프트(@google/genai 1.52.0·vite 6.4.6). 추가: 인트로 6,500ms·입자 약 4,988개(2px 격자 근사), Montserrat 400·600·800 로드 vs canvas 900 요청, API 키가 vite define으로 번들 인라인, 키보드 핸들러가 입력 포커스를 무시해 프롬프트의 스페이스가 슬라이드를 넘김, 제목 번호 14 없음·하단 /50 vs 카운터 /51, 그라데이션 13·발광 9·rounded-3xl 38. 결함 12개와 민감정보 0건 점검까지." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, AI Studio, Gemini, Nano Banana, gemini-2.5-flash-image, React 19, Vite, 빌드, 트리쉐이킹, 정적 진입점, index.html, canvas 인트로, 강의 덱, 슬라이드, 물리치료 교육, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/kim-cook-ppt/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/kim-cook-ppt/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/kim-cook-ppt/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 39편] 빌드는 성공했는데 화면이 없다 — 51장 강의 덱 1,836줄과 빠진 한 줄, 커밋 2개·125초" />
+    <meta property="og:description" content="51장·1,836줄. npm run build는 exit 0, 산출물은 1.42kB HTML 한 장, JS 0바이트. index.html이 index.tsx를 부르는 한 줄이 없습니다. 그 한 줄을 넣으면 1,699모듈·340.80kB. 세 장은 영원한 Visual Placeholder, 번호 14는 없고, /50과 /51이 같은 화면에 있습니다." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-15" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 39편] 빌드는 성공했는데 화면이 없다 — 51장 강의 덱과 빠진 한 줄" />
+    <meta name="twitter:description" content="빌드 exit 0, 산출물 1.42kB, JS 0바이트. 한 줄을 넣으니 1,699모듈·340.80kB. 51장 중 3장은 빈 상자, 번호 14는 없고 총 장수는 두 개." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/kim-cook-ppt/#article",
+      "headline": "[바이브 코딩 실전기 39편] 빌드는 성공했는데 화면이 없다 — 51장 강의 덱 1,836줄과 빠진 한 줄, 커밋 2개·125초",
+      "alternativeHeadline": "강의 덱 kim-cook-ppt — 51장·1,836줄, 빌드는 exit 0인데 산출물은 1.42kB HTML 한 장. 빠진 한 줄을 넣으면 1,699모듈·340.80kB",
+      "description": "김강훈 교수의 강의 덱 저장소 skyman200/kim-cook-ppt(비공개·비포크·AI Studio 내보내기·React 19/Vite 6). 2025-11-28 15:38:41~15:40:49 KST 저장소 생성부터 마지막 푸시까지 2분 8초·커밋 2개(사이 125초)·추적 15파일 83,038바이트·1,836줄(data/slides.tsx 915줄 47,000바이트=56.6%). 슬라이드 51장 중 title 3·content 35·split 13, 이미지 파일 0장·생성 프롬프트 10개 — 4·25·42번 3장은 영원한 Visual Placeholder. 이 글에서 직접 실행(Node 22.14.0 내려받아): npm install 105패키지 19초, npm run build exit 0이지만 2모듈·101ms·dist/index.html 1.42kB·JS 0바이트 — index.html에 index.tsx를 부르는 모듈 스크립트가 없어 화면이 뜨지 않는다. dev 서버도 200·1,673바이트에 스크립트 0. 한 줄을 넣으면 1,699모듈·2.41초·앱 JS 340.80kB(gzip 101.72). tsc --noEmit 0. 의존성은 lockfile 미커밋으로 범위 드리프트(@google/genai 1.52.0·vite 6.4.6). 추가: 인트로 6,500ms·입자 약 4,988개(2px 격자 근사), Montserrat 400·600·800 로드 vs canvas 900 요청, API 키가 vite define으로 번들 인라인, 키보드 핸들러가 입력 포커스를 무시해 프롬프트의 스페이스가 슬라이드를 넘김, 제목 번호 14 없음·하단 /50 vs 카운터 /51, 그라데이션 13·발광 9·rounded-3xl 38. 결함 12개와 민감정보 0건 점검까지.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, AI Studio, Gemini, Nano Banana, React, Vite, 빌드, 강의 덱, 김강훈"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "39편 강의 덱",
+          "item": "https://skyman200.github.io/vibe-coding/kim-cook-ppt/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>39편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 39 &middot; 강의 덱 (kim-cook-ppt)</p>
+        <h1>[바이브 코딩 실전기 39편] 빌드는 성공했는데 화면이 없다 — 51장 강의 덱 1,836줄과 빠진 한 줄, 커밋 2개·125초</h1>
+        <p class="subhead">이 저장소의 <code>npm run build</code>는 <b>exit 0</b>을 돌려주고 <b>1.42kB짜리 HTML 한 장</b>을 남깁니다. 자바스크립트는 <b>0바이트</b>입니다. <code>index.html</code>이 <code>index.tsx</code>를 부르는 <b>한 줄</b>이 없기 때문입니다. 그 한 줄을 넣으면 <b>1,699모듈·340.80kB(gzip 101.72)</b>가 나옵니다. 51장 중 3장은 영원히 &ldquo;Visual Placeholder&rdquo;이고, 슬라이드 번호 <b>14는 없고</b>, 하단은 &ldquo;49 / 50&rdquo;인데 우하단은 &ldquo;SLIDE 49 / 51&rdquo;입니다.</p>
+
+        <div class="meta">
+          <div><strong>저장소</strong> skyman200/kim-cook-ppt (비공개·비포크)</div>
+          <div><strong>기간</strong> 2025-11-28 15:38:41 ~ 15:40:49 KST</div>
+          <div><strong>커밋</strong> 2개</div>
+          <div><strong>읽는 시간</strong> 약 13분</div>
+        </div>
+
+        <p class="lede">서른아홉 번째 편입니다. 앞의 서른여덟 편은 대부분 <b>며칠에서 몇 달에 걸쳐 커밋을 쌓은</b> 저장소였습니다. 이번은 다릅니다. 저장소 생성부터 마지막 푸시까지 <b>2분 8초</b>, 커밋 <b>2개</b>, 그 사이 <b>125초</b>. 사람이 만든 기록이 아니라 <b>도구가 내보낸(export) 기록</b>입니다. 그리고 그 기록에는 작업 과정이 남아 있지 않습니다 — 남아 있는 것은 <b>결과물과 그 결과물이 실행되지 않는 이유</b>입니다.</p>
+
+        <p>2025년 11월 28일 오후 3시 38분에 만든 &ldquo;통증의 기전과 임상 해부학&rdquo; 강의 덱입니다. 슬라이드 <b>51장</b>, 코드 <b>1,836줄</b>, 사진 <b>0장</b>, 이미지 생성 프롬프트 <b>10개</b>. 오늘 다시 클론해서 의존성을 설치하고 빌드했습니다. 빌드는 <b>성공</b>했습니다. 그리고 <b>아무것도 뜨지 않았습니다</b>.</p>
+
+        <h2><span class="idx">01</span>2분 8초 — 커밋 2개는 작업 기록이 아니라 인수인계 기록이다</h2>
+        <p>저장소는 <b>2025-11-28 15:38:41 KST</b>에 만들어졌습니다. 첫 커밋은 그로부터 <b>2초 뒤</b>(15:38:43), 마지막 커밋은 <b>2분 5초 뒤</b>(15:40:48), 푸시는 <b>1초 뒤</b>(15:40:49)에 끝납니다. 저장소 생성부터 푸시 완료까지 <b>128초</b>입니다.</p>
+
+        <table>
+          <tr><th>커밋</th><th>시각 (KST)</th><th>제목</th><th>변경</th></tr>
+          <tr><td><code>cf8c859</code></td><td>15:38:43</td><td>Initial commit</td><td>README 1파일 +11줄</td></tr>
+          <tr><td><code>f16dec7</code></td><td>15:40:48</td><td>feat: Initialize project structure and dependencies</td><td>15파일 <b>+1,830 / −5</b></td></tr>
+        </table>
+
+        <p>두 번째 커밋은 15개 파일을 한꺼번에 넣고, 본문에 무엇을 넣었는지 12줄로 나열합니다 — <code>package.json</code>, <code>index.html</code>, <code>index.tsx</code>, <code>tsconfig.json</code>, <code>vite.config.ts</code>, <code>.gitignore</code>, <code>README.md</code>, <code>metadata.json</code>, <code>types.ts</code>, <code>services/geminiService.ts</code>, <code>components/IntroAnimation.tsx</code>&hellip; 그리고 마지막 줄이 이 커밋의 성격을 정확히 말합니다. <b>&ldquo;This commit establishes the foundational structure for the NeuroMechanics Deck &amp; AI Studio application.&rdquo;</b></p>
+
+        <p>이 연재에서 다룬 저장소들과 나란히 놓으면 숫자가 눈에 띕니다. 36편 18커밋(20시간 50분), 37편 3커밋(22시간 56분), 38편 73커밋(154일). 여기는 <b>2커밋(2분 8초)</b>입니다. 커밋 수가 적다고 일이 적었던 것이 아닙니다. <b>작업은 다른 도구 안에서 일어났고, GitHub에는 결과만 떨어졌습니다.</b> AI Studio에서 앱을 만들고 GitHub로 내보내면 이렇게 됩니다 — 저장소가 먼저 생기고, 2초 뒤에 첫 커밋이 붙고, 2분 뒤에 전체 파일이 한 번에 들어옵니다.</p>
+
+        <div class="note">
+          <p>그래서 이 저장소의 커밋 로그로는 &ldquo;무엇을 고민했는지&rdquo;를 알 수 없습니다. 대신 알 수 있는 것이 있습니다. <b>내보낸 시점의 상태가 곧 완성도</b>라는 것. 내보내기 이후 한 번도 손대지 않았으므로, 여기 남은 결함은 <b>그때의 나와 도구가 함께 놓친 것</b>입니다. 오늘 382일 만에 처음으로 그 상태를 실행해 봤습니다.</p>
+        </div>
+
+        <p>부수적인 차이도 하나 있습니다. 38편 저장소는 작성자 표기가 세 가지(<code>Kim Kanghoon</code>·<code>skyman200</code>·<code>Kanghoon Kim</code>)로 갈렸는데, 여기는 <b>두 커밋 모두 <code>skyman200</code></b> 하나입니다. 도구가 한 번에 밀어 넣었기 때문입니다. 대신 커밋 작성자 이메일은 개인 주소 1종이 그대로 박혀 있습니다(값은 이 글에 쓰지 않습니다). AI Studio 내보내기는 <b>커밋 신원을 내 계정 기본값에서 가져옵니다</b> — 공개 저장소로 내보냈다면 그 주소가 공개 이력에 남았을 것입니다.</p>
+
+        <h2><span class="idx">02</span>1,836줄의 무게중심은 슬라이드 하나에 있다 — <code>data/slides.tsx</code> 915줄</h2>
+        <p>추적 파일 <b>15개</b>, 합계 <b>83,038바이트</b>. 마지막 개행 없이 끝나는 파일이 10개라 줄 수는 세는 방법에 따라 1,836줄(git diff 기준 +1,830/−5)입니다. 파일별로 세면 이렇습니다.</p>
+
+        <table>
+          <tr><th>파일</th><th>줄</th><th>바이트</th><th>내용</th></tr>
+          <tr><td><code>data/slides.tsx</code></td><td><b>915</b></td><td><b>47,000</b></td><td>슬라이드 51장의 제목·본문·JSX 레이아웃</td></tr>
+          <tr><td><code>components/IntroAnimation.tsx</code></td><td>236</td><td>8,100</td><td>canvas 입자 인트로(4단계)</td></tr>
+          <tr><td><code>components/ImageEditor.tsx</code></td><td>192</td><td>11,206</td><td>이미지 생성·편집 스튜디오</td></tr>
+          <tr><td><code>components/SlideDeck.tsx</code></td><td>189</td><td>9,171</td><td>덱 셸·키보드·내비게이션</td></tr>
+          <tr><td><code>services/geminiService.ts</code></td><td>92</td><td>2,554</td><td>Gemini 이미지 API 3함수</td></tr>
+          <tr><td><code>index.html</code></td><td>43</td><td>1,421</td><td>셸 — Tailwind CDN·importmap</td></tr>
+          <tr><td>나머지 9개(설정·타입·진입점·README)</td><td>169</td><td>3,586</td><td><code>tsconfig</code> 29·<code>vite.config</code> 23·<code>package.json</code> 23&hellip;</td></tr>
+        </table>
+
+        <p>강의 내용이 <b>코드 안에</b> 있습니다. <code>slides.tsx</code> 하나가 전체 바이트의 <b>56.6%</b>, 줄 수의 <b>49.8%</b>입니다. 이 파일 안에 한국어 <b>1,955자</b>가 JSX와 섞여 들어가 있습니다. 슬라이드 본문이 문자열이 아니라 <code>&lt;li className={bulletStyle}&gt;</code> 같은 <b>마크업 그 자체</b>이기 때문입니다.</p>
+
+        <p>이 선택의 대가는 분명합니다. 첫째, <b>강의 내용을 고치려면 코드를 고쳐야 합니다.</b> 목차·본문·강조를 담당 교수가 직접 손댈 수 없고, 조교도 못 합니다. 둘째, <b>내용을 다른 형식으로 꺼낼 수 없습니다.</b> PPT도 PDF도 인쇄물도 없습니다 — 화면에 그리는 것 말고는 출력 경로가 없습니다. 셋째, 슬라이드 하나를 추가하면 <b>파일 하나가 915줄에서 930줄이 됩니다</b>. 이 연재에서 여러 번 확인한 것과 같은 구조입니다. <b>데이터와 프레젠테이션이 한 파일에 있으면, 그 파일은 콘텐츠를 늘릴 때마다 같이 무거워집니다.</b></p>
+
+        <h2><span class="idx">03</span>51장 — 레이아웃은 3종, 이미지 프롬프트는 10개, 이미지 파일은 0개</h2>
+        <p>슬라이드는 <code>id</code> 1번부터 51번까지 빠짐없이 있습니다. 레이아웃은 세 종류입니다 — <b>title</b>(표지·구획·마무리) 3장, <b>content</b> 35장, <b>split</b>(좌 텍스트·우 이미지) 13장. 문제는 <b>split 13장</b>입니다.</p>
+
+        <table>
+          <tr><th>구분</th><th>장</th><th>상태</th></tr>
+          <tr><td>이미지 생성 프롬프트 있음</td><td><b>10</b></td><td>버튼 &ldquo;GENERATE WITH NANO BANANA&rdquo;로 즉석 생성</td></tr>
+          <tr><td>이미지 파일(<code>image:</code>) 있음</td><td><b>0</b></td><td>저장소에 이미지 0바이트</td></tr>
+          <tr><td>둘 다 없음</td><td><b>3</b></td><td>슬라이드 4·25·42 — <b>영원한 &ldquo;Visual Placeholder&rdquo;</b></td></tr>
+        </table>
+
+        <p>슬라이드 4번(&ldquo;03. 통증의 두 가지 얼굴&rdquo;), 25번(&ldquo;24. SCM의 이중 신경 지배&rdquo;), 42번(&ldquo;41. 감별: 견갑거근 vs CT Junction&rdquo;)은 오른쪽 절반이 빈 상자입니다. 프롬프트가 없으니 <b>생성 버튼조차 뜨지 않습니다</b>. 점선 테두리 안에 <code>Sparkles</code> 아이콘과 &ldquo;Visual Placeholder&rdquo;라는 글자만 남습니다. 강의 도중 이 세 장에 도달하면 화면 절반이 빈 채로 넘어갑니다.</p>
+
+        <p>나머지 10장은 다릅니다. 프롬프트를 누르면 Gemini 이미지 모델이 그림을 만들어 그 자리에 넣습니다. 즉 이 덱은 <b>&ldquo;이미지 10장을 강의 중에 만들 수 있는 덱&rdquo;</b>입니다. 만들어진 그림은 <code>slideImages</code> 상태 객체에만 들어갑니다 — <b>저장되지 않습니다</b>. 새로고침하면 사라지고, 다음 강의에서 또 만들어야 합니다. 생성된 이미지를 내려받는 버튼도 없습니다(스튜디오 화면에도 없습니다).</p>
+
+        <p>51번 슬라이드는 강의가 아닙니다. 제목 &ldquo;Medical Image Assistant&rdquo;, <code>content: null</code>, 그리고 렌더 함수가 <code>if (slide.id === 51) return &lt;ImageEditor /&gt;</code>로 갈아끼웁니다. 도구를 슬라이드 배열 끝에 <b>가짜 슬라이드로 끼워 넣은</b> 구조입니다. 이 <code>id === 51</code> 하드코딩은 코드 세 곳에 흩어져 있습니다 — 본문 교체, 툴바의 <code>findIndex(s =&gt; s.id === 51)</code>, 헤더 숨김 조건. <b>슬라이드를 하나 추가하거나 순서를 바꾸면 이 세 곳이 조용히 어긋납니다.</b></p>
+
+        <h2><span class="idx">04</span>빌드 exit 0, 산출물 1.42kB — 타입도 빌드도 &ldquo;화면이 뜨는지&rdquo;를 묻지 않는다</h2>
+        <p>여기서부터가 이 글을 쓰는 이유입니다. 저장소를 클론하고 그대로 빌드했습니다. 이 작업 환경에 Node가 없어 <b>Node 22.14.0을 내려받아</b> 실행했습니다(Linux x86_64).</p>
+
+        <table>
+          <tr><th>단계</th><th>결과</th></tr>
+          <tr><td><code>npm install</code></td><td>성공 — <b>105패키지 19초</b></td></tr>
+          <tr><td><code>npm run build</code> (vite 6.4.6)</td><td><b>성공(exit 0)</b> — &ldquo;✓ <b>2 modules transformed</b>&rdquo;, <b>101ms</b></td></tr>
+          <tr><td><code>tsc --noEmit</code></td><td><b>성공(exit 0)</b> — 타입 오류 0</td></tr>
+          <tr><td><code>dist/</code> 내용</td><td><code>index.html</code> <b>1파일, 1.42kB</b>(gzip 0.68) — <b>JS·CSS 0개</b></td></tr>
+        </table>
+
+        <p>빌드가 <b>2개 모듈</b>을 변환했습니다. React 앱이라면 최소 수백 개여야 합니다(38편 저장소는 422모듈, 한 줄 고친 뒤 이 저장소는 1,699모듈). 2개는 <b>index.html 자체</b>입니다. 원인은 <code>index.html</code> 43줄 어디에도 없다는 것 하나입니다.</p>
+
+<pre><code>&lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;</code></pre>
+
+        <p>Vite의 진입점은 <code>index.html</code>이고, 그 안에서 모듈 스크립트를 찾아 따라갑니다. AI Studio는 자기가 <code>index.tsx</code>를 직접 마운트하기 때문에 이 줄이 없어도 미리보기가 뜹니다. 내보내기(export)는 그 줄을 넣어 주지 않습니다. 그래서 <code>&lt;div id="root"&gt;</code>는 영원히 빈 채로 남습니다.</p>
+
+        <p>개발 서버에서도 같습니다. <code>vite</code>를 띄워 직접 요청해 봤습니다 — <b>HTTP 200</b>, 응답 <b>1,673바이트</b>, 그 안에 <code>index.tsx</code>를 부르는 스크립트 <b>0개</b>. <code>/index.tsx</code> 자체는 <b>200</b>으로 변환되어 내려오지만, <b>아무도 그것을 부르지 않습니다</b>. 화면은 검은 배경(<code>body{background:#000}</code>)만 남습니다. 검은 화면은 &ldquo;로딩 중&rdquo;처럼 보이기 때문에, 이 결함은 <b>기다리면 될 것 같은 얼굴</b>로 나타납니다.</p>
+
+        <div class="note">
+          <p>이 편의 제목을 &ldquo;빌드는 성공했는데 화면이 없다&rdquo;로 정한 이유입니다. <b>빌드 성공은 &ldquo;번들이 만들어졌다&rdquo;는 뜻이 아닙니다.</b> Vite는 진입점이 없으면 진입점이 없다고 실패하지 않고, 빈 HTML을 성공적으로 냅니다. 타입 검사도 마찬가지입니다 — <code>tsc</code>는 &ldquo;코드가 서로 맞는가&rdquo;를 보고, <b>&ldquo;이 코드가 실행되는가&rdquo;는 보지 않습니다</b>. 검사 세 개(설치·타입·빌드)가 모두 초록인데 결과물은 0바이트입니다.</p>
+        </div>
+
+        <h2><span class="idx">05</span>한 줄을 넣으면 — 1,699모듈·340.80kB(gzip 101.72), 2.41초</h2>
+        <p>원본은 그대로 두고, 복사본에서 <b>한 줄만</b> 넣고 다시 빌드했습니다.</p>
+
+<pre><code>    &lt;div id="root"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/index.tsx"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+
+        <table>
+          <tr><th>측정</th><th>한 줄 없이</th><th>한 줄 넣고</th></tr>
+          <tr><td>변환 모듈</td><td>2</td><td><b>1,699</b></td></tr>
+          <tr><td>빌드 시간</td><td>101ms</td><td>2.41초</td></tr>
+          <tr><td><code>index.html</code></td><td>1.42kB</td><td>1.50kB</td></tr>
+          <tr><td>앱 JS</td><td><b>없음</b></td><td><code>assets/index-DtndtTso.js</code> <b>340.80kB</b> (gzip <b>101.72kB</b>)</td></tr>
+        </table>
+
+        <p>340.80kB는 이 앱의 실제 크기입니다. React 19 + lucide 아이콘 + Gemini SDK + 슬라이드 51장 + canvas 인트로가 전부 들어간 값입니다. 38편 프로필 사이트의 앱 JS 434.87kB와 비교하면 작은 편입니다 — 이미지가 0장이고, 3D도 없고, 라우터도 없기 때문입니다. <b>1,836줄짜리 저장소의 실행 무게는 340kB</b>입니다. 여기서 문제는 크기가 아니라, <b>이 340kB가 만들어지지도 않고 있었다</b>는 것입니다.</p>
+
+        <p>의존성도 그대로 두면 재현되지 않습니다. <b><code>package-lock.json</code>이 커밋되어 있지 않습니다</b>(<code>.gitignore</code>에도 없어서 설치하면 작업 트리에 생깁니다). <code>package.json</code>은 범위만 적혀 있습니다 — <code>@google/genai ^1.30.0</code> → 실제 설치 <b>1.52.0</b>, <code>react ^19.2.0</code> → <b>19.3.1</b>, <code>vite ^6.2.0</code> → <b>6.4.6</b>. 1년 전에 빌드했을 때와 <b>같은 결과가 나온다는 보장이 없습니다</b>. 2커밋짜리 저장소에서 이건 사소한 문제가 아닙니다 — 이 저장소가 기억하는 유일한 상태가 &ldquo;그때의 의존성&rdquo;인데, 그 상태가 파일로 남아 있지 않습니다.</p>
+
+        <h2><span class="idx">06</span>인트로 6.5초와 입자 4,988개 — 그리고 로드되지 않는 폰트</h2>
+        <p>첫 화면은 슬라이드가 아니라 <b>canvas 애니메이션</b>입니다. 4단계로 진행되고, 시간은 코드에 상수로 박혀 있습니다.</p>
+
+        <table>
+          <tr><th>단계</th><th>시간</th><th>화면</th></tr>
+          <tr><td>1. 확대 → 축소</td><td><b>2,000ms</b></td><td>600px &ldquo;PhD. Kim COOK&rdquo;이 120px까지 줄어듦(3차 이징)</td></tr>
+          <tr><td>2. 대기</td><td>1,000ms</td><td>이 시점에 픽셀을 읽어 입자를 만듦</td></tr>
+          <tr><td>3. 접두어 소거</td><td>1,000ms</td><td>&ldquo;PhD. Kim &rdquo;이 사라지고 &ldquo;COOK&rdquo;만 남음</td></tr>
+          <tr><td>4. 폭발</td><td><b>2,500ms</b></td><td>입자가 사방으로 흩어지며 감쇠(마찰 0.96)</td></tr>
+        </table>
+
+        <p>합계 <b>6,500ms</b>. 강의를 켜면 <b>6.5초</b> 동안 슬라이드가 나오지 않습니다. 화면 아무 곳이나 클릭하면 건너뛸 수 있지만, 그 사실을 알려 주는 문구는 없습니다. 그리고 인트로는 <b>한 번만</b> 재생됩니다 — 1번 슬라이드로 되돌아가도 다시 나오지 않습니다(<code>showIntro</code>가 <code>false</code>로 고정).</p>
+
+        <p>입자는 &ldquo;COOK&rdquo; 네 글자의 픽셀에서 만들어집니다. 2px 격자로 화면을 훑어 알파가 128을 넘는 점만 모으는 방식입니다. 1920&times;1080에서 후보는 <b>518,400개</b>이고, 같은 조건(2px 격자·alpha&gt;128·Montserrat 120px)으로 &ldquo;COOK&rdquo;을 래스터화해 세면 알파 픽셀 <b>19,942개</b>, 입자 <b>4,988개</b>입니다. <small>(canvas 실제 렌더가 아니라 같은 조건으로 다시 그려 센 근사값입니다. 화면이 커지면 후보와 입자가 함께 늘어납니다.)</small></p>
+
+        <p>여기에 작은 불일치가 하나 있습니다. <code>index.html</code>이 불러오는 Montserrat는 <b>400·600·800</b> 세 굵기입니다. 그런데 canvas는 <code>900 ${size}px Montserrat</code>으로 <b>900(Black)</b>을 요청합니다. 900은 없으니 브라우저가 <b>합성 굵기</b>로 흉내 내거나 폴백 글꼴로 그립니다. 파티클이 만들어지는 모양 자체가 <b>설계한 글꼴과 다를 수 있다</b>는 뜻입니다. 픽셀을 읽어 입자를 만드는 코드에서 글꼴이 1순위 폴백이면, 결과는 &ldquo;비슷한 글자&rdquo;입니다.</p>
+
+        <h2><span class="idx">07</span>Nano Banana 스튜디오 — 기능은 진짜, 키는 번들에 있다</h2>
+        <p>51번 슬라이드의 도구는 장식이 아닙니다. 실제로 동작하는 이미지 생성·편집 화면입니다. 모델은 <code>gemini-2.5-flash-image</code>(일명 Nano Banana), 함수는 세 개 — 파일을 base64로 바꾸는 <code>fileToGenerativePart</code>, 프롬프트로 새로 만드는 <code>generateImage</code>, 원본+지시문으로 고치는 <code>editImageWithGemini</code>. 탭 두 개(Edit / Create), 업로드 영역, 상태 표시줄(&ldquo;GEMINI-2.5-FLASH-IMAGE&rdquo;)까지 갖췄습니다.</p>
+
+        <p>구조적인 문제는 <b>키의 위치</b>입니다. <code>vite.config.ts</code>가 빌드 시점에 환경변수를 코드에 <b>문자열로 박아 넣습니다</b>.</p>
+
+<pre><code>define: {
+  'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+  'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+}</code></pre>
+
+        <p>즉 <code>dist/assets/index-*.js</code> 안에 <b>Gemini API 키가 평문으로 들어갑니다</b>. 이 덱을 어디든 배포하면 키는 &ldquo;소스 보기&rdquo;로 읽힙니다. 서버 프록시도, 요청 제한도, 사용량 상한도 없습니다. 저장소 자체에는 키 값이 <b>0건</b>(<code>AIza&hellip;</code> 패턴·<code>api_key=</code> 패턴 전수 검색)이고 <code>.env.local</code>은 <code>*.local</code> 규칙으로 제외되어 있으니 <b>커밋은 깨끗합니다</b>. 다만 <b>커밋이 깨끗한 것과 배포가 안전한 것은 다른 문제</b>입니다. 강의용 노트북에서만 돌린다면 괜찮고, 학생에게 링크를 주는 순간 키도 같이 줍니다.</p>
+
+        <p>업로드에도 상한이 없습니다. 어떤 크기의 이미지든 base64로 만들어 그대로 요청에 넣습니다. 리사이즈도, 용량 검사도, 파일 형식 검사(<code>image/*</code>만 확인)도 없습니다. 실패하면 <code>alert('Processing failed. Please try again.')</code> 한 줄 — <b>무엇이 실패했는지 화면에 남지 않습니다</b>.</p>
+
+        <h2><span class="idx">08</span>프롬프트에 스페이스를 치면 슬라이드가 넘어간다</h2>
+        <p>덱 전체의 키보드 처리는 한 곳, <code>SlideDeck.tsx</code>의 <code>useEffect</code>입니다.</p>
+
+<pre><code>const handleKeyDown = (e: KeyboardEvent) =&gt; {
+  if (showIntro) return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+};
+window.addEventListener('keydown', handleKeyDown);</code></pre>
+
+        <p>여기에 <b>입력 요소인지 확인하는 조건이 없습니다</b>. 그래서 51번 슬라이드(이미지 스튜디오)에서 편집 지시문을 입력할 때, <b>띄어쓰기를 칠 때마다 슬라이드가 한 장씩 넘어갑니다</b>. &ldquo;remove the background&rdquo;를 치면 스페이스 두 번에 슬라이드 두 장. 화살표 키로 커서를 옮기려 해도 같습니다. 되돌아오면 <b>입력하던 내용은 상태에 남아 있지만</b>(React 상태이므로), 그 사이 화면은 강의 슬라이드로 바뀌어 있습니다.</p>
+
+        <p>한 줄이면 막을 수 있는 결함입니다. <code>if (e.target instanceof HTMLElement &amp;&amp; e.target.closest('input, textarea, [contenteditable]')) return;</code> 같은 조건 하나. 이 저장소에는 이런 종류의 <b>&ldquo;한 줄짜리 구멍&rdquo;</b>이 여러 개 있고, 공통점이 있습니다 — <b>모두 실제로 그 화면을 써 봐야만 드러납니다</b>. 슬라이드를 넘기는 사람과 프롬프트를 치는 사람이 같은 사람이라는 것을, 코드는 알고 있지 않습니다.</p>
+
+        <h2><span class="idx">09</span>번호가 두 개다 — 14는 없고, /50과 /51이 같은 화면에 있다</h2>
+        <p>슬라이드 제목의 번호를 순서대로 읽으면 <b>01~13</b>, 그리고 &ldquo;PART II&rdquo;, 그다음 <b>15~48</b>입니다. <b>14가 없습니다.</b> 구획 표지가 14번 자리를 차지했는데 번호를 받지 않았고, 그 앞에는 &ldquo;PART I&rdquo;이 없습니다. 1번 슬라이드가 사실상 PART I의 표지이지만 그렇게 적혀 있지 않습니다.</p>
+
+        <p>하단 표기는 더 어긋납니다. 슬라이드 2~49번의 하단은 <b>&ldquo;02 / 50&rdquo; ~ &ldquo;49 / 50&rdquo;</b>입니다. 그런데 화면 우하단 카운터는 <b>&ldquo;SLIDE n / 51&rdquo;</b>입니다. 같은 화면에 <b>총 장수가 두 개</b> 적혀 있는 셈입니다. 50번은 &ldquo;End of Deck&rdquo;, 51번은 &ldquo;Demo&rdquo;라 하단 번호가 없습니다. 해석하면 &ldquo;강의는 50장, 스튜디오는 부록&rdquo;이 되는데, 그렇다면 우하단은 <b>51을 세면 안 됩니다</b>. 어느 쪽이 정본인지 코드는 말하지 않습니다.</p>
+
+        <table>
+          <tr><th>화면 요소</th><th>실제 값</th></tr>
+          <tr><td>하단 표기(2~49번)</td><td>&ldquo;NN / <b>50</b>&rdquo; — 48장</td></tr>
+          <tr><td>우하단 카운터</td><td>&ldquo;SLIDE n / <b>51</b>&rdquo;</td></tr>
+          <tr><td>제목 번호</td><td>01~13, (없음), 15~48</td></tr>
+          <tr><td>레이아웃 <code>title</code></td><td>3장 — 1번 표지, 15번 PART II, 50번 감사합니다</td></tr>
+        </table>
+
+        <p>강의 도중 학생이 &ldquo;몇 장 남았냐&rdquo;고 물으면 두 답이 나옵니다. 사소해 보이지만 이런 숫자는 <b>발표자가 시간을 배분하는 근거</b>입니다. 40분 강의에서 50장과 51장의 차이는 48초입니다.</p>
+
+        <h2><span class="idx">10</span>이 덱은 제가 싫어하는 그 디자인입니다</h2>
+        <p>이 연재를 읽어 오신 분은 알겠지만, 저는 <b>보라-핑크 그라데이션</b>과 <b>발광하는 카드</b>를 &ldquo;AI 슬롭&rdquo;이라고 부르며 싫어합니다. 그런데 이 저장소를 세어 보니 이렇습니다.</p>
+
+        <table>
+          <tr><th>요소</th><th>횟수</th></tr>
+          <tr><td><code>bg-gradient-to-r</code> 그라데이션</td><td><b>13</b> (색 토큰 30개 — <code>from-blue-400</code> 10·<code>to-pink-400</code> 7&hellip;)</td></tr>
+          <tr><td>발광 그림자 <code>shadow-[0_0_&hellip;]</code></td><td><b>9</b></td></tr>
+          <tr><td><code>rounded-3xl</code> 이상 둥근 모서리</td><td><b>38</b></td></tr>
+          <tr><td><code>text-transparent</code> + <code>bg-clip-text</code>(글자에 그라데이션)</td><td><b>9</b></td></tr>
+          <tr><td><code>uppercase tracking-*</code>(자간 넓힌 대문자)</td><td><b>14</b></td></tr>
+          <tr><td><code>backdrop-blur</code></td><td>4</td></tr>
+        </table>
+
+        <p>정확히 제가 싫어하는 조합입니다. 이유는 변명하지 않겠습니다 — <b>AI Studio 기본 템플릿의 미학을 그대로 받았기 때문</b>입니다. 도구가 제안한 스타일을 제가 <b>결정하지 않고 통과시켰고</b>, 그 화면이 오늘까지 남아 있습니다. 그리고 여기에 이 연재에서 계속 말해 온 규칙이 하나 더 걸립니다. <b>미학은 결정한 사람의 것이 됩니다.</b> 템플릿을 그대로 쓴 화면은 &ldquo;내 디자인&rdquo;이 아니라 &ldquo;아무도 결정하지 않은 디자인&rdquo;입니다.</p>
+
+        <p>한 가지는 구분해야 합니다. 이 덱은 <b>무대용</b>입니다. 어두운 강의장, 큰 프로젝터, 뒷자리 학생 — 이 조건에서는 어두운 배경과 큰 글씨, 강한 대비가 <b>기능</b>입니다. 문제는 배경색이 아니라 <b>장식</b>입니다. 발광 테두리와 글자 그라데이션은 가독성에 기여하지 않고, &ldquo;AI가 만든 것 같은&rdquo; 인상만 남깁니다. 같은 어두운 덱이라도 <b>그라데이션 13개를 지우고 활자 크기와 여백으로 위계를 만들면</b> 훨씬 나은 화면이 됩니다. 다음에 이 덱을 다시 쓴다면 그렇게 하겠습니다.</p>
+
+        <h2><span class="idx">11</span>결함 12개 — 오늘 코드를 다시 읽고 확인한 것</h2>
+        <table>
+          <tr><th>#</th><th>결함</th><th>근거·영향</th></tr>
+          <tr><td>①</td><td><code>index.html</code>에 모듈 진입점 없음</td><td>빌드 2모듈·산출물 1.42kB·JS 0. <b>화면이 뜨지 않음</b></td></tr>
+          <tr><td>②</td><td>슬라이드 제목 번호 14 없음 / PART I 없음</td><td>01~13, PART II, 15~48</td></tr>
+          <tr><td>③</td><td>총 장수 표기 불일치</td><td>하단 &ldquo;/50&rdquo; 48장 vs 카운터 &ldquo;/51&rdquo;</td></tr>
+          <tr><td>④</td><td>split 3장에 프롬프트·이미지 모두 없음</td><td>4·25·42번 — 생성 버튼도 없는 빈 상자</td></tr>
+          <tr><td>⑤</td><td>키보드 핸들러가 입력 포커스를 무시</td><td>스튜디오 프롬프트에서 스페이스·화살표가 슬라이드 전환</td></tr>
+          <tr><td>⑥</td><td>Tailwind Play CDN + 미설치 플러그인 클래스</td><td><code>animate-in fade-in zoom-in</code>은 <code>tailwindcss-animate</code>가 있어야 동작 — <b>등장 애니메이션 무동작</b>, CDN은 프로덕션 비권장</td></tr>
+          <tr><td>⑦</td><td>폰트 굵기 불일치</td><td>Montserrat 400·600·800 로드 / canvas는 <code>900</code> 요청</td></tr>
+          <tr><td>⑧</td><td>쓰지 않는 외부 자원·import</td><td>Font Awesome CSS 로드·<code>fa-</code> 사용 0회, lucide 3개(<code>Camera</code>·<code>Eraser</code>·<code>ImagePlus</code>) 미사용</td></tr>
+          <tr><td>⑨</td><td>API 키가 빌드 산출물에 인라인</td><td><code>vite.config.ts</code>의 <code>define</code> — 배포 시 키 노출, 서버 프록시 없음</td></tr>
+          <tr><td>⑩</td><td><code>slide.id === 51</code> 하드코딩 3곳</td><td>본문 교체·툴바·헤더 숨김. 슬라이드 추가/재배열 시 어긋남</td></tr>
+          <tr><td>⑪</td><td>lockfile 미커밋·테스트 0·CI 0</td><td>범위 의존성(<code>^1.30.0</code>→1.52.0, <code>^6.2.0</code>→6.4.6), 자동 검사 없음</td></tr>
+          <tr><td>⑫</td><td>출력·이동 수단 없음</td><td>인쇄/PDF·전체화면·해시 주소·터치 스와이프 모두 없음. 생성 이미지 저장 불가</td></tr>
+        </table>
+
+        <p>여기에 &ldquo;버그는 아니지만 손봐야 할 것&rdquo;을 둘 더 붙이면 — 실패가 <code>alert()</code> 하나로 끝나 원인이 남지 않는 것, 그리고 <code>IntroAnimation</code>의 <code>useEffect</code> 의존성 배열에 <b>인라인 함수</b>(<code>onComplete</code>)가 들어 있어 부모가 다시 그려질 때마다 타이머가 리셋되는 것입니다. 지금은 인트로 중에 부모 상태가 바뀌지 않아 드러나지 않지만, &ldquo;우연히 괜찮은 코드&rdquo;입니다.</p>
+
+        <h2><span class="idx">12</span>민감정보 점검 — 키 0건, 남은 것은 제목과 기본 문구</h2>
+        <p>추적 15파일 전체를 훑었습니다. <b>Gemini 키·토큰·비밀번호 값 0건</b>, <code>.env</code> 파일 0개(<code>.env.local</code>은 <code>*.local</code> 규칙으로 제외), 전화번호·주민등록번호 패턴 0건. 커밋 작성자 이메일은 <b>개인 주소 1종</b>이 있으나 값은 이 글에 쓰지 않습니다. 강의 내용 자체에도 환자 정보는 없습니다 — 병명·근육·신경 이름뿐입니다.</p>
+
+        <p>대신 남은 것은 <b>정체성의 흔적</b>입니다. 저장소 설명은 <code>kim cook ppt</code>, README는 AI Studio 기본 문구 20줄(&ldquo;Run and deploy your AI Studio app&rdquo;)과 AI Studio 앱 링크, <code>metadata.json</code>은 &ldquo;NeuroMechanics Deck &amp; AI Studio&rdquo;, 브라우저 제목은 &ldquo;Mechanism of Pain - PhD. Kim Cook&rdquo;. <code>license</code> 0, <code>topics</code> 0, 홈페이지 URL 없음.</p>
+
+        <p>이건 보안 문제가 아니라 <b>재사용 문제</b>입니다. 오늘 이 저장소를 열어 본 사람이 아는 것은 &ldquo;kim cook ppt&rdquo;라는 이름과 AI Studio 기본 안내뿐입니다. 무엇을 만든 저장소인지, 무슨 강의인지, 어떤 상태인지는 <b>코드를 다 읽어야</b> 알 수 있습니다. 38편에서 지적한 것과 같은 결함이 여기에도 있습니다 — <b>저장소의 첫 문장을 쓰지 않았습니다</b>.</p>
+
+        <h2><span class="idx">13</span>자주 받는 질문</h2>
+        <div class="qa">
+          <h3><span>Q1</span>1년 전 저장소를 왜 39편에 쓰나?</h3>
+          <p>이 연재가 다루는 것은 &ldquo;최근에 잘 만든 것&rdquo;이 아니라 <b>실제로 배포되어 쓰인 것</b>입니다. 이 덱은 2025년 11월 28일에 만들어졌고, 그 뒤 382일 동안 손대지 않았습니다. 그런데 오늘 다시 빌드했더니 <b>화면이 뜨지 않았습니다</b>. 이 사실은 저장소가 오래되었다는 것보다 <b>내보내기(export)가 무엇을 남기고 무엇을 남기지 않는지</b>를 보여 줍니다. 그 기록으로서 가치가 있다고 판단했습니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q2</span>빌드가 exit 0인데 왜 실패라고 부르나?</h3>
+          <p>도구가 실패했다고 말하지 않은 것과 <b>일이 끝났다</b>는 것은 다릅니다. 이 저장소의 산출물은 &ldquo;검은 화면&rdquo;입니다. 실패의 정의를 <b>종료 코드가 아니라 결과물</b>에 두면, 이 빌드는 실패입니다. 실무적으로는 이렇게 부르는 편이 정확합니다 — <b>&ldquo;초록불이지만 아무것도 아니다&rdquo;</b>. 검사 세 개를 통과해도 화면이 안 뜨는 일은 흔하고, 그때 필요한 검사는 <b>&ldquo;열어서 한 장이라도 보이는가&rdquo;</b> 하나입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q3</span>이 덱은 지금 강의에 쓸 수 있나?</h3>
+          <p>한 줄을 넣고 다시 빌드하면 <b>됩니다</b> — 이 글에서 1,699모듈·340.80kB로 빌드되는 것까지 확인했습니다. 다만 그 상태로도 세 가지는 남습니다. ① 4·25·42번 슬라이드는 여전히 빈 상자 ② 인트로가 6.5초를 잡아먹고 ③ 스튜디오에서 프롬프트를 치다 슬라이드가 넘어갑니다. 강의에 쓰려면 <b>한 줄 + 세 장 + 한 조건</b>이 최소 수정입니다.</p>
+        </div>
+        <div class="qa">
+          <h3><span>Q4</span>AI Studio에서 내보낸 앱을 GitHub에 올리면 무엇이 남나?</h3>
+          <p>파일 15개와 커밋 2개가 남습니다. 남지 않는 것은 <b>대화·프롬프트·시행착오</b>입니다. 이 저장소의 커밋 메시지는 도구가 쓴 12줄짜리 목록이고, &ldquo;왜 이 슬라이드가 14번을 건너뛰었는지&rdquo;는 어디에도 없습니다. 그래서 저는 앞으로 내보낼 때 <b>README 첫 문단과 커밋 메시지 한 줄을 직접 쓰는 것</b>을 규칙으로 두려 합니다. 파일은 도구가 남기지만 <b>의도는 남기지 않습니다</b>.</p>
+        </div>
+
+        <h2><span class="idx">14</span>에필로그 — 빌드 성공은 화면이 아니다</h2>
+        <p>이 저장소에서 가장 인상적인 것은 결함의 개수가 아닙니다. <b>검사 세 개가 모두 초록이었다</b>는 사실입니다. 설치 성공, 타입 오류 0, 빌드 exit 0. 여기까지 보고 &ldquo;됐다&rdquo;고 말하는 것이 이 도구의 정상적인 사용법입니다. 실제로 382일 동안 아무도 이 저장소를 열어 보지 않았고, 그래서 아무도 틀리지 않았습니다.</p>
+
+        <p>두 번째는 <b>2커밋이라는 사실</b>입니다. 커밋 수는 노력의 양이 아닙니다. 이 저장소에서 2커밋은 &ldquo;2분 동안 이만큼 했다&rdquo;가 아니라 <b>&ldquo;2분 동안 도구가 내놓은 것을 그대로 받았다&rdquo;</b>는 뜻입니다. 그 2분의 결과가 오늘 3시간의 실측이 되었습니다. 커밋 로그를 남기지 않은 대가는 <b>나중에 내가 다시 읽는 시간</b>으로 갚습니다.</p>
+
+        <p>세 번째는 디자인입니다. 이 덱의 화면은 제 취향과 정확히 반대편에 있고, 그 이유는 <b>제가 결정하지 않았기 때문</b>입니다. 이 연재에서 계속 확인한 패턴입니다 — <b>아무도 결정하지 않은 것은 결국 아무도 책임지지 않고, 아무도 책임지지 않는 것은 아무도 고치지 않습니다.</b> 51장의 제목, 하단의 &ldquo;/50&rdquo;, 세 장의 빈 상자, 로드되지 않는 폰트 굵기까지 전부 같은 자리에서 나왔습니다.</p>
+
+        <p><b>덱을 만든다는 것은 슬라이드를 채우는 일이 아니라, 51장이 마지막 장까지 같은 방식으로 열리는지 확인하는 일입니다. 그 확인은 빌드가 해 주지 않습니다.</b></p>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../profcook/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[38편] 사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄 — 내 이름을 색인시키려고 만든 사이트, 154일·73커밋</span>
+          <span class="d">프로필 사이트 skyman200/profcook(공개·비포크·Vite/React 19/three.js). 추적 163파일 19.7MB 중 96.2%가 사진·영상, index.html 1,076줄 중 1,001줄(93.0%)이 JSON-LD 17블록. 이 글에서 직접 빌드해 배포본과 SHA-256으로 3파일 모두 일치를 확인했고, 라이브 /api 두 개가 404인 것과 빌드가 sitemap의 lastmod를 덮어쓰는 것까지 적었습니다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#AIStudio</span>
+          <span>#Gemini</span><span>#NanoBanana</span><span>#React</span><span>#Vite</span>
+          <span>#강의자료</span><span>#빌드자동화</span><span>#1인개발</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
