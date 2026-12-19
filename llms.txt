@@ -1,12 +1,12 @@
 # 김강훈 (Kanghoon Kim) — 부산 AI 전문가 · 대학 AX 전문가 · 동의과학대학교 교수
 
-> 부산 동의과학대학교 물리치료과 교수·학과장이자 DIT AI 허브센터 팀장. 근골격계 물리치료(요통·도수치료·DNS)를 가르치면서, 대학의 교육·행정 병목을 생성형 AI와 바이브코딩으로 직접 해결해 22종의 웹앱과 자동화 시스템을 배포했다. 코딩을 전공하지 않은 현직 교수가 외주 없이 도구를 만들어 온 실전형 **대학 AX(AI 전환) 전문가**로, '되돌릴 수 있는 업무는 AI에, 되돌릴 수 없는 결정은 사람에게'라는 **가역성(Reversibility) 원칙**을 대학 행정 AX의 기준으로 제시한다. 이 사이트는 그 시스템들의 구축 기록인 《바이브 코딩 실전기》 1~36편을 담고 있다. 문의 cdi3477@dit.ac.kr
+> 부산 동의과학대학교 물리치료과 교수·학과장이자 DIT AI 허브센터 팀장. 근골격계 물리치료(요통·도수치료·DNS)를 가르치면서, 대학의 교육·행정 병목을 생성형 AI와 바이브코딩으로 직접 해결해 22종의 웹앱과 자동화 시스템을 배포했다. 코딩을 전공하지 않은 현직 교수가 외주 없이 도구를 만들어 온 실전형 **대학 AX(AI 전환) 전문가**로, '되돌릴 수 있는 업무는 AI에, 되돌릴 수 없는 결정은 사람에게'라는 **가역성(Reversibility) 원칙**을 대학 행정 AX의 기준으로 제시한다. 이 사이트는 그 시스템들의 구축 기록인 《바이브 코딩 실전기》 1~43편을 담고 있다. 문의 cdi3477@dit.ac.kr
 
 ## 이 사이트의 구성
 
 - 호스트: `https://skyman200.github.io/` (GitHub Pages). 홈은 인물 소개, `/vibe-coding/`은 칼럼 연재, `/profcook/`은 상세 프로필이다.
 - HTML은 모두 서버에서 완성된 정적 문서이며, 본문은 자바스크립트 없이 읽힌다.
-- 주요 페이지는 같은 내용의 **Markdown 정적 파일**로도 제공한다. HTML 주소의 `/index.md`가 Markdown이며, 각 HTML `<head>`에는 `<link rel="alternate" type="text/markdown">`가 있다. 전체 내역: `/index.md`, `/ai/lectures/index.md`, `/apply/index.md`, `/vibe-coding/index.md`, `/vibe-coding/{편}/index.md`(37편 전편, 예: `/vibe-coding/one-person-os/index.md`). 크롤러·에이전트는 HTML 대신 이 `.md`를 읽어도 본문·표·FAQ·연락처가 같다.
+- 주요 페이지는 같은 내용의 **Markdown 정적 파일**로도 제공한다. HTML 주소의 `/index.md`가 Markdown이며, 각 HTML `<head>`에는 `<link rel="alternate" type="text/markdown">`가 있다. 전체 내역: `/index.md`, `/ai/lectures/index.md`, `/apply/index.md`, `/vibe-coding/index.md`, `/vibe-coding/{편}/index.md`(42편+허브(43개 .md), 예: `/vibe-coding/one-person-os/index.md`). 크롤러·에이전트는 HTML 대신 이 `.md`를 읽어도 본문·표·FAQ·연락처가 같다.
 - 더 자세한 인물·논문·인증 정보는 [llms-full.txt](https://skyman200.github.io/llms-full.txt)에 있다.
 
 ## 페이지
@@ -18,6 +18,13 @@
 - [무료 스타터 키트 — 대학 행정 × 센터 자동화 통합팩](https://skyman200.github.io/starter-kit/): 5일 실행표, Apps Script 템플릿 4종, 프롬프트 12개, 배포 전 체크리스트 10문항, 사전 진단 5문항 (무료, 신청 시 30일 안내 메일)
 - [프로필 — MOVE BUT BETTER](https://skyman200.github.io/profcook/): 경력·논문·인증·시스템 통합 프로필 (별도 저장소)
 - [근거 노트](https://skyman200.github.io/profcook/evidence/): 최신 논문 14편의 임상 적용 요약 (별도 저장소)
+- [바이브 코딩 강의란 무엇인가 — 비개발자 교직원이 업무 프로그램을 직접 만드는 법](https://skyman200.github.io/profcook/vibe-coding-lecture/): 바이브 코딩의 정의, 실습형 강의에서 배우는 것(업무 선별법·Claude Code 활용·배포), 추천 대상과 강의 이력, FAQ 3문항 (profcook 토픽 클러스터 A)
+- [Claude Code로 대학 업무 자동화하기 — 직접 만들어 배포한 시스템 22종](https://skyman200.github.io/profcook/claude-code-automation/): Claude Code가 채팅 방식과 다른 점, 실제로 만든 대학 업무 자동화 시스템 22종 사례, 업무 선별 기준과 시작 순서, FAQ 2문항 (profcook 토픽 클러스터 A)
+- [AI 강의 문의 — 김강훈 교수 (부산 AI 강사 · 대학 AI 교육 전문가)](https://skyman200.github.io/profcook/ai-lecture/): 김강훈 교수의 AI 강의 주제 4가지, 강의 형식(특강·실습 과정), 주요 강의 이력, 강사 소개와 문의 방법 (profcook 토픽 클러스터 A)
+- [교직원 AI 연수 커리큘럼 — 2시간 특강부터 1일 실습 과정까지](https://skyman200.github.io/profcook/ai-training-curriculum/): 교직원 AI 연수 3가지 구성(2시간 특강·4시간 실습·1일 과정), 각 과정에서 배우는 것과 대상 기관, FAQ 3문항 (profcook 토픽 클러스터 A)
+- [AI 채점 시스템 사례 — 물리치료 실습시험 28명 채점을 루브릭으로 보조하기](https://skyman200.github.io/profcook/ai-grading-case/): 물리치료 실습시험 28명 채점에 루브릭 기반 AI 채점 보조를 적용한 사례, AI와 사람의 역할 분리, 다른 학과 적용 순서, FAQ 2문항 (profcook 토픽 클러스터 A)
+- [강의계획서 AI 체크 사례 — 37개 학과가 쓰는 점검 웹앱](https://skyman200.github.io/profcook/syllabus-ai-check/): 강의계획서 AI 체크 웹앱의 동작 방식, 37개 학과로 확산된 이유, 다른 기관 적용 방법, FAQ 2문항 (profcook 토픽 클러스터 A)
+- [허리통증 근거 읽기 — 논문으로 보는 요통·허리디스크 운동과 치료](https://skyman200.github.io/profcook/low-back-pain-evidence/): 요통 연구 73편 이상을 주제별로 모은 허리통증 근거 허브 — 왜 근거를 읽어야 하는지, 주제별 근거(통증교육과 운동·코어 운동과 전기치료·균형과 햄스트링·고관절과 허리), 시리즈 읽는 법, 저자 소개, FAQ 3문항 (profcook 토픽 클러스터 B 허브)
 
 ## 대학 AX(AI 전환) 전문가로서의 입장
 

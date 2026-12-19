@@ -21,6 +21,37 @@ const smPath = resolve(root, 'sitemap.xml')
 const SITE = 'https://skyman200.github.io/'
 const dryRun = process.argv.includes('--dry-run')
 
+// sitemap에서 제외할 URL.
+// - /profcook/ : 별도 저장소(skyman200/profcook)가 자체 sitemap으로 최신 lastmod와 함께 제출한다(중복·상충 방지).
+// - /apply/    : `noindex, follow` 신청서 페이지 — sitemap에 있으면 "noindex 제출 URL"이 된다.
+// - /master/   : 별도 저장소(skyman200/master)의 빈 보드(본문 190자, h1·canonical·JSON-LD 없음) — 색인 후보에서 제외.
+// 이 스크립트는 URL을 새로 만들지 않지만, 실수로 다시 들어온 블록도 매 실행마다 걷어낸다.
+const EXCLUDED = new Set([
+  'https://skyman200.github.io/profcook/',
+  'https://skyman200.github.io/apply/',
+  'https://skyman200.github.io/master/',
+])
+
+// actions/checkout 기본값(fetch-depth: 1) 같은 얕은 클론에서는 `git log -1`이 모든 파일을
+// 클론 시점 커밋 하나로 계산해 전체 lastmod를 실행일로 덮어쓴다. 얕은 클론이면 전체 히스토리를
+// 가져와 보정하고, 그래도 얕다면 lastmod를 건드리지 않고 끝낸다.
+function ensureFullHistory() {
+  try {
+    const isShallow = () =>
+      execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: root, encoding: 'utf8' }).trim() === 'true'
+    if (!isShallow()) return true
+    execFileSync('git', ['fetch', '--unshallow', '--quiet'], { cwd: root, stdio: ['ignore', 'ignore', 'pipe'] })
+    return !isShallow()
+  } catch {
+    return false
+  }
+}
+
+if (!ensureFullHistory()) {
+  console.warn('[sitemap] 얕은 클론이라 전체 히스토리를 가져오지 못했습니다 — lastmod를 덮어쓰지 않고 종료합니다. (checkout fetch-depth: 0 필요)')
+  process.exit(0)
+}
+
 /** URL → 이 저장소 안의 파일 경로 (없으면 null) */
 function locToFile(loc) {
   if (!loc.startsWith(SITE)) return null
@@ -48,12 +79,18 @@ let xml = readFileSync(smPath, 'utf8')
 const urlRe = /<url>[\s\S]*?<\/url>/g
 let urls = 0
 let changed = 0
+let removed = 0
 const notes = []
 
 xml = xml.replace(urlRe, (block) => {
   urls += 1
   const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1]
   if (!loc) return block
+  if (EXCLUDED.has(loc)) {
+    notes.push(`${loc}  제외(sitemap에서 삭제)`)
+    removed += 1
+    return ''
+  }
   const file = locToFile(loc)
   if (!file) return block // 다른 저장소에서 배포하는 URL — 그대로 둔다
 
@@ -69,10 +106,14 @@ xml = xml.replace(urlRe, (block) => {
   return block.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${dated}</lastmod>`)
 })
 
-if (changed > 0 && !dryRun) {
+if ((changed > 0 || removed > 0) && !dryRun) {
+  if (removed > 0) {
+    // 제외한 블록이 남긴 빈 줄 정리
+    xml = xml.replace(/\n[ \t]*\n(?=[ \t]*<url>)/g, '\n').replace(/\n[ \t]*\n(?=[ \t]*<\/urlset>)/g, '\n')
+  }
   writeFileSync(smPath, xml)
 }
 
-console.log(`[sitemap] 검사 ${urls}개 URL · 갱신 ${changed}개${dryRun ? ' (dry-run, 저장 안 함)' : ''}`)
+console.log(`[sitemap] 검사 ${urls}개 URL · 갱신 ${changed}개 · 제외 ${removed}개${dryRun ? ' (dry-run, 저장 안 함)' : ''}`)
 for (const n of notes) console.log(`  - ${n}`)
-if (changed === 0) console.log('[sitemap] 실제 변경 없음 — lastmod를 건드리지 않았습니다.')
+if (changed === 0 && removed === 0) console.log('[sitemap] 실제 변경 없음 — lastmod를 건드리지 않았습니다.')
