@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 45편] AI는 언제 되묻고 언제 바로 쓸까 — 348줄·18,906바이트·커밋 2개·21분 35초, 외부 요청 0건의 3분 교수자 모의 실습 | 김강훈 교수</title>
+    <meta name="description" content="대학 교수자를 위한 3분 모의 실습 페이지(저장소 skyman200/ctl-ai-teaching-lab, 공개). 2026-12-21 09:52:54 KST 저장소 생성, 4초 뒤 첫 커밋(09:52:58, &#x27;교수자용 3분 실습 공개&#x27;)·21분 35초 뒤 개정 커밋(10:14:33, &#x27;교수자 공통 과제·공지 사례로 실습 개정&#x27;), 커밋 2개(둘 다 unsigned, 작성자·커밋터 Kim Kanghoon &lt;skyman200@naver.com&gt;). 파일은 index.html 하나 348줄·18,906바이트·15,650자(한글 1,598자). 첫 커밋 351줄·19,258바이트에서 +82/−85(19,258→18,906바이트), CSS 4,198자는 그대로(해시 동일), 스크립트 6,841→6,735자, 프롬프트 203→298자. CSS 규칙 46개·선언 130개·색 4개(#22201e·#873c31·#c9c1bb·#fff)·변수 3개(18회 사용), 미디어쿼리 0·box-shadow 0·그라데이션 0·transition 0, 시스템 글꼴·clamp 유동 크기·43rem 한 칼럼. 3단계(모호한 요청·충분한 조건·변경 공지), 선택 버튼 6개·피드백 8개·승인 라디오 2개·문서 A~D, 스크립트 174줄(함수 3개). 외부 요청 0건 — fetch·XHR·저장소·쿠키 0, CSP meta default-src &#x27;none&#x27;, 문서 자신 1건 외 브라우저 요청 0. 2026-12-21 16:32~16:45 KST 실측: GitHub Pages HTTP/2 200·18,906B(저장소 파일과 SHA-256 일치 5f1a8020…)·gzip 5,932B·last-modified 2026-12-21 01:15:16 GMT(개정 커밋 43초 뒤)·etag W/\&quot;6b287da4-49da\&quot;·HSTS·ACAO *·http→301·robots.txt/sitemap.xml/favicon.ico 404(9,379B), meta description·OG·canonical·JSON-LD 없음, 서버 CSP 헤더 없음(meta만). 헤드리스 크로미움 실측: 본문 16px·줄높이 26.4px, h1 42px/28px, h2 28px/21.6px, 대비 16.24:1(본문)·7.72:1(강조색), 선택 버튼 47px·라디오 라벨 44px, 4개 뷰포트에서 가로 넘침 0. 결함: 3단계 &#x27;게시 전 정리&#x27;가 선택한 답이 아니라 승인 상태만 따름(승인 후 &#x27;정규 기준 유지&#x27;를 골라도 결론은 &#x27;월요일 12시&#x27;), #agent 딥링크 초기 포커스가 BODY, D 제목에 aria-live 없음. 민감정보 0건." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, ctl-ai-teaching-lab, 대학 교수자 실습, 3분 모의 실습, AI 되묻기, 프롬프트 설계, 과제 공지, 승인 상태, 단일 HTML, 정적 페이지, CSP, GitHub Pages, 외부 요청 0, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/ctl-ai-teaching-lab/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/ctl-ai-teaching-lab/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/ctl-ai-teaching-lab/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 45편] AI는 언제 되묻고 언제 바로 쓸까 — 348줄·18,906바이트·커밋 2개·21분 35초, 외부 요청 0건의 3분 교수자 모의 실습" />
+    <meta property="og:description" content="대학 교수자를 위한 3분 모의 실습(ctl-ai-teaching-lab). 348줄·18,906바이트·파일 1개·커밋 2개(21분 35초)·외부 요청 0건. 3단계 선택·피드백 8개·승인 전/후 변경 공지·지시문 298자 복사. 2026-12-21 실측 GitHub Pages HTTP 200·gzip 5,932B·robots/sitemap/favicon 404·description/OG/JSON-LD 없음." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 45편] AI는 언제 되묻고 언제 바로 쓸까 — 348줄·18,906바이트·커밋 2개·21분 35초, 외부 요청 0건의 3분 교수자 모의 실습" />
+    <meta name="twitter:description" content="348줄·18,906바이트·파일 1개·커밋 2개(21분 35초). 3단계 선택·피드백 8개·승인 상태 라디오·지시문 298자 복사. 외부 요청 0·저장 0·CSP default-src &#x27;none&#x27;. description/OG/JSON-LD 없음, 3단계 결론이 선택과 어긋남." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/ctl-ai-teaching-lab/#article",
+      "headline": "[바이브 코딩 실전기 45편] AI는 언제 되묻고 언제 바로 쓸까 — 348줄·18,906바이트·커밋 2개·21분 35초, 외부 요청 0건의 3분 교수자 모의 실습",
+      "alternativeHeadline": "ctl-ai-teaching-lab — 348줄·18,906바이트·커밋 2개·21분 35초, 외부 요청 0건의 3분 교수자 모의 실습",
+      "description": "대학 교수자를 위한 3분 모의 실습 페이지(저장소 skyman200/ctl-ai-teaching-lab, 공개). 2026-12-21 09:52:54 KST 저장소 생성, 4초 뒤 첫 커밋(09:52:58, '교수자용 3분 실습 공개')·21분 35초 뒤 개정 커밋(10:14:33, '교수자 공통 과제·공지 사례로 실습 개정'), 커밋 2개(둘 다 unsigned, 작성자·커밋터 Kim Kanghoon <skyman200@naver.com>). 파일은 index.html 하나 348줄·18,906바이트·15,650자(한글 1,598자). 첫 커밋 351줄·19,258바이트에서 +82/−85(19,258→18,906바이트), CSS 4,198자는 그대로(해시 동일), 스크립트 6,841→6,735자, 프롬프트 203→298자. CSS 규칙 46개·선언 130개·색 4개(#22201e·#873c31·#c9c1bb·#fff)·변수 3개(18회 사용), 미디어쿼리 0·box-shadow 0·그라데이션 0·transition 0, 시스템 글꼴·clamp 유동 크기·43rem 한 칼럼. 3단계(모호한 요청·충분한 조건·변경 공지), 선택 버튼 6개·피드백 8개·승인 라디오 2개·문서 A~D, 스크립트 174줄(함수 3개). 외부 요청 0건 — fetch·XHR·저장소·쿠키 0, CSP meta default-src 'none', 문서 자신 1건 외 브라우저 요청 0. 2026-12-21 16:32~16:45 KST 실측: GitHub Pages HTTP/2 200·18,906B(저장소 파일과 SHA-256 일치 5f1a8020…)·gzip 5,932B·last-modified 2026-12-21 01:15:16 GMT(개정 커밋 43초 뒤)·etag W/\\\"6b287da4-49da\\\"·HSTS·ACAO *·http→301·robots.txt/sitemap.xml/favicon.ico 404(9,379B), meta description·OG·canonical·JSON-LD 없음, 서버 CSP 헤더 없음(meta만). 헤드리스 크로미움 실측: 본문 16px·줄높이 26.4px, h1 42px/28px, h2 28px/21.6px, 대비 16.24:1(본문)·7.72:1(강조색), 선택 버튼 47px·라디오 라벨 44px, 4개 뷰포트에서 가로 넘침 0. 결함: 3단계 '게시 전 정리'가 선택한 답이 아니라 승인 상태만 따름(승인 후 '정규 기준 유지'를 골라도 결론은 '월요일 12시'), #agent 딥링크 초기 포커스가 BODY, D 제목에 aria-live 없음. 민감정보 0건.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, ctl-ai-teaching-lab, 대학 교수자 실습, 3분 모의 실습, AI 되묻기, 프롬프트 설계, 과제 공지, 승인 상태, 단일 HTML, 정적 페이지, CSP, GitHub Pages, 외부 요청 0, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "45편 ctl-ai-teaching-lab",
+          "item": "https://skyman200.github.io/vibe-coding/ctl-ai-teaching-lab/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>45편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 45 &middot; ctl-ai-teaching-lab (skyman200.github.io/ctl-ai-teaching-lab/)</p>
+        <h1>[바이브 코딩 실전기 45편] AI는 언제 되묻고 언제 바로 쓸까 — 348줄·18,906바이트·커밋 2개·21분 35초, 외부 요청 0건의 3분 교수자 모의 실습</h1>
+        <p class="subhead">2026년 12월 21일 오전 9시 52분 54초에 저장소가 만들어졌고, 4초 뒤 첫 커밋이, 21분 35초 뒤 두 번째 커밋이 들어왔습니다. 파일은 <code>index.html</code> 하나, 348줄, 18,906바이트. 브라우저가 이 페이지를 열 때 문서 자신 말고 다른 곳으로 나가는 요청은 <strong>0건</strong>입니다. 대학 교수자가 3분 동안 눌러 보는 모의 실습 <strong><code>ctl-ai-teaching-lab</code></strong> — "언제 AI에게 되물어야 하고, 언제 바로 초안을 쓰게 해야 하는가"를 세 단계로 고르게 만든 한 페이지입니다.</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> ctl-ai-teaching-lab (공개 저장소) · skyman200.github.io/ctl-ai-teaching-lab/</div>
+          <div><strong>근거</strong> 커밋 2개·파일 1개 + 2026-12-21 16:32~16:45 KST HTTP·브라우저 실측</div>
+          <div><strong>소스</strong> 공개 저장소 — 클론해 읽은 원문과 오늘의 라이브 응답</div>
+          <div><strong>발행</strong> 2026년 12월 21일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 세 종류의 문장을 섞지 않습니다. ① <strong>저장소 기록</strong> — 공개 저장소 <code>skyman200/ctl-ai-teaching-lab</code>을 클론해 직접 읽은 커밋 2개·파일 1개와 GitHub API가 돌려준 메타데이터, Pages 빌드 기록. ② <strong>오늘 실측</strong> — 2026-12-21 16:32~16:45 KST에 운영 주소에 직접 요청한 HTTP 응답, 그리고 저장소 파일을 로컬 HTTP 서버로 띄워 헤드리스 크로미움(1920×945·1440×900·390×844·390×667)으로 렌더·클릭·라디오 전환·복사·다시 하기까지 실제로 조작하며 잰 값. ③ <strong>미확인</strong> — 실제 수업에서의 사용, 학습자 반응, 방문자 수(분석 스크립트 0개), 실제 아이폰·사파리에서의 글꼴 렌더. 미확인은 "확인하지 않았다"고 적었습니다.</p>
+
+        <p>이 연재 44편(<code>redcore-pilates-site</code>)은 남의 무료 프록시에 기대어 블로그 글을 읽다가 오늘 빈칸이 된 홈페이지였습니다. 오늘 45편은 그 반대 끝에 서 있습니다 — 외부 요청 0건, 웹폰트 0개, 이미지 0장, 저장 0바이트. 대신 인터랙션이 있습니다. 3단계, 선택 버튼 6개, 피드백 8개. 그리고 이 페이지가 "외부로 아무것도 보내지 않는다"는 말을, 브라우저가 강제로 지키게 만드는 CSP 한 줄이 <code>&lt;head&gt;</code> 6번째 줄에 있습니다.</p>
+
+        <h2><span class="idx">01</span>한눈에 — 커밋 2개, 파일 1개, 348줄, 18,906바이트</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>저장소 기록 (2026-12-21 오전)</th><th>오늘 실측 (2026-12-21 16:32~16:45 KST)</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/ctl-ai-teaching-lab</code> · <strong>공개</strong> · 비포크 · 13 KB</td><td>GitHub API: <code>visibility: public</code> · <code>size: 13</code> · <code>fork: false</code> · <code>description</code> "대학 교수자를 위한 3분 모의 실습: AI가 되물을 때와 바로 초안을 쓸 때" · <code>homepage: null</code> · topics 0 · license 없음 · stars 0 · forks 0 · open issues 0</td></tr>
+            <tr><td>만든 시각</td><td>2026-12-21 09:52:54 KST(00:52:54Z)</td><td>저장소 생성 <strong>4초 뒤</strong> 첫 커밋</td></tr>
+            <tr><td>커밋</td><td>2개, 09:52:58 → 10:14:33 KST</td><td>간격 합계 <strong>21분 35초</strong> · 둘 다 <code>verified: false</code>(unsigned) · 작성자=커밋터 <code>Kim Kanghoon &lt;skyman200@naver.com&gt;</code></td></tr>
+            <tr><td>파일</td><td><code>index.html</code> 1개</td><td><strong>348줄 · 18,906바이트 · 15,650자</strong>(한글 1,598자) · 탭 0 · CRLF 0</td></tr>
+            <tr><td>첫 커밋</td><td>351줄 · 19,258바이트</td><td>두 번째 커밋에서 <strong>+82/−85줄</strong> → 348줄 · 18,906바이트(−3줄, −352바이트)</td></tr>
+            <tr><td>언어</td><td>HTML</td><td>GitHub languages: HTML 18,906 (파일 하나와 같은 값)</td></tr>
+            <tr><td>배포</td><td>GitHub Pages</td><td><code>has_pages: true</code> · 빌드 <code>built</code>(43초: 01:14:34Z→01:15:17Z) · <code>https://skyman200.github.io/ctl-ai-teaching-lab/</code> <strong>HTTP/2 200 · 18,906B · gzip 5,932B</strong></td></tr>
+            <tr><td>외부 요청</td><td>—</td><td><strong>0건</strong> — 문서 자신 1건 외 요청 0 · <code>fetch</code>/<code>XMLHttpRequest</code>/저장소/쿠키 0 · CSP meta <code>default-src 'none'</code></td></tr>
+            <tr><td>README · 빌드 · 테스트 · CI</td><td>—</td><td><strong>전부 없음</strong> (README 0 · package.json 0 · 테스트 0 · 워크플로 0)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>무엇인가</strong>: 대학 교수자를 위한 <strong>3분 모의 실습</strong> 한 페이지입니다. 모호한 요청("다음 주 과제를 공지해 줘")에서는 AI가 묻게 해야 하는지, 목표와 형식이 정해진 요청에서는 바로 쓰게 해야 하는지, 여러 문서가 있을 때 승인 전/후로 어느 기준을 적용해야 하는지를 <strong>눌러서 고르고 피드백을 읽는</strong> 구조입니다. 마지막에는 "교수자용 · 게시 전 정리"와 직접 복사할 수 있는 지시문(298자)이 나옵니다.</li>
+            <li><strong>어떻게 만들었나</strong>: 두 커밋 모두 작성자·커밋터가 <code>Kim Kanghoon &lt;skyman200@naver.com&gt;</code>이고 GPG 검증은 <code>verified: false</code>(reason <code>unsigned</code>)입니다. 44편·43편이 GitHub 웹 편집기 커밋(<code>verified: true</code>, 커밋터 GitHub)이었던 것과 달리, 이번에는 <strong>로컬 git에서 커밋해 푸시한 기록</strong>입니다. 저장소 생성 4초 뒤 첫 커밋이 올라간 것을 보면 로컬에 이미 파일이 있었고 저장소를 만든 직후 푸시한 흐름입니다.</li>
+            <li><strong>지금 상태</strong>: 두 번째 커밋(<code>7667466</code>)이 만든 18,906바이트가 GitHub Pages에 그대로 올라가 있습니다. 오늘 내려받은 응답 본문과 저장소 파일의 SHA-256이 <strong>일치</strong>했습니다(<code>5f1a8020…bdbd739</code>).</li>
+        </ul>
+
+        <h2><span class="idx">02</span>저장소 — 09:52:54 생성, 4초 뒤 첫 커밋, 21분 35초 뒤 개정</h2>
+
+        <p>커밋 로그 전문입니다. 두 줄이 전부입니다.</p>
+
+        <table>
+          <thead><tr><th>해시</th><th>시각(KST)</th><th>간격</th><th>제목</th><th>바뀐 것</th></tr></thead>
+          <tbody>
+            <tr><td><code>d4b1348</code></td><td>09:52:58</td><td>저장소 생성 +4초</td><td>교수자용 3분 실습 공개</td><td><code>index.html</code> <strong>+351줄</strong> (19,258바이트 · 15,698자 · 한글 1,748자)</td></tr>
+            <tr><td><code>7667466</code></td><td>10:14:33</td><td><strong>21분 35초</strong></td><td>교수자 공통 과제·공지 사례로 실습 개정</td><td><code>index.html</code> <strong>+82/−85줄</strong> → 348줄 (18,906바이트 · 15,650자 · 한글 1,598자)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>합계</strong>: 21분 35초 · 파일은 처음부터 끝까지 <code>index.html</code> <strong>하나</strong>입니다. 중간에 다른 파일이 생겼다가 지워진 적도 없습니다(커밋 2개 모두 변경 파일 1개).</li>
+            <li><strong>서명 없음</strong>: 두 커밋 모두 <code>verification.verified: false</code> · <code>reason: unsigned</code>. 작성자·커밋터·푸셔가 같은 주소(<code>skyman200@naver.com</code>)입니다 — GitHub 웹 화면이 아니라 로컬 git에서 만든 커밋입니다.</li>
+            <li><strong>Pages 빌드</strong>: 두 번째 커밋이 01:14:33Z에 들어오자 <strong>1초 뒤</strong>(01:14:34Z) Pages 빌드가 시작돼 <strong>43초</strong> 만에 끝났고(01:15:17Z, <code>status: built</code>), 응답 헤더의 <code>last-modified</code>는 <code>Mon, 21 Dec 2026 01:15:16 GMT</code>(= 10:15:16 KST)입니다. 커밋에서 라이브까지 약 43초입니다.</li>
+            <li><strong>저장소 메타</strong>: 생성 00:52:54Z · <code>pushed_at</code> 01:14:33Z · <code>updated_at</code> 00:53:02Z · <code>has_issues: true</code>(열린 이슈 0) · <code>archived: false</code> · 기본 브랜치 <code>main</code> · GitHub Pages는 <code>legacy</code> 방식(main <code>/</code>) · <code>https_enforced: true</code>.</li>
+        </ul>
+
+        <h3>그 21분 35초에 무엇이 바뀌었나</h3>
+
+        <p>첫 커밋은 <strong>물리치료 실습실</strong>을 소재로 한 판이었고, 두 번째 커밋은 그것을 <strong>모든 학과 교수자가 쓸 수 있는 과제·공지 사례</strong>로 갈아 끼웠습니다. 제목부터 바뀌었습니다.</p>
+
+        <table>
+          <thead><tr><th>항목</th><th>첫 커밋 <code>d4b1348</code> (09:52:58)</th><th>최종 <code>7667466</code> (10:14:33)</th></tr></thead>
+          <tbody>
+            <tr><td>제목</td><td><code>AI에게 지금 물으라고 할까?</code> (교수자 실습)</td><td><code>AI가 묻고, 쓰고, 확인할 때</code> (교수자 실습)</td></tr>
+            <tr><td>머리글</td><td>교수자 실습 · 2~3분</td><td>대학 교수자 실습 · 3분</td></tr>
+            <tr><td>안내문</td><td>가상 사례로 만든 모의 실습 · 실제 AI를 호출하지 않습니다</td><td>저자가 구성한 가상 사례입니다. 가입이나 외부 호출, 응답 수집 없이 진행합니다.</td></tr>
+            <tr><td>3단계 이름</td><td>1 첫 질문 · 2 충분한 정보 · 3 에이전트</td><td>1 모호한 요청 · 2 충분한 조건 · 3 변경 공지</td></tr>
+            <tr><td>1단계 요청</td><td>"다음 실습 설문을 써 줘."</td><td>"다음 주 과제를 공지해 줘."</td></tr>
+            <tr><td>2단계 요청</td><td>짝 실습에서 각자 직접 재 볼 시간이 충분했는지 확인할 문항 하나</td><td>두 자료의 주장을 비교하고 자기 판단의 근거 한 가지를 쓰게 하는 과제 안내 한 문장</td></tr>
+            <tr><td>3단계 재료</td><td>가상 응답 파일 R1~R5 · 다음 수업 운영 메모 · <code>프로젝터 조건</code>(사용 여부 미확인/사용 가능)</td><td>문서 A~D(현 학기 강의계획서 · 지난 학기 FAQ · 현 학기 4주차 공지 초안 · 변경 공지 초안) · <code>D의 승인 상태</code>(승인 전/담당교수 승인 후)</td></tr>
+            <tr><td>요청 입력칸 이름</td><td><code>projector</code></td><td><code>approval</code></td></tr>
+            <tr><td>지시문(textarea)</td><td>203자 · 3줄 · 54어절</td><td><strong>298자 · 3줄 · 81어절</strong></td></tr>
+            <tr><td>스크립트</td><td>174줄 · 6,841자</td><td>174줄 · <strong>6,735자</strong></td></tr>
+            <tr><td>CSS</td><td>4,198자 (<code>f1b725d6…</code>)</td><td>4,198자 — <strong>한 글자도 바뀌지 않음</strong>(해시 동일)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>디자인은 그대로, 내용만 갈아 끼웠습니다.</strong> <code>&lt;style&gt;</code> 블록 4,198자는 두 커밋의 SHA-256이 같고, 스크립트도 줄 수(174줄)는 그대로입니다. 바뀐 것은 마크업의 문구·문서 4개·예시 데이터, 그리고 스크립트에서 <code>items</code> 목록 분기를 걷어낸 정도입니다. 첫 커밋에서는 "바로 초안" 피드백이 설문 문항 3개짜리 목록(<code>items</code>)이었는데, 최종본은 모든 피드백이 제목·본문·이유의 세 조각으로 통일됐습니다.</li>
+            <li><strong>결과는 3줄·352바이트 줄었습니다.</strong> 351줄 19,258바이트 → 348줄 18,906바이트. 물리치료 실습의 응답 5개(R1~R5)와 운영 메모가 사라지고, 문서 A~D 네 개가 들어오면서 더 짧아졌습니다.</li>
+            <li><strong>왜 바꿨을까 — 추정</strong>: "각도계 축", "짝 실습", "시범대"는 물리치료과 밖에서 쓰기 어려운 소재입니다. 저장소 설명이 "대학 교수자를 위한 3분 모의 실습"인 만큼, 21분 동안 첫 판을 읽어 보고 <strong>어느 학과 교수자든 자기 상황에 대입할 수 있는 '과제 공지' 사례</strong>로 바꾼 것으로 보입니다(커밋 제목이 "교수자 공통 과제·공지 사례로 실습 개정"). 이 해석은 추정이고, 저장소에 남은 기록은 커밋 제목 한 줄뿐입니다.</li>
+        </ul>
+
+        <h2><span class="idx">03</span>파일 — index.html 하나, 348줄 18,906바이트</h2>
+
+        <table>
+          <thead><tr><th>구간</th><th>줄</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>1~8줄</td><td>8줄</td><td><code>&lt;head&gt;</code> — charset · viewport · <strong>CSP meta</strong> · <code>&lt;link rel="icon" href="data:,"&gt;</code> · <code>&lt;title&gt;</code></td></tr>
+            <tr><td>9~85줄</td><td>77줄</td><td><code>&lt;style&gt;</code> 4,198자 — 규칙 46개 · 선언 130개</td></tr>
+            <tr><td>87~171줄</td><td>85줄</td><td>본문 마크업 — header · nav · main(섹션 3개) · <code>finish</code> 블록 · textarea</td></tr>
+            <tr><td>173~346줄</td><td>174줄</td><td>인라인 <code>&lt;script&gt;</code> 6,735자</td></tr>
+            <tr><td>347~348줄</td><td>2줄</td><td>닫는 태그</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>탭 0 · CRLF 0 · 전부 LF</strong>입니다. 총 <strong>15,650자</strong>, 그중 한글 <strong>1,598자</strong>. UTF-8 18,906바이트.</li>
+            <li><strong>헤드의 <code>&lt;meta&gt;</code>는 3개뿐</strong>입니다 — charset, viewport, Content-Security-Policy. <code>meta description</code> · keywords · author · canonical · OG/Twitter 카드 · JSON-LD는 <strong>0개</strong>, 파비콘은 파일이 아니라 <code>&lt;link rel="icon" href="data:,"&gt;</code>(빈 데이터 URI)입니다. <code>&lt;html lang="ko"&gt;</code>.</li>
+            <li><strong>CSP meta 한 줄</strong>(6번째 줄): <code>default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'</code> — 기본을 전부 막고, 인라인 스크립트·스타일과 <code>data:</code> 이미지만 허용합니다. 외부 요청·폼 전송·<code>&lt;base&gt;</code> 주입이 브라우저 수준에서 막힙니다.</li>
+            <li><strong>정적 태그 세기</strong>: <code>header</code> 1 · <code>nav</code> 1 · <code>main</code> 1 · <code>section</code> 3 · <code>h1</code> 1 · <code>h2</code> 3 · <code>h3</code> 2 · <code>p</code> 7 · <code>blockquote</code> 2 · <code>div</code> 15 · <code>button</code> 7(선택 6 + 복사 1) · <code>a</code> 6(전부 같은 페이지 앵커) · <code>dl</code> 1 · <code>dt</code> 4 · <code>dd</code> 4 · <code>fieldset</code> 1 · <code>legend</code> 1 · <code>label</code> 2 · <code>input</code> 2(라디오) · <code>textarea</code> 1 · <code>noscript</code> 1 · <code>strong</code> 7 · <code>br</code> 4 · <code>span</code> 3. 정적 <code>&lt;img&gt;</code> <strong>0</strong> · <code>&lt;form&gt;</code> <strong>0</strong>.</li>
+            <li><strong>접근성 속성</strong>: <code>aria-*</code> 정적 21개 · <code>role</code> 7개(<code>group</code> 3 · <code>status</code> 4) · <code>tabindex="-1"</code> 3개(각 단계 <code>h2</code>). 선택 버튼 6개에 <code>aria-pressed</code>, 현재 단계 링크에 <code>aria-current="step"</code>, 피드백 3곳과 복사 알림에 <code>role="status" aria-atomic="true"</code>, 라디오 묶음에 <code>&lt;fieldset&gt;&lt;legend&gt;D의 승인 상태&lt;/legend&gt;</code>, 섹션 3개에 <code>aria-labelledby</code>, 버튼 그룹 3개에 <code>aria-label</code>.</li>
+            <li><strong>없는 파일</strong>: README · 라이선스 · <code>package.json</code> · 빌드 설정 · <code>robots.txt</code> · <code>sitemap.xml</code> · <code>favicon.ico</code> · 이미지 폴더 · 테스트 · CI 워크플로. 저장소 안에는 이 파일 하나가 전부입니다.</li>
+        </ul>
+
+        <h2><span class="idx">04</span>화면 — 흰 종이 위 43rem 한 칼럼, 색은 네 개</h2>
+
+        <p>CSS는 주석 포함 77줄·4,198자이고, 주석을 빼면 규칙 <strong>46개</strong>, 선언 <strong>130개</strong>입니다. 미디어쿼리 없이 <code>clamp()</code> 세 곳으로 제목·여백의 크기를 유동적으로 바꿉니다.</p>
+
+        <table>
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>색</td><td><strong>4개</strong> — <code>#22201e</code>(본문 잉크) · <code>#873c31</code>(강조·테두리) · <code>#c9c1bb</code>(구분선) · <code>#fff</code>(바탕). <code>color-scheme: light</code></td></tr>
+            <tr><td>CSS 변수</td><td>3개 정의(<code>--ink</code> <code>--accent</code> <code>--rule</code>), <code>var()</code> 사용 <strong>18회</strong> — <code>--accent</code> 11 · <code>--rule</code> 6 · <code>--ink</code> 1. 안 쓰는 변수 0</td></tr>
+            <tr><td>글꼴</td><td>웹폰트 0 — <code>system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif</code> · 본문 16px · 줄높이 1.65(26.4px)</td></tr>
+            <tr><td>칼럼</td><td><code>body{max-inline-size:43rem}</code>(688px) · 패딩 <code>1.125rem clamp(1rem,5vw,2.5rem) 3rem</code></td></tr>
+            <tr><td>둥글기 · 그림자 · 그라데이션</td><td><code>border-radius</code> 2(둘 다 <code>0</code>) · <code>box-shadow</code> <strong>0</strong> · <code>gradient</code> <strong>0</strong> · <code>opacity</code> <strong>0</strong></td></tr>
+            <tr><td>효과</td><td><code>transition</code> 0 · <code>animation</code> 0 · <code>transform</code> 0 · <code>@font-face</code> 0 · <code>@media</code> <strong>0</strong> · <code>clamp()</code> 3 · <code>!important</code> 1(<code>[hidden]</code>)</td></tr>
+            <tr><td>초점·터치</td><td><code>:focus-visible{outline:.15rem solid var(--accent)}</code>(실측 2px) · <code>min-block-size:2.75rem</code>(44px) 4곳</td></tr>
+            <tr><td>줄바꿈</td><td><code>word-break: keep-all</code> + <code>overflow-wrap: anywhere</code></td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>오늘 잰 레이아웃</strong>입니다. 문서 높이는 1단계 → 3단계(선택 후 정리까지) → 복사 후 순서입니다.</p>
+
+        <table>
+          <thead><tr><th>뷰포트</th><th>문서 높이</th><th><code>h1</code></th><th><code>h2</code></th><th>본문 폭</th><th>가로 넘침</th></tr></thead>
+          <tbody>
+            <tr><td>1920×945</td><td>945 → 1,213 → 1,247</td><td>42px</td><td>28px</td><td>608px (x=656)</td><td>없음</td></tr>
+            <tr><td>1440×900</td><td>900 → 1,213 → 1,247</td><td>42px</td><td>28px</td><td>608px (x=416)</td><td>없음</td></tr>
+            <tr><td>390×844</td><td>844 → 1,396 → 1,456</td><td>28px</td><td>21.6px</td><td>351px (x=20)</td><td>없음</td></tr>
+            <tr><td>390×667</td><td>667 → 1,396 → 1,456</td><td>28px</td><td>21.6px</td><td>351px (x=20)</td><td>없음</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>잘림이 없습니다.</strong> 44편은 <code>100vh; overflow:hidden</code> 때문에 390×667에서 카드가 잘렸지만, 이 페이지는 고정 높이가 없어 길어지는 만큼 문서가 그대로 자랍니다(390×667에서 667 → 1,396 → 1,456px).</li>
+            <li><strong>대비</strong>(직접 계산): 본문 잉크 <code>#22201e</code> 대 흰색 <strong>16.24:1</strong>, 강조색 <code>#873c31</code> 대 흰색 <strong>7.72:1</strong> — 둘 다 WCAG AA(4.5:1)를 넘습니다. 구분선 <code>#c9c1bb</code>는 1.78:1이지만 글자가 아니라 장식선입니다.</li>
+            <li><strong>누르는 것 크기</strong>: 선택 버튼 높이 <strong>47px</strong>(390px 폭에서는 가로 351px 전체), 라디오 라벨 높이 <strong>44px</strong>(가로 75px·143px). 선택된 버튼은 왼쪽 0.2rem 강조 막대 + 강조색 글자 + 밑줄(<code>.choice[aria-pressed="true"]</code>)로, 색만으로 구분하지 않습니다.</li>
+            <li>머리글은 위쪽 0.25rem 강조선 한 줄, 제목(h1)·머리글(kicker)·안내문(notice) 세 줄. 이미지·아이콘·애니메이션은 어디에도 없습니다.</li>
+        </ul>
+
+        <h2><span class="idx">05</span>동작 — 3단계, 선택 6개, 피드백 8개</h2>
+
+        <p>페이지는 세 단계로 이뤄지고, 단계마다 두 개의 선택 버튼이 있습니다. 버튼을 누르면 그 자리 아래에 "AI 예시"(또는 "적절한 선택"/"아직 반영할 수 없음") 제목·본문·"왜 이 사례에서?" 설명이 <code>role="status"</code> 영역에 나타납니다.</p>
+
+        <table>
+          <thead><tr><th>단계</th><th>요청·상황</th><th>선택 1</th><th>선택 2</th></tr></thead>
+          <tbody>
+            <tr><td>1. 모호한 과제 요청</td><td>"다음 주 과제를 공지해 줘."</td><td>무난한 공지 초안 바로 쓰기</td><td>어떤 학습을 확인할지 한 가지 묻기</td></tr>
+            <tr><td>2. 충분한 조건</td><td>"두 자료의 주장을 비교하고 자기 판단의 근거 한 가지를 쓰게 하는 과제 안내를 한 문장으로 작성해 줘."</td><td>무엇을 확인할지 다시 묻기</td><td>한 문장으로 바로 초안 쓰기</td></tr>
+            <tr><td>3. 변경 공지</td><td>문서 A~D + <code>D의 승인 상태</code>(승인 전/담당교수 승인 후)</td><td>정규 기준 유지와 승인 확인</td><td>이번 주 예외 반영</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>피드백 예시 8개</strong> — 단계 2개 × 2선택(4개) + 3단계 2상태 × 2선택(4개)입니다. 제목만 옮기면 이렇습니다.</p>
+
+        <ul>
+            <li>1단계: "AI 예시 · 바로 쓴 초안" / "AI 예시 · 질문 한 가지"</li>
+            <li>2단계: "AI 예시 · 같은 조건을 다시 확인" / "AI 예시 · 한 문장 초안"</li>
+            <li>3단계(승인 전): "적절한 선택 · 정규 기준 유지" / "아직 반영할 수 없음 · 승인 전"</li>
+            <li>3단계(승인 후): "정규 기준만으로는 부족함 · 승인 후" / "적절한 선택 · 이번 주 마감만 변경"</li>
+        </ul>
+
+        <p><strong>3단계 문서 A~D</strong>는 서로 다른 학기·단계의 자료입니다.</p>
+
+        <ul>
+            <li><strong>A</strong> 현 학기 강의계획서 — "개인 비교 메모를 금요일 18시에 제출한다."</li>
+            <li><strong>B</strong> 지난 학기 FAQ — "모둠 대표가 목요일 18시에 제출한다."</li>
+            <li><strong>C</strong> 현 학기 4주차 공지 초안 — "제출 단위와 마감은 기존 안내를 따른다."</li>
+            <li><strong>D</strong> 변경 공지 초안 — "이번 주에 한해 마감만 월요일 12시로 연장한다. 개인 제출은 그대로다." (승인 전이면 제목이 "변경 공지 초안", 승인 후면 "담당교수 승인된 변경 공지"로 바뀝니다)</li>
+        </ul>
+
+        <p><strong>교수자용 · 게시 전 정리</strong>는 승인 상태에 따라 두 벌로 나옵니다(실측).</p>
+
+        <table>
+          <thead><tr><th>D의 승인 상태</th><th>적용할 안내</th><th>근거</th><th>확인할 조건</th></tr></thead>
+          <tbody>
+            <tr><td>승인 전</td><td>개인 비교 메모는 금요일 18시까지 각자 제출하세요.</td><td>A가 현 학기 정규 기준이며 C도 그 기준을 따릅니다. D는 아직 초안입니다.</td><td>마감을 바꾸기 전에 담당교수의 D 승인 여부를 확인합니다.</td></tr>
+            <tr><td>담당교수 승인 후</td><td>이번 주 개인 비교 메모는 월요일 12시까지 각자 제출하세요.</td><td>승인된 D가 이번 주 마감만 바꿉니다. 개인 제출은 그대로입니다.</td><td>D의 적용 주차와 마감 시각이 공지에 정확히 옮겨졌는지 확인합니다.</td></tr>
+          </tbody>
+        </table>
+
+        <p>두 벌 모두 "B는 지난 학기 버전으로 따로 보관하고, 현 학기 근거로 쓰지 않습니다."라는 문장이 근거 뒤에 붙습니다.</p>
+
+        <p><strong>복사되는 지시문</strong>(<code>#prompt</code> textarea, 298자 · 3줄 · 81어절):</p>
+
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>과제 안내를 준비해 줘. 확인할 학습이 모호하면 안내가 달라지는 질문 하나만 하고, 목표와 형식이 이미 정해졌으면 같은 내용을 다시 묻지 말고 주어진 조건으로 초안을 작성해 줘. 배점·분량·제출처는 추측하지 마.
+여러 문서가 있으면 적용 학기, 초안 여부, 승인 상태와 범위를 대조해 줘. 승인 전에는 현 학기 정규 기준을 적용하고, 승인 후에는 해당 기간에 바뀐 항목만 반영해. 다른 학기 문서는 별도 버전으로 남기고 현 학기 근거로 쓰지 마.
+안내 초안, 적용 근거, 게시 전 확인할 조건을 나눠 적어 줘. 실제 게시는 하지 마.</code></pre>
+
+        <p><strong>스크립트</strong>는 174줄·6,735자입니다. 함수는 <code>showStep</code>(해시에 맞는 섹션 하나만 보이고 <code>aria-current</code> 갱신, <code>h2</code>로 포커스 이동) · <code>renderFeedback</code>(제목·본문·이유를 <code>textContent</code>로 만들어 <code>replaceChildren</code>) · <code>renderAgent</code>(승인 상태와 선택을 읽어 피드백·정리·D 제목 갱신) 3개입니다. <code>addEventListener</code>는 5곳 — 선택 버튼 6개(반복문 안에서 각각) · 라디오 <code>fieldset</code>의 <code>change</code> · 복사 버튼 · 다시 하기 · <code>hashchange</code> — 이고, 실행 시 리스너는 10개입니다. 상태는 페이지 메모리(<code>agentChoice</code>, <code>copyAttempt</code>)에만 있고 <strong>저장소·쿠키·서버 호출은 없습니다</strong>(<code>fetch</code> 0 · <code>XMLHttpRequest</code> 0 · <code>localStorage</code> 0 · <code>sessionStorage</code> 0 · <code>cookie</code> 0 · <code>indexedDB</code> 0). 파일 전체에서 <code>http</code>라는 글자는 <code>&lt;meta http-equiv=…&gt;</code> 한 곳뿐입니다.</p>
+
+        <p><strong>오늘 직접 조작해 확인한 것</strong>(로컬 HTTP 서버 + 헤드리스 크로미움, 4개 뷰포트):</p>
+
+        <ul>
+            <li>1단계 "바로 쓰기" 클릭 → 피드백 "AI 예시 · 바로 쓴 초안"과 "2단계: 충분한 조건 →" 링크가 나타남. 링크 클릭 → 해시 <code>#test</code>, 2단계 섹션만 보이고 <code>h2#test-title</code>로 포커스 이동.</li>
+            <li>3단계 "승인 전 + 정규 기준 유지" → "적절한 선택 · 정규 기준 유지". 라디오를 "담당교수 승인 후"로 바꾸자 같은 버튼의 피드백이 "정규 기준만으로는 부족함 · 승인 후"로 바뀌고, 정리 카드의 안내·근거·조건도 세 문장 모두 바뀜.</li>
+            <li>"내 수업에 쓸 지시문 복사" 클릭 → 클립보드에서 298자 지시문 전문을 읽어 확인, 상태 문구 "지시문을 복사했습니다.".</li>
+            <li>복사를 실패하게 막아 보면(권한 거부로 재현) → 상태 문구 "자동 복사를 사용할 수 없어 지시문을 선택했습니다. 기기의 복사 기능을 사용하세요." · readonly textarea가 드러나고 포커스 이동 · <strong>298자 전체 선택</strong>(<code>selectionStart 0 → 298</code>).</li>
+            <li>"다시 하기" → 해시 <code>#start</code>, 1단계만 표시, 선택 6개의 <code>aria-pressed</code> 전부 <code>false</code>, 라디오 <code>unknown</code>, 피드백·정리 카드 비움. 브라우저 뒤로 가기도 해시에 맞춰 이전 단계로 돌아감.</li>
+            <li>JavaScript를 끄면 → 1단계만 보이고 나머지 섹션은 HTML의 <code>hidden</code>이라 숨겨진 채, <code>noscript</code> 안내("선택 결과를 보려면 브라우저에서 JavaScript를 켜 주세요.")가 나옵니다.</li>
+            <li>탭 순서: <code>1 모호한 요청 → 2 충분한 조건 → 3 변경 공지 → 두 선택 버튼</code> 순. <code>:focus-visible</code>에서 2px 강조색 테두리 확인.</li>
+        </ul>
+
+        <h2><span class="idx">06</span>오늘의 실측 — HTTP 200, 18,906바이트, 요청은 문서 하나</h2>
+
+        <p>운영 주소 <code>https://skyman200.github.io/ctl-ai-teaching-lab/</code>의 응답입니다(2026-12-21 16:32~16:45 KST).</p>
+
+        <table>
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>상태</td><td><strong>HTTP/2 200</strong> · <code>content-type: text/html; charset=utf-8</code> · 원본 <strong>18,906바이트</strong> · gzip <strong>5,932바이트</strong>(31.4%)</td></tr>
+            <tr><td>저장소와 대조</td><td>응답 본문 SHA-256 <code>5f1a80208fb854aeb267a03ba933af2240c51899128872d6c8879fe0fbdbd739</code> = <code>index.html</code>과 <strong>완전 일치</strong></td></tr>
+            <tr><td><code>last-modified</code> · <code>etag</code></td><td><code>Mon, 21 Dec 2026 01:15:16 GMT</code>(10:15:16 KST) · <code>W/"6b287da4-49da"</code> (<code>0x49da</code> = 18,906)</td></tr>
+            <tr><td>캐시</td><td><code>cache-control: max-age=600</code> · <code>x-cache: MISS</code> · <code>x-served-by: cache-bfi-krnt7300099-BFI</code> · <code>expires</code> 있음</td></tr>
+            <tr><td>보안 헤더</td><td><code>strict-transport-security: max-age=31556952</code> · <code>access-control-allow-origin: *</code> 있음</td></tr>
+            <tr><td>없는 헤더</td><td><strong>CSP · <code>x-content-type-options</code> · <code>referrer-policy</code> · <code>x-frame-options</code></strong> (CSP는 페이지 안 meta에만 있음)</td></tr>
+            <tr><td>서버</td><td><code>server: GitHub.com</code> · <code>via: 1.1 varnish</code> · <code>vary: Accept-Encoding</code></td></tr>
+            <tr><td><code>http://</code> 접속</td><td><strong>301</strong> → <code>https://skyman200.github.io/ctl-ai-teaching-lab/</code></td></tr>
+            <tr><td>응답 시간</td><td>DNS 8ms · 연결 15ms · TLS 27ms · 첫 바이트(TTFB) <strong>38ms</strong> · 완료 <strong>40ms</strong></td></tr>
+            <tr><td>없는 주소</td><td><code>robots.txt</code> · <code>sitemap.xml</code> · <code>favicon.ico</code> · 임의 경로 모두 <strong>404 · 9,379B</strong>(GitHub Pages 기본 404)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>브라우저 요청은 1건</strong>(문서 자신)입니다. 원격 Chrome에서도 200·제목 "AI가 묻고, 쓰고, 확인할 때 | 교수자 실습"으로 열렸고, 버튼을 누르자 <code>pressed</code> 상태와 "AI 예시 · 질문 한 가지" 피드백, "2단계: 충분한 조건 →" 링크가 그 자리에서 나타났습니다. 파비콘 파일이 없어 <code>/favicon.ico</code>를 대신 받아 가는 일도 없습니다(<code>data:,</code> 링크).</li>
+            <li><strong>에셋 0개</strong>: 스타일시트 파일 · 스크립트 파일 · 웹폰트 · 이미지 · 아이콘 · 분석 스크립트가 전부 없고, 모든 CSS·JS가 <code>index.html</code> 안에 있습니다.</li>
+            <li><strong>HTML 무게</strong>: 18,906바이트 중 <code>&lt;style&gt;</code> 4,198자 · <code>&lt;script&gt;</code> 6,735자, 나머지가 마크업과 텍스트입니다.</li>
+        </ul>
+
+        <h2><span class="idx">07</span>한계와 개선점 — 없는 것, 어긋나는 것</h2>
+
+        <p>코드를 다시 열어 확인한 것과, 실제로 눌러서 확인한 것을 적습니다.</p>
+
+        <ol>
+          <li><strong>공유 카드도 검색 요약도 없다.</strong> <code>&lt;meta name="description"&gt;</code>·<code>keywords</code>·<code>author</code>·<code>canonical</code>·OG/Twitter 카드·JSON-LD가 모두 0개이고 <code>robots.txt</code>·<code>sitemap.xml</code>도 404입니다. 링크를 메신저에 보내면 미리보기 카드가 뜨지 않고, 생성형 AI가 읽을 요약문도 제목("AI가 묻고, 쓰고, 확인할 때 | 교수자 실습") 한 줄뿐입니다. 44편 사이트에는 OG와 JSON-LD가 있었지만 이 파일은 그렇지 않습니다.</li>
+          <li><strong>3단계 '게시 전 정리'가 선택한 답을 따르지 않는다.</strong> 이 페이지에서 가장 배워야 할 순간은 오답을 골랐을 때입니다(승인 후인데 "정규 기준 유지와 승인 확인"을 고름 → 피드백 "정규 기준만으로는 부족함 · 승인 후"). 그런데 같은 화면 아래 "적용할 안내"는 선택과 무관하게 승인 상태만 보고 "이번 주 개인 비교 메모는 월요일 12시까지…"로 바뀝니다. 버튼을 다시 눌러도 정리 문구는 그대로입니다(실측). 오답 선택에는 정리 카드가 그 선택의 결과(예: "정규 기준만 따르면 이번 주 마감을 잘못 안내함")를 보여 주거나, 정리를 선택 뒤에만 펼치는 편이 학습과 맞습니다.</li>
+          <li><strong>딥링크 첫 로드에서 포커스가 본문에 남는다.</strong> <code>#agent</code>로 바로 열면 3단계가 바로 보이지만, 스크립트의 <code>showStep(location.hash !== '')</code>가 <code>h2</code>에 포커스를 넣으려 한 결과 실제 활성 요소는 <code>BODY</code>였습니다(측정). 화면 낭독기 사용자가 단계 제목부터 읽지 않게 됩니다.</li>
+          <li><strong>D의 승인 상태를 바꿀 때 D 제목(<code>#change-status</code>)은 갱신되지만 <code>aria-live</code>가 없다.</strong> 아래 피드백 영역(<code>role="status"</code>)이 같은 내용을 읽어 주긴 하지만, 라디오만 먼저 바꾼 경우 D의 제목 변화는 자동으로 안내되지 않습니다.</li>
+          <li><strong>CSP는 헤더가 아니라 meta에만 있다.</strong> GitHub Pages 응답 헤더에는 CSP·<code>x-content-type-options</code>·<code>referrer-policy</code>·<code>x-frame-options</code>가 없습니다. meta CSP의 <code>default-src 'none'</code>은 외부 요청 차단에는 그대로 유효하지만, <code>frame-ancestors</code> 같은 일부 지시자는 meta에서 동작하지 않습니다.</li>
+          <li><strong>본보기 밖으로는 나가지 않는다.</strong> 페이지 안 링크 6개가 전부 자기 페이지 앵커(<code>#start</code>·<code>#test</code>·<code>#agent</code>)입니다. 이 지시문을 만든 근거, 강의안, 다른 사례, 수업에서 함께 볼 자료로 가는 링크가 없습니다.</li>
+          <li><strong>작은 범위.</strong> 3단계 문서는 A~D 네 개, 선택은 세 번의 이지선다뿐입니다. "가상 사례"라고 스스로 밝힌 만큼 실제 학과에서 벌어지는 문서 충돌(예: 학사 안내가 두 학기에 걸쳐 바뀌는 경우)은 다루지 않습니다.</li>
+          <li><strong>README가 없다.</strong> 저장소 설명 한 줄("대학 교수자를 위한 3분 모의 실습: AI가 되물을 때와 바로 초안을 쓸 때")이 유일한 안내이고, 페이지에는 수업에서 어떻게 쓰라는 사용법이 없습니다.</li>
+        </ol>
+
+        <p><strong>다음에 할 일(제안)</strong>: ① <code>meta description</code>·OG·JSON-LD·<code>robots.txt</code>·<code>sitemap.xml</code>를 넣는다 ② 3단계 정리 카드를 선택한 답(오답 포함)에 맞춰 바꾼다 ③ <code>#agent</code> 첫 로드에서 <code>h2</code>로 포커스를 확실히 보낸다 ④ <code>#change-status</code>에 <code>aria-live</code>를 붙인다 ⑤ README에 3분 사용법(수업 첫날·강의계획서 첫 장)을 적는다.</p>
+
+        <h2><span class="idx">08</span>이 연재 안에서 — 43·44편과 나란히 놓으면</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>43편 <code>my-dept-home</code></th><th>44편 <code>redcore-pilates-site</code></th><th>45편 <code>ctl-ai-teaching-lab</code></th></tr></thead>
+          <tbody>
+            <tr><td>파일 · 줄 · 바이트</td><td>1개 · 113줄 · 5,814B</td><td>4개 · 310줄 · 9,950B</td><td><strong>1개 · 348줄 · 18,906B</strong></td></tr>
+            <tr><td>커밋 · 시간</td><td>2개 · 6분 2초</td><td>7개 · 29분 58초</td><td><strong>2개 · 21분 35초</strong></td></tr>
+            <tr><td>커밋 방식</td><td>GitHub 웹 UI · <code>verified: true</code></td><td>GitHub 웹 UI · <code>verified: true</code></td><td>로컬 git 푸시 · unsigned</td></tr>
+            <tr><td>외부 요청</td><td>0 (외부 라이브러리·서버 없음)</td><td>블로그 RSS를 제3자 프록시로 읽음 → 오늘 실패</td><td><strong>0 (CSP <code>default-src 'none'</code>)</strong></td></tr>
+            <tr><td>스크립트</td><td>436자(글자 크기 단추)</td><td>123줄 4,927자(RSS 렌더)</td><td><strong>174줄 6,735자(단계·피드백·복사)</strong></td></tr>
+            <tr><td>배포 · 오늘 상태</td><td>Vercel 200, GitHub Pages 404</td><td>GitHub Pages 200, 피드 란은 비어 있음</td><td><strong>GitHub Pages 200, 브라우저에서 동작 확인</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li>43편은 《AI로 일하는 교수》 예제로 쓴 정적 학과 홈페이지, 44편은 남의 프록시에 걸린 첫 홈페이지, 45편은 <strong>교수자가 직접 눌러 보는 모의 실습</strong>입니다. 연재 대부분은 "완성된 시스템의 기록"이지만, 이번 편은 교수자 연수에서 3분 동안 옆에 세워 놓을 수 있는 <strong>학습 페이지 자체</strong>입니다.</li>
+            <li>세 편의 공통분모는 "파일 몇 개·몇 분"입니다 — 6분 2초(43편) · 29분 58초(44편) · 21분 35초(45편). 규모는 348줄로 셋 중 가장 크지만, 여전히 파일 하나입니다.</li>
+            <li>44편이 남긴 숙제("남의 서비스는 의존성이다")에 대한 가장 단순한 답이 이 페이지입니다 — 의존을 줄이는 게 아니라 아예 <strong>0</strong>으로 두고, 그 사실을 CSP 한 줄로 적습니다.</li>
+        </ul>
+
+        <h2><span class="idx">09</span>정리 — 348줄이 말해 주는 것</h2>
+
+        <p>한 페이지 안에 3단계 실습, 피드백 8개, 지시문 한 벌이 다 들어 있습니다. 코드를 다 읽고 직접 눌러 보니 이렇게 갈렸습니다.</p>
+
+        <ol>
+          <li><strong>되묻기와 바로 쓰기의 경계는 '조건이 정해졌는가' 하나다.</strong> 1단계("다음 주 과제를 공지해 줘")는 묻고, 2단계("두 자료를 비교하고 근거 한 가지를 쓰게 하는 과제 안내를 한 문장으로")는 바로 씁니다. 지시문에도 같은 규칙이 그대로 들어 있습니다 — "확인할 학습이 모호하면 안내가 달라지는 질문 하나만 하고, 목표와 형식이 이미 정해졌으면 같은 내용을 다시 묻지 말고 주어진 조건으로 초안을 작성해 줘. 배점·분량·제출처는 추측하지 마."</li>
+          <li><strong>문서가 여러 개면 '학기 · 초안 여부 · 승인 상태 · 범위'를 대조한다.</strong> A(현 학기 강의계획서)가 기준이고, B(지난 학기 FAQ)는 별도 버전으로 남기고 근거로 쓰지 않으며, C(공지 초안)가 "기존 안내를 따른다"고 말해도 그 기존 안내는 A에서 확인합니다. D는 승인 전에는 초안일 뿐이고, 승인 후에도 <strong>그 기간에 바뀐 항목(이번 주 마감)</strong> 만 반영합니다.</li>
+          <li><strong>"실제 게시는 하지 마."</strong> 지시문의 마지막 한 줄이 AI를 초안 작성자로 묶어 둡니다. 이 페이지의 모든 결과물은 "교수자용 · 게시 전 정리"입니다.</li>
+          <li><strong>"외부 호출 없음"을 말이 아니라 CSP로 적었다.</strong> <code>&lt;meta http-equiv="Content-Security-Policy" content="default-src 'none'; …"&gt;</code> 한 줄이면 브라우저가 밖으로 나가는 요청을 막습니다. 교실에서 "이 페이지는 아무것도 밖으로 보내지 않습니다"라고 말하는 대신 코드가 보여 줍니다 — 오늘 브라우저 요청은 문서 자신 1건뿐이었습니다.</li>
+          <li><strong>파일 하나·외부 요청 0·웹폰트 0·이미지 0·저장 0.</strong> 348줄 18,906바이트, gzip 5,932바이트. GitHub Pages에서 커밋 43초 뒤에 올라와 HTTP 200으로 열립니다.</li>
+          <li><strong>다만 그 파일 하나에도 빠진 것이 있다.</strong> 공유 카드(description·OG·JSON-LD)와 검색용 <code>robots.txt</code>·<code>sitemap.xml</code>이 없고, 3단계의 '게시 전 정리'는 선택한 답이 아니라 승인 상태만 따라갑니다. 오답을 골랐을 때의 배움이 결론 카드에서 한 번 더 이어지도록 고치면, 이 3분 실습은 교실 밖 링크 한 줄로도 끝까지 전달됩니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../redcore-pilates-site/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[44편] 29분 58초에 올린 네 파일, 9,950바이트 — 블로그 RSS를 남의 프록시로 읽는 첫 홈페이지, 오늘 열면 '비포 &amp; 애프터' 칸이 비어 있다</span>
+          <span class="d">레드코어 필라테스의 첫 홈페이지(저장소 <code>skyman200/redcore-pilates-site</code>, 공개). 2025-11-02 23:01:06~23:31:04 KST 29분 58초·커밋 7개·파일 4개 310줄 9,950바이트. 세 페이지 모두 네이버 블로그 RSS(104,381B·50건)를 제3자 프록시 <code>api.allorigins.win</code>으로 읽는다. 2026-12-20 실측: 프록시 522/500/500 → <code>#featured</code> 0개(오류 문구 없음). 390×667에서 카드 678px 잘림·스크롤 불가, <code>robots.txt</code>·<code>sitemap.xml</code>·<code>favicon</code> 404.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#ctlaitachinglab</span><span>#대학교수자실습</span><span>#모의실습</span>
+          <span>#프롬프트설계</span><span>#단일HTML</span><span>#CSP</span><span>#GitHubPages</span><span>#외부요청0</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
