@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 48편] 1시간 18분·6커밋·1,111줄 — PPT 슬라이드 위 질문 알림 앱: 효과 25가지·칸반·참여 QR, 단축키 처리 중 등록을 바꾸면 앱이 0x80000003으로 죽는다 | 김강훈 교수</title>
+    <meta name="description" content="2026-12-23 저녁 1시간 18분(19:42:45~21:00:44 KST) 동안 6커밋·22파일·1,111줄로 만든 Windows용 Electron 질문 알림 앱(저장소 skyman200/qna-toast-windows-test, 비공개·비포크). PowerPoint 슬라이드쇼 창(screenClass)의 위치를 0.4초마다 읽어, 슬라이드가 맨 앞일 때만 화면마다 투명 창을 띄워 새 질문을 카드로 보여 준다. 등장 효과 25가지(움직임 10·열기 8·글자 5·꾸밈 2), 칸반(기다리는 질문·가운데·답변 완료), 참여 QR(qrcode 1.5.4 내장), qna-toast:// 단추 연결, 전역 단축키는 질문이 떠 있는 동안에만 등록. GitHub Actions windows 러너 7회 실행(성공 4·실패 3, windows-2022·windows-2025 각각) — 4번째 런에서 앱이 종료값 0x80000003으로 죽었고, 전역 단축키 콜백 안에서 등록을 바꾸던 것을 setImmediate로 미뤄 고쳤다(커밋 fe4ea0a). 그 뒤 시험이 Ctrl·Shift 키(VK 17·16)를 &#x27;넘김&#x27;으로 센 것을 보조 키만 빼고 세게 바꿔(30ca109) 최종 커밋에서 두 OS 모두 49개 검사 &#x27;모두 통과&#x27;. 이 환경에 Node·Windows가 없어 앱·시험은 직접 실행하지 않았고, CI 기록과 아티팩트(스크린샷 5장·show.log)로 확인했다." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, qna-toast, 질문 알림, Electron, PowerPoint, 슬라이드쇼, 화면 감지, screenClass, 칸반, 등장 효과 25, 참여 QR, 전역 단축키, globalShortcut, setImmediate, 0x80000003, Windows, GitHub Actions, windows-2022, windows-2025, Playwright, PowerShell, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/qna-toast-windows-test/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/qna-toast-windows-test/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/qna-toast-windows-test/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 48편] 1시간 18분·6커밋·1,111줄 — PPT 슬라이드 위 질문 알림 앱: 효과 25가지·칸반·참여 QR, 단축키 처리 중 등록을 바꾸면 앱이 0x80000003으로 죽는다" />
+    <meta property="og:description" content="2026-12-23 저녁 1시간 18분(19:42:45~21:00:44 KST)·6커밋·22파일·1,111줄로 만든 Windows Electron 질문 알림 앱(저장소 skyman200/qna-toast-windows-test, 비공개·비포크). PowerPoint 슬라이드쇼 창(screenClass)을 0.4초마다 읽어(47줄 PowerShell) 슬라이드가 맨 앞일 때만 화면마다 투명 창을 띄운다. 등장 효과 25가지(움직임 10·열기 8·글자 5·꾸밈 2), 칸반(기다리는 질문·가운데·답변 완료, 2,600ms), 참여 QR(qrcode 1.5.4 내장·40줄), qna-toast:// 단추 연결, 전역 단축키는 질문이 떠 있는 동안에만. GitHub Actions windows 7회(성공 4·실패 3) — 4번째 런에서 단축키 콜백 안의 globalShortcut.unregister가 앱을 종료값 0x80000003으로 죽였고, setImmediate(run) 한 겹으로 고침(fe4ea0a). 이어 시험이 Ctrl·Shift(VK 17·16)를 넘김으로 센 것을 정규식 한 줄로 고쳐(30ca109) 최종 49검사 × windows-2022·2025 모두 통과(픽셀 20,35,61·220,188,124·카드 21ms/25ms). Node·Windows가 없어 앱·시험은 미실행." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 48편] 1시간 18분·6커밋·1,111줄 — PPT 슬라이드 위 질문 알림 앱: 효과 25·칸반·참여 QR, 단축키 콜백에서 앱이 0x80000003으로 죽던 밤" />
+    <meta name="twitter:description" content="qna-toast-windows-test(비공개). 2026-12-23 19:42~21:00 KST 6커밋·22파일·1,111줄·Electron 45.5.0. screenClass 0.4초 감지·투명 창·효과 25·칸반·QR·qna-toast://. CI 7회(성공 4·실패 3): 단축키 콜백 안 unregister → 0x80000003, setImmediate로 수정. 최종 49검사 × 2 OS 통과." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/qna-toast-windows-test/#article",
+      "headline": "[바이브 코딩 실전기 48편] 1시간 18분·6커밋·1,111줄 — PPT 슬라이드 위 질문 알림 앱: 효과 25가지·칸반·참여 QR, 단축키 처리 중 등록을 바꾸면 앱이 0x80000003으로 죽는다",
+      "alternativeHeadline": "qna-toast-windows-test — 1시간 18분·6커밋·1,111줄, 효과 25·칸반·참여 QR, setImmediate 한 겹과 49개 Windows 검사",
+      "description": "2026-12-23 저녁 1시간 18분(19:42:45~21:00:44 KST) 동안 6커밋·22파일·1,111줄로 만든 Windows용 Electron 질문 알림 앱(저장소 skyman200/qna-toast-windows-test, 비공개·비포크). PowerPoint 슬라이드쇼 창(screenClass)의 위치를 0.4초마다 읽어, 슬라이드가 맨 앞일 때만 화면마다 투명 창을 띄워 새 질문을 카드로 보여 준다. 등장 효과 25가지(움직임 10·열기 8·글자 5·꾸밈 2), 칸반(기다리는 질문·가운데·답변 완료), 참여 QR(qrcode 1.5.4 내장), qna-toast:// 단추 연결, 전역 단축키는 질문이 떠 있는 동안에만 등록. GitHub Actions windows 러너 7회 실행(성공 4·실패 3, windows-2022·windows-2025 각각) — 4번째 런에서 앱이 종료값 0x80000003으로 죽었고, 전역 단축키 콜백 안에서 등록을 바꾸던 것을 setImmediate로 미뤄 고쳤다(커밋 fe4ea0a). 그 뒤 시험이 Ctrl·Shift 키(VK 17·16)를 '넘김'으로 센 것을 보조 키만 빼고 세게 바꿔(30ca109) 최종 커밋에서 두 OS 모두 49개 검사 '모두 통과'. 이 환경에 Node·Windows가 없어 앱·시험은 직접 실행하지 않았고, CI 기록과 아티팩트(스크린샷 5장·show.log)로 확인했다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, qna-toast, 질문 알림, Electron, PowerPoint, 슬라이드쇼, 화면 감지, screenClass, 칸반, 등장 효과 25, 참여 QR, 전역 단축키, globalShortcut, setImmediate, 0x80000003, Windows, GitHub Actions, windows-2022, windows-2025, Playwright, PowerShell, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "48편 qna-toast-windows-test",
+          "item": "https://skyman200.github.io/vibe-coding/qna-toast-windows-test/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>48편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Ops 48 &middot; qna-toast (비공개) — 2026-12-23 저녁 1시간 18분</p>
+        <h1>[바이브 코딩 실전기 48편] 1시간 18분·6커밋·1,111줄 — PPT 슬라이드 위 질문 알림 앱: 효과 25가지·칸반·참여 QR, 단축키 처리 중 등록을 바꾸면 앱이 0x80000003으로 죽는다</h1>
+        <p class="subhead">슬라이드쇼 창(screenClass)을 0.4초마다 읽어 투명 창을 띄운다 — 전역 단축키는 질문이 떠 있는 동안에만 등록하고, 등록은 처리가 끝난 뒤에 바꾼다</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> skyman200/qna-toast-windows-test (비공개 저장소) · GitHub Actions windows (windows-2022·windows-2025)</div>
+          <div><strong>근거</strong> 커밋 6개·파일 22개 + 2026-12-24 16:36~16:45 KST 클론·코드 실측 + Actions 로그 7개·아티팩트 2개</div>
+          <div><strong>소스</strong> 비공개 저장소 — 클론해 읽은 커밋·코드·CI 로그·아티팩트</div>
+          <div><strong>발행</strong> 2026년 12월 24일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 네 종류의 문장을 섞지 않습니다. ① <strong>저장소 기록</strong> — 비공개 저장소 <code>skyman200/qna-toast-windows-test</code>를 2026-12-24 16:36 KST에 클론해 직접 읽은 커밋 6개와 코드 원문(HEAD <code>30ca109</code>), 커밋별 diff. ② <strong>CI 기록</strong> — GitHub API(<code>gh run list</code>·<code>gh run view --log</code>)가 돌려준 워크플로 실행 7회·잡 14개의 결론과 로그 전문, 그리고 내려받은 아티팩트(out-windows-2022·out-windows-2025의 PNG 5장과 show.log). ③ <strong>코드·주석 기준</strong> — 시험이 화면에 찍은 값(픽셀 RGB, 카드가 뜬 시간 21ms·25ms)은 CI 로그에 적힌 숫자를 그대로 옮겼습니다. ④ <strong>미실행·미확인</strong> — 이 글을 쓰는 환경에는 Node·npm도 Windows도 없습니다. 앱을 실행하거나 <code>node test/run.mjs</code>를 직접 돌리지 못했고, 시험을 돌린 것은 GitHub가 제공한 Windows 서버 러너(windows-2022·windows-2025)입니다. 실제 PowerPoint·실제 질문판 서버·실제 카메라로 QR 읽기·macOS는 시험하지 않았습니다.</p>
+
+        <p>47편이 41일의 운영기였다면, 48편은 <strong>한 저녁</strong>입니다. 2026년 12월 23일 19:42:45 KST에 첫 커밋이 들어왔고 21:00:44 KST에 마지막 커밋이 들어왔습니다 — <strong>1시간 17분 59초</strong> 사이 커밋 <strong>6개</strong>. 그 사이 GitHub의 Windows 서버 러너가 일곱 번 돌았고, 세 번은 빨간불이었습니다.</p>
+
+        <p>만든 것은 발표할 때 쓰는 작은 Windows 앱입니다. PowerPoint 슬라이드쇼가 떠 있는 화면 위에 투명한 창을 겹쳐, 청중이 보낸 질문을 <strong>슬라이드를 가리지 않는 카드</strong>로 띄웁니다. 질문이 연달아 오면 칸반처럼 <strong>기다리는 질문 · 가운데 · 답변 완료</strong> 세 칸으로 옮겨 담고, 슬라이드쇼를 시작하면 <strong>참여 QR</strong>을 먼저 보여 줍니다. 등장 효과는 25가지입니다.</p>
+
+        <p>가장 오래 남는 장면은 마지막 2분입니다. 슬라이드쇼가 시작되자 QR이 떴고, 시험 로봇이 발표 리모컨의 '다음' 버튼(PageDown)을 누르자 <strong>앱이 그 순간 꺼졌습니다</strong>. 종료값은 <code>2147483651 (0x80000003)</code>. 원인은 전역 단축키를 그 단축키의 콜백 안에서 해제하던 한 줄이었고, 고친 것은 <code>setImmediate(run)</code> 한 겹이었습니다.</p>
+
+        <h2><span class="idx">01</span>한눈에 — 1시간 18분·6커밋·22파일·1,111줄</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>2026-12-24 16:36~16:45 KST에 바로 잰 값</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/qna-toast-windows-test</code> · <strong>비공개</strong> · 비포크 · <code>size</code> 727KB · 기본 브랜치 <code>main</code> · 만든 때 2026-12-23T10:42:46Z(19:42:46 KST) · <code>pushed_at</code> 2026-12-23T12:00:47Z(21:00:47 KST) · description·homepage 없음 · topics 0 · license 없음 · stars 0 · forks 0 · open issues 0 · <code>has_pages</code> false</td></tr>
+            <tr><td>언어(GitHub)</td><td>JavaScript 71,276 · CSS 8,008 · PowerShell 7,486 · HTML 2,931 (바이트)</td></tr>
+            <tr><td>커밋</td><td><strong>6개</strong> — 2026-12-23 19:42:45~21:00:44 KST (<strong>1시간 17분 59초</strong>) · 작성자·커밋터 전부 <code>qna-toast</code>(GitHub noreply) · GPG 서명 검증 <code>N</code></td></tr>
+            <tr><td>커밋별 diff</td><td>6커밋 누적 <strong>+1,357 / −246줄</strong> · 첫 커밋 20파일 +701줄 → HEAD 22파일 · 루트→HEAD diff 16파일 <strong>+618 / −208줄</strong></td></tr>
+            <tr><td>파일</td><td>추적 <strong>22개</strong> = 텍스트 <strong>20파일 1,111줄</strong>(101,299B) + <code>Pretendard-SemiBold.woff2</code> 671,652B·<code>icon.png</code> 5,797B (합 778,748B)</td></tr>
+            <tr><td>코드 구성</td><td>앱 14텍스트 파일 <strong>925줄</strong> · 시험 3파일 <strong>156줄</strong>(<code>test/run.mjs</code> 94·<code>show.ps1</code> 36·<code>hand.ps1</code> 26) · CI 27줄 · 루트 3줄</td></tr>
+            <tr><td>앱</td><td>Electron <strong>45.5.0</strong> · <code>app/package.json</code> name <code>qna-toast</code> · productName <code>질문 알림</code> · version <strong>1.1.0</strong> · 의존성 <code>electron 45.5.0</code>(고정)·<code>ws ^8</code>·<code>playwright-core ^1</code></td></tr>
+            <tr><td>시험(CI)</td><td>GitHub Actions <code>windows</code>: 실행 <strong>7회</strong>(성공 4·실패 3) · 러너 잡 14개 · 최종 <code>30ca109</code>에서 <strong>windows-2022·windows-2025 둘 다 49개 검사 "모두 통과"</strong> · 최종 실행 1분 33초(Test 단계 47.9초·49.1초)</td></tr>
+            <tr><td>아티팩트</td><td>7회 × 2 OS = <strong>14개</strong> · 최종 각 6파일(<code>0-join.png</code>·<code>1-panel.png</code>·<code>2-card.png</code>·<code>3-kanban.png</code>·<code>4-back.png</code>·<code>show.log</code>) · zip 254,842B(2022)·282,676B(2025)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>앱 한 문장</strong>: "진행자 화면"의 단추가 부르는 <code>qna-toast://open?link=…</code> 주소로 켜지고, PowerPoint 슬라이드쇼 창(창 클래스 이름 <code>screenClass</code>)이 맨 앞에 있는 동안 화면마다 깔아 둔 <strong>투명 창</strong>에 새 질문을 카드로 띄우는 Electron 앱입니다.</li>
+            <li><strong>이 저장소에 없는 것</strong>: 질문을 받는 <strong>질문판(웹 서버)</strong> 과 진행자 화면의 단추, macOS용 감지기 <code>watch-mac</code>, README·LICENSE·lockfile·릴리스 태그. 앱은 질문판의 WebSocket 규약에 붙는 쪽만 갖고 있습니다.</li>
+            <li><strong>직접 돌려 본 것과 못 돌려 본 것</strong>: 클론·커밋·diff·줄 셈, Actions 로그 7개 전문, 아티팩트 2개를 내려받아 스크린샷 5장 육안 확인은 했습니다. 이 환경에는 Node·npm이 없고 Windows가 아니라서 <strong>앱 실행과 시험 실행은 하지 못했습니다</strong> — 시험 결과는 GitHub Actions 기록입니다.</li>
+        </ul>
+
+        <h2><span class="idx">02</span>6커밋, 그리고 7번의 CI — 한 저녁에 초록·빨강·초록</h2>
+
+        <table>
+          <thead><tr><th>해시</th><th>시각(KST)</th><th>커밋 제목</th><th>바뀐 것</th><th>GitHub Actions 런</th><th>두 OS 결과</th></tr></thead>
+          <tbody>
+            <tr><td><code>e0a3595</code></td><td>19:42:45</td><td>질문 알림 앱과 윈도 시험</td><td>20파일 <strong>+701</strong></td><td>51312334715 · 성공 · 1분 09초</td><td>O <strong>33</strong> / 33</td></tr>
+            <tr><td><code>01c7939</code></td><td>19:56:21</td><td>칸반 보드, 효과 25가지, 새 상자 디자인</td><td>14파일 <strong>+447 / −190</strong></td><td>51314876009 · 성공 · 1분 15초</td><td>O <strong>39</strong> / 39</td></tr>
+            <tr><td><code>bd12b48</code></td><td>19:58:54</td><td>칸반을 질문별 상자로</td><td>1파일 <strong>+15 / −13</strong></td><td>51315339405 · 성공 · 1분 19초</td><td>O <strong>39</strong> / 39</td></tr>
+            <tr><td><code>727d6a4</code></td><td>20:55:34</td><td>단추로 연결, 참여 QR</td><td>10파일 <strong>+186 / −38</strong></td><td>51326052463 · <strong>실패</strong> · 1분 22초</td><td>O 11 · <strong>X 5</strong> / O 11 · X 5</td></tr>
+            <tr><td><code>fe4ea0a</code></td><td>20:58:08</td><td>단축키 처리 뒤에 등록 바꾸기</td><td>2파일 <strong>+7 / −4</strong></td><td>51326511303 · <strong>실패</strong> · 1분 37초</td><td>O 48 · <strong>X 1</strong> / O 48 · X 1</td></tr>
+            <tr><td><code>30ca109</code></td><td>21:00:44</td><td>보조 키만 눌린 것은 넘김으로 세지 않기</td><td>1파일 <strong>+1 / −1</strong></td><td>51326996256 · <strong>성공</strong> · 1분 33초</td><td>O <strong>49</strong>·모두 통과 / O 49·모두 통과</td></tr>
+          </tbody>
+        </table>
+
+        <p>같은 시각에 이 표에 없는 런이 하나 더 있습니다. 20:58:06 KST에 만든 <code>e857fcb</code> "꺼지는 원인 보기"가 <strong><code>probe</code> 브랜치</strong>에서 돈 런 51326506538(실패, 1분 24초, 두 OS 똑같이 O 11·X 5)입니다. <code>probe</code> 브랜치는 지금 저장소에 없고(브랜치 목록은 <code>main</code> 하나), 이 커밋은 어느 브랜치에도 붙어 있지 않습니다. 내용은 <code>test/run.mjs</code>에 <strong>+2 / −1줄</strong> — 앱의 오류 출력을 모아 두고 종료할 때 종료값을 찍는 줄입니다. 이 한 번의 런이 <code>0x80000003</code>을 잡았습니다(07절).</p>
+
+        <ul>
+            <li><strong>간격</strong>: 19:42:45 → 19:56:21 <strong>13분 36초</strong> → 19:58:54 <strong>2분 33초</strong> → 20:55:34 <strong>56분 40초</strong> → 20:58:08 <strong>2분 34초</strong> → 21:00:44 <strong>2분 36초</strong>. 20:55의 56분이 비어 있는데 그사이 무엇을 했는지는 저장소에 남아 있지 않습니다(다음 커밋이 '단추로 연결, 참여 QR').</li>
+            <li><strong>문서 줄 수의 추이</strong>: 첫 커밋 701줄(20파일) → 958 → 960 → 1,108 → 1,111 → 1,111줄(22파일). 두 번째 커밋에서 <code>app/effects.js</code>(CommonJS, 10가지)가 빠지고 <code>app/effects.mjs</code>·<code>app/effects.css</code>가 들어왔고, 네 번째 커밋에서 <code>app/qr-code.mjs</code>(+40줄)가 붙었습니다.</li>
+            <li><strong><code>Co-Authored-By</code></strong>: 첫 세 커밋(<code>e0a3595</code>·<code>01c7939</code>·<code>bd12b48</code>)에 <code>Claude Opus 5.6</code>, 마지막 세 커밋(<code>727d6a4</code>·<code>fe4ea0a</code>·<code>30ca109</code>)에는 없습니다. 커밋 제목은 여섯 개 모두 한국어 한 줄입니다.</li>
+            <li><strong>CI가 세운 잣대</strong>: 첫 커밋부터 33개, 칸반·효과가 들어온 커밋에서 39개, QR·단추가 들어온 뒤 최종 <strong>49개</strong> 검사가 됐습니다. 검사 하나는 <code>O 이름</code> 또는 <code>X 이름</code> 한 줄을 찍고, 마지막 줄이 <code>모두 통과</code> 또는 <code>실패 N</code>입니다.</li>
+        </ul>
+
+        <h2><span class="idx">03</span>앱의 구조 — Electron 45.5.0, 화면마다 투명 창, 그리고 감지기</h2>
+
+        <table>
+          <thead><tr><th>파일</th><th>줄</th><th>바이트</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td><code>app/main.js</code></td><td>370</td><td>19,549</td><td>메인 프로세스: 설정 창(460×640)·화면마다 투명 창·슬라이드쇼 감지기·질문판 연결·전역 단축키·칸반 상태</td></tr>
+            <tr><td><code>app/board.js</code></td><td>83</td><td>3,852</td><td>질문판 WebSocket 연결(<code>hello</code>·<code>snapshot</code>·<code>q</code>·<code>q.remove</code>·<code>ping</code>)과 참여 링크 파서</td></tr>
+            <tr><td><code>app/effects.mjs</code></td><td>70</td><td>4,052</td><td>등장 효과 25가지 정의와 카드 DOM(글자 쪼개기·꽃종이 44조각 등)</td></tr>
+            <tr><td><code>app/effects.css</code></td><td>89</td><td>10,158</td><td>효과 25가지의 움직임(keyframes)</td></tr>
+            <tr><td><code>app/overlay.js</code></td><td>91</td><td>5,497</td><td>슬라이드 위 화면: 칸반·카드·QR을 그리고 누름을 메인으로 넘김</td></tr>
+            <tr><td><code>app/overlay.css</code></td><td>56</td><td>6,139</td><td>투명 화면 스타일(상자 색 4·위치 3·칸반·카드)</td></tr>
+            <tr><td><code>app/overlay.html</code></td><td>7</td><td>723</td><td>투명 창 HTML(CSP 포함)</td></tr>
+            <tr><td><code>app/panel.js</code></td><td>24</td><td>1,588</td><td>설정 창: 상태 표시·선택·단추</td></tr>
+            <tr><td><code>app/panel.css</code></td><td>26</td><td>1,869</td><td>설정 창 스타일</td></tr>
+            <tr><td><code>app/panel.html</code></td><td>14</td><td>2,208</td><td>설정 창 HTML</td></tr>
+            <tr><td><code>app/preload.js</code></td><td>7</td><td>420</td><td><code>contextBridge</code> — 듣기 4채널·보내기 8채널만 노출</td></tr>
+            <tr><td><code>app/qr-code.mjs</code></td><td>40</td><td>22,644</td><td>QR 생성기 내장(qrcode 1.5.4 + dijkstrajs 1.0.3, MIT)</td></tr>
+            <tr><td><code>app/watch-win.ps1</code></td><td>47</td><td>2,335</td><td>PowerPoint 슬라이드쇼 창(<code>screenClass</code>)의 위치를 0.4초마다 JSON 한 줄로 출력</td></tr>
+            <tr><td><code>app/package.json</code></td><td>1</td><td>112</td><td><code>qna-toast</code> · <code>질문 알림</code> · 1.1.0 · <code>main: main.js</code></td></tr>
+            <tr><td><code>test/run.mjs</code></td><td>94</td><td>13,674</td><td>Windows 시험 49개 — 가짜 질문판·가짜 슬라이드쇼·진짜 키·진짜 클릭·화면 픽셀</td></tr>
+            <tr><td><code>test/hand.ps1</code></td><td>26</td><td>2,410</td><td>키·키 조합·클릭·앞 창·화면 캡처·픽셀 색을 stdin 한 줄씩</td></tr>
+            <tr><td><code>test/show.ps1</code></td><td>36</td><td>2,741</td><td><code>screenClass</code> 가짜 슬라이드쇼 창 — 받은 키와 클릭을 기록</td></tr>
+            <tr><td><code>.github/workflows/windows.yml</code></td><td>27</td><td>1,160</td><td>windows-2022·windows-2025 두 잡, 12분 한도, 실행 파일 조립 → 시험 → 아티팩트</td></tr>
+            <tr><td><code>package.json</code></td><td>1</td><td>151</td><td>루트 의존성 <code>electron 45.5.0</code>·<code>ws ^8</code>·<code>playwright-core ^1</code>, <code>type: module</code></td></tr>
+            <tr><td><code>.gitignore</code></td><td>2</td><td>17</td><td><code>node_modules</code> · <code>out</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>(표에 없고 추적되는 두 파일은 <code>app/Pretendard-SemiBold.woff2</code> 671,652B와 <code>app/icon.png</code> 5,797B입니다.)</p>
+
+        <h3>①-1 설정 창·투명 창·감지기, 세 조각</h3>
+
+        <ul>
+            <li><strong>설정 창(<code>panel</code>)</strong> — 460×640, 제목 <code>질문 알림</code>, 아이콘 <code>icon.png</code>, 메뉴 막대 숨김. 이 창을 닫으면 앱이 꺼집니다(<code>closed</code> → <code>app.quit()</code>). 화면에는 질문판 상태·화면 상태·보드 개수와 단추 네 개(참여 QR 띄우기·시험 질문 띄우기·보드 보기·보드 비우기), 선택 상자 세 개(등장 효과·위치·상자 색), 체크 두 개(슬라이드쇼를 시작하면 참여 QR 먼저 띄우기·슬라이드쇼가 아닐 때도 띄우기)가 있습니다. 접힌 <code>참여 링크로 직접 연결하기</code> 안에 링크 입력칸과 방 비밀번호 칸이 있습니다.</li>
+            <li><strong>화면마다 투명 창(<code>overlay</code>)</strong> — 모니터 하나에 하나씩, 그 모니터의 전체 영역에 깝니다. <code>transparent: true</code>, <code>frame: false</code>, <code>backgroundColor: '#00000000'</code>, <code>hasShadow: false</code>, <code>focusable: false</code>, <code>skipTaskbar: true</code>, <code>resizable: false</code>, <code>movable: false</code>, <code>alwaysOnTop('screen-saver')</code>. 띄울 것이 있을 때만 <code>showInactive()</code> + <code>moveTop()</code>으로 올라와 <strong>포커스를 뺏지 않습니다</strong>. 모니터 구성이 정말 바뀌었을 때만(600ms 묶어) 창을 다시 만들고, 렌더러가 죽으면(<code>render-process-gone</code>) 그 창을 숨기고 다시 읽습니다. 앱이 켜져 있는 동안 <code>powerSaveBlocker.start('prevent-app-suspension')</code>으로 절전을 막습니다.</li>
+            <li><strong>감지기(<code>watch-win.ps1</code>)</strong> — 별도 PowerShell 프로세스가 슬라이드쇼 창을 봅니다(아래 ①-2).</li>
+            <li><strong>미리보기와 화면의 연결</strong> — <code>preload.js</code>는 <code>window.qna.on</code>으로 <code>board</code>·<code>leave</code>·<code>empty</code>·<code>state</code> 네 가지만 듣고, <code>window.qna.send</code>로 <code>save</code>·<code>test</code>·<code>open</code>·<code>clear</code>·<code>join</code>·<code>option</code>·<code>act</code>·<code>ready</code> 여덟 가지만 보냅니다. <code>overlay.html</code>의 CSP는 <code>default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'</code>이고 <code>panel.html</code>은 <code>style-src 'self'</code>입니다 — 바깥에서 불러오는 것은 없고, 글꼴도 저장소에 든 Pretendard 하나입니다.</li>
+            <li><strong>하나만 뜬다</strong> — <code>app.requestSingleInstanceLock()</code>으로 두 번째 실행을 막고, 두 번째로 불린 인자 가운데 <code>qna-toast:</code>로 시작하는 주소가 있으면 그 주소를 처리합니다(06절의 단추).</li>
+        </ul>
+
+        <h3>①-2 슬라이드쇼를 알아보는 법 — 0.4초마다 한 줄</h3>
+
+        <p><code>watch-win.ps1</code> 47줄은 C# P/Invoke(<code>user32.dll</code>)로 창을 훑어 <strong>0.4초마다 JSON 한 줄</strong>을 냅니다. 창 클래스 이름이 <code>screenClass</code>이면서 보이고(<code>IsWindowVisible</code>) 최소화되지 않은(<code>IsIconic</code>) 창의 사각형과, 맨 앞 창(<code>GetForegroundWindow</code>)의 프로세스가 그 창들의 프로세스와 같은지(<code>front</code>)를 적습니다. 모니터 DPI가 달라도 픽셀이 어긋나지 않게 <code>SetThreadDpiAwarenessContext(-4)</code>를 먼저 부르고, 부모 앱 프로세스가 사라지면 스스로 끝납니다.</p>
+
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>{"front":true,"shows":[[0,0,1024,768]]}</code></pre>
+
+        <ul>
+            <li><strong>맨 앞에 PowerPoint가 있을 때만</strong> 단축키를 받습니다. <code>main.js</code>는 창 사각형의 한가운데 점으로 그 창이 어느 모니터인지 찾고(윈도는 <code>screenToDipPoint</code>), <code>front</code>와 슬라이드쇼가 있을 때만 <code>keys()</code>가 단축키를 겁니다.</li>
+            <li><strong>감지기가 막히면 '항상 띄우기'</strong> — 첫 줄이 15초 안에 오지 않거나, 감지기 프로세스가 오류로 끝나면 상태를 <code>blind</code>로 바꾸고 "슬라이드쇼를 알아볼 수 없어 항상 띄우는 중"으로 모든 모니터에 띄웁니다. 시험의 마지막 세 검사가 이 규칙입니다(감지기 파일 이름을 <code>.off</code>로 바꿔 흉내).</li>
+            <li><strong>새 발표인지 가려낸다</strong> — 슬라이드쇼가 없던 상태에서 처음 나타났고, 그것이 첫 발표이거나(<code>welcome</code>) 3분 넘게 다른 창에 다녀온 뒤라면 새 발표로 봅니다. 이때 <code>greet</code>가 켜져 있고 질문판에 연결돼 있으면 <strong>참여 QR을 먼저</strong> 띄웁니다. 반대로 슬라이드쇼가 10분 넘게 사라지면 발표가 끝난 것으로 보고 질문을 보드에 남긴 채 내립니다.</li>
+            <li><strong>macOS 갈래는 반쪽</strong> — 코드에는 <code>process.platform === 'darwin'</code>일 때 <code>watch-mac</code> 파일을 부르는 줄이 있지만, 그 파일은 저장소에 없습니다. macOS에서는 감지기가 <code>blind</code>로 떨어질 수밖에 없는 상태이고, 이 글에서 macOS는 시험하지 않았습니다.</li>
+        </ul>
+
+        <h3>①-3 질문이 오는 길 — 질문판 WebSocket에 '화면' 자격으로 붙는다</h3>
+
+        <p><code>board.js</code> 83줄이 질문판과의 약속을 다 갖고 있습니다.</p>
+
+        <ul>
+            <li><strong>참여 링크 검사(<code>parseLink</code>)</strong> — <code>https</code>만 받습니다(<code>localhost</code>·<code>127.0.0.1</code>만 <code>http</code> 허용). 주소의 <code>?r=</code> 방 코드는 <strong>6자리</strong>, 글자는 숫자 0·1과 헷갈리는 I·L·O를 뺀 <code>2-9A-HJ-KM-NP-Z</code>입니다. 링크는 <code>https://호스트/?r=방코드</code> 꼴로 맞춰 씁니다.</li>
+            <li><strong>붙는 주소</strong> — <code>wss://호스트/ws?room=방코드&amp;role=screen</code>. 연결되면 <code>{"t":"hello", voter, password?}</code>를 보냅니다. <code>voter</code>는 처음 앱을 켰을 때 만드는 <code>randomUUID()</code>이고 <code>settings.json</code>에 남습니다.</li>
+            <li><strong>처음 받는 목록(<code>snapshot</code>)은 띄우지 않는다</strong> — 질문판에 이미 있던 질문은 <code>seen</code>에만 넣고 띄우지 않습니다. 끊긴 사이 사라진 질문은 빼고(<code>remove</code>), 그 뒤 새로 오는 <code>q</code>(<code>status</code>가 <code>live</code>인 것)만 카드로 띄웁니다. 이미 본 질문의 <code>q</code>는 공감 수만 갱신합니다.</li>
+            <li><strong>끊기면 기다렸다 다시</strong> — 60초마다 <code>ping</code>, 12초 안에 <code>pong</code>이 없으면 끊긴 것으로 봅니다. 첫 <code>snapshot</code>은 15초 안에 와야 하고, 다시 붙는 간격은 <strong>1 → 2 → 4 → 8 → 15초</strong>(그 뒤 15초). 방이 닫혔거나(<code>no_room</code>) 가득 찼거나(<code>full</code>) 비밀번호가 다르면(<code>room_password</code>) 그 자리에서 멈추고 설정 창에 사유를 띄웁니다.</li>
+            <li><strong>기억하는 것</strong> — <code>userData/settings.json</code>에 <code>link</code>·<code>always</code>·<code>motion</code>·<code>place</code>·<code>tone</code>·<code>greet</code>·<code>voter</code>를 적어 둡니다. 시험에도 "방 주소를 기억함"이 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">04</span>칸반 — 가운데 하나, 왼쪽 기다리는 질문, 오른쪽 답변 완료</h2>
+
+        <p>첫 커밋의 앱은 질문을 하나씩 띄우고 닫으면 다음 것을 띄우는 정도였습니다. 두 번째 커밋(<code>01c7939</code>, 14파일 +447/−190)이 <strong>세 칸 칸반</strong>을 넣었습니다. 상태는 <code>incoming</code>(막 온 질문)·<code>waiting</code>(기다리는 질문)·<code>done</code>(답변 완료)·<code>now</code>(가운데) 네 통입니다.</p>
+
+        <table>
+          <thead><tr><th>규칙</th><th>값</th><th>코드에 적힌 까닭</th></tr></thead>
+          <tbody>
+            <tr><td>가운데 머무는 최소 시간</td><td><strong>2,600ms</strong> (<code>stay</code>)</td><td>질문이 연달아 와도 하나가 적어도 이만큼은 가운데에 머문다</td></tr>
+            <tr><td>한꺼번에 몰릴 때</td><td><code>incoming</code>이 <strong>3개</strong>를 넘으면 오래된 것부터 <code>waiting</code>으로</td><td>한꺼번에 몰리면 앞선 것은 보드로 바로 보낸다</td></tr>
+            <tr><td>발표가 끝난 것으로 보는 때</td><td>슬라이드쇼가 <strong>10분</strong>(<code>away</code>) 넘게 없을 때</td><td>다른 화면을 보여 주다 이 안에 돌아오면 그사이 온 질문도 띄운다</td></tr>
+            <tr><td>뜨자마자 누른 것</td><td><strong>700ms</strong> 안의 누름은 무시(<code>early</code>)</td><td>뜨는 순간 우연히 누른 것은 무시한다</td></tr>
+            <tr><td>QR이 떠 있는 동안 온 질문</td><td>가운데를 가리지 않고 <code>waiting</code>으로</td><td>참여 QR을 가리지 않고 기다리는 칸에 먼저 보인다</td></tr>
+            <tr><td>칸을 옮기는 움직임</td><td><strong>480ms</strong> (<code>cubic-bezier(.2,.8,.2,1)</code>)</td><td>칸을 옮긴 카드는 있던 자리에서 새 자리로 미끄러진다</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>닫기(X·다음 버튼·Enter·Space·PageDown·→·↓)</strong> — 지금 질문을 <code>done</code> 맨 앞으로 보내고 다음을 가운데로: <code>incoming</code>이 있으면 그것, 없으면 <code>waiting</code>에서 가장 오래된 것, 둘 다 없으면 발표로 돌아갑니다(230ms 사라짐 애니메이션 뒤 창을 숨김). 마지막 질문을 X로 닫으면 "발표로" 돌아가는 것을 시험이 확인합니다.</li>
+            <li><strong>남기기(이전 버튼·Esc·PageUp·←·↑·빈 곳 클릭)</strong> — 지금 질문과 막 온 질문을 <code>waiting</code>에 남기고 내려갑니다. 보드 카드를 누르면(<code>pick</code>) 그 질문이 가운데로 오고, 지금 있던 질문은 <code>waiting</code>으로 내려갑니다.</li>
+            <li><strong>진행자 휴대폰에서 답변 완료를 누른 것도</strong> <code>update(q)</code>로 <code>done</code>으로 옮겨집니다(공감 수 갱신 포함). 진행자가 질문을 숨기면(<code>q.remove</code>) 어느 칸에 있든 사라집니다.</li>
+            <li><strong>2분 뒤의 디자인 손질(<code>bd12b48</code>)</strong> — <code>overlay.css</code>만 15줄 더하고 13줄 지웠습니다. 칸을 감싸던 큰 판을 없애고 <strong>질문마다 띠를 두른 상자 하나</strong>로 바꿨습니다. 칸 제목은 띠 색 막대가 되고, 질문 상자에는 안쪽에 한 줄 더(간격 0.34u·불투명도 0.5) 들어갑니다. 답변 완료 칸은 어두운 바탕에 흐린 글씨입니다.</li>
+            <li><strong>상자 색 4가지</strong> — 네이비(<code>night</code>)·짙은 초록(<code>forest</code>)·먹색(<code>ink</code>)·아이보리(<code>ivory</code>). <strong>위치 3가지</strong> — 가운데·위·아래. 긴 질문은 45자가 넘으면 <code>mid</code>, 110자가 넘으면 <code>long</code>으로 글자 크기를 줄입니다. 작은 카드의 질문 글은 네 줄까지 자르고, 마우스를 올리면 상자가 어두워집니다.</li>
+            <li><strong>시험 아티팩트의 화면</strong> — CI가 남긴 스크린샷은 1024×768 화면입니다. <code>4-back.png</code>에는 왼쪽 <code>기다리는 질문 3</code>(셋째·넷째·다섯째)·오른쪽 <code>답변 완료 2</code>(첫 질문·둘째 질문)·가운데 <code>남겨 둘 질문</code>이 찍혀 있습니다. <code>3-kanban.png</code>에는 <code>기다리는 질문 1</code>과 가운데 <code>둘째 질문</code>, 아래 <code>발표로 돌아가기</code> 단추가 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">05</span>등장 효과 25가지 — 네 묶음</h2>
+
+        <table>
+          <thead><tr><th>묶음</th><th>개수</th><th>효과(이름 → 화면에 보이는 말)</th></tr></thead>
+          <tbody>
+            <tr><td>움직임</td><td><strong>10</strong></td><td>zoom 확대 · rise 떠오르기 · slide 밀려오기 · drop 떨어져 튀기 · spin 빙글빙글 · swing 그네 · jelly 젤리 · stamp 도장 쾅 · plane 종이비행기 · knock 똑똑 노크</td></tr>
+            <tr><td>열기</td><td><strong>8</strong></td><td>flip 뒤집기 · door 문 열기 · curtain 커튼 · unfold 쪽지 펼치기 · iris 동그랗게 · blinds 블라인드 · focus 초점 맞추기 · fade 서서히</td></tr>
+            <tr><td>글자</td><td><strong>5</strong></td><td>type 타자기 · wave 낱말 물결 · gather 흩어졌다 모이기 · rain 글자 비 · marker 형광펜</td></tr>
+            <tr><td>꾸밈</td><td><strong>2</strong></td><td>confetti 꽃종이 · ripple 물결 퍼지기</td></tr>
+            <tr><td><strong>합</strong></td><td><strong>25</strong></td><td><code>app/effects.mjs</code> 70줄에 정의, <code>app/effects.css</code> 89줄에 움직임</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>10가지에서 25가지로</strong> — 첫 커밋의 <code>app/effects.js</code>(5줄)에는 확대·떠오르기·밀려오기·떨어져 튀기·뒤집기·커튼 열기·초점 맞추기·타자기·낱말 물결·서서히 열 가지가 있었습니다. 두 번째 커밋이 25가지로 늘리고 파일을 <code>effects.mjs</code>(ES 모듈)로 바꿔, 질문 알림 앱과 질문판의 미리보기가 <strong>같은 파일 하나</strong>를 쓰게 했습니다(파일 첫 주석).</li>
+            <li><strong>어떤 효과로 뜨나</strong> — 설정 창의 '등장 효과'에는 27개 항목이 있습니다: <code>질문자가 고른 대로</code>(asker)·<code>매번 다르게</code>(random) + 25가지. asker면 질문이 보낸 효과(<code>q.wish</code>)가 아는 이름일 때 그것으로, 매번 다르게면 <strong>직전에 쓴 것을 뺀 25개 중</strong>에서 고릅니다.</li>
+            <li><strong>처음 뜰 때만 효과, 옮겨 갈 땐 미끄러지기</strong> — 새 질문은 <code>debut(q)</code>에서 효과를 정해 <code>q.effect</code>에 박습니다. 보드에서 다시 가운데로 올라온 질문은 효과 없이 있던 자리에서 미끄러집니다(시험이 "질문자가 고른 효과로 뜸"으로 <code>fx-stamp</code> 클래스를 확인).</li>
+            <li><strong>글자 효과의 속임수</strong> — 타자기·낱말 물결·흩어졌다 모이기·글자 비는 글자를 <code>&lt;i&gt;</code> 조각으로 쪼개 차례마다 <code>--d</code> 지연을 답니다(200ms + 차례 × 간격: type 55ms·gather 18ms·rain 45ms·wave 90ms, 전체 2,200ms를 넘지 않게). 흩어지는 좌표와 회전은 <code>Math.sin(i * 127.1 + k * 311.7) * 43758.5453</code>의 소수 부분으로 정해서 <strong>같은 질문이면 미리보기와 발표 화면이 같은 모양으로 흩어집니다</strong>. 낱말 중간에서 줄이 바뀌지 않게 단어를 <code>span.word</code>로 묶고, 접근성을 위해 <code>aria-label</code>에 원문을 답니다.</li>
+            <li><strong>꾸밈</strong> — 꽃종이는 조각 <strong>44개</strong>를 다섯 색(<code>#dcbc7c</code>·<code>#a4483f</code>·<code>#7f9a83</code>·<code>#5f7f99</code>·<code>#f3e7cd</code>)으로 뿌리고, 물결 퍼지기는 세 겹을 260ms 간격으로 냅니다.</li>
+            <li><strong>시험이 본 것과 못 본 것</strong> — CI는 시험 질문에 <code>stamp</code>를 지정해 <code>qcard fx-stamp</code> 클래스가 붙는 것과 화면 픽셀(네이비·금색 띠)까지 봅니다. <strong>25가지 효과를 하나씩 눈으로 확인한 기록은 없습니다.</strong></li>
+        </ul>
+
+        <h2><span class="idx">06</span>단추 하나로 켜지는 연결 — qna-toast://, 그리고 참여 QR</h2>
+
+        <ul>
+            <li><strong>주소(<code>scheme</code>)</strong> — <code>qna-toast://open?link=&lt;참여 링크를 퍼센트 인코딩한 값&gt;</code>. 윈도에서는 앱이 켜질 때 <code>app.setAsDefaultProtocolClient('qna-toast')</code>로 <code>HKCU\Software\Classes\qna-toast\shell\open\command</code>에 <code>"…\질문 알림.exe" "%1"</code>을 등록합니다. 시험이 <code>reg.exe query</code>로 이 값(<code>%1</code>)을 확인합니다. 맥은 <code>open-url</code> 이벤트로 받습니다(맥의 Info.plist는 저장소에 없습니다).</li>
+            <li><strong>앱이 꺼져 있어도</strong> — 그 주소로 앱이 새로 켜지고(<code>second-instance</code>의 인자 또는 첫 실행 인자 <code>process.argv</code>에서 <code>qna-toast:</code>로 시작하는 것), 주소가 켜기 전에 먼저 와도 <code>ready</code>가 될 때까지 기다렸다가 처리합니다(<code>asked</code>). 시험에 "앱이 꺼져 있을 때 단추를 누르면 앱이 켜지고 연결"이 있습니다.</li>
+            <li><strong>다른 질문판이면 먼저 묻는다(<code>adopt</code>)</strong> — 지금 붙어 있는 질문판과 호스트가 다르면 <code>다른 질문판에 연결할까요?</code> 대화상자에 지금 호스트와 새 호스트를 적고 [연결]·[취소]를 띄웁니다. 같은 링크에 이미 연결돼 있으면 아무 일도 없습니다. 방이 바뀌면 앞 방의 질문을 비우고 QR 환영 상태를 다시 켭니다.</li>
+            <li><strong>참여 QR(<code>showJoin</code>)</strong> — 질문판 링크의 QR을 앱 안에서 만듭니다. 오류 정정은 <code>M</code>(중간), 점 배열(<code>modules.size</code>·<code>dots</code>)만 overlay로 넘겨 <strong>SVG <code>path</code> 한 줄</strong>로 그립니다(흰 바탕 <code>#fff</code>, 검정 <code>#111</code>, <code>shape-rendering="crispEdges"</code>). 카드에는 <code>질문 보내기</code> · <code>휴대폰 카메라로 QR을 찍어 질문을 남겨 주세요</code> · 호스트 · <code>방 코드</code>와 방 코드가 큽니다. 시험 스크린샷 <code>0-join.png</code>의 QR 카드에는 방 코드 <code>ABCDEF</code>가 찍혀 있습니다.</li>
+            <li><strong>QR을 닫는 법</strong> — 다음 버튼(PageDown·Space·Enter·→·↓)·Esc·이전 버튼·빈 곳 클릭·X. 닫으면 그사이 온 질문 가운데 효과가 아직 없는 것을 가운데로 띄우고, 없으면 발표로 돌아갑니다. QR이 떠 있는 동안 온 질문은 QR을 가리지 않습니다.</li>
+            <li><strong>발표를 시작하면 QR 먼저</strong> — <code>greet</code>(기본 켜짐)가 켜져 있고 질문판에 연결된 상태에서 새 슬라이드쇼가 시작되면 QR 카드가 먼저 뜹니다. 시험의 "슬라이드쇼를 시작하면 참여 QR이 먼저 뜸"·"QR의 방 코드"가 이것입니다.</li>
+            <li><strong>발표 중 언제든</strong> — PowerPoint가 맨 앞이고 슬라이드쇼가 있을 때 <code>Ctrl+Shift+Q</code>는 QR, <code>Ctrl+Shift+K</code>는 보드를 엽니다. 질문이 떠 있는 동안은 앞뒤 버튼(PageDown PageUp Right Left Down Up Space Enter Escape)이 슬라이드 대신 질문을 다룹니다.</li>
+            <li><strong>QR 생성기는 파일 하나</strong> — <code>app/qr-code.mjs</code>는 40줄 22,644바이트입니다. 머리 주석에 qrcode 1.5.4와 dijkstrajs 1.0.3(MIT, 2012 Ryan Day)을 밝힌 <strong>합친 파일</strong>로, npm 의존성에 넣지 않고 저장소에 들고 있습니다. npm 의존성은 electron·ws·playwright-core 셋뿐입니다.</li>
+        </ul>
+
+        <h2><span class="idx">07</span>앱이 0x80000003으로 꺼진 밤 — 세 번의 빨간불</h2>
+
+        <p>네 번째 커밋(<code>727d6a4</code>)까지 시험은 초록이었습니다. 그 커밋이 QR과 단추를 넣자 CI가 처음으로 빨갛게 됐고, 그 뒤 세 번의 런이 지나서야 초록이 돌아왔습니다.</p>
+
+        <table>
+          <thead><tr><th>런(시각 KST)</th><th>커밋</th><th>결과</th><th>로그에 남은 것</th></tr></thead>
+          <tbody>
+            <tr><td>51326052463 (20:55:38)</td><td><code>727d6a4</code></td><td>두 OS 실패 · 1분 22초</td><td>앞 11개 통과, <code>슬라이드쇼를 시작하면 참여 QR이 먼저 뜸</code>·<code>QR의 방 코드</code>까지 통과 → <strong><code>X 다음 버튼으로 QR이 닫힘</code></strong>. 그 뒤 <code>Ctrl+Shift+Q로 QR이 다시 뜸</code>·<code>Esc로 QR이 닫힘</code>·<code>질문이 카드로 뜸 · 8096ms</code>까지 줄줄이 X, 마지막이 <code>X 시험이 멈춤 · page.evaluate: Target page, context or browser has been closed</code></td></tr>
+            <tr><td>51326506538 (20:58:10) · <code>probe</code> 브랜치</td><td><code>e857fcb</code> "꺼지는 원인 보기"</td><td>두 OS 실패 · 1분 24초</td><td>똑같이 O 11·X 5. 새로 찍힌 줄: <strong><code>앱이 끝남 · 종료값 2147483651 (0x80000003)</code></strong></td></tr>
+            <tr><td>51326511303 (20:58:11)</td><td><code>fe4ea0a</code></td><td>두 OS 실패 · 1분 37초</td><td>앱은 살아남음. O 48·<strong>X 1</strong>: <strong><code>X 그 버튼들은 슬라이드로 안 넘어감 · OPEN KEY 17 KEY 16</code></strong></td></tr>
+            <tr><td>51326996256 (21:00:48)</td><td><code>30ca109</code></td><td>두 OS 성공 · 1분 33초</td><td><strong>O 49 · 모두 통과</strong>, <code>앱이 끝남 · 종료값 0 (0x0)</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>①-1 왜 하필 QR을 닫는 PageDown에서 죽었나</h3>
+
+        <p>그 순간의 코드는 이랬습니다(커밋 <code>727d6a4</code>의 <code>main.js</code>).</p>
+
+        <ol>
+          <li>슬라이드쇼가 시작되면 <code>greet</code> 때문에 <strong>참여 QR</strong>이 먼저 뜹니다.</li>
+          <li>이때 PowerPoint가 맨 앞이고 질문이 떠 있으므로 <code>keys()</code>가 <code>open</code> 상태가 되어 <code>PageDown</code>·<code>Right</code>·<code>Down</code>·<code>Space</code>·<code>Enter</code>를 <code>finish</code>에, <code>PageUp</code>·<code>Left</code>·<code>Up</code>·<code>Escape</code>를 <code>later</code>에 <code>globalShortcut.register</code>로 겁니다.</li>
+          <li>시험 로봇이 <code>PageDown</code>을 누릅니다 → <code>finish()</code> → <code>if (join) closeJoin()</code> → <code>closeJoin()</code>이 남은 질문을 찾지 못해 <code>shut()</code> → <code>shut()</code>이 <code>keys()</code>를 부릅니다 → <code>held</code>가 <code>open</code>이었으니 지금 돌고 있는 그 단축키 콜백 안에서 <strong><code>globalShortcut.unregister(...)</code>로 앞뒤 버튼을 풀고, 이어서 <code>call</code> 단축키(Ctrl+Shift+K·Q)를 다시 <code>register</code></strong>합니다.</li>
+          <li>앱이 그 자리에서 끝납니다. 종료값 <code>2147483651</code> = <code>0x80000003</code>은 Windows의 <code>STATUS_BREAKPOINT</code>(브레이크포인트 예외)입니다.</li>
+        </ol>
+
+        <p>고친 커밋 <code>fe4ea0a</code>의 주석은 그대로입니다: <strong>"단축키를 처리하는 도중에 등록을 바꾸면 앱이 꺼질 수 있다. 처리가 끝난 뒤에 움직인다."</strong></p>
+
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>// 단축키를 처리하는 도중에 등록을 바꾸면 앱이 꺼질 수 있다. 처리가 끝난 뒤에 움직인다.
+const bind = (name, run) =&gt; globalShortcut.register(name, () =&gt; setImmediate(run));</code></pre>
+
+        <p><code>main.js</code>에서 <code>globalShortcut.register</code>를 부르던 세 곳(<code>call</code>·<code>forward</code>·<code>backward</code>)이 모두 <code>bind(name, run)</code>을 거치게 바뀌었습니다(+5 / −3줄). 같은 커밋이 <code>test/run.mjs</code>에 <strong>앱의 stderr를 모아 종료값을 찍는 두 줄</strong>(+2 / −1)을 더해, 다음에 죽으면 로그가 이유를 말하게 했습니다. 51326511303의 windows-2025 잡 로그에서는 같은 QR 구간이 <code>O 다음 버튼으로 QR이 닫힘</code>·<code>O Ctrl+Shift+Q로 QR이 다시 뜸</code>·<code>O 질문이 카드로 뜸 · 50ms</code>로 통과했고, windows-2022 잡에서도 같은 흐름이 통과했습니다 — <code>727d6a4</code>의 죽음은 매번 같은 자리에서 나는 것이 아니라 <strong>타이밍에 따라 나는 것</strong>이었습니다.</p>
+
+        <h3>①-2 두 번째 빨간불 — Ctrl·Shift를 '슬라이드 넘김'으로 센 시험</h3>
+
+        <p>앱이 살아남자 시험의 다른 곳이 걸렸습니다. <code>그 버튼들은 슬라이드로 안 넘어감</code>은 가짜 슬라이드쇼 창이 받은 입력 기록(<code>show.log</code>)에 <code>KEY</code>가 <strong>하나도 없어야</strong> 통과하는 검사였습니다. 그런데 로그에는 <code>OPEN KEY 17 KEY 16</code>이 찍혀 있었습니다.</p>
+
+        <ul>
+            <li>17은 <code>VK_CONTROL</code>, 16은 <code>VK_SHIFT</code>입니다. 시험이 <code>Ctrl+Shift+Q</code>를 보낼 때 쓰는 <code>hand.ps1 combo</code>는 <code>keybd_event</code>로 수식 키부터 차례로 누릅니다. 맨 앞 창(가짜 슬라이드쇼)은 끝 키(Q)는 전역 단축키가 가져가지만, <strong>그 전에 눌린 Ctrl·Shift의 <code>WM_KEYDOWN</code>은 그대로 받습니다</strong>.</li>
+            <li>이 검사는 원래 "PageDown·PageUp 같은 <strong>넘김 키</strong>가 슬라이드로 새지 않았는가"를 보려던 것입니다. 수식 키 두 개를 같이 세면 안 됐습니다.</li>
+            <li><code>727d6a4</code>에서는 앱이 PageDown에서 먼저 죽어 이 검사 줄까지 오지 못했고, 검사식 자체가 너무 넓었던 것은 크래시를 고친 <code>fe4ea0a</code>에서 드러났습니다.</li>
+        </ul>
+
+        <p><code>30ca109</code> "보조 키만 눌린 것은 넘김으로 세지 않기"는 <code>test/run.mjs</code> <strong>한 줄</strong>(+1 / −1)입니다.</p>
+
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>- ... check('그 버튼들은 슬라이드로 안 넘어감', !read().includes('KEY'), ...)
++ ... check('그 버튼들은 슬라이드로 안 넘어감', !/KEY (?!1[67]\b)/.test(read()), ...)</code></pre>
+
+        <p>정규식은 "<code>KEY</code> 뒤에 16·17이 <strong>아닌</strong> 번호가 오는 기록"만 실패로 셉니다. 앱 코드는 그 커밋에서 한 줄도 바뀌지 않았고, 이 커밋의 CI가 windows-2022·windows-2025 두 잡 모두 <strong>O 49 · 모두 통과</strong>로 끝났습니다.</p>
+
+        <h2><span class="idx">08</span>Windows 시험 하네스 — 진짜 키·진짜 클릭·화면 픽셀</h2>
+
+        <p>이 저장소의 시험은 단위 시험이 아니라 <strong>Windows 데스크톱 화면에서 앱을 실제로 돌려 보는 시험</strong>입니다. <code>test/run.mjs</code> 94줄이 시나리오를 쓰고, PowerShell 스크립트 둘이 손과 눈과 가짜 슬라이드쇼를 맡습니다.</p>
+
+        <ul>
+            <li><strong>가짜 질문판</strong> — <code>ws</code>의 <code>WebSocketServer</code>를 <code>127.0.0.1:8123</code>에 엽니다. <code>role=screen</code>으로 <code>hello</code>가 오면 실제 서버와 같은 모양의 <code>snapshot</code>(방 이름 <code>가상 방</code>, 방 코드 <code>ABCDEF</code>, 이미 있던 질문 1개)을 보내고, 시험은 <code>ask()</code>로 <code>q</code> 메시지를 밀어 넣습니다.</li>
+            <li><strong>앱을 여는 법</strong> — 시험은 앱 실행 파일을 <code>--remote-debugging-port=9333</code>으로 띄우고, <code>playwright-core</code>의 <code>chromium.connectOverCDP</code>로 붙어 설정 창(<code>panel.html</code>)과 투명 창(<code>overlay.html</code>)을 찾습니다. 설정 창의 글자와 overlay의 DOM을 읽고, 단추는 좌표로 누릅니다.</li>
+            <li><strong>단추도 진짜 경로로</strong> — <code>Start-Process 'qna-toast://open?link=…'</code>로 프로토콜 주소를 열어 "브라우저에서 단추를 누른 것과 같은 경로"를 씁니다.</li>
+            <li><strong>손(<code>test/hand.ps1</code> 26줄)</strong> — stdin 한 줄에 한 명령: <code>key|가상키</code>, <code>combo|17|16|81</code>, <code>click|x|y</code>, <code>front</code>(맨 앞 창의 클래스 이름), <code>shot|경로</code>(화면 캡처), <code>pixel|x|y</code>(그 점의 RGB). <code>keybd_event</code>·<code>mouse_event</code>·<code>CopyFromScreen</code>을 씁니다.</li>
+            <li><strong>가짜 슬라이드쇼(<code>test/show.ps1</code> 36줄)</strong> — 창 클래스 이름을 진짜 PowerPoint와 같은 <strong><code>screenClass</code></strong>로 등록해 화면 전체(1024×768)에 띄웁니다. 받은 키(<code>WM_KEYDOWN</code>)를 <code>KEY &lt;번호&gt;</code>로, 왼쪽 클릭을 <code>CLICK</code>으로 로그에 적습니다. 그래야 "이 키가 슬라이드로 넘어갔는가"를 볼 수 있습니다.</li>
+            <li><strong>눈으로 보는 검사</strong> — 카드가 뜬 뒤 <code>pixel</code>로 세 곳을 찍습니다: 상자 안 <code>20,35,61</code>(네이비), 테두리 띠 <code>220,188,124</code>(금색), 뒤 슬라이드 <code>248,246,245 → 168,169,171</code>(가짜 창은 <code>0xF5F6F8</code>로 칠하고, 투명 막이 덮이면 어두워짐). 흰 글씨가 투명 창 위에서 실제로 그려졌는지를 <strong>화면 픽셀로</strong> 확인하는 것입니다.</li>
+            <li><strong>49개 검사</strong> (windows-2022 최종 런, 같은 49개가 windows-2025에서도 통과):</li>
+        </ul>
+
+        <table>
+          <thead><tr><th>묶음</th><th>개수</th><th>검사</th></tr></thead>
+          <tbody>
+            <tr><td>기동·등록·연결</td><td>5</td><td>앱이 켜지고 설정 창이 뜸 · 처음에는 단추를 누르라고 안내 · 단추 주소가 윈도에 등록됨 · 단추를 누르면 질문판에 연결 · 슬라이드쇼 감지기가 작동</td></tr>
+            <tr><td>감지·QR</td><td>9</td><td>발표 전 질문은 띄우지 않음 · 가짜 슬라이드쇼 창 열림 · 슬라이드쇼를 알아봄 · 시작하면 참여 QR이 먼저 뜸 · QR의 방 코드 · 다음 버튼으로 QR이 닫힘 · 그 버튼은 슬라이드로 안 넘어감 · Ctrl+Shift+Q로 QR이 다시 뜸 · Esc로 QR이 닫힘</td></tr>
+            <tr><td>카드·픽셀·맨 앞 창</td><td>7</td><td>질문이 카드로 뜸(21ms·25ms) · 질문자가 고른 효과로 뜸 · 네이비 상자가 위에 실제로 보임 · 둘레에 금색 띠 · 뒤 슬라이드가 비치고 살짝 어두워짐 · 슬라이드쇼가 여전히 맨 앞 창 · 8초가 지나도 그대로 있음</td></tr>
+            <tr><td>칸반·단추</td><td>10</td><td>새 질문이 가운데로 · 앞 질문은 기다리는 칸으로 · 다음 버튼: 답변 완료로 가고 기다리던 질문이 나옴 · 이전 버튼: 발표로 돌아감 · 그 버튼들은 슬라이드로 안 넘어감 · 닫힌 뒤에는 다음 버튼이 슬라이드를 넘김 · Ctrl+Shift+K로 보드가 열림 · X로 마지막 질문을 닫으면 발표로 · 보드 카드를 누르면 가운데로 · 발표로 돌아가기 단추</td></tr>
+            <tr><td>클릭·Esc 격리</td><td>4</td><td>클릭들은 슬라이드로 안 넘어감 · 보드가 없으면 클릭이 슬라이드로 감 · Esc로 닫힘 · Esc가 슬라이드쇼를 끝내지 않음</td></tr>
+            <tr><td>진행자·창 전환</td><td>5</td><td>진행자가 숨기면 사라짐 · 슬라이드쇼가 닫히면 기다림 · 카드 창도 숨음 · 슬라이드쇼로 돌아오면 다시 보임 · 스페이스도 다음 버튼</td></tr>
+            <tr><td>연결</td><td>2</td><td>연결이 끊기면 알림 · 저절로 다시 연결</td></tr>
+            <tr><td>종료·다시 켜기</td><td>4</td><td>설정 창을 닫으면 앱이 꺼짐 · 감지기도 남지 않음(0) · 앱이 꺼져 있을 때 단추를 누르면 앱이 켜지고 연결 · 방 주소를 기억함</td></tr>
+            <tr><td>감지기가 막힐 때</td><td>3</td><td>감지기가 막히면 항상 띄우기로 바뀜 · 그래도 질문이 뜸 · 클릭으로 닫힘</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>실측값</strong> — <code>질문이 카드로 뜸 · 21ms</code>(windows-2022) / <code>25ms</code>(windows-2025). <code>앱이 끝남 · 종료값 0 (0x0)</code>. <code>감지기도 남지 않음 · 0</code>(시험이 <code>Get-CimInstance Win32_Process</code>로 <code>watch-win</code>을 부르는 powershell을 셈).</li>
+            <li><strong>CI(<code>.github/workflows/windows.yml</code> 27줄)</strong> — <code>on: [push, workflow_dispatch]</code>, <code>permissions: contents: read</code>. <code>matrix: os: [windows-2022, windows-2025]</code>, <code>fail-fast: false</code>, <code>timeout-minutes: 12</code>. 단계는 ① <code>actions/checkout@v4</code> ② <code>npm install --no-audit --no-fund</code>(최종 런 로그: <code>added 15 packages in 4s</code>) ③ <strong>Pack like the release zip</strong> — <code>C:\시험 폴더\질문 알림</code>에 Electron 배포본을 복사하고 <code>electron.exe</code>를 <code>질문 알림.exe</code>로 바꾼 뒤 <code>resources\default_app.asar</code>을 지우고 <code>app</code> 폴더를 <code>resources\app</code>으로 넣습니다(한글·공백이 든 경로를 일부러 씀) ④ <code>[Console]::OutputEncoding = UTF8</code> 뒤 <code>node test/run.mjs 'C:\시험 폴더\질문 알림\질문 알림.exe'</code> ⑤ <code>if: always()</code>로 <code>out</code> 폴더를 <code>out-&lt;os&gt;</code> 아티팩트로 올림.</li>
+            <li><strong>최종 런 시간</strong> — 전체 1분 33초. 잡은 windows-2022 12:00:52→12:02:05Z(1분 13초), windows-2025 12:00:52→12:02:20Z(1분 28초). Test 단계만 47.9초·49.1초. 일곱 런의 길이는 1분 09초·1분 15초·1분 19초·1분 22초·1분 24초(probe)·1분 37초·1분 33초, 합 9분 39초.</li>
+            <li><strong>아티팩트</strong> — 최종 런의 두 아티팩트를 내려받아 보니 각각 6파일이었습니다: <code>0-join.png</code>(QR 카드), <code>1-panel.png</code>(설정 창), <code>2-card.png</code>(질문 카드), <code>3-kanban.png</code>(칸반), <code>4-back.png</code>(돌아온 뒤 칸반), <code>show.log</code>(5바이트, <code>OPEN</code>). 실패한 런에는 <code>9-error.png</code>가 함께 올라갑니다.</li>
+        </ul>
+
+        <h2><span class="idx">09</span>시험·문서·남아 있는 구멍</h2>
+
+        <h3>① 이 글이 확인한 것과 하지 못한 것</h3>
+
+        <ul>
+            <li><strong>확인한 것</strong> — 2026-12-24 16:36~16:45 KST 클론(HEAD <code>30ca109</code>), 커밋 6개·diff·줄·바이트 셈, <code>gh run list</code>·<code>gh run view --log</code>로 런 7개·잡 14개의 결론과 로그 전문, 아티팩트 2개(out-windows-2022·out-windows-2025) 내려받아 PNG 5장 육안 확인, <code>gh api</code>로 저장소 메타(생성 시각·<code>pushed_at</code>·size 727KB·비공개·비포크·언어 바이트).</li>
+            <li><strong>하지 못한 것</strong> — 이 환경에는 <strong>Node·npm도 없고 Windows도 없습니다</strong>. 앱 실행, <code>npm install</code>, <code>node test/run.mjs</code>를 직접 돌리지 못했습니다. CI가 시험한 것은 실제 PowerPoint가 아니라 <strong>클래스 이름만 <code>screenClass</code>인 가짜 창</strong>이고, 실제 질문판 서버가 아니라 <strong>127.0.0.1:8123의 가짜 서버</strong>입니다. 실제 카메라로 QR을 읽어 보는 시험(로그의 "방 코드" 글자만 확인), 25가지 효과 각각의 모습, 다중 모니터(러너 화면은 1024×768 하나), macOS(<code>open-url</code>·<code>watch-mac</code>), 오래 켜 두는 시험은 하지 않았습니다.</li>
+        </ul>
+
+        <h3>② 저장소가 스스로 밝히지 못하는 것과 어긋남</h3>
+
+        <ul>
+            <li><strong>문서가 아예 없다</strong> — README·LICENSE·CHANGELOG·package-lock.json이 없고, 릴리스나 태그도 없습니다. <code>app/package.json</code>의 <code>version</code>은 첫 커밋부터 <strong>1.1.0</strong>입니다(0.x 거치지 않음). npm 의존성은 루트 <code>package.json</code> 하나에 있습니다(<code>electron 45.5.0</code> 고정, <code>ws ^8</code>·<code>playwright-core ^1</code>).</li>
+            <li><strong><code>watch-mac</code>이 없다</strong> — <code>main.js</code>의 macOS 갈래는 <code>file('watch-mac')</code>을 실행하려 하지만 그 파일은 저장소에 없습니다. macOS에서는 감지기가 <code>blind</code>가 되어 "항상 띄우기"로만 동작할 가능성이 큽니다(시험하지 않음).</li>
+            <li><strong>질문판과 진행자 화면은 저장소 밖</strong> — 앱이 기대하는 메시지(<code>t: hello</code>·<code>snapshot</code>·<code>q</code>·<code>q.remove</code>, 글자 그대로 <code>ping</code>·<code>pong</code>, <code>role=screen</code>, 방 코드 6자리, 방 비밀번호)은 <code>board.js</code>의 코드와 주석, <code>test/run.mjs</code>의 가짜 서버가 사실상 유일한 문서입니다. 진행자 화면의 단추(<code>qna-toast://open?link=…</code>)를 만드는 쪽도 없습니다.</li>
+            <li><strong>'Pack like the release zip'은 이름뿐</strong> — CI가 부르는 이 단계는 Electron 배포본을 폴더에 복사하고 이름만 바꾸는 것입니다. 저장소에 electron-builder 같은 패키징 설정이나 배포 zip을 만드는 스크립트는 없습니다. 설치·제거·업데이트 시험도 없습니다(프로토콜 등록이 남는지, 지워지는지).</li>
+            <li><strong>lockfile 없음</strong> — CI는 <code>npm install</code>(CI)로 매번 새로 풉니다. <code>electron</code>만 정확히 고정돼 있고 <code>ws ^8</code>·<code>playwright-core ^1</code>은 범위입니다. 최종 런의 <code>added 15 packages</code>는 그 시점의 풀이 결과입니다.</li>
+        </ul>
+
+        <h3>③ 코드가 스스로 밝힌 한계</h3>
+
+        <ol>
+          <li><strong>감지는 창 클래스 이름에 기댄다</strong> — <code>screenClass</code>는 PowerPoint 슬라이드쇼 창의 클래스 이름이라 주석과 시험이 그렇게 적고 있습니다. 같은 이름을 쓰는 다른 앱이 있으면 오인할 수 있습니다(확인하지 않음). PowerPoint가 아닌 다른 발표 도구는 감지되지 않습니다.</li>
+          <li><strong>감지기가 막히면 '항상 띄우기'</strong> — 발표가 아닐 때도 질문 카드가 뜰 수 있습니다. 반대로 감지기가 살아 있어도 슬라이드쇼가 10분 넘게 없으면 카드를 내려 보드로 남깁니다(<code>away</code>).</li>
+          <li><strong>단축키의 조건</strong> — <code>Ctrl+Shift+Q</code>·<code>Ctrl+Shift+K</code>와 앞뒤 버튼은 PowerPoint가 맨 앞이고 슬라이드쇼가 있을 때만 등록됩니다. 다른 창(브라우저·유튜브 발표)에서는 듣지 않습니다.</li>
+          <li><strong>참여 링크의 조건</strong> — <code>https</code>(또는 localhost <code>http</code>)여야 하고 <code>?r=</code> 6자리 방 코드가 있어야 합니다. QR에 담기는 것은 <code>origin/?r=코드</code>뿐입니다. 방 비밀번호가 걸린 방이면 다른 기기에서 비밀번호를 따로 넣어야 하는데, QR을 찍고 들어오는 흐름에는 비밀번호를 묻는 곳이 코드에 없습니다.</li>
+          <li><strong>가운데 질문은 하나</strong> — 새 질문이 와도 지금 질문이 2,600ms를 채우기 전이면 기다립니다. <code>incoming</code>은 3개까지만 유지되고, 그 뒤로는 질문판의 목록에 남아 <code>waiting</code>으로 들어갑니다.</li>
+          <li><strong>소리 알림이 없다</strong> — 코드에 소리(오디오)를 내는 부분이 없습니다. 알림은 슬라이드 위의 카드 하나뿐입니다.</li>
+          <li><strong>시험이 보지 않는 것</strong> — 25가지 효과의 실제 모습(클래스 이름만), 글자 쪼개기의 지연(<code>--d</code>) 값, QR의 기계 판독, 실제 <code>ws</code> 서버의 인증 오류 경우(가짜 서버는 <code>room_password</code>·<code>full</code>을 보내지 않음), PowerPoint·다중 모니터·macOS.</li>
+        </ol>
+
+        <h3>④ 보안 점검 — 비밀·개인정보 0건</h3>
+
+        <ul>
+            <li>추적 22개 파일 가운데 <code>.env</code>·키 파일·인증서는 0건입니다. <code>git grep</code>으로 토큰·비밀 패턴(<code>token</code>·<code>secret</code>·<code>Bearer</code>·<code>ghp_</code>·<code>AKIA</code>·<code>sk-</code>)을 훑으면 모두 <strong>코드의 변수 이름</strong>(<code>password</code>·<code>room_password</code>·<code>secret</code> 함수 인자)이고 값은 없습니다.</li>
+            <li>주소는 시험용 되돌림 주소 <code>127.0.0.1:8123</code>·<code>127.0.0.1:9333</code>과 입력 안내 문구의 자리표시자(<code>https://내질문판.workers.dev/?r=방코드</code> — 실제 호스트가 아닌 예시)뿐입니다. 내부 호스트명·사내 주소·전화번호·계정 이메일은 없습니다. 이메일이 나오는 곳은 셋째 갈래 라이선스 주석(qrcode·dijkstrajs의 MIT 원저작자)과 GitHub의 <code>qna-toast</code> noreply 작성자 주소뿐입니다.</li>
+            <li>저장소는 비공개 그대로이고, 이 글이 옮긴 값은 코드·커밋·공개 CI 기록에서 읽은 것들입니다.</li>
+        </ul>
+
+        <h2><span class="idx">10</span>이 연재 안에서 — 33편·35편·21편과 나란히</h2>
+
+        <table>
+          <thead><tr><th>편</th><th>날짜</th><th>저장소</th><th>규모</th><th>시험</th></tr></thead>
+          <tbody>
+            <tr><td>21편 <code>physio-dashboard</code></td><td>2026-11-27</td><td>dphysio</td><td>30커밋·275파일·2만 7,752줄 · Electron/Tauri 데스크톱 앱을 16번째 태그에서 스스로 부숨(8시간 53분)</td><td>테스트 0개</td></tr>
+            <tr><td>33편 <code>windows-native-qa</code></td><td>2026-12-09</td><td><code>centernote-windows-native-qa</code> (비공개)</td><td>Windows QA 16커밋·12파일 <strong>2,168줄</strong> · 설치→기기 승인→삭제→잔존물 0</td><td>GitHub 러너 <strong>35회</strong>(성공 21·실패 12·취소 2), 러너 81분 24초</td></tr>
+            <tr><td>35편 <code>centernote</code></td><td>2026-12-11</td><td><code>skyman200/centernote</code> (비공개)</td><td>91커밋·7,579파일 추적·코드 110,230줄 · Electron 45.5.0·React 19</td><td>테스트 1,100개 중 1,093개 통과(99.36%)</td></tr>
+            <tr><td><strong>48편 <code>qna-toast-windows-test</code></strong></td><td>2026-12-24</td><td><code>skyman200/qna-toast-windows-test</code> (비공개)</td><td><strong>6커밋·22파일·1,111줄</strong> (1시간 18분) · Electron 45.5.0</td><td>GitHub 러너 <strong>7회</strong>(성공 4·실패 3) · 최종 <strong>49검사 × 2 OS</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>33편과 48편</strong>은 같은 Windows 시험 계열입니다. 33편은 설치본의 SHA-256·기기 승인·삭제 뒤 잔존물 0까지 보는 <strong>무거운 QA</strong>(2,168줄, 35회)였고, 48편은 슬라이드 위의 카드 하나를 <strong>0.4초 감지·진짜 키·진짜 클릭·화면 픽셀</strong>로 보는 <strong>가벼운 QA</strong>(156줄, 7회)입니다. 33편이 12번 실패하며 다듬은 저장소라면, 48편은 실패 3번을 한 저녁에 다 고친 저장소입니다.</li>
+            <li><strong>35편과 48편</strong>은 같은 Electron 45.5.0입니다. 35편의 센터노트가 판매 중인 11만 줄 앱이라면, 48편은 그 1% 크기(1,111줄)의 발표 도우미입니다. 둘 다 시험이 본체의 절반입니다(35편은 테스트가 절반, 48편은 시험·CI 183줄 = 전체의 16.5%).</li>
+            <li><strong>47편과 48편</strong>은 정반대의 달력입니다 — 47편은 41일에 커밋 12개, 48편은 78분에 커밋 6개. 47편이 "운영은 커밋 몇 개로 남는다"였다면, 48편은 "한 저녁에 실패 세 번, 고침 두 번"으로 남았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">11</span>정리 — 1시간 18분이 말해 주는 것</h2>
+
+        <ol>
+          <li><strong>한 저녁이면 앱 하나와 시험 49개가 같이 태어난다.</strong> 첫 커밋 19:42:45부터 마지막 커밋 21:00:44까지 6커밋·22파일·1,111줄. 그 안에 Electron 앱(370줄 메인), 투명 창, 슬라이드쇼 감지기(47줄 PowerShell), 효과 25가지, QR, 칸반, 그리고 Windows 화면 시험(156줄)과 CI(27줄)가 다 들어갔습니다.</li>
+          <li><strong>죽은 자리는 한 줄이었다.</strong> 전역 단축키를 그 단축키의 콜백 안에서 해제하면 앱이 <code>0x80000003</code>으로 끝납니다. <code>setImmediate(run)</code> 한 겹으로 콜백 밖에서 등록을 바꾸게 했고, 이 주석이 다음 사람에게 남았습니다: "단축키를 처리하는 도중에 등록을 바꾸면 앱이 꺼질 수 있다."</li>
+          <li><strong>모르는 이유는 시험이 말하게 만들 것이다.</strong> 무엇이 앱을 죽였는지 모를 땐 추측하지 않고, 앱의 오류 출력을 모아 <strong>종료값을 찍는 두 줄</strong>(<code>probe</code> 브랜치 <code>e857fcb</code>)을 먼저 넣었습니다. 한 번의 런으로 <code>0x80000003</code>이라는 단서를 얻었고, 그 브랜치는 지금 없습니다.</li>
+          <li><strong>초록불이 세 번 실패한 것도 시험의 버그였다.</strong> 두 번째 실패는 앱이 아니라 시험이 <code>Ctrl</code>·<code>Shift</code>(VK 17·16)를 '넘김'으로 센 것이었습니다. 수식 키를 빼는 정규식 한 줄(<code>!/KEY (?!1[67]\b)/</code>)로 고쳤습니다 — 시험이 틀리면 시험이 틀린 것이지, 앱을 고칠 일이 아닙니다.</li>
+          <li><strong>화면은 픽셀로 확인한다.</strong> 네이비 <code>20,35,61</code>, 금색 띠 <code>220,188,124</code>, 덮인 뒤의 뒤 슬라이드 <code>168,169,171</code>, 질문이 뜨기까지 <strong>21ms</strong>(Windows Server 2022)·<strong>25ms</strong>(2025). 슬라이드쇼 위의 투명 창이 정말 보이는지를 화면 픽셀로 뽑는 시험에서 확인했습니다.</li>
+          <li><strong>아직 확인하지 않은 것도 적어 둔다.</strong> 실제 PowerPoint, 실기 카메라로 QR 읽기, 25가지 효과의 실제 모습, 다중 모니터, macOS(<code>watch-mac</code> 파일 없음), 질문판 서버, lockfile·README·라이선스·릴리스. 1시간 18분의 결과물이므로 남는 구멍도 그만큼 정직하게 있습니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../ctl-learning-ops/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[47편] 41일·12커밋·11,732줄 — 300명에서 멈춘 무료 DB를 학교 Spark 두 대로: p95 59.97초 → 0.69초, 그 사이에 R2 500MB·qwen3.7 장면 찾기·성적 종합</span>
+          <span class="d">6편(2026-11-12)이 다룬 대학 실습 LMS <code>skyman200/ctl-learning</code>(비공개·비포크)의 <b>41일 운영기</b>. 무료 Supabase 300명 시험 105/300·실패 25.3%·화면 p95 59.97초 → 학교 Spark 두 대 300/300·실패 0/13,746·1.07초(이름 있는 터널 0.69초). 12-12 09:20 예비 spark1 자동 전환, 12-23 예비 복구 12초. Go <code>ctlops</code>·RLS 64개 정책·R2 500MB·qwen3.7 임베딩 장면 찾기·성적 종합.</span>
+        </a>
+
+        <a class="next-ep" href="../windows-native-qa/">
+          <span class="k">같은 Windows 시험, 33편 다시 읽기 →</span>
+          <span class="t">[바이브코딩 33편] 합격은 &lsquo;지워진 뒤&rsquo;에 나온다 — 설치·기기 승인·삭제를 검증하는 Windows QA 2,168줄, 35회 실행과 12번의 실패</span>
+          <span class="d">필라테스 센터 데스크톱 앱의 Windows 네이티브 QA 저장소(<code>skyman200/centernote-windows-native-qa</code>, 비공개·Node 26·Playwright·PowerShell·NSIS). 16커밋·12파일 <b>2,168줄</b>, GitHub 호스팅 러너 <b>35회</b>(성공 21·실패 12·취소 2). 설치 전 → SHA-256 → 레지스트리 → 이용권 → 기기 리스 → 화면 → 삭제 → 잔존물 0 → 원장 보존. 48편이 이 계열의 가벼운 자매 편입니다.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#Electron</span><span>#질문알림</span><span>#PowerPoint</span>
+          <span>#화면감지</span><span>#칸반</span><span>#참여QR</span><span>#전역단축키</span><span>#Windows</span><span>#GitHubActions</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
