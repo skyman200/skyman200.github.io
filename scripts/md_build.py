@@ -739,6 +739,7 @@ def targets() -> list:
     files = [
         os.path.join(ROOT, "index.html"),
         os.path.join(ROOT, "ai", "lectures", "index.html"),
+        os.path.join(ROOT, "books", "index.html"),
         os.path.join(ROOT, "apply", "index.html"),
         os.path.join(ROOT, "vibe-coding", "index.html"),
     ]

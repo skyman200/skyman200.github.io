@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://skyman200.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -18,6 +18,16 @@
     <image:image>
       <image:loc>https://skyman200.github.io/media/kanghoon-kim-ai-professor.jpg</image:loc>
       <image:caption>김강훈 교수 · 2026.11.02 부산 코모도호텔 전국 전문대학 교무학사관리자 연수 특강</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://skyman200.github.io/books/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://skyman200.github.io/media/kanghoon-kim-ai-professor.jpg</image:loc>
+      <image:caption>웹앱에 바로 쓰는 영상 용어 30가지 전 5권 — 부산 AI 전문가 김강훈</image:caption>
     </image:image>
   </url>
   <url>

@@ -28,7 +28,7 @@ MOVE BUT BETTER · 부산 대표 AI 전문가 · 대학 AX(AI 전환) 전문가
 
 부산 AI 전문가 대학 AX 전문가 대학 AI 전환 행정 AX 가역성 원칙 AI 전문가 부산 AI 인공지능·교육혁신 바이브코딩 (Vibe Coding) 생성형 AI 에듀테크 근골격계 물리치료 도수치료
 
-[바이브코딩 최신 칼럼 34편 읽기 →](https://skyman200.github.io/vibe-coding/event-note/) [최신 언론 보도 보기 ↗](https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261127.99099008843)
+[바이브코딩 최신 칼럼 34편 읽기 →](https://skyman200.github.io/vibe-coding/event-note/) [최신 언론 보도 보기 ↗](https://view.asiae.co.kr/article/2026121109271354540)
 
 ## 하는 일
 
@@ -144,6 +144,18 @@ Interactive · 가역성 분류기
 
 [기관·기업 단위로 업무 하나를 실제로 없애는 일 — 상담·프로젝트 신청 →](https://skyman200.github.io/apply/)
 
+## 저서 — 전자책 5권
+
+부산 AI 전문가 김강훈 교수가 2026년 12월 18일 e퍼플에서 펴낸 **《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권**이다. 웹앱과 영상 도구를 바이브코딩으로 직접 만드는 사람을 위한 **영상 용어 사전**으로, 권마다 30개씩 모두 150개 용어를 다룬다. 각 권 4,900원이며 YES24·리디북스에서 판매한다.
+
+- **1탄** — 화면 구도·촬영 샷 · ISBN13 9791139075861 · [YES24 ↗](https://www.yes24.com/product/goods/207037521) · [리디북스 ↗](https://ridibooks.com/books/1745013166)
+- **2탄** — 카메라 움직임 · ISBN13 9791139075854 · [YES24 ↗](https://www.yes24.com/product/goods/207037522) · [리디북스 ↗](https://ridibooks.com/books/1745013167)
+- **3탄** — 컷과 화면 전환 · ISBN13 9791139075847 · [YES24 ↗](https://www.yes24.com/product/goods/207037523) · [리디북스 ↗](https://ridibooks.com/books/1745013168)
+- **4탄** — 영상 편집·시각 효과 · ISBN13 9791139075830 · [YES24 ↗](https://www.yes24.com/product/goods/207037524) · [리디북스 ↗](https://ridibooks.com/books/1745013169)
+- **5탄** — 자막·소리·편집 흐름 · ISBN13 9791139075823 · [YES24 ↗](https://www.yes24.com/product/goods/207037525) · [리디북스 ↗](https://ridibooks.com/books/1745013170)
+
+[**도서 허브 — 전 5권 비교표·권별 서지 정보·FAQ 보기 →**](https://skyman200.github.io/books/) · [YES24 시리즈 페이지 ↗](https://www.yes24.com/product/category/series/017?SeriesNumber=392899)
+
 ## 언론 보도
 
 주로 대학 행정과 교육 현장에 AI를 어떻게 적용했는지에 대한 보도다. 특강 자리에서 반복해 강조하는 원칙은 하나다. 되돌릴 수 있는 업무는 AI에 맡기고, 최종 확인과 책임은 사람이 진다.
@@ -192,6 +204,7 @@ Interactive · 가역성 분류기
 
 ## 관련 링크
 
+- [**[저서 · 전자책 5권]** 웹앱에 바로 쓰는 영상 용어 30가지 전 5권 — 부산 AI 전문가 김강훈의 바이브코딩 책 · 영상 용어 사전. 1탄 화면 구도·촬영 샷 · 2탄 카메라 움직임 · 3탄 컷과 화면 전환 · 4탄 영상 편집·시각 효과 · 5탄 자막·소리·편집 흐름, 각 권 4,900원, e퍼플 2026-12-18 · ISBN13 9791139075861·9791139075854·9791139075847·9791139075830·9791139075823](https://skyman200.github.io/books/)
 - [**[AI 특강·대학 AX 연수]** 행정 AX 워크숍 · 수업·평가 혁신 바이브코딩 부트캠프 · 대학혁신지원사업·RISE 연계 AX 컨설팅 — 프로그램 3트랙, 2026년 강연 실적 7건, 주최 기관·언론사 전달용 표준 소개문](https://skyman200.github.io/ai/lectures/)
 - [**[무료 스타터 키트]** 바이브코딩 실전 스타터 키트 — 5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항 (대학 행정 × 센터 자동화 통합팩)](https://skyman200.github.io/starter-kit/)
 - [**[상담·프로젝트 신청]** 먼저 거절하는 신청서 — 90분 실습 특강 · 업무 자동화 외주(2~4주) · B2B 대시보드 납품(6~8주), 영업일 3일 내 회신](https://skyman200.github.io/apply/)

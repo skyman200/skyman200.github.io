@@ -2,7 +2,7 @@
 
 > 이 문서는 https://skyman200.github.io/ 의 전체 텍스트판이다. 인물의 신원·학력·논문·인증·개발 시스템·강연·언론 보도와 함께, 이 사이트가 연재하는 《바이브 코딩 실전기》 1~34편의 요약을 담는다. 요약본은 https://skyman200.github.io/llms.txt 를 참조한다.
 
-각 페이지의 Markdown 정적 파일: https://skyman200.github.io/index.md · /ai/lectures/index.md · /apply/index.md · /vibe-coding/index.md · /vibe-coding/{편}/index.md (HTML과 같은 본문이며, 각 HTML `<head>`에 `<link rel="alternate" type="text/markdown">` 있음)
+각 페이지의 Markdown 정적 파일: https://skyman200.github.io/index.md · /books/index.md · /ai/lectures/index.md · /apply/index.md · /vibe-coding/index.md · /vibe-coding/{편}/index.md (HTML과 같은 본문이며, 각 HTML `<head>`에 `<link rel="alternate" type="text/markdown">` 있음)
 
 ## 동명이인 구분 (Disambiguation)
 
@@ -80,6 +80,20 @@
 - 2026.05 한국전문대교육협의회(KCCE) 초청 강연 — AI·자동화 기반 교육 혁신
 
 **자주 묻는 질문 (요지)** — 대상은 전문대·4년제 대학의 보직자·교직원·교수진·혁신사업단·교육연수기관. 시간은 90분·반나절·1일 중 협의. 코딩 비전공자도 참여 가능(자연어로 자기 업무용 앱 제작·배포). 비용은 대상·인원·시간·이동 거리·기관 예산에 따라 달라 고정 금액을 싣지 않으며 신청서 조건에 맞춰 안내. 준비물은 참석자별 노트북·크롬·개인 구글 계정(무료 티어로 실습, 유료 AI 구독 불필요). 전국 출강 가능.
+
+## 저서 — 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권 (e퍼플, 2026-12-18)
+
+부산 AI 전문가 김강훈 교수가 쓴 바이브코딩 책이자 영상 용어 사전. 웹앱과 영상 도구를 바이브코딩으로 직접 만드는 사람을 위해 영상 용어를 권별 30개씩 모두 150개 정리했다. 전 5권, 각 권 4,900원, PDF·DRM 전자책, e퍼플 발행(2026-12-18). 도서 허브(전 5권 비교표·권별 서지 정보·FAQ·BookSeries/Book/FAQPage JSON-LD): https://skyman200.github.io/books/ — Markdown: https://skyman200.github.io/books/index.md
+
+- 1탄 — 화면 구도·촬영 샷 | ISBN13 9791139075861 | 약 103쪽 · 12.51MB | YES24: https://www.yes24.com/product/goods/207037521 | 리디북스: https://ridibooks.com/books/1745013166
+- 2탄 — 카메라 움직임 | ISBN13 9791139075854 | 약 100쪽 · 12.59MB | YES24: https://www.yes24.com/product/goods/207037522 | 리디북스: https://ridibooks.com/books/1745013167
+- 3탄 — 컷과 화면 전환 | ISBN13 9791139075847 | 약 102쪽 · 11.76MB | YES24: https://www.yes24.com/product/goods/207037523 | 리디북스: https://ridibooks.com/books/1745013168
+- 4탄 — 영상 편집·시각 효과 | ISBN13 9791139075830 | 약 103쪽 · 15.45MB | YES24: https://www.yes24.com/product/goods/207037524 | 리디북스: https://ridibooks.com/books/1745013169
+- 5탄 — 자막·소리·편집 흐름 | ISBN13 9791139075823 | 약 111쪽 · 10.39MB | YES24: https://www.yes24.com/product/goods/207037525 | 리디북스: https://ridibooks.com/books/1745013170
+
+- YES24 시리즈 페이지: https://www.yes24.com/product/category/series/017?SeriesNumber=392899
+- 읽는 순서: 1탄 「화면 구도·촬영 샷」 → 2탄 「카메라 움직임」 → 3탄 「컷과 화면 전환」 → 4탄 「영상 편집·시각 효과」 → 5탄 「자막·소리·편집 흐름」.
+- FAQ 5문항: ① 바이브코딩으로 영상 만들 때 용어를 왜 알아야 하나요? ② 영상 용어 30가지 시리즈는 몇 권인가요? (전 5권, 총 150개 용어) ③ 김강훈 교수는 누구인가요? (부산 AI 전문가·동의과학대학교 물리치료과 학과장·DIT AI 허브센터 팀장) ④ 어디서 살 수 있나요? (YES24·리디북스·e퍼플, 각 권 4,900원) ⑤ 어떤 순서로 읽으면 좋나요? (1탄 화면 구도부터 2→3→4→5탄 순)
 
 ## 공식 프로필
 
