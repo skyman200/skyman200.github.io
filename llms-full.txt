@@ -99,7 +99,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~49편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~50편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -543,6 +543,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 50편 — 99커밋 중 2커밋이 내 것: cmux-iphone에 얹은 Web Push(RFC 8291)·재부팅 자동시작·바인드 재시도, 시험 60개 (2026-12-26)
+https://skyman200.github.io/vibe-coding/cmux-iphone/
+공개 저장소 skyman200/cmux-iphone(비포크·MIT)의 99커밋(2026-03-26 01:37:56→08-05 15:01:30 KST, 132일 13시간 23분 34초) 가운데 skyman200 본인 커밋은 2개. 업스트림 lim-won/cmux-iphone HEAD 982da7d(2026-06-24 07:58:48 KST) 위에 얹은 463cae8(2026-08-05 13:58:24 KST)은 43파일 +3,096/−113줄 — 의존성 0의 Web Push(VAPID ES256 JWT·RFC 8291 aes128gcm KAT), 재부팅 자동시작(autostart-install.js 303줄·watchdog 60초·rc 가드), LAN 바인드 재시도(bind-retry.js 39줄·EADDRNOTAVAIL), 네트워크 신원(net-identity.js 47줄), WebAuthn 검증(webauthn.js 105줄, 잠금은 꺼 둠), 단위 시험 7파일 547줄(총 60개 통과·398.52ms). 81ccb48(15:01:30 KST)은 11파일 +33/−33 소유권 재지정. GitHub Actions 2회 모두 성공. 버전 0.1.1 그대로·Release 0.
 
 
 ### 49편 — 13일·213커밋·32 PR·1,883파일: 센터노트 1.2.17→1.2.24, 폰 예약 공유에서 조회 전용 AI 연결까지, Git Bash가 삼킨 한글 강사 이름 (2026-12-25)
