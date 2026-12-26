@@ -146,13 +146,13 @@ Interactive · 가역성 분류기
 
 ## 저서 — 전자책 5권
 
-부산 AI 전문가 김강훈 교수가 2026년 12월 18일 e퍼플에서 펴낸 **《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권**이다. 웹앱과 영상 도구를 바이브코딩으로 직접 만드는 사람을 위한 **영상 용어 사전**으로, 권마다 30개씩 모두 150개 용어를 다룬다. 각 권 4,900원이며 YES24·리디북스에서 판매한다.
+부산 AI 전문가 김강훈 교수가 2026년 12월 18일 e퍼플에서 펴낸 **《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권**이다. 웹앱과 영상 도구를 바이브코딩으로 직접 만드는 사람을 위한 **영상 용어 사전**으로, 권마다 30개씩 모두 150개 용어를 다룬다. 각 권 4,900원이며 YES24·리디북스·알라딘에서 판매한다.
 
-- **1탄** — 화면 구도·촬영 샷 · ISBN13 9791139075861 · [YES24 ↗](https://www.yes24.com/product/goods/207037521) · [리디북스 ↗](https://ridibooks.com/books/1745013166)
-- **2탄** — 카메라 움직임 · ISBN13 9791139075854 · [YES24 ↗](https://www.yes24.com/product/goods/207037522) · [리디북스 ↗](https://ridibooks.com/books/1745013167)
-- **3탄** — 컷과 화면 전환 · ISBN13 9791139075847 · [YES24 ↗](https://www.yes24.com/product/goods/207037523) · [리디북스 ↗](https://ridibooks.com/books/1745013168)
-- **4탄** — 영상 편집·시각 효과 · ISBN13 9791139075830 · [YES24 ↗](https://www.yes24.com/product/goods/207037524) · [리디북스 ↗](https://ridibooks.com/books/1745013169)
-- **5탄** — 자막·소리·편집 흐름 · ISBN13 9791139075823 · [YES24 ↗](https://www.yes24.com/product/goods/207037525) · [리디북스 ↗](https://ridibooks.com/books/1745013170)
+- **1탄** — 화면 구도·촬영 샷 · ISBN13 9791139075861 · [YES24 ↗](https://www.yes24.com/product/goods/207037521) · [리디북스 ↗](https://ridibooks.com/books/1745013166) · [알라딘 ↗](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508289)
+- **2탄** — 카메라 움직임 · ISBN13 9791139075854 · [YES24 ↗](https://www.yes24.com/product/goods/207037522) · [리디북스 ↗](https://ridibooks.com/books/1745013167) · [알라딘 ↗](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508175)
+- **3탄** — 컷과 화면 전환 · ISBN13 9791139075847 · [YES24 ↗](https://www.yes24.com/product/goods/207037523) · [리디북스 ↗](https://ridibooks.com/books/1745013168) · [알라딘 ↗](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508158)
+- **4탄** — 영상 편집·시각 효과 · ISBN13 9791139075830 · [YES24 ↗](https://www.yes24.com/product/goods/207037524) · [리디북스 ↗](https://ridibooks.com/books/1745013169) · [알라딘 ↗](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508241)
+- **5탄** — 자막·소리·편집 흐름 · ISBN13 9791139075823 · [YES24 ↗](https://www.yes24.com/product/goods/207037525) · [리디북스 ↗](https://ridibooks.com/books/1745013170) · [알라딘 ↗](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508085)
 
 [**도서 허브 — 전 5권 비교표·권별 서지 정보·FAQ 보기 →**](https://skyman200.github.io/books/) · [YES24 시리즈 페이지 ↗](https://www.yes24.com/product/category/series/017?SeriesNumber=392899)
 

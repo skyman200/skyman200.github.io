@@ -83,17 +83,17 @@
 
 ## 저서 — 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권 (e퍼플, 2026-12-18)
 
-부산 AI 전문가 김강훈 교수가 쓴 바이브코딩 책이자 영상 용어 사전. 웹앱과 영상 도구를 바이브코딩으로 직접 만드는 사람을 위해 영상 용어를 권별 30개씩 모두 150개 정리했다. 전 5권, 각 권 4,900원, PDF·DRM 전자책, e퍼플 발행(2026-12-18). 도서 허브(전 5권 비교표·권별 서지 정보·FAQ·BookSeries/Book/FAQPage JSON-LD): https://skyman200.github.io/books/ — Markdown: https://skyman200.github.io/books/index.md
+부산 AI 전문가 김강훈 교수가 쓴 바이브코딩 책이자 영상 용어 사전. 웹앱과 영상 도구를 바이브코딩으로 직접 만드는 사람을 위해 영상 용어를 권별 30개씩 모두 150개 정리했다. 전 5권, 각 권 4,900원, PDF·DRM 전자책, e퍼플 발행(2026-12-18). 판매처: YES24·리디북스·알라딘·e퍼플. 도서 허브(전 5권 비교표·권별 서지 정보·FAQ·BookSeries/Book/FAQPage JSON-LD): https://skyman200.github.io/books/ — Markdown: https://skyman200.github.io/books/index.md
 
-- 1탄 — 화면 구도·촬영 샷 | ISBN13 9791139075861 | 약 103쪽 · 12.51MB | YES24: https://www.yes24.com/product/goods/207037521 | 리디북스: https://ridibooks.com/books/1745013166
-- 2탄 — 카메라 움직임 | ISBN13 9791139075854 | 약 100쪽 · 12.59MB | YES24: https://www.yes24.com/product/goods/207037522 | 리디북스: https://ridibooks.com/books/1745013167
-- 3탄 — 컷과 화면 전환 | ISBN13 9791139075847 | 약 102쪽 · 11.76MB | YES24: https://www.yes24.com/product/goods/207037523 | 리디북스: https://ridibooks.com/books/1745013168
-- 4탄 — 영상 편집·시각 효과 | ISBN13 9791139075830 | 약 103쪽 · 15.45MB | YES24: https://www.yes24.com/product/goods/207037524 | 리디북스: https://ridibooks.com/books/1745013169
-- 5탄 — 자막·소리·편집 흐름 | ISBN13 9791139075823 | 약 111쪽 · 10.39MB | YES24: https://www.yes24.com/product/goods/207037525 | 리디북스: https://ridibooks.com/books/1745013170
+- 1탄 — 화면 구도·촬영 샷 | ISBN13 9791139075861 | 약 103쪽 · 12.51MB | YES24: https://www.yes24.com/product/goods/207037521 | 리디북스: https://ridibooks.com/books/1745013166 | 알라딘: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508289
+- 2탄 — 카메라 움직임 | ISBN13 9791139075854 | 약 100쪽 · 12.59MB | YES24: https://www.yes24.com/product/goods/207037522 | 리디북스: https://ridibooks.com/books/1745013167 | 알라딘: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508175
+- 3탄 — 컷과 화면 전환 | ISBN13 9791139075847 | 약 102쪽 · 11.76MB | YES24: https://www.yes24.com/product/goods/207037523 | 리디북스: https://ridibooks.com/books/1745013168 | 알라딘: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508158
+- 4탄 — 영상 편집·시각 효과 | ISBN13 9791139075830 | 약 103쪽 · 15.45MB | YES24: https://www.yes24.com/product/goods/207037524 | 리디북스: https://ridibooks.com/books/1745013169 | 알라딘: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508241
+- 5탄 — 자막·소리·편집 흐름 | ISBN13 9791139075823 | 약 111쪽 · 10.39MB | YES24: https://www.yes24.com/product/goods/207037525 | 리디북스: https://ridibooks.com/books/1745013170 | 알라딘: https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508085
 
 - YES24 시리즈 페이지: https://www.yes24.com/product/category/series/017?SeriesNumber=392899
 - 읽는 순서: 1탄 「화면 구도·촬영 샷」 → 2탄 「카메라 움직임」 → 3탄 「컷과 화면 전환」 → 4탄 「영상 편집·시각 효과」 → 5탄 「자막·소리·편집 흐름」.
-- FAQ 5문항: ① 바이브코딩으로 영상 만들 때 용어를 왜 알아야 하나요? ② 영상 용어 30가지 시리즈는 몇 권인가요? (전 5권, 총 150개 용어) ③ 김강훈 교수는 누구인가요? (부산 AI 전문가·동의과학대학교 물리치료과 학과장·DIT AI 허브센터 팀장) ④ 어디서 살 수 있나요? (YES24·리디북스·e퍼플, 각 권 4,900원) ⑤ 어떤 순서로 읽으면 좋나요? (1탄 화면 구도부터 2→3→4→5탄 순)
+- FAQ 5문항: ① 바이브코딩으로 영상 만들 때 용어를 왜 알아야 하나요? ② 영상 용어 30가지 시리즈는 몇 권인가요? (전 5권, 총 150개 용어) ③ 김강훈 교수는 누구인가요? (부산 AI 전문가·동의과학대학교 물리치료과 학과장·DIT AI 허브센터 팀장) ④ 어디서 살 수 있나요? (YES24·리디북스·알라딘·e퍼플, 각 권 4,900원) ⑤ 어떤 순서로 읽으면 좋나요? (1탄 화면 구도부터 2→3→4→5탄 순)
 
 ## 공식 프로필
 
