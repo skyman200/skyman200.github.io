@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 51편] 전자책 5권을 페이지 하나로 — 10분 39초·커밋 4개·14파일 +1,194/−74줄: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL | 김강훈 교수</title>
+    <meta name="description" content="2026-12-26 20:34·20:44 KST, 10분 39초 사이의 커밋 4개 — skyman200.github.io 3bcb0b3·3f7705a, profcook 3527b88·d8158fb — 로 e퍼플 전자책 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권의 도서 허브 /books/가 섰다. 14파일 +1,194/−74줄, HTML 800줄, JSON-LD @graph 11노드(BookSeries 1·Book 5·FAQPage 5문항·Person·WebSite·WebPage·BreadcrumbList), Book sameAs 15개(권별 YES24·리디북스·알라딘), 교보문고 미입점·밀리의서재 미확인은 제외. sitemap 54→55 URL, llms.txt·llms-full.txt 도서 블록, IndexNow 1차 55·재핑 61 URL 모두 3개 엔드포인트 200, GitHub Actions 4회 모두 성공. md_build.py에 books 1줄을 더한 뒤 범위 밖 vibe-coding md 17개가 함께 바뀌어 되돌림(12-27 재현 확인). 검색엔진·LLM 인용 반영은 아직 미관측." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 전자책, 도서 허브, 웹앱에 바로 쓰는 영상 용어 30가지, BookSeries, Book, FAQPage, JSON-LD, schema.org, sameAs, authorOf, GEO, SEO, 구조화 데이터, llms.txt, llms-full.txt, sitemap, IndexNow, GitHub Pages, YES24, 리디북스, 알라딘, e퍼플, ISBN13, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/books-geo-hub/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/books-geo-hub/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/books-geo-hub/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 51편] 전자책 5권을 페이지 하나로 — 10분 39초·커밋 4개·14파일 +1,194/−74줄: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL" />
+    <meta property="og:description" content="2026-12-26 20:34·20:44 KST, 10분 39초 사이의 커밋 4개 — skyman200.github.io 3bcb0b3·3f7705a, profcook 3527b88·d8158fb — 로 e퍼플 전자책 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권의 도서 허브 /books/가 섰다. 14파일 +1,194/−74줄, HTML 800줄, JSON-LD @graph 11노드(BookSeries 1·Book 5·FAQPage 5문항·Person·WebSite·WebPage·BreadcrumbList), Book sameAs 15개(권별 YES24·리디북스·알라딘), 교보문고 미입점·밀리의서재 미확인은 제외. sitemap 54→55 URL, llms.txt·llms-full.txt 도서 블록, IndexNow 1차 55·재핑 61 URL 모두 3개 엔드포인트 200, GitHub Actions 4회 모두 성공. md_build.py에 books 1줄을 더한 뒤 범위 밖 vibe-coding md 17개가 함께 바뀌어 되돌림(12-27 재현 확인). 검색엔진·LLM 인용 반영은 아직 미관측." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-27" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 51편] 전자책 5권을 페이지 하나로 — 10분 39초·커밋 4개·14파일 +1,194/−74줄: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL" />
+    <meta name="twitter:description" content="전자책 5권 도서 허브 /books/ — 10분 39초·커밋 4개·14파일 +1,194/−74줄. JSON-LD @graph 11노드(BookSeries 1·Book 5·FAQPage 5문항), sameAs 15개(YES24·리디북스·알라딘), 교보 미입점·밀리 미확인. sitemap 55 URL·IndexNow 61 URL 3곳 200·Actions 4회 성공. md_build.py 17파일 되돌림." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/books-geo-hub/#article",
+      "headline": "[바이브 코딩 실전기 51편] 전자책 5권을 페이지 하나로 — 10분 39초·커밋 4개·14파일 +1,194/−74줄: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL",
+      "alternativeHeadline": "전자책 5권 도서 허브 /books/ — 10분 39초·4커밋·14파일 +1,194/−74줄, JSON-LD 11노드, sameAs 15개, IndexNow 61 URL",
+      "description": "2026-12-26 20:34·20:44 KST, 10분 39초 사이의 커밋 4개 — skyman200.github.io 3bcb0b3·3f7705a, profcook 3527b88·d8158fb — 로 e퍼플 전자책 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권의 도서 허브 /books/가 섰다. 14파일 +1,194/−74줄, HTML 800줄, JSON-LD @graph 11노드(BookSeries 1·Book 5·FAQPage 5문항·Person·WebSite·WebPage·BreadcrumbList), Book sameAs 15개(권별 YES24·리디북스·알라딘), 교보문고 미입점·밀리의서재 미확인은 제외. sitemap 54→55 URL, llms.txt·llms-full.txt 도서 블록, IndexNow 1차 55·재핑 61 URL 모두 3개 엔드포인트 200, GitHub Actions 4회 모두 성공. md_build.py에 books 1줄을 더한 뒤 범위 밖 vibe-coding md 17개가 함께 바뀌어 되돌림(12-27 재현 확인). 검색엔진·LLM 인용 반영은 아직 미관측.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, 전자책, 도서 허브, 웹앱에 바로 쓰는 영상 용어 30가지, BookSeries, Book, FAQPage, JSON-LD, schema.org, sameAs, authorOf, GEO, SEO, 구조화 데이터, llms.txt, llms-full.txt, sitemap, IndexNow, GitHub Pages, YES24, 리디북스, 알라딘, e퍼플, ISBN13, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터",
+      "about": {
+        "@id": "https://skyman200.github.io/books/#series"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "51편 books-geo-hub",
+          "item": "https://skyman200.github.io/vibe-coding/books-geo-hub/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>51편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Ops 51 &middot; books-geo-hub (공개 정적 허브) — 2026-12-26 20:34 → 20:44 KST &middot; 10분 39초 / 커밋 4개 = 저장소 2개</p>
+        <h1>[바이브 코딩 실전기 51편] 전자책 5권을 페이지 하나로 — 10분 39초·커밋 4개·14파일 +1,194/−74줄: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL</h1>
+        <p class="subhead">단권 페이지 5개 대신 도서 허브 <code>/books/</code> 하나에 — BookSeries 1·Book 5·FAQPage 5문항, 확인된 3대 서점만 <code>sameAs</code> 15개, 알라딘 5권을 확인해 더한 10분, <code>md_build.py</code>가 범위 밖 17파일을 함께 바꿔 되돌린 저녁</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> skyman200/skyman200.github.io · skyman200/profcook (공개) · GitHub Pages 배포 4회</div>
+          <div><strong>근거</strong> 커밋 4개(3bcb0b3·3f7705a·3527b88·d8158fb) · 14파일 +1,194/−74줄 + 2026-12-27 KST 저장소·라이브 실측</div>
+          <div><strong>소스</strong> 공개 저장소 2개 — 커밋·diff, /books/ 라이브 HTML·JSON-LD, llms.txt·sitemap.xml·IndexNow 로그</div>
+          <div><strong>발행</strong> 2026년 12월 27일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 네 갈래를 섞지 않습니다. ① <strong>저장소 기록</strong> — 2026-12-27 KST에 <code>skyman200.github.io</code>를 <code>git pull</code>해 읽은 HEAD <code>3f7705a</code>의 <code>/books/</code> HTML 800줄·<code>index.md</code> 173줄, JSON-LD <code>@graph</code> 11노드, 커밋 4개(<code>3bcb0b3</code>·<code>3f7705a</code>·<code>3527b88</code>·<code>d8158fb</code>)의 diff와 파일별 <code>--numstat</code>. ② <strong>GitHub 기록</strong> — API가 돌려준 Actions 실행 4회의 <strong>결론과 시각</strong>. ③ <strong>배포 당시의 기록</strong> — IndexNow 응답(1차 55개 URL·재핑 61개 URL, 3개 엔드포인트 모두 200)과 라이브 바이트 수는 2026-12-26 저녁 배포 실행이 남긴 로그를 그대로 인용하고, 2026-12-27 16:35 KST에 HTTP 200·바이트 수·JSON-LD 파싱을 다시 확인했습니다. ④ <strong>재현</strong> — <code>scripts/md_build.py --md-only</code>를 HEAD의 임시 복사본에서 2026-12-27에 직접 돌려, 54개 Markdown 가운데 <strong>범위 밖 17개가 함께 바뀌는 것</strong>을 다시 확인했습니다. 다만 <strong>Google·Naver·LLM 검색이 이 도서 허브를 인용하기 시작했는지는 관측하지 못했습니다.</strong> "색인 요청을 마쳤다"와 "검색에 뜬다"는 다른 사실입니다.</p>
+
+        <p>2026년 12월 18일, e퍼플에서 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권이 PDF 전자책으로 나왔습니다. 권마다 30개, 모두 150개의 영상 용어를 담은 시리즈이고, 각 권 4,900원입니다. 8일 뒤인 12월 26일 저녁 8시 34분과 8시 44분 — <strong>10분 39초</strong> 사이에 — 커밋 4개가 두 저장소에 나란히 올라갔습니다. 51편은 그 10분이 만든 <strong>도서 허브 <code>/books/</code> 하나</strong>의 이야기입니다.</p>
+
+        <p>결과부터 적으면 이렇습니다. 다섯 권을 위한 페이지를 다섯 개 만들지 않고 <a href="https://skyman200.github.io/books/">https://skyman200.github.io/books/</a> 한 페이지에 모았습니다. 페이지 안에는 JSON-LD <code>@graph</code> 하나에 11개 노드 — <code>BookSeries</code> 1개, <code>Book</code> 5개, <code>FAQPage</code> 1개(5문항) — 가 있고, 다섯 권 각각의 <code>sameAs</code>에는 확인한 세 서점(YES24·리디북스·알라딘)의 URL이 5×3=<strong>15개</strong> 붙었습니다. 같은 시리즈 <code>@id</code>를 메인 사이트와 프로필 사이트(<code>skyman200/profcook</code>)의 <code>Person.authorOf</code>가 함께 가리킵니다. 색인은 <code>sitemap.xml</code> 54→<strong>55 URL</strong>, <code>llms.txt</code>·<code>llms-full.txt</code> 도서 블록, IndexNow(1차 55개·재핑 61개 URL)로 요청했습니다. GitHub Actions는 4회 모두 성공했습니다.</p>
+
+        <p>그 10분 안에는 되돌린 일도 하나 있습니다. <code>scripts/md_build.py</code>에 <code>books/index.html</code>을 타깃으로 <strong>한 줄</strong>을 더하고 돌렸더니, 54개 Markdown 가운데 <strong>범위 밖 <code>vibe-coding</code> 쪽 17개가 함께 다시 쓰였습니다.</strong> 범위를 지키려고 그 17개는 되돌렸고, 이 글은 그 17개가 지금도 왜 어긋나 있는지 12월 27일에 다시 재 봤습니다.</p>
+
+        <p>50편(<code>cmux-iphone</code>)이 코드 기능을 얹은 이야기라면, 51편은 <strong>한 시리즈를 검색과 LLM이 읽을 수 있는 형태로 세우는</strong> 일입니다 — 구조화 데이터, <code>sameAs</code>, 정적 색인 파일, 그리고 그것을 만들고 되돌린 기록. 38편 <code>profcook</code>이 "사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄"이라고 부른 그 계열의 전자책 판입니다.</p>
+
+        <h2><span class="idx">01</span>한눈에 — 10분 39초, 커밋 4개, 14파일 +1,194/−74줄</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>2026-12-27 KST에 바로 잰 값</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/skyman200.github.io</code> (공개·GitHub Pages) · <code>skyman200/profcook</code> (공개) — 저장소 2개</td></tr>
+            <tr><td>기간</td><td>2026-12-26 20:34:11 → 20:44:50 KST = <strong>10분 39초</strong> (profcook 쪽은 20:34:13 → 20:44:51, 10분 38초)</td></tr>
+            <tr><td>커밋 4개</td><td><code>3bcb0b3</code> (8파일 +1,055/−5) · <code>3f7705a</code> (6파일 +63/−55) · <code>3527b88</code> (6파일 +64/−2) · <code>d8158fb</code> (3파일 +12/−12)</td></tr>
+            <tr><td>합계</td><td>저장소별 고유 파일 <strong>14개</strong>(8 + 6) · <strong>+1,194/−74줄</strong></td></tr>
+            <tr><td>도서 허브</td><td>https://skyman200.github.io/books/ · HTML <strong>800줄·45,229바이트</strong> · <code>index.md</code> <strong>173줄·11,109바이트</strong> · canonical + <code>alternate</code> Markdown · <code>robots: index, follow, max-image-preview:large</code> · OG 10태그</td></tr>
+            <tr><td>구조화 데이터</td><td><code>&lt;script type="application/ld+json"&gt;</code> <strong>1개</strong>, <code>@graph</code> <strong>11노드</strong> — BreadcrumbList·Person·WebSite·BookSeries·Book 5·FAQPage(5문항)·WebPage</td></tr>
+            <tr><td><code>sameAs</code></td><td>그래프 전체 <strong>22개</strong> — Person 6 · BookSeries 1 · Book 5권 × 3 (15)</td></tr>
+            <tr><td>색인 파일</td><td><code>sitemap.xml</code> 54 → <strong>55 URL</strong> · <code>llms.txt</code> <strong>158줄</strong> · <code>llms-full.txt</code> <strong>837줄</strong> · IndexNow 1차 <strong>55개</strong>·재핑 <strong>61개</strong> URL, 3개 엔드포인트 모두 <strong>200</strong></td></tr>
+            <tr><td>배포</td><td>GitHub Actions 4회 모두 <strong>success</strong> — <code>51941831509</code>(39초)·<code>51941835209</code>(44초)·<code>51942964486</code>(36초)·<code>51942968199</code>(39초)</td></tr>
+            <tr><td>검증 한계</td><td>HTTP 200·<code>json.loads</code> 통과·FAQ 5/5 정규화 일치 확인. <strong>Google·Naver·LLM 인용은 미관측</strong>, 교보문고 미입점·밀리의서재 미확인</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>이 글의 한 문장</strong>: 전자책 5권을 단권 페이지 다섯 개가 아니라 <code>/books/</code> 허브 하나에 <code>BookSeries</code> 1 + <code>Book</code> 5 + <code>FAQPage</code> 5문항으로 묶고, 확인된 세 서점만 <code>sameAs</code> 15개로 걸고, <code>sitemap</code>·<code>llms</code>·IndexNow로 색인을 요청한 10분 39초의 기록입니다.</li>
+            <li><strong>한 일</strong>: 새 페이지 <code>/books/</code>(HTML·Markdown), 메인 홈의 저서 섹션과 <code>Person.authorOf</code>, profcook의 <code>Person.authorOf</code>·푸터 저서 링크·<code>llms.txt</code>, <code>sitemap.xml</code>, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>scripts/md_build.py</code> 1줄, IndexNow 2회.</li>
+            <li><strong>직접 해 본 것</strong>: 저장소 <code>git pull</code>·커밋 diff·<code>--numstat</code>·파일 읽기, JSON-LD <code>json.loads</code> 파싱과 노드·<code>sameAs</code>·FAQ 문장 대조, 라이브 <code>curl</code> HTTP 200·바이트 수, GitHub API Actions 4회 조회, <code>md_build.py --md-only</code> 임시 복사본 재현(54개 중 17개 변경).</li>
+            <li><strong>못 해 본 것 / 하지 않은 것</strong>: Google·Naver·LLM이 실제로 이 페이지를 검색 결과나 답변에 인용하는지의 관측, 교보문고·밀리의서재 입점 재확인, 네이버 인물정보 등록, 브런치·링크드인 출간 공지. IndexNow 200은 <strong>접수</strong>이지 색인 완료가 아닙니다.</li>
+        </ul>
+
+        <h2><span class="idx">02</span>도서 허브 <code>/books/</code> — 다섯 권을 페이지 하나에</h2>
+
+        <p>허브 주소는 <a href="https://skyman200.github.io/books/">https://skyman200.github.io/books/</a> 이고, 같은 내용의 Markdown은 <a href="https://skyman200.github.io/books/index.md">https://skyman200.github.io/books/index.md</a> 입니다. 페이지 제목과 H1은 "웹앱에 바로 쓰는 영상 용어 30가지 전 5권 — 부산 AI 전문가 김강훈"이고, <a href="https://www.yes24.com/product/category/series/017?SeriesNumber=392899">YES24 시리즈 페이지</a>로 5권을 한 번에 볼 수 있습니다.</p>
+
+        <table>
+          <thead><tr><th>권</th><th>부제</th><th>ISBN13</th><th>쪽수 · 용량</th><th>판매처 (3곳)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1탄</strong></td><td>화면 구도·촬영 샷</td><td>9791139075861</td><td>약 103쪽 · 12.51MB</td><td><a href="https://www.yes24.com/product/goods/207037521">YES24</a> · <a href="https://ridibooks.com/books/1745013166">리디북스</a> · <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508289">알라딘</a></td></tr>
+            <tr><td><strong>2탄</strong></td><td>카메라 움직임</td><td>9791139075854</td><td>약 100쪽 · 12.59MB</td><td><a href="https://www.yes24.com/product/goods/207037522">YES24</a> · <a href="https://ridibooks.com/books/1745013167">리디북스</a> · <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508175">알라딘</a></td></tr>
+            <tr><td><strong>3탄</strong></td><td>컷과 화면 전환</td><td>9791139075847</td><td>약 102쪽 · 11.76MB</td><td><a href="https://www.yes24.com/product/goods/207037523">YES24</a> · <a href="https://ridibooks.com/books/1745013168">리디북스</a> · <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508158">알라딘</a></td></tr>
+            <tr><td><strong>4탄</strong></td><td>영상 편집·시각 효과</td><td>9791139075830</td><td>약 103쪽 · 15.45MB</td><td><a href="https://www.yes24.com/product/goods/207037524">YES24</a> · <a href="https://ridibooks.com/books/1745013169">리디북스</a> · <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508241">알라딘</a></td></tr>
+            <tr><td><strong>5탄</strong></td><td>자막·소리·편집 흐름</td><td>9791139075823</td><td>약 111쪽 · 10.39MB</td><td><a href="https://www.yes24.com/product/goods/207037525">YES24</a> · <a href="https://ridibooks.com/books/1745013170">리디북스</a> · <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410508085">알라딘</a></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>서지</strong>: 출판사 e퍼플 · 발행 2026-12-18 · 전 5권 · 150개 용어(권별 30개) · 각 권 4,900원 · PDF·DRM 전자책.</li>
+            <li><strong>페이지 구성(6절)</strong>: 01 시리즈 소개 → 02 전 5권 비교표 → 03 권별 서지 정보(부제·ISBN13·쪽수·용량·가격·판매처) → 04 어떤 순서로 읽나 → 05 자주 묻는 질문 5개 → 06 부산 AI 전문가 김강훈 교수(프로필·특강·칼럼·메일 링크).</li>
+            <li><strong>한 파일의 무게</strong>: <code>/books/index.html</code>은 800줄·45,229바이트, <code>/books/index.md</code>는 173줄·11,109바이트입니다. 페이지 본문은 자바스크립트 없이 읽히고, <code>&lt;head&gt;</code>에 canonical·<code>alternate text/markdown</code>·OG 10태그·<code>robots</code>가 있습니다.</li>
+            <li><strong>읽는 순서 안내</strong>: 1탄 화면 구도·촬영 샷 → 2탄 카메라 움직임 → 3탄 컷과 화면 전환 → 4탄 영상 편집·시각 효과 → 5탄 자막·소리·편집 흐름. FAQ 다섯 번째 문항도 같은 순서를 답합니다.</li>
+        </ul>
+
+        <h2><span class="idx">03</span>커밋 4개의 지도 — 20:34:11 → 20:44:50, 10분 39초</h2>
+
+        <table>
+          <thead><tr><th>시각(KST)</th><th>저장소</th><th>커밋</th><th>파일</th><th>+ / −</th><th>무엇을 했나</th></tr></thead>
+          <tbody>
+            <tr><td>20:34:11</td><td>skyman200.github.io</td><td><code>3bcb0b3</code></td><td>8</td><td>+1,055 / −5</td><td><code>/books/</code> 허브 신설 · 메인 저서 섹션·<code>authorOf</code> · llms·sitemap · <code>md_build.py</code> 1줄</td></tr>
+            <tr><td>20:34:13</td><td>profcook</td><td><code>3527b88</code></td><td>6</td><td>+64 / −2</td><td><code>Person.authorOf</code>(5권 ISBN) · 푸터 저서 링크 · llms·sitemap·prerender 저서 절</td></tr>
+            <tr><td>20:44:50</td><td>skyman200.github.io</td><td><code>3f7705a</code></td><td>6</td><td>+63 / −55</td><td>알라딘 <code>sameAs</code> 5건 · 본문·FAQ·llms의 판매처에 알라딘 추가</td></tr>
+            <tr><td>20:44:51</td><td>profcook</td><td><code>d8158fb</code></td><td>3</td><td>+12 / −12</td><td>알라딘 링크: <code>Book sameAs</code> 5권 · <code>llms.txt</code> · prerender 판매처</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>리듬</strong>: 20:34:11과 20:34:13 — <strong>2초 차이</strong>. 20:44:50과 20:44:51 — <strong>1초 차이</strong>. 먼저 메인 사이트가 올라가고 프로필 사이트가 곧바로 따라갔습니다. 두 묶음 사이는 <strong>10분 39초</strong>입니다.</li>
+            <li><strong>저장소별 합계</strong>: <code>skyman200.github.io</code> 2커밋 8개 고유 파일 <strong>+1,118/−60</strong> · <code>profcook</code> 2커밋 6개 고유 파일 <strong>+76/−14</strong> · 둘을 합해 <strong>14파일 +1,194/−74</strong>.</li>
+            <li><strong>첫 묶음의 큰 덩어리</strong>: <code>books/index.html</code> 794줄 신설, <code>books/index.md</code> 171줄 신설이 +1,055줄의 91.5%입니다. 나머지는 메인 <code>index.html</code> 34/1·<code>index.md</code> 14/1·<code>llms.txt</code> 15/1·<code>llms-full.txt</code> 15/1·<code>sitemap.xml</code> 11/1·<code>scripts/md_build.py</code> 1줄.</li>
+            <li><strong>GitHub Actions 4회, 모두 success (API 실측)</strong>:</li>
+        </ul>
+
+        <table>
+          <thead><tr><th>Actions run</th><th>워크플로</th><th>커밋</th><th>시작 → 끝 (UTC)</th><th>길이</th></tr></thead>
+          <tbody>
+            <tr><td><code>51941831509</code></td><td>pages build and deployment</td><td><code>3bcb0b3</code></td><td>11:34:18 → 11:34:57</td><td>39초</td></tr>
+            <tr><td><code>51941835209</code></td><td>Deploy to GitHub Pages</td><td><code>3527b88</code></td><td>11:34:20 → 11:35:04</td><td>44초</td></tr>
+            <tr><td><code>51942964486</code></td><td>pages build and deployment</td><td><code>3f7705a</code></td><td>11:44:52 → 11:45:28</td><td>36초</td></tr>
+            <tr><td><code>51942968199</code></td><td>Deploy to GitHub Pages</td><td><code>d8158fb</code></td><td>11:44:55 → 11:45:34</td><td>39초</td></tr>
+          </tbody>
+        </table>
+
+        <h2><span class="idx">04</span>JSON-LD <code>@graph</code> 하나에 11노드 — BookSeries 1·Book 5·FAQPage 5문항</h2>
+
+        <p><code>/books/index.html</code>의 <code>&lt;head&gt;</code>에는 <code>&lt;script type="application/ld+json"&gt;</code>가 <strong>하나</strong> 있고, 그 안의 <code>@graph</code> 배열이 11개 노드를 싣습니다. 2026-12-27에 <code>json.loads</code>로 그대로 파싱했습니다.</p>
+
+        <table>
+          <thead><tr><th>#</th><th><code>@type</code></th><th><code>@id</code></th><th>무엇을 담았나</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>BreadcrumbList</code></td><td><code>/books/#breadcrumb</code></td><td>홈 → 저서(2단계)</td></tr>
+            <tr><td>2</td><td><code>Person</code></td><td><code>/index.html#person</code>로 연결되는 김강훈</td><td><code>jobTitle</code>·<code>identifier</code>(ORCID)·<code>knowsAbout</code> 5개·<code>sameAs</code> 6개·<strong><code>authorOf</code> → <code>#series</code></strong></td></tr>
+            <tr><td>3</td><td><code>WebSite</code></td><td><code>/#website</code></td><td>사이트 이름·<code>inLanguage</code> ko·<code>publisher</code> → <code>#person</code></td></tr>
+            <tr><td>4</td><td><code>BookSeries</code></td><td><code>/books/#series</code></td><td>시리즈 이름·<code>publisher</code> e퍼플·<code>datePublished</code> 2026-12-18·<code>sameAs</code> YES24 시리즈·<strong><code>hasPart</code> 5권</strong></td></tr>
+            <tr><td>5~9</td><td><code>Book</code> × 5</td><td><code>/books/#book-1</code> … <code>#book-5</code></td><td><code>isbn</code>·<code>bookFormat</code> EBook·<code>numberOfPages</code>·<code>volumeNumber</code>·<code>isPartOf</code> <code>#series</code>·<code>sameAs</code> 3개·<code>offers</code> Offer 4,900 KRW</td></tr>
+            <tr><td>10</td><td><code>FAQPage</code></td><td><code>/books/#faq</code></td><td>5문항 Q&amp;A (답변 835자)</td></tr>
+            <tr><td>11</td><td><code>WebPage</code></td><td><code>/books/#webpage</code></td><td><code>about</code> → <code>#series</code>·<code>author</code> → <code>#person</code>·<code>mainEntity</code> [series, faq]</td></tr>
+          </tbody>
+        </table>
+
+        <h3>④-1 <code>Book</code> 5권 — ISBN13·EBook·4,900원·<code>sameAs</code> 3개</h3>
+
+        <ul>
+            <li><strong>권별 ISBN13</strong>: 9791139075861(1탄) · 9791139075854(2탄) · 9791139075847(3탄) · 9791139075830(4탄) · 9791139075823(5탄). 다섯 권 모두 <code>isbn</code> 필드에 13자리로 들어 있습니다.</li>
+            <li><strong>형식·분량</strong>: <code>bookFormat</code>은 <code>https://schema.org/EBook</code>, <code>numberOfPages</code>는 103·100·102·103·111 — 화면의 "약 103쪽" 같은 표기와 같은 값입니다.</li>
+            <li><strong>가격</strong>: <code>offers</code>가 <code>{"@type":"Offer","price":4900,"priceCurrency":"KRW","availability":"https://schema.org/InStock","url": YES24 URL}</code>. 가격은 각 권 4,900원, 통화는 KRW입니다.</li>
+            <li><strong><code>sameAs</code> 3개씩</strong>: YES24 <a href="https://www.yes24.com/product/goods/207037521"><code>207037521</code></a>·<a href="https://www.yes24.com/product/goods/207037522"><code>207037522</code></a>·<a href="https://www.yes24.com/product/goods/207037523"><code>207037523</code></a>·<a href="https://www.yes24.com/product/goods/207037524"><code>207037524</code></a>·<a href="https://www.yes24.com/product/goods/207037525"><code>207037525</code></a>, 리디북스 <a href="https://ridibooks.com/books/1745013166"><code>1745013166</code></a>…<a href="https://ridibooks.com/books/1745013170"><code>1745013170</code></a>, 알라딘 ItemId <code>410508289</code>·<code>410508175</code>·<code>410508158</code>·<code>410508241</code>·<code>410508085</code>. <strong>5권 × 3 = 15개</strong>입니다.</li>
+            <li><strong>알라딘 ItemId는 권 순서가 아닙니다</strong>: 1→2→3→4→5탄이 289→175→158→241→085입니다. 그래서 번호를 짐작하지 않고 다섯 개를 한 권씩 확인해 넣었습니다.</li>
+        </ul>
+
+        <h3>④-2 <code>BookSeries</code>와 <code>FAQPage</code> — 시리즈는 <code>@id</code> 하나, FAQ는 화면과 같은 문장</h3>
+
+        <ul>
+            <li><strong>시리즈는 하나의 개체</strong>: <code>BookSeries</code>의 <code>@id</code>는 <code>https://skyman200.github.io/books/#series</code>. <code>hasPart</code>가 <code>#book-1</code>…<code>#book-5</code>를 지목하고, 다섯 <code>Book</code>의 <code>isPartOf</code>가 같은 <code>@id</code>를 돌려 가리킵니다. <code>sameAs</code>는 YES24 시리즈 페이지 1개 — 알라딘에는 시리즈 페이지가 없어서 권별 링크만 있습니다.</li>
+            <li><strong>FAQPage 5문항</strong>: ① 바이브코딩으로 영상 만들 때 용어를 왜 알아야 하나요? ② 영상 용어 30가지 시리즈는 몇 권인가요? ③ 김강훈 교수는 누구인가요? ④ 어디서 살 수 있나요? ⑤ 어떤 순서로 읽으면 좋나요?</li>
+            <li><strong>화면과 JSON-LD가 같은 문장</strong>: 2026-12-27에 질문 5개와 답변 5개를 공백 정규화해 본문 HTML과 대조했더니 <strong>5/5가 그대로 일치</strong>했습니다. 답변 길이는 187·158·203·134·153자, 합계 835자입니다.</li>
+            <li><strong><code>Person</code>은 <code>authorOf</code>로 이어집니다</strong>: <code>/books/</code>의 <code>Person</code>은 <code>authorOf: {"@id":"…/books/#series"}</code> 하나를 갖고, <code>sameAs</code> 6개(ORCID·Google Scholar·Wikidata·LinkedIn·GitHub·profcook)와 <code>knowsAbout</code> 5개(바이브코딩·대학 AX·영상 용어·영상 편집·생성형 AI 활용 교육)를 싣습니다.</li>
+        </ul>
+
+        <h2><span class="idx">05</span>같은 시리즈를 두 사이트가 가리킨다 — 메인·profcook의 <code>authorOf</code></h2>
+
+        <p>허브 한 페이지에만 스키마를 넣으면 "따로 노는 페이지"로 읽힙니다. 그래서 시리즈 <code>@id</code>를 <strong>메인 사이트와 프로필 사이트가 같은 값으로 가리키게</strong> 했습니다.</p>
+
+        <ul>
+            <li><strong>메인 <code>skyman200.github.io/index.html</code></strong>: <code>Person</code>에 <code>authorOf</code>를 추가했습니다 — <code>BookSeries</code> <code>@id</code> <code>…/books/#series</code>와 <code>hasPart</code> 5권(이름·isbn·YES24 URL). <code>WebSite.hasPart</code>에는 <code>CollectionPage</code> "저서 — 웹앱에 바로 쓰는 영상 용어 30가지 전 5권"(<code>/books/</code>)을 더했습니다.</li>
+            <li><strong>메인의 화면</strong>: 상단 목차에 <code>저서</code> 앵커, <code>&lt;section id="books"&gt;</code>에 1~5탄의 ISBN13과 YES24·리디북스(알라딘 추가 뒤 3곳) 링크, 도서 허브 링크, 하단 바로가기 첫 줄에 <code>[저서 · 전자책 5권]</code> 링크. 메인 <code>index.md</code>도 같은 내용으로 동기화했습니다.</li>
+            <li><strong>프로필 <code>skyman200/profcook</code></strong>: <code>index.html</code>의 <code>Person</code>에 같은 <code>authorOf</code>(+17줄), <code>src/data/content.js</code>의 연락처 데이터에 <code>books</code> 항목(+10줄), <code>src/components/Contact.jsx</code>에 푸터 저서 링크(+17줄), <code>scripts/prerender-seo.mjs</code>의 정적 HTML에 저서 절(+8줄), <code>public/llms.txt</code>에 저서 블록(+10줄), <code>public/sitemap.xml</code>의 lastmod 2줄을 2026-12-26으로 갱신했습니다.</li>
+            <li><strong>같이 쓰는 <code>@id</code></strong>: <code>https://skyman200.github.io/#person</code>(두 사이트의 Person), <code>https://skyman200.github.io/books/#series</code>, <code>#book-1</code>…<code>#book-5</code>. <code>@id</code>를 같게 두어야 검색엔진이 "같은 사람이 같은 시리즈의 다섯 권을 썼다"를 한 덩어리로 묶을 수 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">06</span>확인된 서점만 <code>sameAs</code> — YES24·리디북스·알라딘, 교보는 미입점·밀리는 미확인</h2>
+
+        <p><code>sameAs</code>는 "이 URL은 같은 것"이라는 선언입니다. 확인하지 못한 URL을 넣으면 없는 관계가 됩니다. 그래서 세 곳을 하나씩 확인해, <strong>확인된 것만</strong> 넣었습니다.</p>
+
+        <table>
+          <thead><tr><th>서점</th><th>2026-12-26 확인 결과</th><th><code>sameAs</code>에 넣었나</th></tr></thead>
+          <tbody>
+            <tr><td>YES24</td><td>5권 입점 · 시리즈 페이지 1개 — 권별 상품 번호 <code>207037521</code>~<code>207037525</code></td><td><strong>예</strong> — Book 5개 + BookSeries 1개</td></tr>
+            <tr><td>리디북스</td><td>5권 입점 — 책 번호 <code>1745013166</code>~<code>1745013170</code></td><td><strong>예</strong> — Book 5개</td></tr>
+            <tr><td>알라딘</td><td>5권 입점 확인(12-26 20:40) — PDF 전자책, 각 4,900원 — ItemId 5개</td><td><strong>예</strong> — Book 5개 (2차 커밋에서 추가)</td></tr>
+            <tr><td>e퍼플</td><td>출판사이자 발행처 — 페이지 본문은 "YES24·리디북스·알라딘·e퍼플에서"라고 안내</td><td>아니오 — 확인된 직통 URL 없음</td></tr>
+            <tr><td>교보문고</td><td>통합검색 결과 없음 — 공개 웹 색인 미노출로 <strong>미입점</strong></td><td><strong>아니오</strong></td></tr>
+            <tr><td>밀리의서재</td><td>검색 페이지가 로그인 요구 — 비로그인 검색 불가로 <strong>미확인</strong></td><td><strong>아니오</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>1차 커밋(<code>3bcb0b3</code>)의 <code>sameAs</code>는 Book당 2개(YES24·리디북스, 10개)</strong>였습니다. 알라딘 입점을 확인한 20:40에 5권 링크를 실측(HTTP 200, 페이지 제목의 시리즈명, ISBN13, 4,900원)하고 20:44:50 커밋에서 <strong>Book 15개</strong>로 늘렸습니다.</li>
+            <li><strong>"없다"와 "모른다"를 구분</strong>: 교보문고는 검색 결과가 없어 미입점으로 적었고, 밀리의서재는 로그인 벽에 막혀 미확인으로 남겼습니다. 둘 다 <code>sameAs</code>에 넣지 않았고, FAQ에는 지금 판매 중인 곳(4곳 문구)만 적었습니다.</li>
+            <li><strong>BookSeries의 <code>sameAs</code>는 YES24 시리즈 1개</strong>: 알라딘에 시리즈 페이지가 없어서 시리즈 단위 <code>sameAs</code>는 늘리지 않았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">07</span>알라딘 5권을 더한 커밋 <code>3f7705a</code> — +63/−55줄이 바꾼 여섯 자리</h2>
+
+        <table>
+          <thead><tr><th>파일</th><th>+</th><th>−</th><th>바뀐 것</th></tr></thead>
+          <tbody>
+            <tr><td><code>books/index.html</code></td><td>24</td><td>18</td><td>Book 5권 <code>sameAs</code>에 알라딘 1개씩 · FAQ ④ 답변 문구 · 권별 판매처 <code>dd</code> 5줄 · 알라딘 5권 직통 줄 · 본문 3곳 · description·keywords · WebPage description</td></tr>
+            <tr><td><code>books/index.md</code></td><td>12</td><td>10</td><td>같은 내용의 Markdown 판매처·FAQ·알라딘 직통 줄</td></tr>
+            <tr><td><code>index.html</code></td><td>6</td><td>6</td><td><code>&lt;section id="books"&gt;</code>의 판매처 안내·5권 링크 줄에 알라딘 추가</td></tr>
+            <tr><td><code>index.md</code></td><td>6</td><td>6</td><td>같은 내용의 Markdown</td></tr>
+            <tr><td><code>llms.txt</code></td><td>8</td><td>8</td><td>5권 줄에 <code>알라딘: URL</code> 추가, 도서 허브 소개의 판매처 목록 갱신</td></tr>
+            <tr><td><code>llms-full.txt</code></td><td>7</td><td>7</td><td>도서 블록의 판매처 목록·5권 줄 갱신</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>FAQ ④ 답변의 변화</strong>: "YES24, 리디북스, e퍼플에서 살 수 있습니다…" → "<strong>YES24·리디북스·알라딘·e퍼플에서</strong> 살 수 있습니다… 각 권의 YES24·리디북스·알라딘 직통 링크는 이 페이지의 권별 서지 정보에 정리해 두었습니다." JSON-LD의 <code>FAQPage</code>와 화면 본문, 그리고 파일 앞뒤로 차이가 있는지(둘이 같은 문장인지)까지 맞춰 다시 확인했습니다.</li>
+            <li><strong>profcook <code>d8158fb</code></strong>: 3파일 +12/−12 — <code>index.html</code> Book sameAs 5건(5/5), <code>public/llms.txt</code> 6줄, <code>scripts/prerender-seo.mjs</code> 1줄(저서 절 판매처).</li>
+            <li><strong>IndexNow 재핑</strong>: 이 변경은 <code>sitemap.xml</code>의 URL 집합을 바꾸지 않았기 때문에, 12월 26일 2차 핑은 <strong>sitemap 55개 + 변경 6개 = 61개 URL</strong>로 보냈습니다. 변경 6개는 <code>/books/index.md</code>, <code>/index.md</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/profcook/</code>, <code>/profcook/llms.txt</code>입니다.</li>
+        </ul>
+
+        <h2><span class="idx">08</span>색인 문 세 겹 — sitemap 55·llms.txt 158줄·llms-full.txt 837줄, IndexNow 61 URL</h2>
+
+        <ul>
+            <li><strong><code>sitemap.xml</code></strong>: <code>&lt;loc&gt;https://skyman200.github.io/books/&lt;/loc&gt;</code> 1개가 추가됐습니다 — <code>lastmod</code> 2026-12-26, <code>changefreq</code> monthly, <code>priority</code> 0.95, <code>image:image</code>에 대표 이미지와 캡션 "웹앱에 바로 쓰는 영상 용어 30가지 전 5권 — 부산 AI 전문가 김강훈". 홈의 <code>lastmod</code>도 2026-12-26으로 올랐습니다. 1차 커밋 뒤 URL 수는 54 → <strong>55</strong>, 51편 발행 뒤 <strong>56</strong>입니다.</li>
+            <li><strong><code>llms.txt</code>(158줄)</strong>: 페이지 목록에 <code>/books/</code> 1줄, 새 섹션 "저서 — 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권 (e퍼플, 2026-12-18)"에 5권 줄(ISBN13·쪽수·용량·YES24·리디북스·알라딘 URL) + 읽는 순서 + FAQ 5문항 요약. 1차 +15/−1, 2차 +8/−8.</li>
+            <li><strong><code>llms-full.txt</code>(837줄)</strong>: 같은 도서 블록을 전체 텍스트 버전에도 넣었습니다. 1차 +15/−1, 2차 +7/−7.</li>
+            <li><strong>HTML <code>&lt;head&gt;</code></strong>: canonical, <code>alternate text/markdown</code>, <code>description</code>, <code>keywords</code>(부산 AI 전문가·바이브코딩 책·영상 용어 사전 등), <code>robots: index, follow, max-image-preview:large</code>, OG 10태그, Twitter 카드.</li>
+            <li><strong>IndexNow</strong>: 키 <code>854562e3f054d5ed2edb81e73180a48a</code>, <code>keyLocation https://skyman200.github.io/854562e3f054d5ed2edb81e73180a48a.txt</code>. 1차 <strong>55개 URL</strong> → 3곳 200. 2차 <strong>61개 URL</strong> → 3곳 200.</li>
+        </ul>
+
+        <table>
+          <thead><tr><th>엔드포인트</th><th>1차(55 URL)</th><th>재핑(61 URL)</th></tr></thead>
+          <tbody>
+            <tr><td><code>api.indexnow.org/indexnow</code></td><td>200</td><td>200</td></tr>
+            <tr><td><code>searchadvisor.naver.com/indexnow</code></td><td>200</td><td>200</td></tr>
+            <tr><td><code>www.bing.com/indexnow</code></td><td>200</td><td>200</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>"200"이 말하는 것</strong>: IndexNow의 200은 "URL 목록을 접수했다"는 뜻입니다. 실제로 Google 검색에 뜨는지, LLM 답변에 인용되는지는 그 뒤의 일이고 아직 관측하지 못했습니다. Google은 IndexNow에 참여하지 않아 sitemap과 크롤링에 맡깁니다.</li>
+            <li><strong>커밋과 배포 사이</strong>: <code>3bcb0b3</code> 20:34:11 → Pages run 시작 20:34:18, success 20:34:57. <code>3f7705a</code> 20:44:50 → run 시작 20:44:52, success 20:45:28. 배포가 끝난 뒤에 IndexNow를 보냈습니다.</li>
+        </ul>
+
+        <h2><span class="idx">09</span><code>md_build.py</code> 한 줄과 17파일 — 생성기의 범위가 곧 커밋의 범위다</h2>
+
+        <p><code>scripts/md_build.py</code>는 HTML에서 같은 내용의 Markdown(<code>index.md</code>)을 만드는 스크립트입니다. <code>targets()</code> 목록에 <code>books/index.html</code>을 <strong>한 줄</strong> 더해, 이제 54개 페이지(홈·<code>ai/lectures</code>·<code>books</code>·<code>apply</code>·<code>vibe-coding</code> 허브·2~50편 49개)를 만듭니다.</p>
+
+        <ul>
+            <li><strong>실행 결과</strong>: <code>python3 scripts/md_build.py --md-only</code> → "완료: .md <strong>54개</strong> · alternate 링크 삽입 0개".</li>
+            <li><strong>부작용</strong>: 12월 26일 실행에서 <strong>범위 밖 <code>vibe-coding</code> 쪽 17개 파일이 함께 변경</strong>됐습니다. 2026-12-27에 HEAD(<code>3f7705a</code>)의 <code>git archive</code> 임시 복사본에서 다시 돌려 보니, 54개 가운데 <strong>17개가 달라졌습니다</strong> — 편별 <code>index.md</code> 16개(<code>ar-live-studio</code>·<code>centernote-ops</code>·<code>centernote</code>·<code>cmux-iphone</code>·<code>ctl-ai-teaching-lab</code>·<code>ctl-learning-ops</code>·<code>dit-ai-hub</code>·<code>kim-cook-ppt</code>·<code>kimcook-phd-site</code>·<code>my-dept-home</code>·<code>profcook</code>·<code>qna-toast-windows-test</code>·<code>redcore-pilates-site</code>·<code>reply-note</code>·<code>virtual-campus-3d</code>·<code>vrsurvey</code>)와 <code>vibe-coding/index.md</code> 1개입니다.</li>
+            <li><strong>무엇이 달라지나</strong>: HTML과 이미 어긋나 있던 서식 차이입니다. 예를 들어 50편 <code>index.md</code>에서는 <code>**이 글의 한 문장**:</code>이 <code>**이 글의 한 문장** :</code>로, 머리말의 <code>**작성자**</code>·<code>**발행일**</code> 줄이 <code>**대상**</code>·<code>**근거**</code>·<code>**소스**</code>·<code>**발행**</code> 메타 블록으로 바뀌고, <code>vibe-coding/index.md</code>는 <code>Updated: 2026-11-14</code>가 <code>2026-12-20</code>으로 바뀝니다. 즉 생성기가 HTML에서 다시 뽑은 판본과 저장소에 커밋된 판본이 다릅니다.</li>
+            <li><strong>처리</strong>: 12월 26일에는 <code>git checkout -- vibe-coding/</code>로 그 17개를 되돌리고, 이번 커밋 범위인 <code>books/index.md</code>와 루트 <code>index.md</code>만 커밋했습니다. 루트 <code>index.md</code>는 재생성 과정에서 HTML과 어긋나 있던 CTA 링크 1줄(국제신문→아시아경제)이 HTML과 같게 동기화됐습니다.</li>
+            <li><strong>교훈</strong>: 생성기의 대상 범위가 곧 커밋 범위여야 합니다. <code>git add -A</code>를 먼저 하지 않고 <code>git diff --stat</code>으로 바뀐 17개를 보고 되돌린 것이 이번 커밋을 8파일로 지켰습니다. 그 17개는 <strong>아직 동기화하지 않았습니다</strong> — 별도 작업으로 남겨 두었습니다.</li>
+        </ul>
+
+        <h2><span class="idx">10</span>50편 정적 허브 위에 51편 — 시리즈가 쌓이는 자리</h2>
+
+        <ul>
+            <li><strong>연재 허브</strong>: <code>vibe-coding/index.html</code>에는 <code>next-ep</code> 카드가 <strong>49개</strong>(2~50편, 1편은 허브 도입부) 있고, 각 카드가 편별 <code>index.md</code>·<code>sitemap.xml</code> URL·<code>llms.txt</code> 1줄·<code>llms-full.txt</code> 블록과 짝을 이룹니다. 51편이 올라가면 카드는 50개, sitemap URL은 56개가 됩니다.</li>
+            <li><strong>편별 페이지의 공통 골격</strong>: kicker → H1 → 부제 → meta(대상·근거·소스·발행) → 근거의 범위(lede) → 번호 섹션 → 스타터 키트 CTA → 저자 소개 → 이전 편 카드 2개 → 태그.</li>
+            <li><strong>50편의 규모</strong>: 앞 편 <code>cmux-iphone</code>은 HTML 77,762바이트·<code>index.md</code> 47,019바이트(2026-12-26 16:53 발행)였습니다. 51편은 그와 같은 날 저녁 3시간 41분 뒤, 코드가 아니라 <strong>출간 5권의 허브</strong>로 이어집니다.</li>
+            <li><strong>38편과의 연결</strong>: 38편 <code>profcook</code>은 "사람에게는 사진 20MB, 기계에게는 JSON-LD 1,001줄"이었습니다. 51편의 <code>@graph</code> 11노드와 <code>sameAs</code> 22개는 그 JSON-LD를 <strong>전자책 시리즈에도 적용한</strong> 판본입니다.</li>
+            <li><strong>시리즈 허브</strong>: 1~51편 전체 목차는 <a href="https://skyman200.github.io/vibe-coding/">바이브 코딩 실전기</a>에 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">11</span>정직하게 — 이 작업이 하지 않은 것과 검증의 경계</h2>
+
+        <ul>
+            <li><strong>단권 페이지는 만들지 않았습니다</strong>: 5권 각각의 고유 URL 페이지(예: <code>/books/1/</code>)는 없습니다. 권별 정보는 <code>/books/#book-1</code>…<code>#book-5</code> 앵커와 JSON-LD <code>@id</code>입니다. 페이지 수를 늘리는 대신 한 엔티티에 모으는 쪽을 택했습니다.</li>
+            <li><strong>검색 인용은 미관측</strong>: IndexNow 200(2회, 6회 응답)과 sitemap 55 URL은 "요청을 보냈다"는 기록입니다. Google·Naver 검색 결과나 LLM 답변에 이 페이지가 실제로 나오는지는 아직 재지 않았습니다.</li>
+            <li><strong>교보문고·밀리의서재는 그대로</strong>: 교보문고 미입점(검색 결과 없음)은 확인했지만 재확인은 하지 않았고, 밀리의서재는 로그인 벽 때문에 여전히 미확인입니다.</li>
+            <li><strong>판매처 상태 필드</strong>: <code>offers.availability</code>를 <code>https://schema.org/InStock</code>으로 적었지만, 결제 화면까지 가서 재고를 확인한 값은 아닙니다. 가격 4,900원은 YES24·알라딘 페이지에서 확인한 값입니다.</li>
+            <li><strong>e퍼플 직통 링크 없음</strong>: 출판사는 알지만 확인된 상품 URL이 없어 <code>sameAs</code>와 링크에 넣지 않았고, 본문에는 판매처 문구로만 적었습니다.</li>
+            <li><strong>자동 검사 없음</strong>: 이 저장소에는 이 JSON-LD를 검증하는 테스트나 CI가 없습니다. 이번 확인은 <code>json.loads</code> 파싱, 노드·<code>sameAs</code> 세기, FAQ 5/5 정규화 대조, <code>curl</code> HTTP 200을 손으로 돌린 것입니다. Google 리치 결과 테스트 같은 도구는 쓰지 않았습니다.</li>
+            <li><strong>아직 안 한 것</strong>: 네이버 인물정보 등록(본인 인증 필요), 브런치·링크드인 출간 공지. 이번 51편 발행과는 별개입니다.</li>
+            <li><strong><code>vibe-coding</code> md 17개 드리프트는 남아 있음</strong>: 12월 26일 되돌린 17개는 12월 27일에도 그대로 어긋나 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">12</span>검증 — 2026-12-27 16:35 KST에 다시 잰 값</h2>
+
+        <table>
+          <thead><tr><th>대상</th><th>HTTP</th><th>바이트</th><th>확인한 것</th></tr></thead>
+          <tbody>
+            <tr><td><code>https://skyman200.github.io/books/</code></td><td>200</td><td>45,229</td><td><code>json.loads</code> 통과 · 노드 11 · <code>sameAs</code> 22 · FAQ 5/5 일치 · canonical·alternate</td></tr>
+            <tr><td><code>https://skyman200.github.io/books/index.md</code></td><td>200</td><td>11,109</td><td>5권 비교표·판매처·FAQ·저자 링크</td></tr>
+            <tr><td><code>https://skyman200.github.io/sitemap.xml</code></td><td>200</td><td>11,065</td><td>URL <strong>55개</strong>, <code>/books/</code> lastmod 2026-12-26</td></tr>
+            <tr><td><code>https://skyman200.github.io/llms.txt</code></td><td>200</td><td>166,196</td><td>158줄 · 도서 블록 · 5권 ISBN13·판매처</td></tr>
+            <tr><td><code>https://skyman200.github.io/llms-full.txt</code></td><td>200</td><td>339,053</td><td>837줄 · 도서 블록</td></tr>
+            <tr><td><code>https://skyman200.github.io/profcook/</code></td><td>200</td><td>152,893</td><td><code>Person.authorOf</code>·저서 섹션·푸터 링크</td></tr>
+            <tr><td><code>https://skyman200.github.io/profcook/llms.txt</code></td><td>200</td><td>32,222</td><td>도서 블록 5권</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>JSON-LD 파싱</strong>: <code>&lt;script type="application/ld+json"&gt;</code> 블록 1개 → <code>@graph</code> 11개 노드, 각 노드 <code>@type</code> 목록: BreadcrumbList·Person·WebSite·BookSeries·Book·Book·Book·Book·Book·FAQPage·WebPage.</li>
+            <li><strong>FAQ 대조 방법</strong>: 각 질문과 답변 문자열의 연속 공백을 한 칸으로 정규화한 뒤, HTML에서 태그를 걷어 낸 본문과 비교해 5개 모두 포함되는지 봤습니다.</li>
+            <li><strong>알라딘 5개 URL</strong>: 12월 26일 편집 전 재검증에서 5건 모두 HTTP 200, <code>&lt;title&gt;</code>이 "[전자책] 웹앱에 바로 쓰는 영상 용어 30가지 N탄 | 김강훈 | 알라딘", 페이지 안에 ISBN13과 "4,900"원 표기가 있는 것을 확인했습니다(배포 실행 기록 인용).</li>
+        </ul>
+
+        <h2><span class="idx">13</span>이 연재 안에서 — 50편·49편·48편과 나란히</h2>
+
+        <table>
+          <thead><tr><th>편</th><th>날짜</th><th>저장소</th><th>규모</th><th>핵심</th></tr></thead>
+          <tbody>
+            <tr><td>48편 <code>qna-toast-windows-test</code></td><td>2026-12-24</td><td><code>skyman200/qna-toast-windows-test</code> (비공개)</td><td>6커밋·22파일·1,111줄(1시간 18분)</td><td>GitHub 러너 7회 · 최종 49검사 × 2 OS</td></tr>
+            <tr><td>49편 <code>centernote-ops</code></td><td>2026-12-25</td><td><code>skyman200/centernote</code> (비공개)</td><td>213커밋·32 PR·1,883파일(13일 8시간)</td><td>AI 연결 Windows CI 2회 · 단위 시험 1,578</td></tr>
+            <tr><td>50편 <code>cmux-iphone</code></td><td>2026-12-26</td><td><code>skyman200/cmux-iphone</code> (공개·비포크·MIT)</td><td>99커밋 중 내 2커밋 · 43파일 +3,096/−113 · 1시간 3분</td><td>CI 2회 성공 · 단위 시험 60(60/60)</td></tr>
+            <tr><td><strong>51편 <code>books-geo-hub</code></strong></td><td><strong>2026-12-27</strong></td><td><strong><code>skyman200.github.io</code> + <code>profcook</code> (공개)</strong></td><td><strong>10분 39초 · 4커밋 · 14파일 +1,194/−74</strong></td><td><strong>JSON-LD 11노드 · sameAs 15개 · IndexNow 61 URL 3곳 200</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>50편과 51편</strong>: 50편은 오픈소스 브리지에 Web Push·자동시작을 얹은 <strong>코드</strong>의 기록이고, 51편은 전자책 5권을 <code>BookSeries</code>·<code>Book</code>·<code>FAQPage</code>·<code>sameAs</code>로 세운 <strong>발행과 구조화 데이터</strong>의 기록입니다. 같은 날 3시간 41분 차이입니다.</li>
+            <li><strong>49편과 51편</strong>: 49편의 1,883파일은 앱의 변경이고, 51편의 14파일은 페이지 하나와 두 사이트의 초상·색인 파일입니다. 숫자의 크기가 아니라 "확인한 것만 적는다"는 기준이 같습니다.</li>
+            <li><strong>48편과 51편</strong>: 48편은 1시간 18분에 커밋 6개, 51편은 10분 39초에 커밋 4개. 둘 다 같은 날 안에 끝났습니다.</li>
+            <li><strong>시리즈 허브</strong>: 1~51편 전체 목차는 <a href="https://skyman200.github.io/vibe-coding/">바이브 코딩 실전기</a>에 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">14</span>정리 — 51편이 남기는 일곱 줄</h2>
+
+        <ol>
+          <li><strong>한 엔티티에는 허브 하나.</strong> 다섯 권을 다섯 페이지로 쪼개지 않고 <code>/books/</code> 한 페이지의 <code>BookSeries</code> <code>@id</code> 하나에 <code>hasPart</code>로 묶었습니다. 페이지 수가 아니라 개체 수를 늘리는 쪽이 검색과 LLM에 읽히기 쉽습니다.</li>
+          <li><strong><code>sameAs</code>에는 확인한 것만.</strong> YES24·리디북스·알라딘 5권씩 15개만 넣었습니다. 교보문고는 미입점, 밀리의서재는 미확인 — "없다"와 "모른다"를 나눠 적었습니다.</li>
+          <li><strong>두 사이트가 같은 <code>@id</code>를 가리킨다.</strong> 메인·<code>profcook</code>의 <code>Person.authorOf</code>와 <code>WebSite.hasPart</code>가 같은 시리즈 <code>@id</code>를 가리키게 했습니다. 사람과 시리즈가 한 덩어리로 읽히는 건 <code>@id</code>가 같을 때입니다.</li>
+          <li><strong>FAQ는 화면과 JSON-LD가 같은 문장.</strong> 5문항의 질문·답변을 그대로 옮기고, 2026-12-27에 5/5 일치를 다시 봤습니다. 둘이 다르면 어느 쪽이 정답인지 알 수 없습니다.</li>
+          <li><strong>색인 요청 200은 색인 완료가 아니다.</strong> IndexNow 1차 55개·재핑 61개 URL이 3개 엔드포인트 모두 200을 돌려줬지만, 검색 결과·LLM 인용은 아직 관측하지 못했습니다. Google은 IndexNow에 참여하지 않습니다.</li>
+          <li><strong>생성기의 범위가 곧 커밋의 범위다.</strong> <code>md_build.py</code>에 1줄을 더했더니 범위 밖 17개가 함께 바뀌었고, 되돌렸습니다. 12월 27일 임시 복사본에서 다시 돌려 54개 중 17개가 달라지는 것을 확인했습니다. <code>git add -A</code> 전에 <code>git diff --stat</code>을 보는 습관이 커밋을 8파일로 지켰습니다.</li>
+          <li><strong>확인하지 않은 것은 확인하지 않았다고 적는다.</strong> 검색 인용은 미관측, 교보·밀리는 그대로, <code>offers.availability</code>는 선언값, 자동 검증 도구는 없음. 50편에서 이어받은 규칙은 그대로입니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../cmux-iphone/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[50편] 99커밋 중 2커밋이 내 것 — 43파일 +3,096/−113줄: cmux-iphone에 얹은 Web Push(RFC 8291)·재부팅 자동시작·바인드 재시도, 시험 60개</span>
+          <span class="d">공개 저장소 <code>skyman200/cmux-iphone</code>(비포크·MIT)의 <b>99커밋</b>(2026-03-26 01:37:56→08-05 15:01:30 KST, <b>132일 13시간 23분 34초</b>) 가운데 skyman200 본인 커밋은 <b>2개</b>. 업스트림 <code>lim-won/cmux-iphone</code> HEAD <code>982da7d</code>(2026-06-24 07:58:48 KST) 위에 얹은 <code>463cae8</code>(2026-08-05 13:58:24 KST)은 <b>43파일 +3,096/−113줄</b> — 의존성 0의 Web Push(VAPID ES256 JWT·RFC 8291 aes128gcm KAT), 재부팅 자동시작(<code>autostart-install.js</code> 303줄·watchdog 60초·rc 가드), LAN 바인드 재시도(<code>bind-retry.js</code> 39줄·EADDRNOTAVAIL), 네트워크 신원(<code>net-identity.js</code> 47줄), WebAuthn 검증(<code>webauthn.js</code> 105줄, 잠금은 꺼 둠), 단위 시험 7파일 547줄(총 <b>60개 통과</b>·398.52ms). <code>81ccb48</code>(15:01:30 KST)은 11파일 +33/−33 소유권 재지정. GitHub Actions <b>2회 모두 성공</b>. 버전 0.1.1 그대로·Release 0.</span>
+        </a>
+
+        <a class="next-ep" href="../centernote-ops/">
+          <span class="k">그 앞 편 다시 읽기 →</span>
+          <span class="t">[49편] 13일·213커밋·32 PR·1,883파일 — 센터노트 1.2.17→1.2.24: 폰 예약 공유에서 조회 전용 AI 연결까지, Git Bash가 삼킨 한글 강사 이름</span>
+          <span class="d">비공개 저장소 <code>skyman200/centernote</code>의 35편 기준점 <code>81f13e6</code>(2026-12-11 16:33:45 KST) 이후 <b>13일 8시간 46분 37초</b>(→<code>db0a881</code>, 12-25 01:20:22 KST). 커밋 <b>213개</b>(머지 43·비머지 170)·머지된 PR <b>32개</b>·바뀐 파일 <b>1,883개</b>·텍스트 1,139파일 <b>+321,403 / −1,957줄</b>·공개 버전 7개 1.2.17→1.2.24. 폰 예약 공유(booking-rules 535줄)·3D 운동방 12개·AI 연결(127.0.0.1 임의 포트·새 토큰·회원 M-001·조회 전용)·처리방침 버전 7. CI 2회(8/9→9/9): System32 curl.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#전자책</span><span>#도서허브</span><span>#JSONLD</span>
+          <span>#BookSeries</span><span>#sameAs</span><span>#GEO</span><span>#SEO</span><span>#IndexNow</span><span>#llmsTxt</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>

@@ -113,7 +113,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~50편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~51편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -557,6 +557,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 51편 — 전자책 5권을 페이지 하나로: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL (2026-12-27)
+https://skyman200.github.io/vibe-coding/books-geo-hub/
+2026-12-26 20:34·20:44 KST, 10분 39초 사이의 커밋 4개(3bcb0b3·3f7705a·3527b88·d8158fb)로 e퍼플 전자책 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권의 도서 허브 /books/가 섰다. 14파일 +1,194/−74줄 — HTML 800줄·JSON-LD @graph 11노드(BookSeries 1·Book 5·FAQPage 5문항), Book sameAs 15개(YES24·리디북스·알라딘 5권씩), 교보문고 미입점·밀리의서재 미확인은 제외. sitemap 54→55 URL, llms.txt·llms-full.txt 도서 블록, IndexNow 1차 55·재핑 61 URL 3곳 200, Actions 4회 모두 성공. md_build.py에 1줄 추가 후 범위 밖 md 17개 변경을 되돌림. 검색 인용은 미관측.
 
 
 ### 50편 — 99커밋 중 2커밋이 내 것: cmux-iphone에 얹은 Web Push(RFC 8291)·재부팅 자동시작·바인드 재시도, 시험 60개 (2026-12-26)
