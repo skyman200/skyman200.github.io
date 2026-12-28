@@ -113,7 +113,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~51편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~52편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -557,6 +557,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 52편 — 진짜 학생 정보 없이 인증 판정을 시험했다: 가짜 앱 3개(lv1·lv2·lv3) 157줄의 staging 픽스처, 커밋 1개·8파일, 62일째 라이브 (2026-12-28)
+https://skyman200.github.io/vibe-coding/dit-cert-fixtures/
+2026-10-27 02:45:31 KST, 커밋 1개·8파일 157줄(7,685바이트)로 만든 공개 저장소 skyman200/dit-cert-fixtures — DIT AI 3-LEVEL 인증의 staging 판정을 확인하려고 만든 가짜 앱 3개: lv1 전공 용어 카드(스크립트 0) · lv2 실습 성적 관리(Firestore 요청 1, 지어낸 학생 3명) · lv3 AI 질문 도우미(Gemini 2.5 Flash 요청 1). 실제 학생 정보 0건·열쇠 0건, GitHub Pages 빌드 25초·Actions 1회 success, 라이브 8파일 HTTP 200·SHA-256 일치. "오픈 뒤 지움"이라 적은 지 62일 13시간 54분째 라이브, sitemap·llms·9편에 링크 0건. 판정 일꾼 소스는 비공개라 판정 결과는 미확인.
 
 
 ### 51편 — 전자책 5권을 페이지 하나로: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL (2026-12-27)

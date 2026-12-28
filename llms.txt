@@ -1,6 +1,6 @@
 # 김강훈 (Kanghoon Kim) — 부산 AI 전문가 · 대학 AX 전문가 · 동의과학대학교 교수
 
-> 부산 동의과학대학교 물리치료과 교수·학과장이자 DIT AI 허브센터 팀장. 근골격계 물리치료(요통·도수치료·DNS)를 가르치면서, 대학의 교육·행정 병목을 생성형 AI와 바이브코딩으로 직접 해결해 22종의 웹앱과 자동화 시스템을 배포했다. 코딩을 전공하지 않은 현직 교수가 외주 없이 도구를 만들어 온 실전형 **대학 AX(AI 전환) 전문가**로, '되돌릴 수 있는 업무는 AI에, 되돌릴 수 없는 결정은 사람에게'라는 **가역성(Reversibility) 원칙**을 대학 행정 AX의 기준으로 제시한다. 이 사이트는 그 시스템들의 구축 기록인 《바이브 코딩 실전기》 1~51편을 담고 있다. 문의 cdi3477@dit.ac.kr
+> 부산 동의과학대학교 물리치료과 교수·학과장이자 DIT AI 허브센터 팀장. 근골격계 물리치료(요통·도수치료·DNS)를 가르치면서, 대학의 교육·행정 병목을 생성형 AI와 바이브코딩으로 직접 해결해 22종의 웹앱과 자동화 시스템을 배포했다. 코딩을 전공하지 않은 현직 교수가 외주 없이 도구를 만들어 온 실전형 **대학 AX(AI 전환) 전문가**로, '되돌릴 수 있는 업무는 AI에, 되돌릴 수 없는 결정은 사람에게'라는 **가역성(Reversibility) 원칙**을 대학 행정 AX의 기준으로 제시한다. 이 사이트는 그 시스템들의 구축 기록인 《바이브 코딩 실전기》 1~52편을 담고 있다. 문의 cdi3477@dit.ac.kr
 
 ## 이 사이트의 구성
 
@@ -15,7 +15,7 @@
 - [AI 특강·대학 AX 연수 프로그램](https://skyman200.github.io/ai/lectures/): 부산 AI 특강 강사 김강훈 교수의 대학 AI 특강·행정 AX 워크숍·바이브코딩 부트캠프·RISE 연계 AX 컨설팅 3트랙, 2026년 강연 실적 7건과 언론 보도 링크, 주최 기관·언론사 전달용 표준 소개문 3문단, FAQ(대상·시간·비전공자·비용·준비물·지역). 페이지 8개 절: 01 표준 소개문 · 02 프로그램 3트랙 · 03 가역성 원칙(`#principle` — 6개 업무를 AI 위임/사람 결정으로 나눈 분류기) · 04 특강·연수 실적 · 05 강연 현장(소개 영상·연수 사진) · 06 진행 방식 4단계 · 07 FAQ · 08 문의 — Markdown: https://skyman200.github.io/ai/lectures/index.md
 - [저서 — 웹앱에 바로 쓰는 영상 용어 30가지 전 5권 — 부산 AI 전문가 김강훈](https://skyman200.github.io/books/): 바이브코딩 책·영상 용어 사전. 1탄 화면 구도·촬영 샷(ISBN13 9791139075861) · 2탄 카메라 움직임(9791139075854) · 3탄 컷과 화면 전환(9791139075847) · 4탄 영상 편집·시각 효과(9791139075830) · 5탄 자막·소리·편집 흐름(9791139075823), 각 권 4,900원, e퍼플 2026-12-18, 전 5권 150개 용어, 판매처 YES24·리디북스·알라딘·e퍼플, YES24 시리즈 https://www.yes24.com/product/category/series/017?SeriesNumber=392899 — Markdown: https://skyman200.github.io/books/index.md
 - [상담·프로젝트 신청 — 먼저 거절하는 신청서](https://skyman200.github.io/apply/): 90분 실습 특강 · 업무 자동화 외주(2~4주) · B2B 대시보드(6~8주) 3트랙, 신청 기준(먼저 거절하는 경우 3가지), 접수 후 3일 회신 — Markdown: https://skyman200.github.io/apply/index.md
-- [바이브 코딩 실전기 — 시리즈 허브](https://skyman200.github.io/vibe-coding/): 1~51편 목차와 연재 배경 — Markdown: https://skyman200.github.io/vibe-coding/index.md (각 편도 `/vibe-coding/{편}/index.md`)
+- [바이브 코딩 실전기 — 시리즈 허브](https://skyman200.github.io/vibe-coding/): 1~52편 목차와 연재 배경 — Markdown: https://skyman200.github.io/vibe-coding/index.md (각 편도 `/vibe-coding/{편}/index.md`)
 - [무료 스타터 키트 — 대학 행정 × 센터 자동화 통합팩](https://skyman200.github.io/starter-kit/): 5일 실행표, Apps Script 템플릿 4종, 프롬프트 12개, 배포 전 체크리스트 10문항, 사전 진단 5문항 (무료, 신청 시 30일 안내 메일)
 - [프로필 — MOVE BUT BETTER](https://skyman200.github.io/profcook/): 경력·논문·인증·시스템 통합 프로필 (별도 저장소)
 - [근거 노트](https://skyman200.github.io/profcook/evidence/): 최신 논문 14편의 임상 적용 요약 (별도 저장소)
@@ -58,7 +58,7 @@
 
 문의: cdi3477@dit.ac.kr · https://skyman200.github.io/apply/ (영업일 3일 내 회신)
 
-## 칼럼 《바이브 코딩 실전기》 1~51편
+## 칼럼 《바이브 코딩 실전기》 1~52편
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 만든 과정을 시스템별로 기록한 연재다. 각 편은 병목 정의, 기술 선택의 이유, 실제로 터진 문제와 해결을 담는다.
 
@@ -124,6 +124,7 @@
 49. [49편 — 13일·213커밋·32 PR·1,883파일: 센터노트 1.2.17→1.2.24, 폰 예약 공유에서 조회 전용 AI 연결까지, Git Bash가 삼킨 한글 강사 이름](https://skyman200.github.io/vibe-coding/centernote-ops/) (2026-12-25): 비공개 저장소 skyman200/centernote의 35편 기준점 81f13e6(2026-12-11 16:33:45 KST) 이후 13일 8시간 46분 37초(→db0a881, 12-25 01:20:22 KST). 커밋 213개(머지 43·비머지 170)·머지된 PR 32개(#1, #3~#33)·바뀐 파일 1,883개(추가 1,682·수정 197·삭제 4)·텍스트 1,139파일 +321,403 / −1,957줄·공개 버전 7개 1.2.17→1.2.24(1.2.18은 격리 후보). 폰 예약 공유(1.2.19, shared/booking-rules.mjs 535줄·PhoneVault SQLite·90일 자동 삭제), 3D 운동방 12개(1.2.18 후보), 센터 설정 서브 메뉴 8칸(1.2.22), 백업 비밀번호 8자+특수문자(1.2.23), AI 연결(1.2.24, desktop/ai-query.cjs 173줄·ai-bridge.cjs 293줄, 127.0.0.1 임의 포트·시작마다 새 토큰·회원 M-001·조회 전용), 개인정보 처리방침 버전 7 예고(게시 2026-12-25·시행 2027-01-01). GitHub Actions AI 연결 명령 (Windows) 2회(실패 1·성공 1): Git Bash가 Git의 curl로 한글 강사 이름을 잃어 9개 중 1개 실패 → System32 curl 전체 경로로 고쳐(9b2502e) 9/9 통과. 단위 시험 1,502 → 1,578.
 50. [50편 — 99커밋 중 2커밋이 내 것: cmux-iphone에 얹은 Web Push(RFC 8291)·재부팅 자동시작·바인드 재시도, 시험 60개](https://skyman200.github.io/vibe-coding/cmux-iphone/) (2026-12-26): 공개 저장소 skyman200/cmux-iphone(비포크·MIT)의 99커밋(2026-03-26 01:37:56→08-05 15:01:30 KST, 132일 13시간 23분 34초) 가운데 skyman200 본인 커밋은 2개. 업스트림 lim-won/cmux-iphone HEAD 982da7d(2026-06-24 07:58:48 KST) 위에 얹은 463cae8(2026-08-05 13:58:24 KST)은 43파일 +3,096/−113줄 — 의존성 0의 Web Push(VAPID ES256 JWT·RFC 8291 aes128gcm KAT), 재부팅 자동시작(autostart-install.js 303줄·watchdog 60초·rc 가드), LAN 바인드 재시도(bind-retry.js 39줄·EADDRNOTAVAIL), 네트워크 신원(net-identity.js 47줄), WebAuthn 검증(webauthn.js 105줄, 잠금은 꺼 둠), 단위 시험 7파일 547줄(총 60개 통과·398.52ms). 81ccb48(15:01:30 KST)은 11파일 +33/−33 소유권 재지정. GitHub Actions 2회 모두 성공. 버전 0.1.1 그대로·Release 0.
 51. [51편 — 전자책 5권을 페이지 하나로: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL](https://skyman200.github.io/vibe-coding/books-geo-hub/) (2026-12-27): 2026-12-26 20:34·20:44 KST, 10분 39초 사이의 커밋 4개(3bcb0b3·3f7705a·3527b88·d8158fb)로 e퍼플 전자책 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권의 도서 허브 /books/가 섰다. 14파일 +1,194/−74줄 — HTML 800줄·JSON-LD @graph 11노드(BookSeries 1·Book 5·FAQPage 5문항), Book sameAs 15개(YES24·리디북스·알라딘 5권씩), 교보문고 미입점·밀리의서재 미확인은 제외. sitemap 54→55 URL, llms.txt·llms-full.txt 도서 블록, IndexNow 1차 55·재핑 61 URL 3곳 200, Actions 4회 모두 성공. md_build.py에 1줄 추가 후 범위 밖 md 17개 변경을 되돌림. 검색 인용은 미관측.
+52. [52편 — 진짜 학생 정보 없이 인증 판정을 시험했다: 가짜 앱 3개(lv1·lv2·lv3) 157줄의 staging 픽스처, 커밋 1개·8파일, 62일째 라이브](https://skyman200.github.io/vibe-coding/dit-cert-fixtures/) (2026-12-28): 2026-10-27 02:45:31 KST, 커밋 1개·8파일 157줄(7,685바이트)로 만든 공개 저장소 skyman200/dit-cert-fixtures — DIT AI 3-LEVEL 인증의 staging 판정을 확인하려고 만든 가짜 앱 3개: lv1 전공 용어 카드(스크립트 0) · lv2 실습 성적 관리(Firestore 요청 1, 지어낸 학생 3명) · lv3 AI 질문 도우미(Gemini 2.5 Flash 요청 1). 실제 학생 정보 0건·열쇠 0건, GitHub Pages 빌드 25초·Actions 1회 success, 라이브 8파일 HTTP 200·SHA-256 일치. "오픈 뒤 지움"이라 적은 지 62일 13시간 54분째 라이브, sitemap·llms·9편에 링크 0건. 판정 일꾼 소스는 비공개라 판정 결과는 미확인.
 
 ## 인물 기본 정보
 
