@@ -113,7 +113,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~52편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~53편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -557,6 +557,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 53편 — '정식 오픈 때 지움'이라 적은 staging 화면: 커밋 9개·450파일 7,205,998바이트, 6빌드·Actions 21회, 새 커밋 해시 Pages 배포, 라이브 시험교수 1명·앱 2개 (2026-12-29)
+https://skyman200.github.io/vibe-coding/master-staging/
+2026-10-27 00:51:05 → 10-28 01:10:34 KST, 24시간 19분 29초 사이의 커밋 9개·450파일 7,205,998바이트(고유 내용 208가지 — 242파일은 빌드별 사본)로 만든 공개 저장소 skyman200/master-staging — 설명은 "시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)". 화면 빌드 6개(992ef70f6ee1→f504da0b7af8), deploy Actions 21회(push 9·workflow_dispatch 12, 성공 20·실패 1, 14~29초). 같은 커밋에서 배포를 거듭 부르면 actions/deploy-pages가 옛 성공을 돌려주던 문제를 '내용(tree)이 같은 새 커밋'을 만들어 pages_build_version으로 쓰는 pages.mjs로 해결(34306b8 404 실패 → 3c38e7b 진단 → 0873ea8 수정). 라이브: index.html HTTP 200·65,246바이트·SHA-256 일치, version.json {"shell":"f504da0b7af8","data":"1793092957745"}, 공개 데이터 1,575바이트에 교수 1명 '시험교수'·앱 2개(시험 앱 3 AI Lv.3→dit-cert-fixtures/lv3/ · 시험 앱 5 성적 가리기 Lv.2→dit-cert-fixtures/lv2/). 개인정보·이메일·전화·열쇠 0건. 마지막 커밋 뒤 62일 15시간 29분째 라이브, noindex 없음, 발행 전 sitemap(57 URL)·llms에 링크 0건.
 
 
 ### 52편 — 진짜 학생 정보 없이 인증 판정을 시험했다: 가짜 앱 3개(lv1·lv2·lv3) 157줄의 staging 픽스처, 커밋 1개·8파일, 62일째 라이브 (2026-12-28)

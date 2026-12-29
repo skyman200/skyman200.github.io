@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 53편] &#x27;정식 오픈 때 지움&#x27;이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 &#x27;내용 같은 새 커밋&#x27; 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2) | 김강훈 교수</title>
+    <meta name="description" content="2026-10-27 00:51:05→10-28 01:10:34 KST, 하루 24시간 19분 사이의 커밋 9개·450파일 7,205,998바이트(고유 내용 208가지, 242파일은 빌드별 사본)로 만든 공개 저장소 skyman200/master-staging — 설명은 &#x27;시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)&#x27;. 빌드 6개(992ef70f6ee1→f504da0b7af8), deploy Actions 21회(push 9·workflow_dispatch 12, 성공 20·실패 1, 14~29초), 같은 커밋에서 반복 배포하면 actions/deploy-pages가 옛 성공을 돌려주던 문제를 &#x27;내용 같은 새 커밋(같은 tree)&#x27;을 만들어 pages_build_version으로 쓰는 pages.mjs로 해결(34306b8 404 실패 → 3c38e7b 진단 → 0873ea8 수정). 2026-12-29 16:40 KST 라이브: index.html HTTP 200·65,246바이트·SHA-256 일치, version.json shell f504da0b7af8·data 1793092957745, 공개 데이터 1,575바이트에 시험교수 1명·앱 2개(시험 앱 3 AI Lv.3→dit-cert-fixtures/lv3/, 시험 앱 5 성적 가리기 Lv.2→dit-cert-fixtures/lv2/, 가린 스크린샷 8장·배지 1장). 개인정보·이메일·전화·열쇠 0건(지어낸 이름 5명은 예시 화면에만). 마지막 커밋 뒤 62일 15시간 29분째 라이브, noindex 없음, 발행 전 사이트 sitemap(57 URL)·llms.txt에 링크 0건. 비공개 master-src 내용·판정 결과·검색 색인은 미확인." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, staging, master-staging, GitHub Pages, Pages 배포, actions/deploy-pages, pages_build_version, workflow_dispatch, GitHub Actions, DIT AI 3-LEVEL, 앱 제작 실적, 가짜 데이터, 시험교수, dit-cert-fixtures, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/master-staging/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/master-staging/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/master-staging/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 53편] &#x27;정식 오픈 때 지움&#x27;이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 &#x27;내용 같은 새 커밋&#x27; 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2)" />
+    <meta property="og:description" content="2026-10-27 00:51:05→10-28 01:10:34 KST, 하루 24시간 19분 사이의 커밋 9개·450파일 7,205,998바이트(고유 내용 208가지, 242파일은 빌드별 사본)로 만든 공개 저장소 skyman200/master-staging — 설명은 &#x27;시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)&#x27;. 빌드 6개(992ef70f6ee1→f504da0b7af8), deploy Actions 21회(push 9·workflow_dispatch 12, 성공 20·실패 1, 14~29초), 같은 커밋에서 반복 배포하면 actions/deploy-pages가 옛 성공을 돌려주던 문제를 &#x27;내용 같은 새 커밋(같은 tree)&#x27;을 만들어 pages_build_version으로 쓰는 pages.mjs로 해결(34306b8 404 실패 → 3c38e7b 진단 → 0873ea8 수정). 2026-12-29 16:40 KST 라이브: index.html HTTP 200·65,246바이트·SHA-256 일치, version.json shell f504da0b7af8·data 1793092957745, 공개 데이터 1,575바이트에 시험교수 1명·앱 2개(시험 앱 3 AI Lv.3→dit-cert-fixtures/lv3/, 시험 앱 5 성적 가리기 Lv.2→dit-cert-fixtures/lv2/, 가린 스크린샷 8장·배지 1장). 개인정보·이메일·전화·열쇠 0건(지어낸 이름 5명은 예시 화면에만). 마지막 커밋 뒤 62일 15시간 29분째 라이브, noindex 없음, 발행 전 사이트 sitemap(57 URL)·llms.txt에 링크 0건. 비공개 master-src 내용·판정 결과·검색 색인은 미확인." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-29" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 53편] &#x27;정식 오픈 때 지움&#x27;이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 &#x27;내용 같은 새 커밋&#x27; 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2)" />
+    <meta name="twitter:description" content="&#x27;정식 오픈 때 지움&#x27;이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트. 하루 24시간 19분, 빌드 6개, Actions 21회(성공 20·실패 1). 같은 커밋 재배포의 404를 &#x27;내용 같은 새 커밋&#x27; 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2). 커밋 뒤 62일째 라이브, 개인정보·열쇠 0건." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/master-staging/#article",
+      "headline": "[바이브 코딩 실전기 53편] '정식 오픈 때 지움'이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 '내용 같은 새 커밋' 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2)",
+      "alternativeHeadline": "커밋 9개·450파일 7,205,998바이트·하루 24시간 19분 — 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 '내용 같은 새 커밋' 해시로 고친 Pages 배포, 라이브 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2)",
+      "description": "2026-10-27 00:51:05→10-28 01:10:34 KST, 하루 24시간 19분 사이의 커밋 9개·450파일 7,205,998바이트(고유 내용 208가지, 242파일은 빌드별 사본)로 만든 공개 저장소 skyman200/master-staging — 설명은 '시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)'. 빌드 6개(992ef70f6ee1→f504da0b7af8), deploy Actions 21회(push 9·workflow_dispatch 12, 성공 20·실패 1, 14~29초), 같은 커밋에서 반복 배포하면 actions/deploy-pages가 옛 성공을 돌려주던 문제를 '내용 같은 새 커밋(같은 tree)'을 만들어 pages_build_version으로 쓰는 pages.mjs로 해결(34306b8 404 실패 → 3c38e7b 진단 → 0873ea8 수정). 2026-12-29 16:40 KST 라이브: index.html HTTP 200·65,246바이트·SHA-256 일치, version.json shell f504da0b7af8·data 1793092957745, 공개 데이터 1,575바이트에 시험교수 1명·앱 2개(시험 앱 3 AI Lv.3→dit-cert-fixtures/lv3/, 시험 앱 5 성적 가리기 Lv.2→dit-cert-fixtures/lv2/, 가린 스크린샷 8장·배지 1장). 개인정보·이메일·전화·열쇠 0건(지어낸 이름 5명은 예시 화면에만). 마지막 커밋 뒤 62일 15시간 29분째 라이브, noindex 없음, 발행 전 사이트 sitemap(57 URL)·llms.txt에 링크 0건. 비공개 master-src 내용·판정 결과·검색 색인은 미확인.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, staging, master-staging, GitHub Pages, Pages 배포, actions/deploy-pages, pages_build_version, workflow_dispatch, GitHub Actions, DIT AI 3-LEVEL, 앱 제작 실적, 가짜 데이터, 시험교수, dit-cert-fixtures, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터",
+      "about": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "skyman200/master-staging",
+          "codeRepository": "https://github.com/skyman200/master-staging",
+          "programmingLanguage": "JavaScript",
+          "dateCreated": "2026-10-26T14:20:12Z",
+          "description": "DIT AI 3-LEVEL 인증 · 앱 제작 실적 — 시험용 사본(가짜 데이터만). GitHub Pages 배포 워크플로·화면 빌드 6개·예시 화면"
+        },
+        {
+          "@id": "https://skyman200.github.io/vibe-coding/dit-cert-fixtures/#article"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "53편 master-staging",
+          "item": "https://skyman200.github.io/vibe-coding/master-staging/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>53편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 53 &middot; master-staging (공개 &middot; 비포크) — 2026-10-27 00:51:05 → 2026-10-28 01:10:34 KST &middot; 커밋 9개 &middot; 450파일 7,205,998바이트 &middot; 하루 24시간 19분 &middot; 빌드 6개 &middot; Actions 21회</p>
+        <h1>[바이브 코딩 실전기 53편] '정식 오픈 때 지움'이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 '내용 같은 새 커밋' 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2)</h1>
+        <p class="subhead">"시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)"이라고 설명에 적힌 공개 저장소 <code>skyman200/master-staging</code>. 커밋 9개·450파일 7,205,998바이트가 하루 24시간 19분 사이에 올라갔고, 빌드 6개와 Actions 21회(성공 20·실패 1) 끝에 라이브에는 "시험교수" 1명·앱 2개 — 52편의 가짜 앱 <code>lv3</code>·<code>lv2</code> — 가 남았다. 그 화면은 오늘(12월 29일)도 열린다. 62일째.</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> skyman200/master-staging (공개·비포크) · GitHub Pages (workflow) · Actions 21회(성공 20·실패 1)</div>
+          <div><strong>근거</strong> 커밋 9개(1404108→3f66dfb) · 450파일 7,205,998바이트 · 빌드 6개 · 2026-12-29 16:40 KST 클론·코드·라이브·브라우저 실측</div>
+          <div><strong>소스</strong> 공개 저장소 1개 — 450파일 전수, 커밋 9개·Actions 21건 로그·초안 릴리스 1건, 라이브 HTTP 200·SHA-256, 9편·52편 기록</div>
+          <div><strong>발행</strong> 2026년 12월 29일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 다섯 갈래를 섞지 않습니다. ① <strong>저장소 기록</strong> — 2026-12-29 KST에 <code>skyman200/master-staging</code>을 클론해 읽은 450파일 7,205,998바이트와 커밋 9개의 통계·diff. ② <strong>GitHub 기록</strong> — API가 돌려준 저장소 메타데이터·Pages 설정·Actions 실행 21건의 로그와 초안 릴리스 1건. ③ <strong>라이브</strong> — 같은 날 16:40 KST에 내려받아 확인한 <code>index.html</code>·<code>version.json</code>·<code>v/builds.json</code>·<code>data/public.1793092957745.json</code>과 자산 일부의 HTTP 200·바이트·SHA-256. ④ <strong>브라우저</strong> — 같은 날 라이브 화면(기본·<code>#/sample</code>·<code>#/register</code>)과 카드 대화상자를 직접 열어 본 것, 그리고 내려받은 그림 2장·배지 2장을 눈으로 본 것. ⑤ <strong>9편·52편에 남은 기록</strong> — 2026-11-15 9편 <code>ai-3level</code>과 2026-12-28 52편 <code>dit-cert-fixtures</code>에 적힌 내용을 그대로 인용합니다. 비공개 소스 저장소(<code>skyman200/master-src</code>)의 내용은 읽지 않았고, 판정 일꾼의 동작·검색 실제 색인 여부도 확인하지 않았습니다. 이 저장소를 다시 빌드하거나 다시 배포하지도 않았습니다.</p>
+
+        <p>2026-10-26 23:20:12 KST, 공개 저장소 <code>skyman200/master-staging</code>이 만들어졌습니다. 5초 앞인 23:20:07 KST에는 같은 화면 저장소 <code>skyman200/master</code>가 서 있었습니다. 1시간 30분 53초 뒤인 <strong>2026-10-27 00:51:05 KST</strong>에 첫 커밋 <code>1404108</code>이 올라왔고, 마지막 커밋 <code>3f66dfb</code>은 <strong>2026-10-28 01:10:34 KST</strong>입니다. 첫 커밋부터 <strong>24시간 19분 29초</strong> — 커밋 9개, 파일 450개, 7,205,998바이트.</p>
+
+        <p>결과부터 적으면 이렇습니다. 커밋 9개는 화면 빌드 6개(<code>992ef70f6ee1</code> → <code>f504da0b7af8</code>)를 만들었고, <code>.github/workflows/deploy.yml</code>은 <code>deploy</code> Actions를 <strong>21번</strong> 불렀습니다(push 9·workflow_dispatch 12, 성공 20·실패 1, 실행 시간 14~29초·평균 22.2초). 배포는 <code>actions/deploy-pages</code> 대신 저장소 안의 <code>.github/deploy/pages.mjs</code>가 합니다 — 같은 커밋에서 배포를 거듭 불러도 Pages가 예전 "성공"을 돌려주지 않도록, <strong>실행마다 내용(tree)이 같은 새 커밋 하나를 만들어 그 해시로 배포</strong>합니다. 그 코드가 서기까지 17시 24분에 한 번 실패(HTTP 404)하고, 17시 26분에 진단 커밋 하나(<code>3c38e7b</code>)를 거쳤습니다.</p>
+
+        <p>2026-12-29 16:40 KST 라이브: <code>/master-staging/</code>은 <strong>HTTP 200 · 65,246바이트</strong>이고 저장소의 <code>index.html</code>과 SHA-256이 같습니다. <code>version.json</code>은 <code>{"shell":"f504da0b7af8","data":"1793092957745"}</code>(47바이트), <code>data/public.1793092957745.json</code>은 <strong>1,575바이트</strong> — 그 안에 <strong>교수 1명·앱 2개</strong>가 있습니다. 이름은 "시험교수"(물리치료과), 앱은 <strong>"시험 앱 3 AI"(Lv.3 → <code>dit-cert-fixtures/lv3/</code>)</strong> 와 <strong>"시험 앱 5 성적 가리기"(Lv.2 → <code>dit-cert-fixtures/lv2/</code>)</strong> — 52편이 다룬 가짜 앱 3개 중 둘입니다. 개인정보는 없습니다. 이메일 0건, 전화번호 0건, 열쇠 0건. 저장소 설명은 "정식 오픈 때 지움"이라고 적었는데, 마지막 커밋 뒤 <strong>62일 15시간 29분</strong>이 지난 지금도 그대로 열려 있고, 이 글이 쓰이기 전까지 이 사이트 어디에도 이 주소를 가리키는 링크는 없었습니다.</p>
+
+        <h2><span class="idx">01</span>한눈에 — 커밋 9개, 450파일 7,205,998바이트, 2026-10-27 00:51:05 → 10-28 01:10:34 KST</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>2026-12-29 16:40 KST에 바로 잰 값</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><a href="https://github.com/skyman200/master-staging"><code>skyman200/master-staging</code></a> · <strong>공개</strong> · 비포크 · 라이선스 없음(<code>license: null</code>) · 만든 때 2026-10-26 23:20:12 KST · <code>pushed_at</code> 10-28 01:10:37 KST · 수정 01:10:42 KST · size 4,083KB · 언어 JavaScript · 기본 브랜치 <code>main</code> · star 0 · fork 0 · watcher 0 · 이슈·PR 0 · 태그 0 · 설명 "시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)" · 홈페이지 <code>https://skyman200.github.io/master-staging/</code></td></tr>
+            <tr><td>커밋</td><td><strong>9개</strong> — <code>1404108</code>(10-27 00:51:05) → <code>3f66dfb</code>(10-28 01:10:34), <strong>24시간 19분 29초</strong> · 합계 <strong>+12,939/−271</strong> · 서명 없음 9/9 · 작성자 <code>skyman200</code> 8 + <code>Kim Kanghoon</code> 1(<code>3c38e7b</code>)</td></tr>
+            <tr><td>파일</td><td><strong>450개 · 7,205,998바이트</strong> — woff2 92 · webp 184 · png 30 · js 130 · json 7 · mjs 2 · html 1 · yml 1 · txt 1 · md 1 · <code>.nojekyll</code> 1 · 서로 다른 내용은 <strong>208가지</strong>(242파일 = 빌드별 사본)</td></tr>
+            <tr><td>빌드</td><td><strong>6개</strong> — <code>992ef70f6ee1</code> → <code>f504da0b7af8</code> · <code>v/</code> 아래 <strong>350파일</strong> · <code>v/builds.json</code> 399바이트 · 최신 <code>f504da0b7af8</code>은 10-28 01:10:34 KST</td></tr>
+            <tr><td>배포</td><td>GitHub Pages · <code>build_type: workflow</code> · <code>main /</code> · HTTPS 강제 · <code>deploy</code> 워크플로 <strong>21회</strong>(push 9·workflow_dispatch 12) · <strong>성공 20 · 실패 1</strong> · 실행 시간 <strong>14~29초</strong>(평균 22.2초) · 최초 10-27 00:51:15 → 최후 10-28 01:11:02 KST</td></tr>
+            <tr><td>라이브</td><td><code>/master-staging/</code> <strong>HTTP 200 · 65,246바이트</strong> · <code>last-modified</code> 10-28 01:10:53 KST · 저장소 <code>index.html</code>과 SHA-256 일치 · <code>version.json</code> 200·47바이트 <code>{"shell":"f504da0b7af8","data":"1793092957745"}</code> · <code>v/builds.json</code> 200·399바이트 · <code>data/public.1793092957745.json</code> 200·<strong>1,575바이트</strong></td></tr>
+            <tr><td>라이브 데이터</td><td>교수 <strong>1명</strong> "시험교수"(물리치료과) · 앱 <strong>2개</strong> — "시험 앱 3 AI" Lv.3 → <code>https://skyman200.github.io/dit-cert-fixtures/lv3/</code> · "시험 앱 5 성적 가리기" Lv.2 → <code>https://skyman200.github.io/dit-cert-fixtures/lv2/</code> · 스크린샷 8장(앱마다 4장) · 배지 1장 · 데이터 시각 10-27 18:22:37 KST</td></tr>
+            <tr><td>상태</td><td>"정식 오픈 때 지움"이라 적은 마지막 커밋(10-28 01:10:34) 뒤 <strong>62일 15시간 29분</strong> · 아직 라이브 · <code>robots</code> noindex <strong>없음</strong>(페이지에 noindex 메타·헤더 0) · 호스트 <code>robots.txt</code>는 <code>Allow: /</code> · 발행 전 사이트 <code>sitemap.xml</code>(57 URL)·<code>llms.txt</code>에 이 주소 <strong>0건</strong></td></tr>
+            <tr><td>보안 헤더</td><td>GitHub Pages 기본값 — <code>strict-transport-security</code>·<code>access-control-allow-origin: *</code>·<code>cache-control: max-age=600</code> · <strong>CSP 없음 · X-Frame-Options 없음 · X-Content-Type-Options 없음 · Referrer-Policy 없음</strong></td></tr>
+            <tr><td>검증 한계</td><td>비공개 <code>master-src</code> 내용·판정 결과·검색 색인 <strong>미확인</strong> · 이번에 다시 빌드·재배포하지 않음 · 브라우저로 라이브 화면(기본·예시·등록·카드)은 <strong>직접 열어 확인</strong> · 그림 2장·배지 2장을 눈으로 확인</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>이 글의 한 문장</strong>: "정식 오픈 때 지움"이라 적은 공개 staging 화면이 하루 24시간 19분·커밋 9개·6빌드·Actions 21회로 서서, 지금은 시험교수 1명·(52편의) 가짜 앱 2개만 남긴 채 62일째 열려 있는 기록입니다.</li>
+            <li><strong>한 일</strong>: (이번 글은 저장소를 새로 만든 글이 아니라, 이미 있던 10월의 저장소를 클론해 다시 잰 실측기입니다.) 2026-10-27~28 만들어진 <code>master-staging</code>의 커밋 9개·450파일·6빌드, <code>deploy.yml</code>·<code>assemble.mjs</code>·<code>pages.mjs</code> 세 배포 스크립트, 라이브 화면과 공개 데이터를 전부 열어 확인했습니다.</li>
+            <li><strong>직접 해 본 것</strong>: 2026-12-29 KST 클론, 450파일 전수 읽기·줄·바이트·중복 계산, 커밋 9개 diff, GitHub API 메타·Pages 설정·Actions 21건과 실행 로그 조회, 초안 릴리스 1건 확인, 라이브 HTTP 200·바이트·SHA-256, 브라우저로 기본 화면·카드 대화상자·<code>#/sample</code>·<code>#/register</code> 열기, 라이브 스크린샷 2장과 배지 1장·예시 그림 1장·예시 배지 1장 눈으로 보기.</li>
+            <li><strong>못 해 본 것 / 하지 않은 것</strong>: 비공개 <code>master-src</code>의 소스 읽기, 판정 일꾼 재실행, 저장소를 다시 빌드해 <code>f504da0b7af8</code>이 같은 해시로 나오는지 확인, 검색엔진 색인 여부, 초기 9번의 <code>workflow_dispatch</code>가 실제로는 어떤 화면을 올렸는지의 대조(로그의 "Reported success!"와 코드 주석에 기댐).</li>
+        </ul>
+
+        <h2><span class="idx">02</span>왜 'staging' 화면이 따로 있나 — 5초 차이의 쌍둥이 두 개</h2>
+
+        <p>이 저장소는 9편 <code>ai-3level</code>이 설명한 <strong>DIT AI 3-LEVEL 인증</strong> 플랫폼의 공개 화면입니다. 9편의 규칙 표는 세 줄이었습니다 — <strong>Lv.1 AI 호출 없음·로그인/저장 없음, Lv.2 로그인 + 서버 저장, Lv.3 AI 모델·AI API 직접 호출</strong>. 52편은 그 판정을 시험하려고 만든 가짜 앱 3개(<code>lv1</code>·<code>lv2</code>·<code>lv3</code>, 157줄)를 다뤘습니다. 이번 53편은 그 앱들을 보여 주는 <strong>게시판</strong> 쪽입니다.</p>
+
+        <table>
+          <thead><tr><th>저장소</th><th>만든 때 (KST)</th><th>설명</th><th>커밋</th><th>라이브</th></tr></thead>
+          <tbody>
+            <tr><td><code>skyman200/master</code> (공개 화면)</td><td>2026-10-26 23:20:07</td><td>"DIT AI 3-LEVEL 인증 · 앱 제작 실적 — 공개 화면"</td><td><strong>12개</strong>, 10-27 00:02:16 → 11-07 23:58:53</td><td>200 · 76,978바이트 · <code>version.json</code> <code>{"shell":"beacf28ab758","data":"1794064592723"}</code> · 데이터 44바이트(교수 <strong>0명</strong>·앱 0개, 11-08 00:16:32 KST 기준)</td></tr>
+            <tr><td><strong><code>skyman200/master-staging</code> (시험용 사본)</strong></td><td><strong>2026-10-26 23:20:12</strong> (5초 뒤)</td><td>"시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)"</td><td><strong>9개</strong>, 10-27 00:51:05 → 10-28 01:10:34</td><td><strong>200 · 65,246바이트 · 데이터 1,575바이트(교수 1명·앱 2개)</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>쌍둥이의 차이는 설명 한 줄과 데이터 한 개</strong> — 같은 화면 코드(같은 앱 이름 "DIT AI 3-LEVEL 인증 · 앱 제작 실적", 같은 학과 목록 51개)를 쓰지만, <code>master</code>의 공개 데이터는 지금 <strong>비어 있고</strong>(<code>profs: []</code>), <code>master-staging</code>에는 <strong>"시험교수" 한 명과 시험 앱 두 개</strong>가 들어 있습니다.</li>
+            <li><strong>비공개 소스가 원본</strong> — <code>deploy.yml</code> 첫 줄은 이 파일이 비공개 저장소 <code>skyman200/master-src</code>의 <code>.github-public/deploy.yml</code>에서 복사된다고 적습니다. <code>README.md</code>도 "이 저장소에는 배포용 화면 파일만 있습니다. 소스는 비공개 저장소에 있고, 공개 데이터와 캡처는 git 에 넣지 않습니다. 운영: 동의과학대 AI허브센터"라고 말합니다. 비공개 소스의 내용은 이 글에서 다루지 않았습니다.</li>
+            <li><strong>왜 사본이 필요한가</strong> — 9편이 적은 대로 판정·승인·비공개 반영이 사람 손을 거치는 동안, 그것을 정식 게시판에 바로 올릴 수 없습니다. 그래서 같은 화면을 시험용 저장소에 한 벌 더 두고, 그쪽에서 배포·승인·가리기를 먼저 돌려 본 것으로 보입니다(이 동기는 <code>deploy.yml</code> 주석의 "2호기가 승인·비공개를 반영하려고 부를 때"라는 문구에서 읽힙니다 — 추정입니다).</li>
+            <li><strong>창고 이름은 staging인데 화면은 말하지 않는다</strong> — 라이브 페이지 어디에도 "시험용"이라는 안내 띠는 없습니다. 다만 데이터 이름이 "시험교수", "시험 앱 3 AI", "시험 앱 5 성적 가리기", 설명이 "…시험용 앱입니다"라서 내용으로는 시험용임이 드러납니다. "예시 화면입니다. 이름과 앱은 모두 지어낸 것입니다."라는 문장은 <code>#/sample</code>(예시 화면)에서만 보입니다.</li>
+        </ul>
+
+        <blockquote>"같은 화면을 두 벌 만들어 두고, 한 벌(정식)은 비워 둔 채 다른 한 벌(staging)에서 62일 동안 시험 데이터를 보여 주고 있다."</blockquote>
+
+        <h2><span class="idx">03</span>하루 24시간 19분의 기록 — 커밋 9개</h2>
+
+        <table>
+          <thead><tr><th>#</th><th>커밋</th><th>시각 (KST)</th><th>메시지</th><th>바뀐 파일</th><th>+/−</th><th>그 커밋이 가리키는 화면 빌드</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>1404108</code></td><td>10-27 00:51:05</td><td>화면 992ef70f6ee1 (2026-10-27 00:51 KST)</td><td>149</td><td>+2,353/−0</td><td><code>992ef70f6ee1</code></td></tr>
+            <tr><td>2</td><td><code>03660b3</code></td><td>10-27 11:17:19</td><td>화면 27879577d71c (2026-10-27 11:17 KST)</td><td>55</td><td>+2,024/−24</td><td><code>27879577d71c</code></td></tr>
+            <tr><td>3</td><td><code>0222c87</code></td><td>10-27 12:12:30</td><td>화면 3924eb0a0865 (2026-10-27 12:12 KST)</td><td>54</td><td>+2,016/−24</td><td><code>3924eb0a0865</code></td></tr>
+            <tr><td>4</td><td><code>34306b8</code></td><td>10-27 17:24:07</td><td>화면 964763a1be1c (2026-10-27 17:24 KST)</td><td>57</td><td>+2,142/−28</td><td><code>964763a1be1c</code></td></tr>
+            <tr><td>5</td><td><code>3c38e7b</code></td><td>10-27 17:26:07</td><td><strong>진단: Pages 배포 이름 시험(일회용)</strong></td><td>1</td><td>+29/−112</td><td>(빌드 변경 없음)</td></tr>
+            <tr><td>6</td><td><code>0873ea8</code></td><td>10-27 17:39:42</td><td>화면 964763a1be1c (2026-10-27 17:39 KST)</td><td>2</td><td>+128/−30</td><td><code>964763a1be1c</code></td></tr>
+            <tr><td>7</td><td><code>cd5e7ad</code></td><td>10-27 18:34:30</td><td>화면 964763a1be1c (2026-10-27 18:34 KST)</td><td>2</td><td>+6/−3</td><td><code>964763a1be1c</code></td></tr>
+            <tr><td>8</td><td><code>fe978e5</code></td><td>10-27 19:37:03</td><td>화면 1ba87aa767f9 (2026-10-27 19:37 KST)</td><td>74</td><td>+2,119/−26</td><td><code>1ba87aa767f9</code></td></tr>
+            <tr><td>9</td><td><code>3f66dfb</code></td><td>10-28 01:10:34</td><td>화면 f504da0b7af8 (2026-10-28 01:10 KST)</td><td>74</td><td>+2,122/−24</td><td><code>f504da0b7af8</code></td></tr>
+            <tr><td></td><td><strong>합계</strong></td><td><strong>24시간 19분 29초</strong></td><td></td><td></td><td><strong>+12,939/−271</strong></td><td><strong>6개 빌드</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>커밋 메시지는 기계가 쓴다</strong> — 8개가 "화면 &lt;빌드 12자리&gt; (시각 KST)" 한 줄입니다. 사람이 쓴 제목은 하나(<code>3c38e7b</code> "진단: Pages 배포 이름 시험(일회용)")뿐이고, 그 커밋만 작성자가 <code>Kim Kanghoon</code>(다른 이메일)로 찍혀 있습니다. 나머지 8개는 <code>skyman200</code>. 9개 모두 서명 없음(<code>verified: false</code>)입니다.</li>
+            <li><strong>커밋 4개가 같은 빌드를 가리킨다</strong> — <code>34306b8</code>·<code>3c38e7b</code>·<code>0873ea8</code>·<code>cd5e7ad</code>는 모두 <code>964763a1be1c</code>입니다. 같은 화면 내용을 다시 빌드하면 해시가 같아서, 커밋은 늘지만 빌드 폴더는 늘지 않습니다(<code>v/builds.json</code>의 <code>at</code>만 바뀜).</li>
+            <li><strong>빌드마다 바뀐 것은 JS 1~4개</strong> — <code>992ef70f6ee1</code>→<code>27879577d71c</code>: <code>form-fields.js</code>·<code>swipe.js</code> 추가 + <code>form.js</code>·<code>showcase.js</code>·<code>validate.js</code> 수정. →<code>3924eb0a0865</code>: <code>validate.js</code> 1개. →<code>964763a1be1c</code>: <code>data.js</code> 1개. →<code>1ba87aa767f9</code>: <code>app.js</code>·<code>kanban.js</code>·<code>model.js</code>·<code>showcase.js</code> + 예시 화면 스크린샷 20장 추가. →<code>f504da0b7af8</code>: <code>app.js</code>·<code>config.js</code>(그리고 <code>SAMPLE = true</code>가 이때 처음 들어옵니다).</li>
+            <li><strong>시각의 모양</strong> — 첫 커밋(00:51:05) → 둘째(11:17:19)까지 10시간 26분, 셋째(12:12:30)까지 55분, 넷째(17:24:07)까지 5시간 11분, 거기서 17:26·17:39·18:34·19:37·다음 날 01:10:34. 배포 이름 문제를 고치던 약 1시간(17:24~18:34)에 커밋 4개가 몰려 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">04</span>저장소의 지도 — 450파일 7,205,998바이트는 어디에 있나</h2>
+
+        <table>
+          <thead><tr><th>위치</th><th>파일</th><th>바이트</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><code>.github/workflows/deploy.yml</code></td><td>1</td><td>2,397</td><td>65줄 — push·workflow_dispatch 트리거, 권한 4개, <code>pages</code> 동시성 그룹</td></tr>
+            <tr><td><code>.github/deploy/assemble.mjs</code></td><td>1</td><td>7,710</td><td>화면·데이터를 <code>_site/</code>에 모으는 스크립트(<code>prepare</code>·<code>cleanup</code>)</td></tr>
+            <tr><td><code>.github/deploy/pages.mjs</code></td><td>1</td><td>6,930</td><td>Pages 배포 스크립트(새 커밋 해시로 배포)</td></tr>
+            <tr><td><code>.nojekyll</code></td><td>1</td><td>0</td><td>빈 파일</td></tr>
+            <tr><td><code>README.md</code></td><td>1</td><td>309</td><td>6줄 — "공개 화면, 소스는 비공개, 운영: 동의과학대 AI허브센터"</td></tr>
+            <tr><td><code>fonts/</code></td><td>93</td><td>2,962,142</td><td>PretendardVariable.subset.0~91.woff2 <strong>92개</strong> + <code>LICENSE.txt</code>(4,418)</td></tr>
+            <tr><td><code>index.html</code></td><td>1</td><td>65,246</td><td>77줄 — 54번째 줄 한 줄에 <code>&lt;style&gt;</code> 61,300자(@font-face <strong>92개</strong>), <code>modulepreload</code> 22개, 스크립트 2개</td></tr>
+            <tr><td><code>v/</code></td><td>351</td><td>4,161,264</td><td><code>builds.json</code> 1개 + 빌드 6개 폴더(350파일: js 130·webp 184·png 30·json 6)</td></tr>
+            <tr><td><strong>합계</strong></td><td><strong>450</strong></td><td><strong>7,205,998</strong></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>index.html은 사실상 CSS 한 줄이다</strong> — 65,246바이트 가운데 <code>&lt;style&gt;</code> 블록이 61,300자입니다. 본문(<code>&lt;body&gt;</code>)은 665자 — 머리글(제목·"앱 등록하기"), 숨은 <code>&lt;p class="sample-note" hidden&gt;</code>, <code>&lt;main id="view"&gt;</code>, <code>&lt;div id="layer"&gt;</code>, 푸터 두 줄, <code>&lt;noscript&gt;</code> 한 줄. 화면은 전부 JS(<code>v/f504da0b7af8/assets/app.js</code>)가 그립니다.</li>
+            <li><strong>메타는 여섯 개뿐</strong> — <code>charset</code>·<code>viewport</code>·<code>description</code>("동의과학대 교수님이 직접 만든 앱을 레벨별로 보여 주는 공개 칸반보드입니다.")·<code>og:title</code>·<code>og:description</code>·<code>theme-color</code>. <code>og:image</code>·<code>canonical</code>·<code>robots</code>(noindex) 없음, favicon은 <code>&lt;link rel="icon" href="data:,"&gt;</code>(빈 데이터 주소).</li>
+            <li><strong>빌드 폴더 6개의 크기</strong> — <code>992ef70f6ee1</code> 580,864바이트(50파일) · <code>27879577d71c</code> 582,828(52) · <code>3924eb0a0865</code> 582,889(52) · <code>964763a1be1c</code> 583,027(52) · <code>1ba87aa767f9</code> 915,449(72) · <code>f504da0b7af8</code> 915,808(72). 각 빌드는 <code>assets/</code> 22개 js(최신 빌드 1,757줄)와 <code>sample/</code>(예시 화면: <code>public.json</code> 7,535바이트 + 배지 5장 + 스크린샷 44장)로 되어 있습니다.</li>
+            <li><strong>450파일 가운데 242파일은 사본</strong> — 서로 다른 내용은 208가지, 그중 <code>v/</code>의 351파일은 109가지 내용입니다. 6개 빌드를 지우지 않고 모두 남겨 서빙하기 때문입니다(예전 빌드 <code>992ef70f6ee1</code>에는 <code>form-fields.js</code>·<code>swipe.js</code>가 없고, 예시 스크린샷이 24장뿐).</li>
+            <li><strong>글자 수</strong> — 텍스트 파일 143개 12,668줄: js 130파일 10,408줄 · mjs 2파일 290줄 · json 7파일 1,728줄 · html 77줄 · yml 65줄 · txt 94줄 · md 6줄.</li>
+        </ul>
+
+        <h2><span class="idx">05</span>파이프라인 — push 하나가 화면 하나를 올리기까지</h2>
+
+        <p><code>deploy.yml</code>(65줄)은 이렇게 돕니다.</p>
+
+        <ol>
+          <li><strong>트리거</strong> — <code>main</code>에 push, 또는 <code>workflow_dispatch</code>(입력 <code>release_id</code>, 비우면 가장 최근 초안). 권한은 <code>contents: write</code>·<code>actions: write</code>·<code>pages: write</code>·<code>id-token: write</code>, 동시성 그룹 <code>pages</code>(<code>cancel-in-progress: false</code>), 일 제한 시간 10분, 환경 <code>github-pages</code>.</li>
+          <li><strong>모으기</strong> — <code>node .github/deploy/assemble.mjs prepare</code>(환경변수 <code>GITHUB_TOKEN</code>·<code>RELEASE_ID</code>). <code>v/builds.json</code>의 첫 빌드를 shell로 잡고, <code>index.html</code>이 그 빌드의 <code>app.js</code>를 부르는지 확인한 뒤, <strong>초안 릴리스</strong>(태그 <code>data-&lt;13자리&gt;</code>)의 첨부 <code>data.tar</code> 가운데 가장 새것을 받습니다. tar 안 파일 이름을 정규식(<code>public.&lt;13자리&gt;.json</code>·<code>shots/*.webp</code>·<code>badges/*.png</code>)으로 검사하고, <code>_site/</code>에 <code>index.html</code>·<code>.nojekyll</code>·<code>fonts/</code>·<code>v/builds.json</code>·빌드 전부를 복사하고 <code>data.tar</code>를 <code>_site/data/</code>에 풉니다.</li>
+          <li><strong>version.json 한 줄</strong> — <code>_site/version.json</code>에 <code>{"shell": &lt;화면 빌드&gt;,"data": &lt;데이터 시각 13자리&gt;}</code>를 씁니다(지금 라이브 값은 47바이트 <code>{"shell":"f504da0b7af8","data":"1793092957745"}</code>). <code>assemble.mjs</code>는 초안이 지금 라이브 데이터보다 오래되면 배포를 거부하고, 라이브 데이터가 있는데 초안이 없으면 "빈 화면으로 덮지 않는다"며 멈춥니다.</li>
+          <li><strong>올리기</strong> — <code>actions/upload-pages-artifact@v5</code>로 <code>_site</code>(보존 1일) → <code>Pages 에 배포</code> 단계 → <code>산출물과 오래된 초안 지우기</code>(산출물 DELETE 후 <code>assemble.mjs cleanup</code>이 더 오래된 초안 릴리스를 지움).</li>
+          <li><strong>화면의 자동 갱신</strong> — <code>update.js</code>가 <code>version.json</code>을 처음 받은 뒤 1분마다(화면이 보일 때) 확인합니다. <code>shell</code>이 바뀌면 <code>?v=&lt;빌드&gt;</code>로 다시 열고, <code>data</code>만 바뀌면 칸반·쇼케이스를 그 자리에서 다시 그립니다. 세션 저장소의 <code>mc.update</code>로 3분 안 재로딩을 막습니다.</li>
+        </ol>
+
+        <ul>
+            <li><strong>데이터는 git에 없다</strong> — 캡처·공개 데이터는 저장소 파일이 아니라 <strong>초안 릴리스 첨부 <code>data.tar</code></strong>로 들어옵니다. 지금 남은 초안은 <code>data-1793092957745</code>(릴리스 id 425243084, draft, 만든 때 10-27 18:22:47 KST) 하나이고, 첨부 <code>data.tar</code>는 <strong>221,696바이트</strong>입니다. 이 초안에서 나온 공개 데이터가 지금 라이브의 <code>data/public.1793092957745.json</code>(1,575바이트)입니다.</li>
+            <li><strong>정리 규칙</strong> — <code>cleanup</code>은 배포한 데이터 시각보다 오래된 <code>data-*</code> 초안만 지웁니다. 그래서 지금도 초안 1건, 데이터 1벌만 남았습니다.</li>
+            <li><strong>배포 단계만 직접 짠 이유</strong>는 다음 두 절에 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">06</span>먼저, 같은 커밋에서 여러 번 배포하면 Pages는 "성공"을 돌려준다</h2>
+
+        <p>Actions 실행 21건을 시각 순으로 늘어놓으면 이렇습니다.</p>
+
+        <table>
+          <thead><tr><th>실행 ID</th><th>커밋</th><th>방식</th><th>시작 → 끝 (KST)</th><th>결과</th><th>초</th></tr></thead>
+          <tbody>
+            <tr><td>40353397723</td><td><code>1404108</code></td><td>push</td><td>10-27 00:51:15 → 00:51:36</td><td>success</td><td>21</td></tr>
+            <tr><td>40437565249</td><td><code>03660b3</code></td><td>push</td><td>11:17:24 → 11:17:51</td><td>success</td><td>27</td></tr>
+            <tr><td>40442877151</td><td><code>0222c87</code></td><td>push</td><td>12:12:34 → 12:12:57</td><td>success</td><td>23</td></tr>
+            <tr><td>40464966739</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:05:04 → 16:05:27</td><td>success</td><td>23</td></tr>
+            <tr><td>40466345726</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:18:36 → 16:19:05</td><td>success</td><td>29</td></tr>
+            <tr><td>40466682520</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:21:59 → 16:22:18</td><td>success</td><td>19</td></tr>
+            <tr><td>40467010453</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:25:15 → 16:25:38</td><td>success</td><td>23</td></tr>
+            <tr><td>40467508243</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:30:18 → 16:30:43</td><td>success</td><td>25</td></tr>
+            <tr><td>40467849007</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:33:37 → 16:34:01</td><td>success</td><td>24</td></tr>
+            <tr><td>40468861812</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>16:43:46 → 16:44:10</td><td>success</td><td>24</td></tr>
+            <tr><td>40470667297</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>17:01:06 → 17:01:27</td><td>success</td><td>21</td></tr>
+            <tr><td>40470746715</td><td><code>0222c87</code></td><td>workflow_dispatch</td><td>17:01:50 → 17:02:13</td><td>success</td><td>23</td></tr>
+            <tr><td>40473243659</td><td><code>34306b8</code></td><td>push</td><td>17:24:11 → 17:24:25</td><td><strong>failure</strong></td><td>14</td></tr>
+            <tr><td>40473469970</td><td><code>3c38e7b</code></td><td>push</td><td>17:26:08 → 17:26:27</td><td>success</td><td>19</td></tr>
+            <tr><td>40475064390</td><td><code>0873ea8</code></td><td>push</td><td>17:39:46 → 17:40:07</td><td>success</td><td>21</td></tr>
+            <tr><td>40475371349</td><td><code>0873ea8</code></td><td>workflow_dispatch</td><td>17:42:23 → 17:42:45</td><td>success</td><td>22</td></tr>
+            <tr><td>40476118431</td><td><code>0873ea8</code></td><td>workflow_dispatch</td><td>17:48:40 → 17:49:03</td><td>success</td><td>23</td></tr>
+            <tr><td>40480326820</td><td><code>0873ea8</code></td><td>workflow_dispatch</td><td>18:22:49 → 18:23:13</td><td>success</td><td>24</td></tr>
+            <tr><td>40481822436</td><td><code>cd5e7ad</code></td><td>push</td><td>18:34:33 → 18:34:52</td><td>success</td><td>19</td></tr>
+            <tr><td>40489876762</td><td><code>fe978e5</code></td><td>push</td><td>19:37:08 → 19:37:27</td><td>success</td><td>19</td></tr>
+            <tr><td>40538319033</td><td><code>3f66dfb</code></td><td>push</td><td>10-28 01:10:39 → 01:11:02</td><td>success</td><td>23</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>총 21회 · 성공 20 · 실패 1</strong> — push 9회(실패 1)와 workflow_dispatch 12회. 전부 <code>deploy</code> 워크플로 한 종류입니다. 21회의 시작(00:51:15)부터 마지막 끝(01:11:02)까지 <strong>24시간 19분 47초</strong>, 한 번에 14~29초(평균 22.2초)입니다.</li>
+            <li><strong>9번의 workflow_dispatch가 같은 커밋에서</strong> — 16:05:04부터 17:02:13까지 57분 사이, 커밋 <code>0222c87</code> 하나에서 9번을 불렀습니다. 로그에 찍힌 데이터 시각(<code>DATA_TS</code>)은 <code>1793087002894</code>(10-27 16:03:22 KST) 하나입니다. <code>deploy.yml</code> 주석은 이 호출을 "2호기가 승인·비공개를 반영하려고 부를 때"라고 설명합니다.</li>
+            <li><strong>그때 로그에 찍힌 것</strong> — 16:43 실행 <code>40468861812</code> 로그: <code>"pages_build_version": "0222c87a8c890ce71fb0f9feee9548755a36f9ce"</code> → <code>Created deployment for 0222c87…, ID: 0222c87…</code> → <code>Getting Pages deployment status...</code> → <strong><code>Reported success!</code></strong>. 배포를 만든 시각(07:43:59.75Z)과 성공을 받은 시각(07:44:05.29Z) 사이는 <strong>5.5초</strong>입니다.</li>
+            <li><strong>Pages 배포 이름(<code>pages_build_version</code>)은 커밋 해시여야 하고, 같은 값으로 다시 부르면 예전 성공이 돌아온다</strong> — <code>pages.mjs</code> 머리 주석의 기록을 그대로 옮기면: "actions/deploy-pages 는 배포 이름(pages_build_version)에 늘 커밋 해시를 쓴다. 2호기는 같은 커밋에서 배포를 거듭 부르므로(workflow_dispatch) 이름이 겹친다. 그러면 상태 확인이 예전 배포의 '성공'을 몇 초 만에 돌려주고, 새 배포는 반영되지 않았다(2026-10-27 스테이징: 성공 보고 4~5초, 화면은 7분 넘게 그대로)." 그래서 같은 Pages API를 <strong>실행마다 다른 이름</strong>으로 부르기로 했습니다.</li>
+            <li><strong>이번에 확인한 범위</strong> — 그 9번의 실행 로그에서 본 것은 "같은 배포 이름·ID로 만들고 5.5초 만에 success를 받았다"는 사실까지입니다. 그 9번이 각각 화면을 실제로 바꿨는지는 지금 라이브가 그 뒤 데이터로 덮인 상태라 대조하지 못했습니다(코드 주석은 "반영되지 않았다"고 기록합니다).</li>
+        </ul>
+
+        <h2><span class="idx">07</span>404 → 진단 → "내용이 같은 새 커밋" — 17:24부터 17:39까지 15분</h2>
+
+        <p><strong>① 첫 시도: 이름 뒤에 실행 번호를 붙인다 — 404로 실패(17:24:07 <code>34306b8</code>)</strong></p>
+
+        <ul>
+            <li><code>34306b8</code>은 <code>deploy.yml</code>의 배포 단계를 <code>actions/deploy-pages@v5</code>에서 직접 만든 <code>.github/deploy/pages.mjs</code>(116줄)로 바꿉니다. 배포 이름은 <code>${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}</code> — 커밋 해시 뒤에 실행 번호를 붙였습니다.</li>
+            <li>17:24:11에 돈 실행 <code>40473243659</code>은 14초 만에 실패합니다. 로그의 오류: <code>배포를 만들지 못했습니다(HTTP 404): {"message":"Not Found",…"create-a-github-pages-deployment"}</code>. 사이트 문서(API)는 그런 이름을 받지 않았습니다. 이 실행이 이 저장소의 <strong>유일한 실패 1건</strong>입니다.</li>
+        </ul>
+
+        <p><strong>② 진단: 세 가지 이름을 차례로 넣어 본다 — 17:26:07 <code>3c38e7b</code>(1파일 +29/−112)</strong></p>
+
+        <ul>
+            <li>작성자 <code>Kim Kanghoon</code> 이름으로 "진단: Pages 배포 이름 시험(일회용)" 커밋을 하나 올려, Pages API에 이름을 세 가지로 넣어 봅니다: ① 커밋 해시 + <code>-실행-시도</code> ② <strong>내용(tree)이 현재 커밋과 같고 부모가 현재 커밋인 새 커밋</strong>(브랜치에 붙이지 않는 "매달린 커밋") ③ 현재 커밋 해시.</li>
+            <li>실행 <code>40473469970</code>(17:26:08→17:26:27)의 로그: - <code>oidc 200</code> - <code>fresh commit 201 2ab19a2c18451d354a8ea27d4378978be3f4ae56</code> — 새 커밋을 만들었다(201). - <code>create suffix 3c38e7b…-40473469970-1 404</code> — ①은 404. - <code>create dangling 2ab19a2c… 200 {"id":"2ab19a2c…","page_url":"https://skyman200.github.io/master-staging/",…}</code> — ②가 <strong>200</strong>.</li>
+            <li>답은 하나였습니다: Pages가 받는 배포 이름은 <code>pages_build_version</code>이 <strong>저장소에 있는 커밋 해시</strong>여야 하고(방금 만든 매달린 커밋도 통과), <code>-번호</code> 같은 다른 글자가 붙으면 404입니다.</li>
+        </ul>
+
+        <p><strong>③ 수정: 실행마다 "내용은 같은" 새 커밋을 만들어 그 해시로 배포한다 — 17:39:42 <code>0873ea8</code>(+128/−30)</strong></p>
+
+        <p>핵심 함수는 이것입니다(<code>pages.mjs</code>의 <code>freshCommit</code>).</p>
+
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>/** 배포 이름: 이 실행의 커밋과 내용이 같은 새 커밋(실행·재시도마다 하나) */
+async function freshCommit(api, repoApi, env) {
+  const head = await ok(await api(`${repoApi}/git/commits/${env.GITHUB_SHA}`), '이 실행의 커밋을 읽지 못했습니다');
+  const made = await ok(await api(`${repoApi}/git/commits`, {
+    method: 'POST',
+    body: JSON.stringify({ message: `Pages 배포 ${env.GITHUB_RUN_ID}-${env.GITHUB_RUN_ATTEMPT}`, tree: head.tree.sha, parents: [env.GITHUB_SHA] }),
+  }), '배포용 커밋을 만들지 못했습니다');
+  if (!SHA_RE.test(made.sha || '')) throw new Error(`배포용 커밋 해시가 이상합니다: ${made.sha}`);
+  return made.sha;
+}</code></pre>
+
+        <ul>
+            <li><strong>만드는 커밋</strong> — 메시지 <code>Pages 배포 &lt;실행 id&gt;-&lt;시도&gt;</code>, 내용(<code>tree</code>)은 지금 실행 커밋과 같고 부모는 지금 커밋. 브랜치에는 붙지 않습니다. 그래서 실행마다 배포 이름이 다르고, 같은 커밋(<code>0222c87</code>)에서 workflow_dispatch를 몇 번 불러도 새 이름이 됩니다.</li>
+            <li><strong>그다음</strong> — <code>POST /pages/deployments</code>에 <code>artifact_id</code>·<code>pages_build_version</code>(새 커밋 해시)·<code>oidc_token</code>을 보내고, <code>status_url</code>을 3초마다 읽어 <code>succeed</code>면 끝냅니다. 6분 안에 안 끝나면 배포를 취소합니다(일 제한 10분 안에 정리 단계까지 돌도록). 상태가 <code>deployment_failed</code>·<code>deployment_content_failed</code>·<code>deployment_cancelled</code>·<code>deployment_lost</code>면 실패로 던집니다.</li>
+            <li><strong>첫 성공 로그(<code>40475064390</code>, 17:39:46→17:40:07)</strong> — <code>모았습니다: 화면 964763a1be1c, 데이터 1793087002894</code> → <code>배포를 만들었습니다: 50c200daf55f2b3ddd50112ecb391e8a8eb0c92e</code> → <code>상태: succeed (3초)</code> → <code>배포했습니다: https://skyman200.github.io/master-staging/</code>.</li>
+            <li><strong>18:34 <code>cd5e7ad</code>가 마지막 다듬기</strong> — 대기 제한을 8분에서 6분으로 줄이고 주석을 달았습니다(+6/−3, <code>builds.json</code>의 <code>at</code> 갱신 포함). 이 커밋은 자체 push 실행 <code>40481822436</code>(18:34:33→18:34:52)에서 성공합니다.</li>
+            <li><strong>마지막 배포(<code>40538319033</code>, 10-28 01:10:39→01:11:02)</strong> — <code>모았습니다: 화면 f504da0b7af8, 데이터 1793092957745</code> → <code>배포를 만들었습니다: ecd6d7e5d482a9eeffcba48fe60088cc9cdac295</code> → <code>상태: updating_pages (3초)</code> → <code>상태: succeed (6초)</code> → <code>배포했습니다</code> → <code>오래된 초안 0개를 지웠습니다</code>.</li>
+        </ul>
+
+        <h2><span class="idx">08</span>라이브 — 2026-12-29 16:40 KST에 다시 받아 본 값</h2>
+
+        <table>
+          <thead><tr><th>URL</th><th>HTTP</th><th>바이트</th><th>대조·비고</th></tr></thead>
+          <tbody>
+            <tr><td><code>/master-staging/</code></td><td><strong>200</strong></td><td>65,246</td><td>저장소 <code>index.html</code>과 <strong>SHA-256 일치</strong>(<code>7fd29128…c229f5</code>) · <code>last-modified</code> 10-28 01:10:53 KST · <code>etag</code> <code>"6ae0cd0d-fede"</code></td></tr>
+            <tr><td><code>/master-staging/index.html</code></td><td>200</td><td>65,246</td><td>위와 동일</td></tr>
+            <tr><td><code>/master-staging/version.json</code></td><td>200</td><td>47</td><td><code>{"shell":"f504da0b7af8","data":"1793092957745"}</code></td></tr>
+            <tr><td><code>/master-staging/v/builds.json</code></td><td>200</td><td>399</td><td>빌드 6개 목록</td></tr>
+            <tr><td><code>/master-staging/data/public.1793092957745.json</code></td><td>200</td><td>1,575</td><td>교수 1명·앱 2개(아래 09절)</td></tr>
+            <tr><td><code>/master-staging/data/shots/a-s0003-364a75fb85.webp</code></td><td>200</td><td>12,744</td><td>시험 앱 3 AI 첫 화면(1280×800)</td></tr>
+            <tr><td><code>/master-staging/data/shots/a-s0005-334ccb9afb.webp</code></td><td>200</td><td>12,888</td><td>시험 앱 5 성적 가리기 첫 화면(1280×800)</td></tr>
+            <tr><td><code>/master-staging/data/badges/p-b4d00ab7bd-2445c45f1e.png</code></td><td>200</td><td>42,833</td><td>시험교수 배지(1200×1500)</td></tr>
+            <tr><td><code>/master-staging/v/f504da0b7af8/sample/public.json</code></td><td>200</td><td>7,535</td><td>예시 화면용 가짜 목록(5명·10앱)</td></tr>
+            <tr><td><code>/master-staging/v/f504da0b7af8/sample/shots/a-qna01-1.webp</code></td><td>200</td><td>22,082</td><td>예시 화면 스크린샷</td></tr>
+            <tr><td><code>/master-staging/data/</code> · <code>data/public.json</code></td><td><strong>404</strong></td><td>—</td><td>데이터 폴더 목록과 기본 이름은 없음</td></tr>
+            <tr><td><code>/master-staging/README.md</code> · <code>/master-staging/.nojekyll</code></td><td><strong>404</strong></td><td>—</td><td>Pages 산출물에 포함되지 않음</td></tr>
+            <tr><td><code>/master-staging/robots.txt</code></td><td><strong>404</strong></td><td>—</td><td>호스트 루트 <code>/robots.txt</code>는 <code>Allow: /</code> · 이 페이지에 noindex 메타 없음</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>헤더</strong> — <code>server: GitHub.com</code> · <code>content-type: text/html; charset=utf-8</code> · <code>cache-control: max-age=600</code> · <code>strict-transport-security: max-age=31556952</code> · <code>access-control-allow-origin: *</code> · <code>x-cache: HIT</code>. <strong>Content-Security-Policy·X-Frame-Options·X-Content-Type-Options·Referrer-Policy는 없습니다.</strong></li>
+            <li><strong>시각의 사슬</strong> — 마지막 커밋 01:10:34 → 마지막 실행 시작 01:10:39 → 상태 succeed 01:10:58 → 라이브 <code>last-modified</code> 01:10:53(같은 실행 안에서 갱신) — 커밋에서 라이브까지 <strong>19초</strong>입니다. <code>last-modified</code>는 그 뒤로 62일 동안 그대로입니다.</li>
+            <li><strong>브라우저로 직접 열어 본 것</strong> — 기본 화면: <code>교수 1명 · 앱 2개</code>, <code>Lv.1 0명 · Lv.2 0명 · Lv.3 1명</code>, 카드 "시험교수 · 물리치료과 · 2개 앱". 카드를 누르면 대화상자에 화면 4장(<code>1 / 4</code>~<code>4 / 4</code>, 1·2번은 "시험 앱 3 AI 화면", 3·4번은 "시험 앱 5 성적 가리기 화면")과 "Lv.3 AI 혁신리더 · 앱 제작", "AI API 를 쓰는 시험용 앱입니다", "앱 열기" 링크, 두 앱 버튼이 나옵니다. 푸터는 "운영 동의과학대 AI허브센터 / 이 보드는 DIT AI 3-LEVEL 인증 가운데 앱 제작 실적만 보여 줍니다. 최종 등급은 AI허브센터가 연수·교과목 실적과 함께 정합니다."입니다.</li>
+            <li><strong>검색 색인</strong> — 호스트 robots는 전면 허용이고 페이지에 noindex가 없지만, 이 글이 발행되기 전 사이트 <code>sitemap.xml</code>(57 URL)·<code>llms.txt</code>·<code>llms-full.txt</code>·9편·52편 어디에도 <code>/master-staging/</code>을 가리키는 링크는 없었습니다(52편은 저장소 이름 <code>master-staging</code>을 글자로만 언급). Google·Naver·LLM에 실제로 잡혔는지는 확인하지 않았습니다. <strong>이 글이 이 화면을 가리키는 첫 링크가 됩니다.</strong></li>
+        </ul>
+
+        <h2><span class="idx">09</span>라이브 화면에 실제로 있는 것 — 시험교수 1명, 52편의 가짜 앱 2개</h2>
+
+        <p><code>data/public.1793092957745.json</code>(1,575바이트)을 그대로 옮기면 이렇습니다.</p>
+
+        <table>
+          <thead><tr><th></th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>데이터 시각</td><td><code>at</code> 2026-10-27T09:22:37.745Z (= 18:22:37 KST)</td></tr>
+            <tr><td>교수</td><td><code>p-b4d00ab7bd</code> · 이름 <strong>시험교수</strong> · 학과 <strong>물리치료과</strong> · 배지 <code>badges/p-b4d00ab7bd-2445c45f1e.png</code> · 발급일 2026-10-27</td></tr>
+            <tr><td>앱 1</td><td><code>a-s0003</code> · <strong>시험 앱 3 AI</strong> · <strong>Lv.3</strong> · <code>https://skyman200.github.io/dit-cert-fixtures/lv3/</code> · "AI API 를 쓰는 시험용 앱입니다" · 2026-10-27T07:33:14Z(16:33:14 KST) · 스크린샷 4장</td></tr>
+            <tr><td>앱 2</td><td><code>a-s0005</code> · <strong>시험 앱 5 성적 가리기</strong> · <strong>Lv.2</strong> · <code>https://skyman200.github.io/dit-cert-fixtures/lv2/</code> · "실습 성적을 입력하고 저장하는 시험용 앱입니다" · 2026-10-27T09:21:55Z(18:21:55 KST) · 스크린샷 4장</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>앱 주소는 52편의 가짜 앱이다</strong> — 두 URL은 2026-12-28 52편이 다룬 <code>skyman200/dit-cert-fixtures</code>의 <code>lv3</code>(AI 질문 도우미, Gemini 요청 1)와 <code>lv2</code>(실습 성적 관리, Firestore 요청 1·지어낸 학생 3명)입니다. 52편에서 "판정 일꾼 시험용"이라 적은 그 앱입니다. <code>lv1</code>(전공 용어 카드)은 이 게시판에 없습니다 — Lv.1 칸은 "아직 없습니다. 앱 등록하기"입니다.</li>
+            <li><strong>두 앱의 스크린샷 8장</strong>(앱마다 1280×800 2장·720×1558 2장)을 내려받아 보면: <code>시험 앱 3 AI</code>는 "AI 질문 도우미" 화면 — 입력 칸에 "예: 활력 징후를 재는 순서를 알려 주세요", 버튼 "물어보기", "답이 여기에 나옵니다.", 링크 "이 앱 소개". <code>시험 앱 5 성적 가리기</code>는 "실습 성적 관리" 화면 — 로그인 칸(아이디·비밀번호·로그인)과 "최근 입력한 실습 성적" 표 3행. <strong>표의 이름 3·학번 3·성적 3칸과 아래 전화번호 1곳, 합 10곳이 회색 막대로 가려져 있습니다.</strong> 52편 9절에서 정리한 9편의 "가림 7곳 → 10곳"(이름 3·학번 3·전화 1·학점 3)과 같은 숫자입니다.</li>
+            <li><strong>배지 한 장</strong> — 1200×1500 세로 배지: 위에 큰 "Lv. 3", "AI 혁신리더 · 앱 제작", 아래 "시험교수 / 물리치료과 / 발급 기관 동의과학대 AI허브센터 / 발급일 2026년 10월 27일 / 앱 2개 인증", 맨 아래 <code>skyman200.github.io/master-staging/#/badge/p-b4d00ab7bd</code>.</li>
+            <li><strong>Lv은 교수 단위로 센다</strong> — 화면의 요약은 "Lv.1 0명 · Lv.2 0명 · Lv.3 1명"입니다. 앱 두 개(Lv.3 하나, Lv.2 하나)를 가진 교수의 카드가 Lv.3 칸에 서고, "교수 1명 · 앱 2개"로 셉니다.</li>
+        </ul>
+
+        <h2><span class="idx">10</span>예시 화면 <code>#/sample</code> — 지어낸 교수 5명·앱 10개, 그리고 <code>SAMPLE = true</code></h2>
+
+        <ul>
+            <li><strong>주소에 <code>#/sample</code>을 붙이면</strong> 화면 위에 "예시 화면입니다. 이름과 앱은 모두 지어낸 것입니다."라는 안내가 나타나고, <code>교수 5명 · 앱 10개</code>(Lv.1 2명 · Lv.2 1명 · Lv.3 2명)가 그려집니다. 데이터는 최신 빌드의 <code>v/f504da0b7af8/sample/public.json</code>(7,535바이트)입니다.</li>
+            <li><strong>다섯 이름</strong> — 홍길동(컴퓨터소프트웨어과, 앱 2: 수업 질문 도우미 Lv.3 · 실습실 좌석 예약 Lv.2) · 김예시(간호학과, 앱 2: 간호 술기 퀴즈 코치 Lv.3 · 임상 실습 일정표 Lv.1) · 이샘플(유아교육과, 앱 3: 놀이 활동 기록장 Lv.2 · 교구 대여 관리 Lv.2 · 학부모 안내문 모음 Lv.1) · 박가상(호텔식음료서비스학과, 앱 1: 칵테일 레시피 카드 Lv.1) · 최시범(전기과, 앱 2: 안전 점검 체크리스트 Lv.1 · 전기 기호 암기장 Lv.1). 앱 레벨로 세면 Lv.1 5 · Lv.2 3 · Lv.3 2입니다.</li>
+            <li><strong>예시 그림·배지</strong> — 스크린샷 44장과 배지 5장이 <code>sample/</code>에 들어 있고 전부 라이브로 열립니다(HTTP 200). 예시 배지(<code>p-hong</code>) 맨 아래 주소는 <code>skyman200.github.io/master/#/sample/badge/p-hong</code> — <strong>쌍둥이 저장소 <code>master</code> 주소</strong>로 찍혀 있습니다. 예시 스크린샷 구석에는 작게 "예시 화면"이라고 적혀 있습니다.</li>
+            <li><strong><code>SAMPLE = true</code>는 마지막 빌드에만</strong> — 6개 빌드의 <code>config.js</code> 가운데 <code>SAMPLE</code> 줄이 있는 것은 <code>f504da0b7af8</code> 하나뿐입니다(나머지 5개는 <code>OPEN = true</code>만). <code>app.js</code>의 <code>SAMPLE</code> 분기도 <code>f504da0b7af8</code>에만 있습니다. 예시 폴더(24장 → 44장)는 첫 빌드부터 있었지만, <code>#/sample</code> 길은 마지막 빌드에서 열렸습니다. <code>app.js</code> 주석은 "오픈한 화면은 예시를 빼고 만든다(SAMPLE=false). 그때 <code>#/sample/…</code>은 같은 자리의 진짜 화면으로 간다"고 적습니다.</li>
+            <li><strong>그래서 지금은</strong> 라이브 <code>config.js</code>가 <code>SAMPLE = true</code>라, 누구나 <code>#/sample</code>로 들어가 5명·10앱의 예시 화면을 볼 수 있습니다. 라이브 기본 화면(시험교수 1명·2앱)과는 다른 데이터입니다.</li>
+        </ul>
+
+        <h2><span class="idx">11</span>등록 화면과 개인정보 안내 — 51개 학과, 동의 3개</h2>
+
+        <p><code>#/register</code>("앱 등록하기")은 라이브에서 열립니다. 화면의 안내는 "한 번에 앱 하나씩 올립니다. 올리면 학교 이메일로 확인 메일이 가고, 메일 속 버튼을 눌러야 판정이 시작됩니다."</p>
+
+        <table>
+          <thead><tr><th>항목</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>입력 칸</td><td>이름(필수) · 학과(필수, 목록) · 학교 이메일(필수, "공개하지 않습니다. 이 주소로 확인 메일을 보냅니다.") · 앱 이름(필수, 30자) · 앱 주소(필수, "학교 밖에서도 열리는 주소여야 검사할 수 있습니다. 첫 화면과 로그인 없이 열리는 화면만 찍습니다.") · 한 줄 설명(필수, 50자) · GitHub 주소(선택) · 함께 만든 사람(선택, "승인자에게만 보이고 공개하지 않습니다.") · 로그인 뒤 화면 캡처(선택, 5장까지)</td></tr>
+            <tr><td>학과 목록</td><td><strong>51개 학과</strong>(공학계열 14·보건계열 14·자연과학계열 11·인문사회계열 11·예체능계열 1) + "기타" — <code>departments.js</code>의 스냅숏 날짜 2026-09-28 14:41:28</td></tr>
+            <tr><td>캡처 안내</td><td>"로그인 뒤 화면은 시험 계정으로 찍어 주세요. 학생 이름·학번·성적이 보이는 화면은 올리지 마세요. 이름·학번·전화·이메일·성적은 회색 상자로 가린 뒤 공개합니다."</td></tr>
+            <tr><td>동의 3개</td><td>① 공개 동의("승인되면 이름·학과·앱 이름·앱 주소·레벨·한 줄 설명·가린 화면을 이 사이트에 공개합니다…") ② 학생 개인정보 없음("앱 첫 화면과 올린 캡처에 학생 개인정보가 없습니다.") ③ 본인 제작("학생이 주로 만든 앱은 받지 않습니다.")</td></tr>
+            <tr><td>모으는 것·쓰는 곳·보관 기간</td><td>"이름, 학과, 학교 이메일, 앱 이름·주소·설명, GitHub 주소, 함께 만든 사람, 캡처" / "앱 제작 실적 판정과 결과 안내 메일" / "가리기 전 원본 캡처는 승인·반려가 정해지면 지웁니다. 공개하지 않는 제출은 마지막 안내 메일 30일 뒤 이메일·함께 만든 사람·원본 캡처를 지웁니다. 공개 중인 앱의 이메일은 결과 안내를 위해 둡니다."</td></tr>
+            <tr><td>보내는 곳</td><td><code>config.js</code>의 Apps Script 주소(<code>EXEC_URL</code>)로 JSON을 <code>text/plain</code> POST(<code>api.js</code> — 미리 묻기 CORS를 피하려는 방식), 최대 3회 재시도(1.5초·3초 간격), 90초 제한</td></tr>
+            <tr><td>검증 규칙</td><td>입력 상한 <code>name 30 · deptOther 30 · appName 30 · desc 50 · coauthors 60 · shots 5 · shotPx 1600 · shotBytes 1.5MB</code> · 앱 주소는 <code>http(s)://</code>만(사설 IP 대역 차단) · GitHub 주소는 <code>github.com/아이디/저장소</code> 꼴</td></tr>
+            <tr><td>임시 저장</td><td>등록 중인 내용과 고른 캡처를 브라우저 IndexedDB <code>dit-app-cert</code> → <code>draft</code> → <code>register</code>에 저장(<code>draft.js</code>, 새로 고침 뒤 복원)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>확인 링크</strong> — <code>#/confirm/&lt;token&gt;</code>으로 확인 메일의 버튼이 여는 화면이 있고, <code>call('confirm', { token })</code>을 보냅니다. 이번에는 눌러 보지 않았습니다(등록도 하지 않음).</li>
+            <li><strong><code>OPEN = true</code></strong> — 6개 빌드 모두 <code>OPEN = true</code>이고 <code>EXEC_URL</code>도 같습니다. 즉 지금 공개 사이트에서 누구나 등록 화면을 열 수 있습니다. 이번 작업에서는 아무것도 제출하지 않았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">12</span>개인정보·비밀 점검 — 450파일 전수에서 나온 것</h2>
+
+        <table>
+          <thead><tr><th>점검</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>이메일 주소</td><td>텍스트 143파일 전체 검색 <strong>0건</strong>(<code>.git</code>의 커밋 작성자 이메일 제외)</td></tr>
+            <tr><td>전화번호</td><td>0건(<code>01x-…</code>·<code>051-…</code> 패턴 0)</td></tr>
+            <tr><td>실제 사람 이름</td><td>0건 — <code>sample/public.json</code>의 이름 5명(홍길동·김예시·이샘플·박가상·최시범)은 지어낸 이름, 라이브 데이터는 "시험교수"</td></tr>
+            <tr><td>비밀·토큰</td><td>0건 — <code>GITHUB_TOKEN</code>·<code>OIDC 토큰</code>은 워크플로가 환경변수로 넘기는 참조(<code>${{ secrets.GITHUB_TOKEN }}</code>·<code>ACTIONS_ID_TOKEN_REQUEST_TOKEN</code>)뿐, 값 하드코딩 없음</td></tr>
+            <tr><td>공개 호출 주소</td><td><code>config.js</code>·api.js에 Apps Script 주소(<code>EXEC_URL</code>) <strong>1개</strong> — 클라이언트에 내장되는 공개 웹앱 주소(비밀값 아님). <code>OPEN = true</code>, <code>SAMPLE = true</code></td></tr>
+            <tr><td>저장·추적</td><td>IndexedDB <code>dit-app-cert</code>(등록 초안) · sessionStorage <code>mc.heal</code>·<code>mc.update</code>(재로딩 가드 3분)만 있음 · <code>localStorage</code>·cookie·분석·오류 수집 스크립트 0건</td></tr>
+            <tr><td>스크린샷</td><td>라이브 8장 중 <code>lv2</code> 화면의 이름·학번·성적·전화 <strong>10곳이 회색 막대</strong> · <code>lv3</code> 화면은 개인정보 없음 · 예시 스크린샷에는 "예시 화면" 표시</td></tr>
+            <tr><td>커밋 이메일</td><td>9커밋 중 8개는 GitHub noreply 주소, <strong>1개(<code>3c38e7b</code>)는 개인 메일 주소</strong>로 작성되어 있습니다(값은 이 글에 적지 않습니다)</td></tr>
+            <tr><td>결론</td><td><strong>실제 개인정보 0건 · 비밀 0건</strong> — 공개 저장소로 둘 수 있는 상태. 다만 "가짜 데이터만"이라는 문구는 저장소 설명에만 있고, 라이브 화면에는 "시험용" 안내 띠가 없습니다(이름에 "시험"이 들어갈 뿐)</td></tr>
+          </tbody>
+        </table>
+
+        <h2><span class="idx">13</span>오픈 때 지움 — '정식 오픈 때 지움'이라 적은 지 62일 15시간 29분</h2>
+
+        <table>
+          <thead><tr><th>시각 (KST)</th><th>사건</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>2026-10-26 23:20:07</td><td>공개 화면 <code>skyman200/master</code> 생성</td><td>GitHub API</td></tr>
+            <tr><td>2026-10-26 23:20:12</td><td>staging <code>skyman200/master-staging</code> 생성(5초 뒤)</td><td>GitHub API</td></tr>
+            <tr><td>2026-10-27 00:51:05</td><td>첫 커밋 <code>1404108</code> (화면 <code>992ef70f6ee1</code>)</td><td>git</td></tr>
+            <tr><td>2026-10-27 00:51:15 → 00:51:36</td><td>첫 <code>deploy</code> 실행 <code>40353397723</code> success (데이터 없음)</td><td>Actions API</td></tr>
+            <tr><td>2026-10-27 02:45:31</td><td><code>dit-cert-fixtures</code> 커밋 <code>297f931</code> (52편)</td><td><a href="https://skyman200.github.io/vibe-coding/dit-cert-fixtures/">52편</a></td></tr>
+            <tr><td>2026-10-27 16:05 → 17:02</td><td>같은 커밋 <code>0222c87</code>에서 workflow_dispatch 9회</td><td>Actions API</td></tr>
+            <tr><td>2026-10-27 17:24:11 → 17:24:25</td><td>실행 <code>40473243659</code> <strong>failure</strong>(배포 이름 404)</td><td>Actions 로그</td></tr>
+            <tr><td>2026-10-27 17:26:08 → 17:26:27</td><td>진단 실행 <code>40473469970</code> success(매달린 커밋 해시 200)</td><td>Actions 로그</td></tr>
+            <tr><td>2026-10-27 17:39:42</td><td>수정 커밋 <code>0873ea8</code> — <code>freshCommit</code> 배포</td><td>git</td></tr>
+            <tr><td>2026-10-27 18:22:47</td><td>초안 릴리스 <code>data-1793092957745</code> 생성(data.tar 221,696바이트)</td><td>Releases API</td></tr>
+            <tr><td>2026-10-27 18:22:49 → 18:23:13</td><td>실행 <code>40480326820</code> — 지금 라이브 데이터 <code>1793092957745</code> 배포</td><td>Actions 로그</td></tr>
+            <tr><td>2026-10-28 00:34</td><td>9편 기록: 접수 개방</td><td><a href="https://skyman200.github.io/vibe-coding/ai-3level/">9편</a></td></tr>
+            <tr><td><strong>2026-10-28 01:10:34</strong></td><td><strong>마지막 커밋 <code>3f66dfb</code>(화면 <code>f504da0b7af8</code>)</strong></td><td>git</td></tr>
+            <tr><td>2026-10-28 01:10:39 → 01:11:02</td><td>마지막 실행 <code>40538319033</code> success · <code>last-modified</code> 01:10:53</td><td>Actions 로그·HTTP</td></tr>
+            <tr><td><strong>2026-12-29 16:40</strong></td><td><strong>라이브 200 · 마지막 커밋 뒤 62일 15시간 29분 · 9편 접수 개방 뒤 62일 16시간 6분</strong></td><td><strong>이 글 실측</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>설명과 현재가 다릅니다.</strong> 저장소 설명은 "시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)"인데, 9편이 적은 접수 개방(10-28 00:34) 뒤 <strong>62일 16시간 6분</strong>이 지났고 저장소는 공개, Pages는 라이브, 화면에는 시험교수 1명·앱 2개가 그대로 있습니다. 그 사이 형제 저장소 <code>master</code>는 11-07 23:58까지 12커밋으로 갱신됐고 공개 데이터는 비어 있습니다(교수 0명). "정식 오픈"은 아직 오지 않았고, staging은 그대로 남았습니다.</li>
+            <li><strong>이 글이 첫 링크가 됩니다.</strong> 52편은 저장소 이름을 글자로만 언급했고 링크하지 않았습니다. 이 글이 <code>/master-staging/</code>을 사이트에서 가리키는 첫 연결입니다. 이 글을 읽고 화면을 지우거나 Pages를 끄면 이 글의 링크도 함께 죽습니다 — 정리 여부를 정할 때 이 점을 같이 판단해야 합니다.</li>
+            <li><strong>지금 상태에서 할 수 있는 선택지</strong> (이번에 아무것도 실행하지 않았습니다):</li>
+        </ul>
+
+        <ol>
+          <li><strong>그대로 두고 표지만 고친다</strong> — 첫 화면에 "시험용 사본" 띠를 붙이고(루트에 <code>hidden</code> 아닌 안내), <code>&lt;head&gt;</code>에 <code>&lt;meta name="robots" content="noindex"&gt;</code>를 넣고, 저장소 설명의 "정식 오픈 때 지움"을 현재에 맞게 적습니다. 9편·52편·53편의 근거 링크는 살아 있습니다.</li>
+          <li><strong>noindex만 걸고 둔다</strong> — 페이지·헤더에 noindex를 넣어 검색 유입만 막습니다. 화면과 기록은 그대로입니다.</li>
+          <li><strong>Pages만 끈다</strong> — 저장소와 커밋 기록은 남기고 서빙만 멈춥니다. 라이브 주소는 404가 되지만 git 기록은 증거로 남습니다.</li>
+          <li><strong>비공개로 바꾸거나 지운다</strong> — "정식 오픈 때 지움"의 원래 약속대로. 다만 52편이 다룬 가짜 앱 lv2·lv3이 이 화면의 공개 데이터에 들어 있고 53편이 이 글에서 링크하므로, 링크가 죽는 것을 감안해야 합니다.</li>
+        </ol>
+
+        <ul>
+            <li><strong>왜 서두를 필요가 있는가</strong> — 지금 위험은 실제 개인정보가 아니라는 점입니다(이메일 0·전화 0·지어낸 이름). 다만 주소가 <code>skyman200.github.io/master-staging/</code>이고, 화면에는 "시험용" 안내 띠 없이 "시험교수"의 앱 2개가 실제 앱처럼 보이며, <code>OPEN = true</code>로 등록 폼이 열려 있습니다. 62일째 그대로인 이상, "정식 오픈 때 지움"은 아직 이행되지 않은 약속입니다.</li>
+        </ul>
+
+        <h2><span class="idx">14</span>정직하게 — 확인하지 못한 것과 검증의 경계</h2>
+
+        <ul>
+            <li><strong>비공개 소스를 읽지 않았습니다</strong>: <code>skyman200/master-src</code>의 내용은 이 글에서 읽지 않았습니다. <code>deploy.yml</code> 주석이 언급하는 "비공개 소스"·<code>2호기</code>의 동작은 저장소 안의 문구 이상으로 확인하지 않았습니다.</li>
+            <li><strong>판정은 다시 돌리지 않았습니다</strong>: 9편의 레벨 규칙과 가림 10곳은 9편·52편의 기록 인용입니다. 이 저장소의 <code>시험 앱 3 AI</code>·<code>시험 앱 5 성적 가리기</code>가 실제로 어떤 레벨로 판정되었는지는 확인하지 않았습니다.</li>
+            <li><strong>다시 빌드·재배포하지 않았습니다</strong>: 저장소의 스크립트를 돌려 <code>f504da0b7af8</code>이 재현되는지, 같은 산출물이 나오는지는 확인하지 않았습니다. 라이브와 저장소의 <code>index.html</code> SHA-256 일치는 확인했습니다.</li>
+            <li><strong>초기 9번의 workflow_dispatch가 실제로 반영됐는지는 대조하지 못했습니다</strong>: 로그에서 "같은 <code>pages_build_version</code>(커밋 해시)으로 배포를 만들고 5.5초 만에 <code>Reported success!</code>"를 확인했고, 반영되지 않았다는 것은 <code>pages.mjs</code> 머리 주석의 기록입니다. 그 뒤 라이브가 다른 데이터로 덮여 실제 화면을 되짚을 수 없었습니다.</li>
+            <li><strong>검색 색인 미관측</strong>: 이 페이지가 Google·Naver·LLM에 실제로 잡혔는지 확인하지 않았습니다. <code>robots.txt</code>가 허용이고 noindex가 없다는 사실, 발행 전 사이트 <code>sitemap.xml</code>·<code>llms.txt</code>에 링크가 0건이었다는 사실만 확인했습니다.</li>
+            <li><strong>그림은 일부만 눈으로 봤습니다</strong>: 내려받은 라이브 스크린샷 2장(<code>a-s0003-364a75fb85</code>, <code>a-s0005-334ccb9afb</code>), 배지 1장, 예시 스크린샷 1장, 예시 배지 1장을 열어 내용을 확인했습니다. 나머지 그림은 파일 크기·형식(1280×800·720×1558·1200×1500)과 HTTP 200만 확인했습니다.</li>
+            <li><strong>시각·값의 출처</strong>: GitHub API의 <code>created_at</code>·<code>pushed_at</code>, 커밋 시각, Actions 시각은 모두 GitHub이 준 값입니다. 로컬 시계와 서버 시계 차이까지는 확인하지 않았습니다.</li>
+            <li><strong>지속성</strong>: 10-28 01:10 이후 62일 동안 Pages가 한 번도 내려가지 않았는지는 확인하지 않았습니다. 지금 HTTP 200이라는 사실만 봤습니다.</li>
+        </ul>
+
+        <h2><span class="idx">15</span>검증 — 2026-12-29 16:40 KST에 잰 값</h2>
+
+        <table>
+          <thead><tr><th>대상</th><th>값</th><th>어떻게 확인했나</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/master-staging</code> · public · fork false · <code>license: null</code> · size 4,083KB · <code>language: JavaScript</code> · star 0 · fork 0 · watcher 0 · open issues 0 · topics 0 · tags 0 · branches 1(<code>main</code>) · description "시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)"</td><td>GitHub API <code>repos</code></td></tr>
+            <tr><td>생성·푸시</td><td>created 2026-10-26T14:20:12Z(23:20:12 KST) · pushed 2026-10-27T16:10:37Z(10-28 01:10:37) · updated 16:10:42Z</td><td>GitHub API <code>repos</code></td></tr>
+            <tr><td>커밋</td><td>9개 · <code>1404108</code> → <code>3f66dfb</code> · 24시간 19분 29초 · +12,939/−271 · unsigned 9/9 · 작성자 2명(skyman200 8, Kim Kanghoon 1)</td><td><code>git log</code>·GitHub API <code>commits</code></td></tr>
+            <tr><td>파일</td><td><code>git ls-files</code> 450개 · 7,205,998바이트 · woff2 92·webp 184·png 30·js 130·json 7·mjs 2·html 1·yml 1·txt 1·md 1·<code>.nojekyll</code> 1 · 고유 내용 208 · 텍스트 143파일 12,668줄</td><td>클론 후 직접 계산</td></tr>
+            <tr><td>index.html</td><td>65,246바이트·77줄 · <code>&lt;style&gt;</code> 61,300자·@font-face 92 · <code>modulepreload</code> 22 · script 2 · body 665자 · meta 6 · noindex 0</td><td>클론 후 정규식</td></tr>
+            <tr><td>빌드</td><td>6개(<code>992ef70f6ee1</code>·<code>27879577d71c</code>·<code>3924eb0a0865</code>·<code>964763a1be1c</code>·<code>1ba87aa767f9</code>·<code>f504da0b7af8</code>) · <code>v/</code> 351파일(350 빌드 + builds.json) · 최신 assets js 22파일 1,757줄</td><td><code>v/builds.json</code>·클론 후 계산</td></tr>
+            <tr><td>Pages</td><td><code>build_type: workflow</code> · source <code>main /</code> · https_enforced true · public true · html_url <code>https://skyman200.github.io/master-staging/</code></td><td>GitHub API <code>pages</code></td></tr>
+            <tr><td>Actions</td><td>21회(push 9·workflow_dispatch 12) · success 20·failure 1 · 14~29초(평균 22.2초) · 첫 10-27 00:51:15 → 마지막 10-28 01:11:02</td><td>GitHub API <code>actions/runs</code>·<code>gh run view --log</code></td></tr>
+            <tr><td>릴리스</td><td>초안 1건 <code>data-1793092957745</code>(id 425243084, draft, 10-27 18:22:47 KST) · <code>data.tar</code> 221,696바이트</td><td>GitHub API <code>releases</code></td></tr>
+            <tr><td>라이브</td><td><code>/master-staging/</code> 200·65,246·SHA-256 일치 · <code>version.json</code> 200·47 <code>{"shell":"f504da0b7af8","data":"1793092957745"}</code> · <code>data/public.1793092957745.json</code> 200·1,575 · <code>v/builds.json</code> 200·399 · 자산 4종 200 · <code>data/</code>·<code>robots.txt</code>·<code>README.md</code>·<code>.nojekyll</code> 404</td><td><code>curl</code>·<code>urllib</code>·<code>sha256sum</code></td></tr>
+            <tr><td>라이브 데이터</td><td>교수 1명(시험교수·물리치료과) · 앱 2개(시험 앱 3 AI Lv.3→<code>dit-cert-fixtures/lv3/</code>, 시험 앱 5 성적 가리기 Lv.2→<code>dit-cert-fixtures/lv2/</code>) · 스크린샷 8장·배지 1장 · <code>at</code> 2026-10-27T09:22:37.745Z</td><td><code>data/public.1793092957745.json</code></td></tr>
+            <tr><td>브라우저</td><td>기본 "교수 1명 · 앱 2개"(Lv.1 0·Lv.2 0·Lv.3 1명) · 카드 대화상자 화면 4장 · <code>#/sample</code> "예시 화면입니다…" 5명·10앱 · <code>#/register</code> 51개 학과·동의 3개</td><td>브라우저</td></tr>
+            <tr><td>개인정보·비밀</td><td>이메일 0 · 전화 0 · 비밀·토큰 0 · 실제 이름 0 · 지어낸 이름 5(예시) · 시험교수(라이브) · Apps Script 주소 1 · IndexedDB 초안 1</td><td>텍스트 143파일 검색</td></tr>
+            <tr><td>링크·색인</td><td><code>/master-staging/</code>을 가리키는 링크 0건(발행 전 사이트 <code>sitemap.xml</code> 57 URL·<code>llms.txt</code>·<code>llms-full.txt</code>·9편·52편) · 호스트 robots <code>Allow: /</code> · noindex 없음</td><td>파일 검색·<code>curl</code></td></tr>
+            <tr><td>형제 저장소</td><td><code>master</code> 12커밋(10-27 00:02:16 → 11-07 23:58:53) · 라이브 200·76,978바이트 · <code>version.json</code> shell <code>beacf28ab758</code>·data <code>1794064592723</code> · 데이터 44바이트 <code>{"at":"2026-11-07T15:16:32.723Z","profs":[]}</code></td><td>GitHub API·<code>curl</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2><span class="idx">16</span>이 연재 안에서 — 52편·51편·50편 그리고 9편과 나란히</h2>
+
+        <table>
+          <thead><tr><th>편</th><th>날짜</th><th>저장소</th><th>규모</th><th>핵심</th></tr></thead>
+          <tbody>
+            <tr><td>9편 <code>ai-3level</code></td><td>2026-11-15</td><td><code>skyman200/master-src</code> (비공개) · <code>master</code>·<code>master-staging</code> (공개 화면)</td><td>25시간·37커밋·16,803줄</td><td>DIT AI 3-LEVEL 인증 플랫폼 — 이 화면이 보여 주는 레벨 규칙</td></tr>
+            <tr><td>49편 <code>centernote-ops</code></td><td>2026-12-25</td><td><code>skyman200/centernote</code> (비공개)</td><td>213커밋·32 PR·1,883파일</td><td>AI 연결 Windows CI 2회 · 단위 시험 1,578</td></tr>
+            <tr><td>50편 <code>cmux-iphone</code></td><td>2026-12-26</td><td><code>skyman200/cmux-iphone</code> (공개·비포크·MIT)</td><td>99커밋 중 내 2커밋 · 43파일 +3,096/−113</td><td>CI 2회 성공 · 단위 시험 60(60/60)</td></tr>
+            <tr><td>51편 <code>books-geo-hub</code></td><td>2026-12-27</td><td><code>skyman200.github.io</code> + <code>profcook</code> (공개)</td><td>10분 39초 · 4커밋 · 14파일 +1,194/−74</td><td>JSON-LD 11노드 · sameAs 15개 · IndexNow 61 URL 3곳 200</td></tr>
+            <tr><td>52편 <code>dit-cert-fixtures</code></td><td>2026-12-28</td><td><code>skyman200/dit-cert-fixtures</code> (공개·비포크)</td><td>커밋 1개 · 8파일 157줄 · 7,685바이트</td><td>가짜 앱 3개(lv1·lv2·lv3)로 판정 일꾼 시험 · 커밋 뒤 62일째 라이브</td></tr>
+            <tr><td><strong>53편 <code>master-staging</code></strong></td><td><strong>2026-12-29</strong></td><td><strong><code>skyman200/master-staging</code> (공개·비포크)</strong></td><td><strong>커밋 9개 · 450파일 7,205,998바이트 · 하루 24시간 19분 · 빌드 6개 · Actions 21회</strong></td><td><strong>같은 커밋 재배포 404를 '내용 같은 새 커밋' 해시로 고침 · 라이브 시험교수 1명·앱 2개(52편의 lv3·lv2) · 62일째 라이브</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>9편과 53편</strong>: 9편은 레벨 규칙과 판정 시스템을 만든 기록이고, 52편은 그 판정의 시험지(가짜 앱 3개)를 읽은 기록이며, 53편은 그 앱들을 보여 주는 <strong>게시판</strong>을 읽은 기록입니다. 세 글이 같은 저장소 쌍(<code>master</code>·<code>master-staging</code>)을 세 방향에서 봅니다.</li>
+            <li><strong>52편과 53편</strong>: 52편은 10-27 02:45의 가짜 앱 저장소(157줄)를 다뤘고, 그 글이 나온 다음 날인 오늘 53편은 그 가짜 앱을 화면에 올린 staging 게시판(450파일)을 다룹니다. 52편의 lv2·lv3은 지금도 staging의 공개 데이터 안에 URL로 들어 있습니다. 두 글의 숫자는 서로를 마주 봅니다 — 52편 "커밋 뒤 62일 13시간 54분"(12-28), 53편 "마지막 커밋 뒤 62일 15시간 29분"(12-29).</li>
+            <li><strong>51편과 53편</strong>: 51편은 새 페이지와 색인·구조화 데이터를 세운 일이고, 53편은 이미 있던 10월의 배포 파이프라인을 다시 읽은 일입니다. 둘 다 "확인한 값만 적고, 확인하지 못한 것은 확인하지 못했다고 적는다"는 기준을 씁니다.</li>
+            <li><strong>시리즈 허브</strong>: 1~53편 전체 목차는 <a href="https://skyman200.github.io/vibe-coding/">바이브 코딩 실전기</a>에 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">17</span>정리 — 53편이 남기는 일곱 줄</h2>
+
+        <ol>
+          <li><strong>같은 커밋에서 두 번 배포하면 Pages는 성공을 거짓말한다.</strong> <code>pages_build_version</code>이 커밋 해시라서 같은 커밋의 배포는 이름이 겹치고, 예전 성공을 몇 초 만에 돌려줍니다. 해결은 "번호를 붙이기"(404)가 아니라 <strong>내용(tree)이 같은 새 커밋 하나를 만들어 그 해시를 쓰기</strong>였습니다. <code>3c38e7b</code> 진단 커밋 하나로 세 이름을 차례로 넣어 확인한 뒤 <code>0873ea8</code>에서 고쳤습니다.</li>
+          <li><strong>큰 저장소도 화면 하나로 본다.</strong> 450파일 7,205,998바이트 가운데 HTML은 1장(65,246바이트)뿐이고, 그 안의 61,300자는 CSS 한 줄입니다. 나머지는 빌드 6개의 사본(242파일)과 글꼴 92개(2,957,724바이트)입니다.</li>
+          <li><strong>화면은 6빌드, 커밋은 9개.</strong> 커밋 4개가 같은 빌드(<code>964763a1be1c</code>)를 가리킵니다 — 같은 내용을 다시 빌드하면 해시가 같아서, 커밋은 늘어도 폴더는 늘지 않습니다.</li>
+          <li><strong>데이터는 git이 아니라 초안 릴리스로 온다.</strong> <code>data-&lt;13자리&gt;</code> 초안의 <code>data.tar</code>(221,696바이트)를 받아 <code>_site/data/</code>에 풀고, <code>version.json</code> 한 줄에 화면·데이터 두 버전을 적어 브라우저가 1분마다 확인합니다. 지금 라이브는 <code>{"shell":"f504da0b7af8","data":"1793092957745"}</code>.</li>
+          <li><strong>staging의 실제 내용은 52편의 가짜 앱 두 개다.</strong> 라이브 데이터 1,575바이트에 시험교수 1명·앱 2개(시험 앱 3 AI Lv.3, 시험 앱 5 성적 가리기 Lv.2)가 있고, 그 주소는 <code>dit-cert-fixtures/lv3</code>·<code>/lv2</code>입니다. 개인정보·이메일·전화·열쇠 0건, 가린 스크린샷 10곳 — 공개해도 되는 상태입니다.</li>
+          <li><strong>"정식 오픈 때 지움"은 아직 이행되지 않은 약속이다.</strong> 마지막 커밋 뒤 62일 15시간 29분, 라이브는 그대로이고 noindex도 없습니다. 그대로 두고 표지만 고칠지, noindex만 걸지, Pages만 끌지, 지울지 — 이 글이 첫 링크가 된 오늘 정해야 합니다.</li>
+          <li><strong>확인하지 않은 것은 확인하지 않았다고 적는다.</strong> 비공개 소스·판정 결과·재빌드·검색 색인·초기 9번 dispatch의 실제 반영은 확인하지 못했습니다. 이 저장소에서 잰 값은 2026-12-29 16:40 KST의 값으로 적었습니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../dit-cert-fixtures/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[52편] 진짜 학생 정보 없이 인증 판정을 시험했다 — 가짜 앱 3개(lv1·lv2·lv3) 157줄의 staging 픽스처: 커밋 1개·8파일, 지어낸 학생 3명 가림 시험, 열쇠 없는 Firestore·Gemini 호출, 오픈 뒤 62일째 라이브</span>
+          <span class="d"><b>2026-10-27 02:45:31 KST</b>, 커밋 <b>1개</b>·<b>8파일 157줄</b>(7,685바이트)로 만든 공개 저장소 <code>skyman200/dit-cert-fixtures</code> — DIT AI 3-LEVEL 인증의 staging 판정을 확인하려고 만든 가짜 앱 3개. <code>lv1</code> 전공 용어 카드(스크립트 0) · <code>lv2</code> 실습 성적 관리(Firestore 요청 1·지어낸 학생 3명) · <code>lv3</code> AI 질문 도우미(Gemini 2.5 Flash 요청 1). 실제 학생 정보 0건·열쇠 0건, GitHub Pages 빌드 25초·Actions 1회 success, 라이브 8파일 HTTP 200·SHA-256 일치. &ldquo;오픈 뒤 지움&rdquo;이라 적은 지 <b>62일 13시간 54분</b>째 라이브, sitemap·llms·9편에 링크 0건. 판정 일꾼 소스는 비공개라 판정 결과는 미확인.</span>
+        </a>
+
+        <a class="next-ep" href="../books-geo-hub/">
+          <span class="k">그 앞 편 다시 읽기 →</span>
+          <span class="t">[51편] 전자책 5권을 페이지 하나로 — 10분 39초·커밋 4개·14파일 +1,194/−74줄: 도서 허브 /books/에 BookSeries 1·Book 5·FAQPage 5문항, sameAs 15개, IndexNow 61 URL</span>
+          <span class="d"><b>2026-12-26 20:34·20:44 KST</b>, <b>10분 39초</b> 사이의 커밋 4개(<code>3bcb0b3</code>·<code>3f7705a</code>·<code>3527b88</code>·<code>d8158fb</code>)로 e퍼플 전자책 《웹앱에 바로 쓰는 영상 용어 30가지》 전 5권의 도서 허브 <code>/books/</code>가 섰다. <b>14파일 +1,194/−74줄</b> — HTML 800줄·JSON-LD <code>@graph</code> 11노드(BookSeries 1·Book 5·FAQPage 5문항), Book <code>sameAs</code> 15개(YES24·리디북스·알라딘 5권씩), 교보문고 미입점·밀리의서재 미확인은 제외. sitemap 54→<b>55 URL</b>, <code>llms.txt</code>·<code>llms-full.txt</code> 도서 블록, IndexNow 1차 55·재핑 61 URL 3곳 200, Actions 4회 모두 성공. <code>md_build.py</code>에 1줄 추가 후 범위 밖 md 17개 변경을 되돌림. 검색 인용은 미관측.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#GitHubPages</span><span>#GitHubActions</span><span>#Staging</span>
+          <span>#Pages배포</span><span>#DITAI3LEVEL</span><span>#앱제작실적</span><span>#가짜데이터</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
