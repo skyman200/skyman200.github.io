@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면 | 김강훈 교수</title>
+    <meta name="description" content="2026-10-08 15:30:24 → 11-01 22:24:18 KST, 24일 6시간 54분 사이의 커밋 29개·428파일 29,375,697바이트·74,617줄로 남은 비공개 운영 소스 skyman200/vibe-hackathon-src — &#x27;DIT 바이브코딩 해커톤 2026 신청·예선·심사 웹앱 소스(비공개 백업)&#x27;. Apps Script 백엔드 26파일 10,558줄·API 92개·함수 549개, 화면 46개 뷰 8,618줄(Preact·htm), 도구 36파일 11,779줄(judge·judge-browser·judge-finals·doc-pdf·finals-evidence), 시험 36파일 13,557줄·test() 283개·assert 3,001회. 대회가 끝난 뒤에 온 커밋: 마감 13:30 뒤 제출·미제출 팀 총점 -2점 감점(lateAfter·latePenalty·lateExempt), 마감 뒤 관리자 저장소 고침, 11-01 22:24 참여 확인 서명 #/sign(로그인 없이 이름·학번 + 손글씨 PNG, 가스 317줄·화면 327줄·시험 285줄, 15파일 +1,092/−13). 비밀값 0건(.secrets·gas/Secrets.js 이력 0·웹훅 실값 0), 다만 시험 픽스처에 실제 참가자로 보이는 이름 8명분·설정 기본값에 실제 팀명 1개가 남아 있음. 라이브 https://skyman200.github.io/vibe/ HTTP 200·177,574바이트·version.json id 4de183f9431c(12-04 09:22 KST 배포), 첫 화면 &#x27;18팀 접수 완료·72/100명·본선 14팀&#x27;. 2편(2026-11-08 개요) 뒤 첫 코드 실측. 라이브 GAS 실행·디스코드 발송·E2E·검색 색인은 미실행·미확인." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 해커톤, DIT 바이브코딩 해커톤, Google Apps Script, GAS, Preact, htm, 늦은 제출 감점, 참여 확인 서명, 손글씨 서명, #/sign, 심사 순서, 행사장 큰 화면, AI 코드 심사, judge-browser, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/vibe-hackathon-src/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/vibe-hackathon-src/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/vibe-hackathon-src/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면" />
+    <meta property="og:description" content="2026-10-08 15:30:24 → 11-01 22:24:18 KST, 24일 6시간 54분 사이의 커밋 29개·428파일 29,375,697바이트·74,617줄로 남은 비공개 운영 소스 skyman200/vibe-hackathon-src — &#x27;DIT 바이브코딩 해커톤 2026 신청·예선·심사 웹앱 소스(비공개 백업)&#x27;. Apps Script 백엔드 26파일 10,558줄·API 92개·함수 549개, 화면 46개 뷰 8,618줄(Preact·htm), 도구 36파일 11,779줄(judge·judge-browser·judge-finals·doc-pdf·finals-evidence), 시험 36파일 13,557줄·test() 283개·assert 3,001회. 대회가 끝난 뒤에 온 커밋: 마감 13:30 뒤 제출·미제출 팀 총점 -2점 감점(lateAfter·latePenalty·lateExempt), 마감 뒤 관리자 저장소 고침, 11-01 22:24 참여 확인 서명 #/sign(로그인 없이 이름·학번 + 손글씨 PNG, 가스 317줄·화면 327줄·시험 285줄, 15파일 +1,092/−13). 비밀값 0건(.secrets·gas/Secrets.js 이력 0·웹훅 실값 0), 다만 시험 픽스처에 실제 참가자로 보이는 이름 8명분·설정 기본값에 실제 팀명 1개가 남아 있음. 라이브 https://skyman200.github.io/vibe/ HTTP 200·177,574바이트·version.json id 4de183f9431c(12-04 09:22 KST 배포), 첫 화면 &#x27;18팀 접수 완료·72/100명·본선 14팀&#x27;. 2편(2026-11-08 개요) 뒤 첫 코드 실측. 라이브 GAS 실행·디스코드 발송·E2E·검색 색인은 미실행·미확인." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-30" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면" />
+    <meta name="twitter:description" content="대회 마감 10-30 13:30 뒤에 온 커밋 4개 — 늦은 제출 감점(2점)·마감 뒤 저장소 고침·감점 제외·11-01 22:24 손글씨 서명 #/sign. 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·함수 549개, 뷰 46개 8,618줄, 도구 36파일 11,779줄, test() 283개·assert 3,001회. 비밀값 0건, 시험 픽스처에 실참가자 이름 8세트. 라이브 /vibe/ 200·177,574바이트·18팀 72명." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/vibe-hackathon-src/#article",
+      "headline": "[바이브 코딩 실전기 54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면",
+      "alternativeHeadline": "커밋 29개·428파일 29,375,697바이트·74,617줄 — GAS 10,558줄·API 92개·함수 549개·뷰 46개 8,618줄·도구 36파일 11,779줄·test() 283개, 대회 마감 13:30 뒤 커밋 4개(늦은 제출 감점 2점·마감 뒤 저장소 고침·감점 제외·11-01 22:24 손글씨 서명 #/sign 15파일 +1,092/−13), 라이브 /vibe/ 200·177,574바이트·18팀 72명",
+      "description": "2026-10-08 15:30:24 → 11-01 22:24:18 KST, 24일 6시간 54분 사이의 커밋 29개·428파일 29,375,697바이트·74,617줄로 남은 비공개 운영 소스 skyman200/vibe-hackathon-src — 'DIT 바이브코딩 해커톤 2026 신청·예선·심사 웹앱 소스(비공개 백업)'. Apps Script 백엔드 26파일 10,558줄·API 92개·함수 549개, 화면 46개 뷰 8,618줄(Preact·htm), 도구 36파일 11,779줄(judge·judge-browser·judge-finals·doc-pdf·finals-evidence), 시험 36파일 13,557줄·test() 283개·assert 3,001회. 대회가 끝난 뒤에 온 커밋: 마감 13:30 뒤 제출·미제출 팀 총점 -2점 감점(lateAfter·latePenalty·lateExempt), 마감 뒤 관리자 저장소 고침, 11-01 22:24 참여 확인 서명 #/sign(로그인 없이 이름·학번 + 손글씨 PNG, 가스 317줄·화면 327줄·시험 285줄, 15파일 +1,092/−13). 비밀값 0건(.secrets·gas/Secrets.js 이력 0·웹훅 실값 0), 다만 시험 픽스처에 실제 참가자로 보이는 이름 8명분·설정 기본값에 실제 팀명 1개가 남아 있음. 라이브 https://skyman200.github.io/vibe/ HTTP 200·177,574바이트·version.json id 4de183f9431c(12-04 09:22 KST 배포), 첫 화면 '18팀 접수 완료·72/100명·본선 14팀'. 2편(2026-11-08 개요) 뒤 첫 코드 실측. 라이브 GAS 실행·디스코드 발송·E2E·검색 색인은 미실행·미확인.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브 센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, 해커톤, DIT 바이브코딩 해커톤, Google Apps Script, GAS, Preact, htm, 늦은 제출 감점, 참여 확인 서명, 손글씨 서명, #/sign, 심사 순서, 행사장 큰 화면, AI 코드 심사, judge-browser, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브센터",
+      "about": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "skyman200/vibe-hackathon-src",
+          "codeRepository": "https://github.com/skyman200/vibe-hackathon-src",
+          "programmingLanguage": "JavaScript",
+          "dateCreated": "2026-10-08T06:30:25Z",
+          "description": "DIT 바이브코딩 해커톤 2026 신청·예선·심사 웹앱 소스(비공개 백업) — Apps Script 백엔드 26파일 10,558줄, 화면 뷰 46개, 도구 36파일 11,779줄, 시험 36파일 13,557줄"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "DIT 바이브코딩 해커톤 2026",
+          "url": "https://skyman200.github.io/vibe/",
+          "applicationCategory": "EducationalApplication"
+        },
+        {
+          "@id": "https://skyman200.github.io/vibe-coding/hackathon/#article"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "54편 vibe-hackathon-src",
+          "item": "https://skyman200.github.io/vibe-coding/vibe-hackathon-src/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>54편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 54 &middot; vibe-hackathon-src (비공개 &middot; 비포크) — 2026-10-08 15:30:24 → 2026-11-01 22:24:18 KST &middot; 커밋 29개 &middot; 428파일 29,375,697바이트 &middot; 74,617줄 &middot; GAS 10,558줄 &middot; API 92개 &middot; 테스트 283개</p>
+        <h1>[바이브 코딩 실전기 54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면</h1>
+        <p class="subhead">"2026학년도 DIT 바이브코딩 해커톤"의 결과물 제출 마감은 <strong>2026-10-30 13:30 KST</strong>였습니다. 그런데 비공개 저장소 <code>skyman200/vibe-hackathon-src</code>의 마지막 커밋은 <strong>2026-11-01 22:24:18 KST</strong>입니다 — 마감을 2일 8시간 54분 넘긴 시각에, <strong>참여 확인 서명</strong> 15파일 +1,092/−13줄이 올라왔습니다. 그 앞의 10-30 14:01 커밋도 대회 중이 아니라 대회가 끝난 직후에 <strong>늦은 제출 감점</strong>을 넣은 것입니다. 이 글은 11월 8일 2편이 소개한 그 해커톤 플랫폼의 <strong>비공개 운영 소스 428파일 29,375,697바이트를 처음으로 한 파일씩 재 본 실측기</strong>입니다.</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> skyman200/vibe-hackathon-src (비공개·비포크) · 라이브 https://skyman200.github.io/vibe/ · 공개 화면 저장소 skyman200/vibe</div>
+          <div><strong>근거</strong> 커밋 29개(761949f→18ed4fa) · 428파일 29,375,697바이트 · 74,617줄 · 2026-12-30 KST 클론·코드·라이브 실측</div>
+          <div><strong>소스</strong> 비공개 저장소 1개 — 428파일 전수, 커밋 29개 통계·메시지, 라우트 92·함수 549·뷰 46·test() 283, 라이브 HTTP 200·version.json·v/builds.json, 2편(2026-11-08) 인용</div>
+          <div><strong>발행</strong> 2026년 12월 30일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 네 갈래를 섞지 않습니다. ① <strong>저장소 기록</strong> — 2026-12-30 KST에 <code>skyman200/vibe-hackathon-src</code>를 클론해 읽은 428파일 29,375,697바이트, 74,617줄, 커밋 29개의 통계·메시지. ② <strong>GitHub 기록</strong> — API가 돌려준 메타데이터(비공개·비포크·25,236KB·JavaScript·<code>has_pages: false</code>), 그리고 이 저장소가 화면을 올리는 공개 저장소 <code>skyman200/vibe</code>의 56커밋. ③ <strong>라이브</strong> — 같은 날 내려받아 확인한 <code>https://skyman200.github.io/vibe/</code>의 HTTP 200·177,574바이트와 <code>version.json</code>·<code>v/builds.json</code>·첫 화면 글자. ④ <strong>2편(2026-11-08)</strong> — <code>vibe-coding/hackathon/</code>에 적힌 개요와 숫자를 그대로 인용합니다. 라이브 Apps Script를 실행하거나, 디스코드로 알림을 보내거나, <code>npm test</code>·E2E를 돌리지는 <strong>않았습니다</strong>. 12-04에 한 번 더 배포된 화면(백업 뒤)의 달라진 내용도 보지 않았습니다.</p>
+
+        <p>2026-10-08 15:30:24 KST, 공개 화면(<code>skyman200/vibe</code>)이 태어난 지 10일 뒤에 비공개 저장소가 만들어졌습니다. 첫 커밋 <code>761949f</code>은 <strong>177파일 +18,530줄</strong>로 시작했습니다 — 운영 백엔드 v15, 화면 빌드 <code>2e4fbb0d6217</code> 기준. 마지막 커밋 <code>18ed4fa</code>은 2026-11-01 22:24:18 KST, <strong>15파일 +1,092/−13줄</strong>의 손글씨 서명이었습니다. 그 사이 첫 커밋부터 <strong>24일 6시간 53분 54초</strong>.</p>
+
+        <p>결과부터 적으면 이렇습니다. 커밋 29개는 9일(10-08·09·10·20·21·27·28·30, 11-01)에 나뉘어 있고, 합계 <strong>+81,018/−6,401줄</strong>(파일 손댄 횟수 810), 지금 남은 파일은 <strong>428개 29,375,697바이트</strong>입니다. 그 안에 Apps Script 백엔드 <strong>26파일 10,558줄</strong>(API <code>action</code> <strong>92개</strong>, 함수 <strong>549개</strong>), Preact·htm 화면 <strong>뷰 46개 8,618줄</strong>(벤더 제외 JS 56파일 9,914줄), Node 도구 <strong>36파일 11,779줄</strong>, 테스트 <strong>36파일 13,557줄</strong>(<code>test()</code> <strong>283개</strong>·<code>assert</code> <strong>3,001회</strong>)가 들어 있습니다. 문서는 65파일 20,980,517바이트 — PDF 6개만 14.2MB, 화면 그림 51장입니다. 글꼴(프리텐다드 subset 92개 woff2)까지 저장소에 들어 있어 저장소에서 가장 큰 파일은 PDF(3.4MB)이고, 한 줄이 가장 긴 문서는 <code>README.md</code>(130줄짜리 문서가 71,749바이트)입니다.</p>
+
+        <p>이 중 이 글이 가장 집중해서 보는 것은 <strong>대회가 끝난 뒤에 온 커밋 4개</strong>입니다. 10-30 14:01 늦은 제출 감점(55줄 +56/−8), 10-30 15:45 마감 뒤 관리자 저장소 고침(+18/−3), 10-30 15:56 감점하지 않을 팀 설정(+9/−1), 11-01 22:24 참여 확인 서명(+1,092/−13). 운영하다가 실제로 부딪힌 네 가지가 코드로 남아 있습니다.</p>
+
+        <h2><span class="idx">01</span>한눈에 — 커밋 29개, 428파일 29,375,697바이트, 2026-10-08 15:30:24 → 11-01 22:24:18 KST</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>2026-12-30 16:3x KST에 바로 잰 값</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/vibe-hackathon-src</code> · <strong>비공개</strong> · 비포크 · 라이선스 없음(<code>license: null</code>) · 만든 때 2026-10-08 15:30:25 KST · <code>pushed_at</code> 11-01 22:24:20 KST · size 25,236KB · 언어 JavaScript · 기본 브랜치 <code>main</code> · star 0 · fork 0 · 이슈 0 · 태그 0 · 브랜치 1 · <code>has_pages: false</code> · 설명 "DIT 바이브코딩 해커톤 2026 신청·예선·심사 웹앱 소스(비공개 백업)"</td></tr>
+            <tr><td>커밋</td><td><strong>29개</strong> — <code>761949f</code>(10-08 15:30:24) → <code>18ed4fa</code>(11-01 22:24:18), <strong>24일 6시간 53분 54초</strong> · 합계 <strong>+81,018/−6,401</strong> · 파일 손댄 횟수 810 · 머지 0 · 작성자 <code>skyman200</code>(naver.com 28·noreply 1) · 9일에 나뉨(10-30에 8개)</td></tr>
+            <tr><td>파일</td><td><strong>428개 · 29,375,697바이트 · 텍스트 74,617줄</strong> — woff2 92 · js 84 · mjs 67 · png 52 · md 41 · json 20 · ts 13 · pdf 7 · css 6 · svg 6 · tsx 4 · py 4 · command 3 · webp 3 · zip 2 · prisma 2 · txt 2 · docx·hwpx·html·ico·crt 1씩 · 확장자 없음 13</td></tr>
+            <tr><td>백엔드</td><td>Apps Script <strong>26파일 10,558줄</strong> + <code>appsscript.json</code> 16줄 · <code>Api.js</code> 라우트 <strong>92개</strong> · <code>function</code> <strong>549개</strong> · 열린 요청(<code>OPEN_ACTIONS</code>) 12개 · 최대 <code>Admin.js</code> 1,067 · <code>AppPdf.js</code> 1,046 · <code>PrelimJudge.js</code> 801 · <code>Prelim.js</code> 792 · <code>Team.js</code> 704 · <code>Integrity.js</code> 658</td></tr>
+            <tr><td>화면</td><td><code>web/</code> 167파일 4,678,089바이트 — 뷰 <strong>46개 8,618줄</strong>, 자체 모듈 8개, 벤더 제외 JS <strong>56파일 9,914줄</strong>, CSS 6파일 1,114줄, <code>preact-htm.js</code> + 프리텐다드 subset 92 woff2 · <code>web/index.html</code> 7,381바이트 96줄(CSP·noindex·modulepreload 55)</td></tr>
+            <tr><td>도구</td><td><code>tools/</code> <strong>36파일 11,779줄</strong> 718,284바이트 — 예선 채점 <code>judge.mjs</code>·<code>judge-browser.mjs</code>·<code>judge-run.mjs</code>·<code>judge-guard.mjs</code>, 본선 <code>judge-finals*.mjs</code> 15개, <code>doc-pdf.mjs</code>, <code>finals-evidence.mjs</code>, <code>build-pages.mjs</code>, <code>publish-pages.mjs</code>, <code>publish-starter.mjs</code>, <code>clasp-login.mjs</code>, <code>make-secrets.mjs</code>, 파이썬 4개</td></tr>
+            <tr><td>시험</td><td><code>test/</code> <strong>36파일 13,557줄</strong> 919,101바이트 — <code>test()</code> <strong>283개</strong> · <code>assert</code> <strong>3,001회</strong> · <code>gas-harness.mjs</code>(Node vm에서 <code>gas/*.js</code> 실제 실행) · <code>e2e/run.mjs</code> 1,427줄 · <code>e2e/live.mjs</code> 234 · <code>e2e/load.mjs</code> 198</td></tr>
+            <tr><td>문서·시작 저장소</td><td><code>docs/</code> 65파일 20,980,517바이트(md 6 · pdf 6 = 14.2MB · 화면 그림 png 51 · 인쇄 CSS 2) · <code>starter/</code> 56파일 12,843줄(Next.js 16·Prisma 7·Supabase 뼈대 v2) · <code>nextjs-supabase-starter/</code> 30파일 9,675줄(원판) · zip 2개</td></tr>
+            <tr><td>대회가 끝난 뒤의 커밋</td><td>10-30 14:01 <code>ea25139</code> 늦은 제출 감점(+56/−8) · 10-30 15:45 <code>5e0fcd9</code> 마감 뒤 관리자 저장소 고침(+18/−3) · 10-30 15:56 <code>d47f12b</code> 감점 제외 팀(+9/−1) · <strong>11-01 22:24 <code>18ed4fa</code> 참여 확인 서명(+1,092/−13, 15파일)</strong></td></tr>
+            <tr><td>라이브</td><td><code>https://skyman200.github.io/vibe/</code> <strong>HTTP 200 · 177,574바이트</strong> · <code>last-modified</code> 12-04 09:22 KST · <code>version.json</code> <code>{"id":"4de183f9431c","at":"2026-12-04T00:21:53.677Z"}</code> · <code>v/builds.json</code> 빌드 6개 · 첫 화면 미리 그린 글자 <strong>"18팀 접수 완료 · 72 / 100명 · 본선 진출 14팀"</strong> · <code>noindex</code></td></tr>
+            <tr><td>공개 경계</td><td>화면은 공개 저장소 <code>skyman200/vibe</code>(486파일·56커밋, 2026-09-28 → 12-04)에 있다 · <strong>비공개 백업에는 백엔드(GAS)·도구·시험·문서·시작 저장소가 들어 있다</strong> — 이 글의 새 부분</td></tr>
+            <tr><td>보안·비밀</td><td><code>.secrets/</code>·<code>gas/Secrets.js</code> 이력 0건(29커밋 전체) · 디스코드 웹훅 실값 0건 · 배포 URL 1건(공개 사이트가 쓰는 공개 주소) · 배포 스크립트 ID 1건(<code>.clasp.json</code>) · <strong>실제 참가자로 보이는 이름·팀명·학과 8세트가 시험 픽스처에</strong> · <strong>실제 팀명 1개가 설정 기본값에</strong></td></tr>
+            <tr><td>검증 한계</td><td>라이브 GAS 실행·디스코드 발송·브라우저 E2E·<code>npm test</code> <strong>미실행</strong> · 12-04 배포 이후 변경 <strong>미확인</strong> · 검색 색인 <strong>미확인</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>이 글의 한 문장</strong>: 대회 마감(10-30 13:30) 뒤에 온 커밋 4개 — 감점·저장소 고침·감점 제외·손글씨 서명 — 를 포함해, 비공개 운영 소스 428파일 29,375,697바이트가 24일 6시간 54분 동안 커밋 29개로 쌓인 기록입니다.</li>
+            <li><strong>한 일</strong>: 2026-12-30 KST <code>skyman200/vibe-hackathon-src</code>를 클론해 428파일 전수(줄·바이트·확장자·디렉터리), 커밋 29개 통계·메시지, <code>gas/Api.js</code> 라우트 92개와 <code>gas/*.js</code> 549함수, 뷰 46개, <code>test/*.test.mjs</code>의 <code>test()</code> 283개·<code>assert</code> 3,001회를 셌습니다. 29커밋 전체에서 비밀값·개인정보를 검색하고, 라이브 <code>/vibe/</code>의 HTTP·<code>version.json</code>·<code>v/builds.json</code>·첫 화면을 내려받아 대조했습니다.</li>
+            <li><strong>직접 해 본 것</strong>: 클론, 전수 계산, 커밋 29개 표, <code>.gitignore</code>·제외 이력(<code>git log --all --name-only</code>) 확인, 라이브 HTTP 200·바이트·JSON 2개·첫 화면 글자, 공개 화면 저장소 56커밋·486파일 조회.</li>
+            <li><strong>못 해 본 것 / 하지 않은 것</strong>: 라이브 Apps Script 요청, 디스코드 알림 발송, <code>npm test</code>·E2E·부하 시험 실행, 저장소의 스크립트로 화면 빌드 재현, 12-04 배포의 변경 내용, 검색엔진 색인 여부.</li>
+        </ul>
+
+        <h2><span class="idx">02</span>왜 이 저장소인가 — 2편은 개요였고, 이번은 비공개 소스다</h2>
+
+        <p>11월 8일 2편 <code>hackathon</code>은 "단 하나의 URL로 끝낸 교내 해커톤 — 3만 줄 풀스택과 42회 AI 코드 심사 파이프라인"이라는 개요 소개글이었습니다. 그 글이 적은 숫자(약 3만 줄 — 백엔드 8,660·화면 6,890·도구 5,653·테스트 9,166, 77개 API, 11개 화면, 185개 테스트)는 문자 그대로 읽기 좋은 요약이었고, GitHub 연동 전에 쓰였습니다. 그 뒤로 이 해커톤 플랫폼의 <strong>비공개 소스</strong>가 정밀 실측된 적은 한 번도 없었습니다.</p>
+
+        <table>
+          <thead><tr><th>갈래</th><th>어디에 있나</th><th>이 글에서</th></tr></thead>
+          <tbody>
+            <tr><td>화면(정적 파일·배포)</td><td><strong>공개</strong> <code>skyman200/vibe</code> · 486파일 · 56커밋 · GitHub Pages</td><td>라이브 HTTP와 빌드 6개만 확인</td></tr>
+            <tr><td>백엔드(GAS) · 도구 · 시험 · 문서 · 시작 저장소</td><td><strong>비공개</strong> <code>skyman200/vibe-hackathon-src</code> · 428파일</td><td><strong>전수 실측 — 이 글의 본문</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>공개/비공개 경계</strong> — 공개 저장소 <code>skyman200/vibe</code>에는 화면 파일만 있습니다(<code>index.html</code>·<code>assets/</code> 156·<code>v/</code> 빌드 323·<code>forms/</code> 3·<code>og.png</code>·<code>version.json</code>). 이 비공개 백업은 그 화면을 만드는 <strong>원본</strong> — <code>gas/</code>(Apps Script 26파일), <code>tools/</code>(채점 도구 36파일), <code>test/</code>(시험 36파일), <code>docs/</code>(안내서 65파일), <code>starter/</code>(본선 시작 저장소), <code>web/</code>(화면 소스) — 을 한곳에 모은 것입니다. 그래서 이 백업만 읽으면 "화면이 어떻게 동작하는가"가 아니라 <strong>"운영자가 무엇을 어떻게 처리하고, 무엇을 시험했는가"</strong>가 보입니다.</li>
+            <li><strong>비공개로 둔 이유는 비밀값이다</strong> — <code>.gitignore</code> 첫 줄이 "비밀값 — 절대 커밋 금지"로 시작해 <code>.secrets/</code>·<code>gas/Secrets.js</code>를 뺍니다. <code>gas/Secrets.js</code>(관리자 코드 해시)와 <code>.secrets/</code>(관리자 코드 원문·디스코드 웹훅·AI 게이트웨이 키)는 <strong>29커밋 어디에도 들어 있지 않습니다</strong>(아래 13절).</li>
+            <li><strong>README가 스스로 말한다</strong> — "소스 백업: 비공개 저장소 skyman200/vibe-hackathon-src. git 기록은 외장 디스크(exFAT)가 아닌 <code>~/.vibe-hackathon-src.git</code> 에 있고 작업 폴더는 이 폴더다". 커밋 메시지마다 꼬리표가 붙습니다 — <code>(GAS @41, vibe-starter b29f421, Pages 0bd67f8)</code>처럼 <strong>백엔드 버전·시작 저장소 커밋·화면 빌드</strong> 세 가지를 한 줄에 적습니다.</li>
+            <li><strong>2편과 이 글의 숫자는 비교하지 않습니다</strong> — 2편의 8,660·6,890·5,653·9,166은 집계 시점과 방법이 이번 클론과 다릅니다. 이 글은 <strong>11-01 22:24의 <code>main</code>을 클론해 센 값</strong>(10,558·9,914·11,779·13,557줄, 라우트 92·뷰 46·<code>test()</code> 283)만 적습니다. 그 뒤 12-04에 화면 한 번 더 배포됐지만, 그 변경은 이 백업 밖입니다(14절).</li>
+        </ul>
+
+        <blockquote>"2편은 이 플랫폼이 무엇인지 소개했고, 54편은 그 플랫폼의 비공개 소스 428파일을 열어 29커밋을 하나씩 읽은 글이다."</blockquote>
+
+        <h2><span class="idx">03</span>24일의 기록 — 커밋 29개</h2>
+
+        <table>
+          <thead><tr><th>#</th><th>커밋</th><th>시각 (KST)</th><th>메시지 (앞부분)</th><th>파일</th><th>+/−</th><th>꼬리표</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>761949f</code></td><td>10-08 15:30</td><td>DIT 바이브코딩 해커톤 웹앱 소스(운영 백엔드 v15, 화면 2e4fbb0d6217 기준)</td><td>177</td><td>+18,530/−0</td><td>—</td></tr>
+            <tr><td>2</td><td><code>03e7dcb</code></td><td>10-08 16:40</td><td>시작 저장소(starter/·publish-starter)·README 점검을 제목 아래 내용 기준으로·지침서</td><td>14</td><td>+449/−25</td><td>—</td></tr>
+            <tr><td>3</td><td><code>837af58</code></td><td>10-08 16:59</td><td>README 점검 보강(Fable 재검토 반영) · 운영 백엔드 v16</td><td>5</td><td>+37/−9</td><td>v16</td></tr>
+            <tr><td>4</td><td><code>69be47f</code></td><td>10-09 10:54</td><td>v17: 예선 심사(심사 묶음·채점·선발 확정·본선 발표)·진행지침서 개정·P03 체육대회 점수판·시작 저장소 교체</td><td>40</td><td>+2,837/−265</td><td>v17</td></tr>
+            <tr><td>5</td><td><code>4b6a394</code></td><td>10-09 11:01</td><td>지침서 문구 정리(따로다→별개다) · PDF 재생성</td><td>2</td><td>+1/−1</td><td>—</td></tr>
+            <tr><td>6</td><td><code>93d00d1</code></td><td>10-09 15:22</td><td>강사 교육 콘솔(#/teach)·교육 따라 하기(#/lesson)·지침서 90분판: 조교 없이 강사 혼자 버튼으로 진행</td><td>31</td><td>+1,881/−311</td><td>—</td></tr>
+            <tr><td>7</td><td><code>7ca8458</code></td><td>10-09 18:10</td><td>예선 채점기: claude -p → AI-ONE 호출로 교체 — 줄 번호·무작위 경계 줄, json_schema 답, 429 대기·5분 제한</td><td>8</td><td>+389/−194</td><td>—</td></tr>
+            <tr><td>8</td><td><code>a230df3</code></td><td>10-09 19:42</td><td>예선 채점기 재검토 반영: 키 가린 뒤 자르기·400/413/422 안내·한도 대기 1초·변형 검사 시험</td><td>4</td><td>+80/−12</td><td>—</td></tr>
+            <tr><td>9</td><td><code>cc67edb</code></td><td>10-09 20:55</td><td>접수 마감 뒤 공개 화면에서 '팀 구성 중' 숨김 · clasp 로그인 도구(Cloud 범위 없이)</td><td>6</td><td>+241/−5</td><td>—</td></tr>
+            <tr><td>10</td><td><code>9537413</code></td><td>10-10 11:27</td><td>쉬운 예선: 앱 주소·공개 GitHub 하나 이상 + 앱 소개·만든 과정, 서버가 앱 주소 확인(리디렉트 5번)·지문 v1 · 심사 묶음 v2 · gjc 채점 도구 · AI-ONE 채점기 삭제</td><td>43</td><td>+4,184/−1,733</td><td>—</td></tr>
+            <tr><td>11</td><td><code>1911961</code></td><td>10-10 11:33</td><td>지침서 PDF 다시 만듦(20261010판 사본과 같은 것)</td><td>1</td><td>+0/−0</td><td>—</td></tr>
+            <tr><td>12</td><td><code>d3176f7</code></td><td>10-10 11:57</td><td>채점 지침: 리허설(한 팀 1회차 실제 채점, 22분) 메모 반영</td><td>1</td><td>+8/−6</td><td>—</td></tr>
+            <tr><td>13</td><td><code>86e8866</code></td><td>10-10 13:26</td><td>디스코드 알림: 접수한 팀의 참가자 활동도 개인정보·제출 주소 없이 알림 · GAS v19 · Pages 9046cb9</td><td>6</td><td>+409/−31</td><td>v19 · 9046cb9</td></tr>
+            <tr><td>14</td><td><code>e06001b</code></td><td>10-10 20:07</td><td>교육 시작·예선 마감 디스코드 알림(마감 7분 유예), 접수 마감 뒤 출전 포기 막기</td><td>13</td><td>+364/−40</td><td>@20 · 5aa4980</td></tr>
+            <tr><td>15</td><td><code>dd95b92</code></td><td>10-20 14:21</td><td>본선 운영: 저장소 등록 → 만족도 조사(드라이브 시트) → 최종 제출, 멘토 화면·멘토링 요청, 현황판 TV, 관리자 본선 탭</td><td>34</td><td>+2,709/−139</td><td>—</td></tr>
+            <tr><td>16</td><td><code>5bc97d3</code></td><td>10-20 19:34</td><td>본선 AI 코드 심사: 서버 마스킹 묶음 → 운영자 컴퓨터 gjc 3회 채점 → 점수 올리기</td><td>25</td><td>+2,491/−218</td><td>—</td></tr>
+            <tr><td>17</td><td><code>bba4af3</code></td><td>10-21 01:10</td><td>본선 AI 코드 심사: 버튼만 누르는 채점 도우미(AI-code-judge.command)</td><td>20</td><td>+2,420/−867</td><td>@23 · ea2cd41</td></tr>
+            <tr><td>18</td><td><code>49ae697</code></td><td>10-21 16:48</td><td>본선 AI 코드 심사: 관리자 화면 버튼으로 채점(도우미는 화면 없는 LaunchAgent 서비스)</td><td>25</td><td>+1,519/−707</td><td>—</td></tr>
+            <tr><td>19</td><td><code>2cb8b9a</code></td><td>10-27 11:09</td><td>본선 AI 코드 심사: 새 기준표(6항목 50)·심사용 계정·AI 써 보기·측정, 본선 운영 보강</td><td>175</td><td>+24,757/−1,265</td><td>@28 · 563030e</td></tr>
+            <tr><td>20</td><td><code>7e5b6b7</code></td><td>10-28 11:50</td><td>본선 시작 저장소 v2(Next.js 16·Prisma 7·Supabase 뼈대) 적용: Prisma 인증서 중계, 비밀값 가리개 보강</td><td>81</td><td>+13,218/−275</td><td>@30 · 9c8446c</td></tr>
+            <tr><td>21</td><td><code>ccea73f</code></td><td>10-30 05:17</td><td>대형 화면 모션그래픽(현황판 LED·3D 배경)·수상 팀 고르기·시상식 화면, 연습은 관리자만</td><td>30</td><td>+2,487/−133</td><td>@31 · 634fba3</td></tr>
+            <tr><td>22</td><td><code>58410d2</code></td><td>10-30 09:54</td><td>관리자 화면 맨 위 「행사장 큰 화면」: 실전 모션그래픽 켜기·끄기·행사장 화면 열기·시상식</td><td>6</td><td>+94/−42</td><td>@31 · e743f3a</td></tr>
+            <tr><td>23</td><td><code>350dd06</code></td><td>10-30 10:40</td><td>행사장 큰 화면 실전 고르기: 장면(시간표대로·제출 마감!·심사 중·수상 축하)·심사 팀·심사위원 이름</td><td>14</td><td>+335/−34</td><td>@32 · 6d49b5b</td></tr>
+            <tr><td>24</td><td><code>deb144f</code></td><td>10-30 11:14</td><td>심사 순서: 끌어 놓기 · 단톡방 글 붙여 넣기 · 심사위원 화면도 그 순서</td><td>16</td><td>+388/−60</td><td>@34 · 6cbcdff</td></tr>
+            <tr><td>25</td><td><code>267d442</code></td><td>10-30 11:37</td><td>심사 탭 표도 심사 순서: 코드 심사 표·최종 결과(점수 같거나 없으면)</td><td>4</td><td>+15/−4</td><td>@35 · ae4818f</td></tr>
+            <tr><td>26</td><td><code>ea25139</code></td><td><strong>10-30 14:01</strong></td><td><strong>늦은 제출 감점: 원래 마감 뒤 최종 제출·미제출 팀 총점 감점</strong></td><td>8</td><td>+56/−8</td><td>@36 · 3fb339a</td></tr>
+            <tr><td>27</td><td><code>5e0fcd9</code></td><td>10-30 15:45</td><td>마감 뒤 관리자 저장소 고침: 최종 제출 기록 유지</td><td>2</td><td>+18/−3</td><td>@37 · 3fb339a</td></tr>
+            <tr><td>28</td><td><code>d47f12b</code></td><td>10-30 15:56</td><td>늦은 제출 감점: 감점하지 않을 팀 설정·(팀명 1개) 제외</td><td>4</td><td>+9/−1</td><td>@39 · 54406c7</td></tr>
+            <tr><td>29</td><td><code>18ed4fa</code></td><td><strong>11-01 22:24</strong></td><td><strong>참여 확인 서명: #/sign 로그인 없이 이름·학번+손글씨 서명, 「내 신청」 다시 서명, 관리자 [서명] 탭, 디스코드 서명/남은 사람 연번 알림</strong></td><td>15</td><td>+1,092/−13</td><td>@41 · 0bd67f8</td></tr>
+            <tr><td></td><td><strong>합계</strong></td><td><strong>24일 6시간 53분 54초</strong></td><td></td><td><strong>810</strong></td><td><strong>+81,018/−6,401</strong></td><td>v15→@41</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>커밋 시각은 KST</strong>이고, 1번은 <code>2e4fbb0d6217</code> 빌드, 마지막은 <code>0bd67f8</code> 배포를 가리킵니다. 커밋 메시지 꼬리의 <code>@41</code>은 Apps Script <strong>배포 버전 41</strong>을 뜻합니다 — 첫 커밋의 v15에서 41까지, 24일 동안 백엔드만 26번 넘게 다시 배포된 셈입니다.</li>
+            <li><strong>본선 이틀(10-29·30)에 커밋이 가장 많다</strong> — 10-30 하루에 <strong>8커밋</strong>(05:17 → 15:56). 새벽 5시 17분의 행사장 큰 화면, 9시 54분·10시 40분의 장면 고르기, 11시 14분·11시 37분의 심사 순서, 14시 01분의 늦은 제출 감점(마감 13:30 직후), 15시 45분·15시 56분의 저장소 고침·감점 제외. 행사가 진행되는 동안 코드를 고치고 다시 배포한 기록입니다.</li>
+            <li><strong>가장 긴 침묵은 9일 18시간</strong> — <code>e06001b</code>(10-10 20:07) → <code>dd95b92</code>(10-20 14:21). 그 사이 행사 준비가 멈춘 게 아니라, 다음 큰 덩어리(본선 운영 34파일 +2,709)를 한 커밋에 모은 것입니다. 그다음 간격은 <code>49ae697</code>(10-21 16:48) → <code>2cb8b9a</code>(10-27 11:09) 5일 18시간, 10-28 11:50 → 10-30 05:17 1일 17시간.</li>
+            <li><strong>가장 큰 커밋 셋</strong> — <code>761949f</code> 177파일 +18,530(첫 백업), <code>2cb8b9a</code> 175파일 +24,757/−1,265(본선 AI 코드 심사 기준표·측정·써 보기), <code>7e5b6b7</code> 81파일 +13,218/−275(시작 저장소 v2). 셋을 합치면 53,505줄로 전체 증가의 66%입니다.</li>
+            <li><strong>사라진 파일 13개</strong> — 역대 경로 441개 가운데 지금 428개. <code>starter/</code>의 v1 화면(<code>index.html</code>·<code>app.js</code>·<code>data.js</code>·<code>server.js</code>·<code>public/*</code>), 예선 채점기의 <code>test/fake-aione.mjs</code>·<code>test/fake-claude.mjs</code>, <code>tools/judge-prompt.mjs</code>·<code>tools/judge-finals-app.html</code>이 삭제됐습니다. AI-ONE 게이트웨이 채점기(7~8번 커밋)가 10-10 <code>9537413</code>에서 <strong>통째로 사라진</strong> 것이 가장 큰 방향 전환입니다.</li>
+        </ul>
+
+        <h2><span class="idx">04</span>저장소의 지도 — 428파일 29,375,697바이트는 어디에 있나</h2>
+
+        <table>
+          <thead><tr><th>위치</th><th>파일</th><th>줄</th><th>바이트</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><code>gas/</code></td><td>27</td><td>10,574</td><td>616,047</td><td>Apps Script 백엔드 26파일 + <code>appsscript.json</code> — <code>Admin</code>·<code>Api</code>·<code>AppForm</code>·<code>AppPdf</code>·<code>Config</code>·<code>Departments</code>·<code>Files</code>·<code>Finals</code>·<code>FinalsJudge</code>·<code>FormFonts</code>·<code>FormTemplate</code>·<code>Github</code>·<code>Integrity</code>·<code>Judge</code>·<code>MentorLog</code>·<code>Notify</code>·<code>Prelim</code>·<code>PrelimJudge</code>·<code>PrelimTasks</code>·<code>Scoring</code>·<code>Security</code>·<code>Sign</code>·<code>Store</code>·<code>Survey</code>·<code>Team</code>·<code>Validate</code></td></tr>
+            <tr><td><code>web/</code></td><td>167</td><td>11,297</td><td>4,678,089</td><td>화면 소스 — <code>assets/views/</code> 뷰 46 · <code>assets/</code> 모듈 8 · <code>api/</code>(Vercel 함수 2) · <code>forms/</code>(신청서 hwpx·docx·pdf) · <code>assets/vendor/</code>(preact-htm + 프리텐다드 subset 92 woff2) · <code>index.html</code> · <code>og.png</code></td></tr>
+            <tr><td><code>test/</code></td><td>36</td><td>13,557</td><td>919,101</td><td>단위 시험 26파일(<code>test()</code> 283) + <code>e2e/</code> 3 + 하네스(<code>gas-harness</code>·<code>fake-gjc</code>·<code>fake-measure</code>·<code>fake-browser</code>·<code>finals-fixtures</code>) + <code>fixtures/</code></td></tr>
+            <tr><td><code>tools/</code></td><td>36</td><td>11,779</td><td>718,284</td><td>채점 도구·빌더·배포·증거·PDF — <code>judge.mjs</code>·<code>judge-browser.mjs</code>·<code>judge-run.mjs</code>·<code>judge-guard.mjs</code>·<code>judge-trial-mcp.mjs</code>, <code>judge-finals*.mjs</code> 15개, <code>doc-pdf.mjs</code>, <code>finals-evidence.mjs</code>, <code>build-pages.mjs</code>, <code>publish-pages.mjs</code>, <code>publish-starter.mjs</code>, <code>clasp-login.mjs</code>, <code>make-secrets.mjs</code>, <code>dev-server.mjs</code>, <code>nds_departments.py</code>·<code>make_forms.py</code>·<code>make_pdf_fonts.py</code>·<code>make_og.py</code>, <code>JUDGING.md</code>·<code>JUDGING-FINALS.md</code></td></tr>
+            <tr><td><code>docs/</code></td><td>65</td><td>2,058</td><td>20,980,517</td><td>안내서 6편(md + pdf) + 화면 그림 51장 + 인쇄 CSS 2 — <code>prelim-training-guide</code>(90분 교육), <code>finals-submit-guide</code>(23장), <code>finals-mentor-guide</code>(15장), <code>finals-judge-guide</code>(10장), <code>finals-lecturer-guide</code>(3장), <code>finals-lecturer-boilerplate-reply</code></td></tr>
+            <tr><td><code>starter/</code></td><td>56</td><td>12,843</td><td>641,134</td><td>본선 시작 저장소 v2 — Next.js 16·TypeScript·Prisma 7·Supabase 뼈대, <code>certs/supabase-ca.crt</code>, <code>src/lib/prisma-tls-relay.ts</code>(맥 Prisma CLI 인증서 중계), <code>docs/</code> 10편, <code>plans/</code></td></tr>
+            <tr><td><code>nextjs-supabase-starter/</code></td><td>30</td><td>9,675</td><td>355,837</td><td>강사님이 받은 원판(55개 파일 중 30개가 바뀌며 v2로) — 비교용으로 함께 둠</td></tr>
+            <tr><td>루트</td><td>11</td><td>2,834</td><td>466,688</td><td><code>README.md</code> 71,749바이트 130줄 · <code>.clasp.json</code> · <code>.gitignore</code> · <code>.claspignore</code> · <code>AI-code-judge.command</code> 3종 · <code>package.json</code> · <code>package-lock.json</code> · zip 2개(261028·nextjs)</td></tr>
+            <tr><td><strong>합계</strong></td><td><strong>428</strong></td><td><strong>74,617</strong></td><td><strong>29,375,697</strong></td><td></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>무게의 70%는 그림과 글꼴이다</strong> — <code>docs/</code>만 20,980,517바이트(전체의 71%)이고, 그중 PDF 6개 14.2MB(<code>finals-submit-guide.pdf</code> 3.4MB·<code>finals-lecturer-guide.pdf</code> 3.1MB·<code>finals-mentor-guide.pdf</code> 3.0MB)와 화면 그림 51장 6.4MB입니다. 코드(GAS + 화면 + 도구 + 시험)는 약 5만 3천 줄로 3MB가 안 됩니다.</li>
+            <li><strong>글꼴 92개가 저장소 안에 있다</strong> — <code>web/assets/vendor/pretendard/</code>의 <code>PretendardVariable.subset.0~91.woff2</code> 2,957,724바이트. 공개 화면이 jsDelivr 대신 같은 주소에서 받게 하려는 것으로, README는 "글꼴(Pretendard)은 jsDelivr 대신 같은 주소에서 받는다"고 적습니다.</li>
+            <li><strong><code>.github/</code> 워크플로가 없다</strong> — 이 백업에는 CI 설정이 없습니다. 시험은 <code>npm test</code>(<code>node --test test/*.test.mjs</code>), 화면 배포는 <code>node tools/publish-pages.mjs</code>를 운영자 컴퓨터에서 직접 돌리는 방식입니다. 커밋 메시지 꼬리의 <code>Pages 0bd67f8</code>은 공개 저장소 <code>skyman200/vibe</code>에 올라간 커밋 해시입니다.</li>
+            <li><strong><code>.clasp.json</code>이 백엔드의 주소를 가리킨다</strong> — <code>rootDir: "gas"</code>, <code>scriptId</code>는 Apps Script 프로젝트 ID(README에도 1건). 비밀값이 아니라 프로젝트를 가리키는 식별자이고, 배포 URL은 <code>web/assets/endpoints.js</code> 한 곳에서 관리합니다("배포 주소(한 곳에서만 관리)").</li>
+        </ul>
+
+        <h2><span class="idx">05</span>백엔드 — Apps Script 26파일 10,558줄, API 92개, 함수 549개</h2>
+
+        <p>백엔드는 Google Apps Script 하나(<code>executeAs: USER_DEPLOYING</code>, <code>access: ANYONE_ANONYMOUS</code>, V8, 시간대 Asia/Seoul, 스코프 4개 — spreadsheets·drive·script.external_request·script.scriptapp)입니다. <code>gas/Api.js</code> <code>doPost</code>가 <code>action</code> 하나로 길을 찾습니다.</p>
+
+        <ul>
+            <li><strong>라우트 92개</strong> — <code>config</code>·<code>board</code>·<code>stage</code>(공개 3)부터 <code>teamCreate</code>·<code>teamJoin</code>·<code>teamSubmit</code>·<code>meUpdate</code>·<code>meWithdraw</code>, <code>prelimStart</code>·<code>prelimSubmit</code>, <code>judgeLogin</code>·<code>judgeScore</code>, <code>teachLogin</code>·<code>teachPrelim</code>, <code>mentorLogin</code>·<code>mentorHelp</code>·<code>mentorVisit</code>, <code>surveySubmit</code>·<code>finalSubmit</code>, <code>signSubmit</code>·<code>signOpen</code>, 그리고 <code>admin*</code> <strong>53개</strong>(<code>adminBoard</code>·<code>adminSettings</code>·<code>adminPrelimBundle</code>·<code>adminFinalsBundle</code>·<code>adminResults</code>·<code>adminAwards</code>·<code>adminStage</code>·<code>adminSigns</code>·<code>adminPurge</code>·<code>adminExport</code> …)입니다.</li>
+            <li><strong>로그인 없이 부를 수 있는 요청은 12개뿐</strong> — <code>OPEN_ACTIONS = ['config','board','stage','teamCreate','invitePreview','teamJoin','login','judgeLogin','teachLogin','mentorLogin','adminLogin','signOpen']</code>. 나머지 80개는 서명 토큰이 없으면 <strong>전역 잠금에 닿기 전에</strong> <code>AUTH</code>로 잘립니다("위조 토큰이 전역 잠금 대기열에 끼지 못하게").</li>
+            <li><strong>원본은 시트가 아니라 스크립트 속성</strong> — README는 "시트를 원본으로 쓰면 쓰기마다 전역 잠금을 약 3초 잡아 동시 신청이 몇 분씩 밀렸다. 속성 저장소는 잠금을 0.1초대로 줄인다"고 적습니다. 구글 스프레드시트는 5분 트리거가 갱신하는 <strong>보기용 사본</strong>, 감사 기록은 별도 시트입니다.</li>
+            <li><strong>모든 답에 <code>action</code>을 싣는다</strong> — 10-08에 화면이 "설정·참가현황을 빈 답으로 깨뜨리던" 사고의 원인은, 화면이 보낸 POST가 앞단에서 본문 없는 GET으로 바뀌어 도착해 <code>doGet</code>의 답(<code>{ok:true,service,time}</code>)을 성공으로 받아 버린 것이었습니다(README가 원인으로 적음). 그래서 <code>doPost</code>는 성공·실패 모든 답에 요청 이름 <code>action</code>을 마지막에 덧붙이고, 화면(<code>lib.js</code>·<code>retry.js</code>)과 공개 읽기 Vercel 함수(<code>web/api/public.js</code>)는 <strong>보낸 요청과 <code>action</code>이 같은 답만</strong> 받습니다. <code>doGet</code>은 이제 <code>BUSY</code>로만 답하고, 받은 주소 인자 중 <code>action</code>·<code>via</code>만 값까지 돌려줍니다(비밀번호가 보고로 나가지 않게).</li>
+            <li><strong>공개 읽기 캐시 3개</strong> — <code>PUBLIC_CACHE_SEC = { config: 30, board: 20, stage: 3 }</code>초. 답의 모양을 바꾸면 캐시 키 머리(<code>publicCacheKey_</code> → <code>'a1:' + action</code>)도 바꾸는 규칙이 코드 주석에 있습니다.</li>
+            <li><strong>큰 파일 둘</strong> — <code>Admin.js</code> 1,067줄(관리자 화면 처리)과 <code>AppPdf.js</code> 1,046줄. <code>AppPdf.js</code>는 한글 양식 PDF를 한컴오피스 배치 규칙대로 그리는 코드(글꼴 내장·줄 나눔·칸 나눔)이고, <code>FormFonts.js</code> 14줄·<code>FormTemplate.js</code> 8줄은 자동 생성된 데이터입니다(README "손대지 않는다").</li>
+            <li><strong>트리거는 둘</strong> — 5분마다 신청서 파일 점검·사본 동기화(<code>syncSheets</code>), 제출 마감 1초 뒤 한 번 마감 커밋 기록(<code>pinAtDeadline</code>). 트리거는 그때의 배포 버전 코드로 돌기 때문에, 백엔드를 새로 배포하면 편집기에서 <code>setup</code>을 한 번 실행해 Head로 돌게 합니다.</li>
+        </ul>
+
+        <h2><span class="idx">06</span>화면 — 뷰 46개 8,618줄, Preact·htm, 빌드마다 <code>v/&lt;해시&gt;/</code></h2>
+
+        <p>화면은 프레임워크 빌드가 아니라 브라우저가 ES 모듈을 그대로 읽는 구조입니다. <code>web/assets/vendor/preact-htm.js</code> 하나로 컴포넌트를 그리고, 화면마다 파일 하나(<code>assets/views/*.js</code>)입니다.</p>
+
+        <ul>
+            <li><strong>뷰 46개</strong> — 참가자(<code>home</code>·<code>apply</code>·<code>board</code>·<code>me</code>·<code>me-finals</code>·<code>prelim</code>·<code>sign</code>·<code>lesson</code>·<code>privacy</code>), 운영(<code>admin</code>·<code>admin-prelim</code>·<code>admin-finals</code>·<code>admin-judge</code>·<code>admin-code-judge</code>·<code>admin-code-judge-helper</code>·<code>admin-awards</code>·<code>admin-sign</code>), 현장(<code>judge</code>·<code>mentor</code>·<code>board-tv</code>·<code>teach</code> 계열 13개·<code>stage</code> 계열 6개·<code>ceremony</code>·<code>finals-panels</code>·<code>finals-plan</code>·<code>tv-bits</code>·<code>teach-bits</code>). 가장 큰 뷰는 <code>admin.js</code> 920줄, <code>me.js</code> 544줄, <code>stage-scene.js</code> 446줄, <code>apply.js</code> 352줄, <code>sign.js</code> 327줄입니다.</li>
+            <li><strong>화면 한 장의 크기는 7,381바이트(96줄)</strong> — <code>web/index.html</code>에 <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code>(script-src는 해시 1개만 허용), <code>&lt;meta name="robots" content="noindex"&gt;</code>, <code>modulepreload</code> <strong>55개</strong>, <code>preconnect</code> 1개가 한 줄씩 들어 있습니다. 배포 때 <code>tools/build-pages.mjs</code>가 첫 화면(안내)을 크롬으로 미리 그려 HTML 안에 넣고, 앱이 뜨면 같은 요소를 이어받습니다(Preact 재사용).</li>
+            <li><strong>배포마다 새 폴더</strong> — 화면 스크립트는 <code>v/&lt;내용 12자리 해시&gt;/assets/</code>에서 받습니다. GitHub Pages가 모든 파일을 10분 캐시해 "새 페이지와 옛 스크립트가 섞이는" 사고를 막으려는 것으로, 최근 6개 빌드 폴더를 남깁니다(<code>v/builds.json</code>). 지금 라이브 <code>v/</code>는 빌드 6개입니다.</li>
+            <li><strong>오류는 두 겹으로 처리</strong> — 화면 오류는 화면마다 처음 한 번 저절로 다시 그리고, 같은 화면에서 또 나면 오류 줄(이름·메시지·배포 버전)과 [다시 시도]를 보입니다. 오류 보고는 <code>web/api/log.js</code>(Vercel 함수)가 디스코드로 보내는데, 보내기 전에 이메일·전화번호·긴 숫자열을 지웁니다(<code>web/assets/scrub.js</code>).</li>
+            <li><strong>Vercel 함수 2개</strong> — <code>api/public.js</code>(설정·참가현황을 CDN 캐시, 몰린 요청 합치기)와 <code>api/log.js</code>(화면 오류 보고). 둘 다 공개 저장소 <code>skyman200/vibe</code>에는 없는 서버 쪽 짝이고, 이 백업의 <code>web/api/</code>에 원본이 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">07</span>시험 — <code>test()</code> 283개, <code>assert</code> 3,001회, Node vm 위에서 진짜 <code>gas/*.js</code>를 돌린다</h2>
+
+        <p>이 저장소에서 가장 인상적인 숫자는 테스트입니다. 26개 시험 파일 <strong>10,862줄</strong>, <code>test()</code> <strong>283개</strong>, <code>assert</code> <strong>3,001회</strong>. 그런데 시험의 방식이 보통과 다릅니다.</p>
+
+        <ul>
+            <li><strong>하네스가 Apps Script를 흉내 낸다</strong> — <code>test/gas-harness.mjs</code> 431줄이 <code>gas/*.js</code> <strong>실제 코드를 Node <code>vm</code> 컨텍스트에 그대로 올려</strong> <code>doPost</code>를 부릅니다. PropertiesService(값 하나 9KB·전체 500KB 한도 초과 시 실서비스처럼 예외), SpreadsheetApp(따옴표 접두어 없는 <code>=</code>는 수식으로 보고 <code>#FORMULA</code>로 바꿈 — 수식 실행 사고를 시험이 잡게), DriveApp(휴지통), UrlFetchApp(<code>state.fetch</code>), ScriptApp(트리거 목록), <code>clock</code>(접수·제출 기간을 바꿔 시험), <code>Utilities.ungzip</code>(CRC·길이 틀리면 예외)까지 흉내 냅니다.</li>
+            <li><strong>시험 파일의 무게</strong> — <code>api.test.mjs</code> <strong>3,821줄에 <code>test()</code> 91개</strong>로 절반이 넘습니다. 그다음이 <code>finals.test.mjs</code> 669줄·<code>judge-finals.test.mjs</code> 483줄·<code>sign.test.mjs</code> 285줄(11-01 추가분). <code>judge.test.mjs</code> 18개, <code>teach-plan.test.mjs</code>·<code>judge-finals-run.test.mjs</code>·<code>finals-evidence.test.mjs</code> 15개씩, <code>stage-logic.test.mjs</code> 12개.</li>
+            <li><strong>문서와 코드가 어긋나면 시험이 잡는다</strong> — <code>finals-guides.test.mjs</code>는 안내서 그림 파일·심사 항목 배점·교육 끝 체크리스트·멘토링 라운드 시간·README 문의처가 코드와 같은지 봅니다. <code>index-html.test.mjs</code>는 <code>modulepreload</code> 목록과 CSP 해시를 봅니다. <code>starter.test.mjs</code>는 <code>starter/</code> 56파일 = 올릴 목록, README가 부록 F와 같은지, 비밀값·<code>.env</code>가 없는지 확인합니다.</li>
+            <li><strong>브라우저가 필요 없는 흉내 셋</strong> — <code>fake-gjc.mjs</code> 145줄(채점 에이전트), <code>fake-measure.mjs</code> 87줄(측정), <code>fake-browser.mjs</code> 27줄. 채점 도구가 LLM 없이도 끝까지 돌아가는지 시험합니다.</li>
+            <li><strong>진짜 브라우저 E2E 3개</strong> — <code>e2e/run.mjs</code> <strong>1,427줄</strong>(로컬 서버 + 실제 Chrome으로 신청~심사 전 과정), <code>e2e/live.mjs</code> 234줄(운영 배포본 점검 — 빈 DB에서만 돌고 자기가 만든 팀·심사위원만 지움), <code>e2e/load.mjs</code> 198줄(운영 배포본 100명 동시 부하 시험).</li>
+            <li><strong>부하 시험 결과는 README에 남아 있다</strong> — 2026-09-29 운영 배포본 실측: 100명 동시 열람 <strong>3.1초</strong> 안에 모두 응답, 팀장 25명 동시 팀 만들기 가장 늦은 사람 <strong>6.8초</strong>, 팀원 75명 동시 합류 절반 9.0초·가장 늦은 사람 <strong>19.7초</strong>, 팀장 25명 동시 제출(신청서 한글·PDF 생성 포함) + 로그인 100건 <strong>16.1초</strong>, 최종 데이터 25팀·100명·학번 중복 없음.</li>
+            <li><strong>CI는 없다</strong> — 이 백업은 <code>npm test</code>(<code>node --test test/*.test.mjs</code>)를 사람이 돌립니다. 커밋 메시지에 "시험"이라는 낱말이 아주 자주 붙습니다(<code>a230df3</code> 변형 검사, <code>5e0fcd9</code> 시험 3경우, <code>18ed4fa</code> <code>test/sign.test.mjs</code> 285줄). 시험도 커밋과 함께 커밋됐다는 뜻입니다. 이번 글에서 <code>npm test</code>를 다시 돌리지는 않았습니다(15절).</li>
+        </ul>
+
+        <h2><span class="idx">08</span>도구 — 36파일 11,779줄, 채점·증거·배포·PDF를 다 들고 있다</h2>
+
+        <p><code>tools/</code>는 이 해커톤의 운영 장비실입니다. 가장 큰 파일 다섯은 <code>finals-evidence.mjs</code> 1,417줄, <code>judge.mjs</code> 1,312줄, <code>judge-finals-app.mjs</code> 941줄, <code>finals-guide-shots.mjs</code> 663줄, <code>judge-finals-run.mjs</code> 562줄입니다.</p>
+
+        <table>
+          <thead><tr><th>도구</th><th>줄</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td><code>judge.mjs</code></td><td>1,312</td><td>예선 채점 <code>prepare</code>(채점 폴더 생성)·<code>recheck</code>(앱 주소 다시 열어 지문 비교)·<code>collect</code>(회차 결과 → <code>scores.json</code>·<code>report.md</code>)</td></tr>
+            <tr><td><code>judge-browser.mjs</code></td><td>496</td><td>팀·회차마다 새 Chrome 프로필. 모든 요청을 안의 프록시로 보내 <strong>사설망·내 컴퓨터 주소 차단</strong>, Gemini [계속] 자동 처리</td></tr>
+            <tr><td><code>judge-run.mjs</code>·<code>judge-guard.mjs</code>·<code>judge-trial-mcp.mjs</code></td><td>465·–·–</td><td>회차 실행·가드·써 보기 도구(그 팀 서비스만 여는 브라우저 + 기록 저장)</td></tr>
+            <tr><td><code>judge-finals*.mjs</code> 15개</td><td>합계 4천여</td><td>본선 코드 심사 — 묶음·로그인·측정(Lighthouse)·써 보기·3회 채점·답 검사·점수 합성(<code>judge-finals-rubric</code>)·비밀값 가리개(<code>judge-finals-secrets</code>)</td></tr>
+            <tr><td><code>judge-finals-app.mjs</code></td><td>941</td><td>운영 컴퓨터의 채점 도우미(화면 없는 LaunchAgent <code>127.0.0.1:8790</code>) — 사이트 화면의 요청만 CORS로 받고, 서버가 내준 도우미 토큰을 서버에 확인</td></tr>
+            <tr><td><code>finals-evidence.mjs</code></td><td>1,417</td><td>본선 개발 기록 증거 묶음 — GitHub 서버 기록·git bundle·화면 사진·웨이백 보관본·sha256 manifest·RFC 3161 시각 인증·한국어 <code>report.pdf</code></td></tr>
+            <tr><td><code>doc-pdf.mjs</code> · <code>build-guide.mjs</code> · <code>guide-parts.mjs</code></td><td>–</td><td>안내서 md → PDF(쪽 번호·pandoc), 지침서의 <code>&lt;!-- gen:… --&gt;</code> 구간을 화면 데이터로 채움</td></tr>
+            <tr><td><code>finals-guide-shots.mjs</code></td><td>663</td><td>시험 서버를 장면마다 그 시각으로 띄우고 Chrome으로 누르며 안내서 그림 51장 촬영(빨간 번호 상자)</td></tr>
+            <tr><td><code>build-pages.mjs</code> · <code>publish-pages.mjs</code> · <code>publish-starter.mjs</code></td><td>–</td><td>첫 화면 미리 그려 넣기·확인(스크립트 없이 첫 화면, 앱 이어받기) 후 Pages에 올림 · <code>starter/</code> 56파일을 공개 템플릿 <code>skyman200/vibe-starter</code>에 올림</td></tr>
+            <tr><td><code>clasp-login.mjs</code></td><td>–</td><td>Cloud 범위(cloud-platform·service.management·logging.read)를 빼고 clasp 로그인 — 학교 Workspace의 비밀번호 재확인(<code>invalid_rapt</code>)을 피하려고 직접 만든 도구</td></tr>
+            <tr><td><code>make-secrets.mjs</code>·<code>make_forms.py</code>·<code>make_pdf_fonts.py</code>·<code>make_og.py</code>·<code>nds_departments.py</code></td><td>–</td><td>관리자 코드·비밀값 생성 · 신청서 hwpx/docx · PDF 글꼴 · 공유 미리보기 · 학과 51개(NDS에서)</td></tr>
+            <tr><td><code>dev-server.mjs</code></td><td>405</td><td>로컬 시험 서버(시드 12팀, 관리자 코드 <code>TESTADMINCODE</code>)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>도구는 로컬에서만 돈다</strong> — 채점 폴더·기록(<code>report.md</code>·<code>runs/</code>·<code>shots/</code>)은 운영 PC에만 남고 서버로 올라가지 않습니다. 서버는 AI를 부르지 않습니다(README: "서버는 AI를 부르지 않는다").</li>
+            <li><strong>개인정보는 서버에서 가린 뒤에만 AI로</strong> — 코드 심사 묶음을 만들 때 성명·학번·연락처·이메일·학과·팀명·프로젝트명·GitHub 계정·저장소 이름과 API 키 같은 비밀값을 <strong>서버에서</strong> 가리고 무작위 심사 번호(<code>F01…</code>)만 붙여 내려줍니다("개인정보가 심사 AI로 가지 않게 — 국외 이전 동의는 Google·Vercel 뿐").</li>
+            <li><strong>Python 도구 4개</strong> — <code>make_forms.py</code> 381줄, <code>make_pdf_fonts.py</code>, <code>make_og.py</code>, <code>nds_departments.py</code>. 글꼴은 맑은 고딕(Microsoft Word)·HY헤드라인M·함초롬돋움(한컴오피스)에서 뽑아 PDF에 넣습니다.</li>
+        </ul>
+
+        <h2><span class="idx">09</span>대회가 끝난 뒤에 온 커밋 넷 — 13:30 → 14:01 → 15:45 → 15:56 → 11-01 22:24</h2>
+
+        <p>이 글이 가장 보여 주고 싶은 부분입니다. 10-30 13:30은 결과물 제출 마감이었고, 그 뒤에 커밋 넷이 더 왔습니다. 순서를 시각대로 적으면 이렇습니다.</p>
+
+        <table>
+          <thead><tr><th>시각 (KST)</th><th>커밋</th><th>바뀐 것</th><th>왜</th></tr></thead>
+          <tbody>
+            <tr><td>10-30 <strong>13:30</strong></td><td>(마감)</td><td>—</td><td>결과물 제출 마감</td></tr>
+            <tr><td>10-30 <strong>14:01</strong></td><td><code>ea25139</code></td><td><strong>늦은 제출 감점</strong> — 원래 마감(<code>lateAfter</code>) 뒤 최종 제출·미제출 팀은 총점에서 <code>latePenalty</code>점 감점 (8파일 +56/−8)</td><td>마감을 늘린 날, 제때 낸 팀과 늦은 팀을 총점에서 가르기</td></tr>
+            <tr><td>10-30 <strong>15:45</strong></td><td><code>5e0fcd9</code></td><td><strong>마감 뒤 관리자 저장소 고침</strong> — 저장소 주소를 바꾸면 <code>finalAt</code>·<code>finalBy</code>를 마감 전에만 비우게 (2파일 +18/−3)</td><td>마감 뒤 운영진이 잘못 적힌 주소를 고쳐도 '최종 제출 안 함 -2'이 붙지 않게</td></tr>
+            <tr><td>10-30 <strong>15:56</strong></td><td><code>d47f12b</code></td><td><strong>감점하지 않을 팀</strong> 설정(<code>lateExempt</code>) — 쉼표 목록, 팀 이름 비교는 띄어쓰기·대소문자 무시 (4파일 +9/−1)</td><td>10/30 운영진 결정: 등록 저장소를 잘못 적어 마감 뒤 고친 팀 1팀을 제때 낸 것으로</td></tr>
+            <tr><td><strong>11-01 22:24</strong></td><td><code>18ed4fa</code></td><td><strong>참여 확인 서명 <code>#/sign</code></strong> — 가스 317줄·화면 327줄·관리자 탭 115줄·시험 285줄 (15파일 +1,092/−13)</td><td>결과 보고서 부록 「본선 참여자 명단(〈표 39〉)」 서명란을 학생이 직접 채우게</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong><code>latePenalty_</code>(gas/Scoring.js)의 규칙은 짧고 날카롭다</strong> — ① <code>latePenalty</code>가 0 이하면 감점 없음 ② 팀 이름이 <code>lateExempt</code> 목록과 같으면 감점 없음 ③ <code>finalAt</code>이 없으면 <code>penalty: pts, note: '최종 제출 안 함'</code> ④ <code>finalAt</code>이 <code>lateAfter</code>의 그 분이 끝나는 시각(<code>kstEndMs_</code>)보다 뒤면 <code>penalty: pts, note: 'HH:MM 최종 제출'</code> ⑤ 아니면 0. <code>finalAt</code>은 서버가 누른 시각으로 적은 한국 시각이라 앞 16자가 '날짜T시:분'입니다.</li>
+            <li><strong>감점은 총점에서 뺀다</strong> — <code>total = code + live − late.penalty</code>. 관리자 표에는 <code>-2(최종 제출 안 함)</code>처럼 <code>penalty</code>와 <code>lateNote</code>가 함께 보입니다. 실격 팀은 감점 계산에서 빠지고 맨 뒤로 갑니다.</li>
+            <li><strong>설정 기본값</strong> — <code>lateAfter: '2026-10-30T13:30'</code>, <code>latePenalty: '2'</code>, <code>lateExempt: '…'</code>(팀명 1개 — 공개 글에는 쓰지 않습니다). 관리자 [설정]에서 '늦은 제출 기준 시각'(datetime)·'늦은 제출 감점(점)'(정수 0~10)·'감점하지 않을 팀'(글 200자)을 바꿀 수 있습니다.</li>
+            <li><strong>15:45 커밋의 diff가 말해 주는 것</strong> — <code>Admin.js</code> <code>apiAdminTeam_</code>에서 저장소 주소가 바뀔 때 비우던 목록에서 <code>finalAt: '', finalBy: ''</code>를 떼어 내고, <strong>마감 전일 때만</strong> 지우도록 바꿨습니다(<code>Date.now() &lt;= kstEndMs_(s.submitDeadline) ? { finalAt: '', finalBy: '' } : {}</code>). 시험에는 세 경우가 들어갔습니다 — 마감 뒤 주소 고침은 최종 제출 기록 유지·마감 커밋은 비움, 마감 전 주소 바꿈은 기록 비움.</li>
+            <li><strong>시각이 이야기를 만든다</strong> — 마감 13:30 → 감점 14:01(31분 뒤) → 기록 보존 15:45(1시간 44분 뒤) → 감점 제외 15:56(11분 뒤). 코드가 운영을 따라간 1시간 55분이고, 그 뒤 마지막 커밋(서명)은 대회가 끝나고 <strong>2일 8시간 54분</strong> 뒤였습니다. 대회가 끝났다고 시스템이 끝난 게 아닙니다.</li>
+        </ul>
+
+        <h2><span class="idx">10</span>손글씨 서명 <code>#/sign</code> 해부 — 11-01 22:24의 마지막 커밋, 15파일 +1,092/−13</h2>
+
+        <p>보고서 서명란을 받으려고 만든 화면입니다. 마지막 커밋의 메시지는 이렇게 적습니다 — "참여 확인 서명: #/sign 로그인 없이 이름·학번+손글씨 서명, 내 신청에서 다시 서명, 관리자 [서명] 탭(목록·그림 받기·지우기), 디스코드 서명/남은 사람 연번 알림 (GAS @41, vibe-starter b29f421, Pages 0bd67f8)".</p>
+
+        <ul>
+            <li><strong>15파일 +1,092/−13</strong> — <code>gas/Sign.js</code> <strong>317줄(새 파일)</strong>, <code>web/assets/views/sign.js</code> <strong>327줄(새 파일)</strong>, <code>web/assets/views/admin-sign.js</code> <strong>115줄(새 파일)</strong>, <code>test/sign.test.mjs</code> <strong>285줄(새 파일)</strong>, <code>gas/Api.js</code> 3줄(<code>signSubmit</code>·<code>signOpen</code>·<code>adminSigns</code> 라우트), <code>gas/Config.js</code> 5줄, <code>gas/Notify.js</code> 6줄, <code>gas/Store.js</code> 5줄, <code>gas/Team.js</code> 5줄, <code>app.css</code> 17줄, <code>app.js</code> 6줄, <code>lib.js</code> 2줄, <code>admin.js</code> 4줄, <code>me.js</code> 2줄, <code>web/index.html</code> 6줄.</li>
+            <li><strong>누가 — 본선 진출 팀(발표 뒤, 실격 아님)의 팀원 본인만</strong> — <code>signTeam_</code>이 <code>visibleStatus_(team.status, s) === SELECTED &amp;&amp; !dqTeamIds_[team.id]</code>를 봅니다. 발표 전이면 <code>signRoster_()</code>가 빈 목록입니다.</li>
+            <li><strong>언제 — 대회가 끝난 뒤부터</strong> — <code>signPhase_</code>는 <code>submitPhase_ === 'closed'</code>일 때 <code>open</code>. 결과물 제출 마감 전에는 서명을 받지 않습니다.</li>
+            <li><strong>어디서 — 로그인 없이 <code>#/sign</code></strong> — 단톡방에 주소 하나만 올리면 됩니다(<code>apiSignOpen_</code>). 명단의 <strong>이름(NFC·공백 제거)과 학번(9자리)이 둘 다 맞아야</strong> 하고, 틀린 시도는 <strong>이름마다 15분에 10번</strong>까지(<code>attemptsLeft_(key, 10)</code>·<code>recordAttempt_(key, 900)</code>). 이미 서명한 사람은 이 길로는 <strong>다른 그림으로 바꿀 수 없습니다</strong>("남이 덮어쓰지 못하게") — 같은 그림을 다시 보낸 재시도만 그대로 성공합니다. 다시 서명은 「내 신청」에 로그인해서, 또는 운영진이 관리자 [서명] 탭에서 지운 뒤.</li>
+            <li><strong>무엇을 — 휴대폰 화면에 손가락으로 쓴 획</strong> — <code>views/sign.js</code>가 <code>pointer</code> 획을 점마다 굵기가 다른 중간점 곡선으로 그리고, 제출할 때 <strong>글씨 둘레만 잘라 투명 배경 PNG(3배 배율, 최대 1800×700)</strong>로 보냅니다. 안내선·글자는 그림에 들어가지 않습니다. 획 길이가 40px(CSS)보다 짧으면 서명으로 받지 않습니다(<code>MIN_INK</code>).</li>
+            <li><strong>서버의 PNG 검사</strong> — <code>vSignPng_</code>가 data URL 형식·base64 길이·디코드 결과를 보고, <strong>200바이트 ≤ 크기 ≤ 400,000바이트</strong>, PNG 시그니처 8바이트 + <code>IHDR</code>, <strong>너비 60~2400 · 높이 30~1400</strong>을 확인합니다. 빈 그림·너무 큰 그림은 거절합니다.</li>
+            <li><strong>저장</strong> — 드라이브 신청서 폴더에 <code>[대표 학과] 팀명 참여 확인 서명 성명 (학번).png</code>(이름에 학번이 들어가니 실제 값은 공개하지 않습니다). 팀원 행에는 <code>signAt</code>·<code>signFile</code>·<code>signHash</code>(SHA-256 앞 24자)만 둡니다. 다시 서명하면 이전 파일은 휴지통, 반영에 실패하면 방금 올린 파일을 휴지통으로(<code>trashFile_</code>). 전체 파기 때 폴더째 지워집니다.</li>
+            <li><strong>연번은 보고서 명단과 같은 순서</strong> — <code>signRoster_()</code>는 본선 팀을 <strong>심사 순서</strong>(<code>judgingOrder_</code> — 관리자가 정한 순서 → 테이블 번호 → 이름)로, 팀 안에서는 팀장 먼저·합류 순으로 늘어놓고 <code>1·2·5번</code>처럼 번호를 붙입니다. 관리자 [서명] 탭은 연번·팀·학과·학번·성명·서명 시각, <a href="보고서에 넣을 PNG를 한 파일로 — 내려받기 기록을 먼저 남김">서명 그림 받기</a>, 잘못된 서명 지우기.</li>
+            <li><strong>디스코드에는 연번만</strong> — 서명할 때마다 "서명한 사람(N명)/남은 사람(N명)"을 팀별 연번으로 보내고, 성명·학번은 보내지 않습니다("개인정보 국외 이전 동의가 Google·Vercel 에 대한 것이라서"). 알림 제목은 <code>참여 확인 서명 N/M명 — 모두 끝남</code>처럼 됩니다.</li>
+            <li><strong>서명 문장</strong> — "본인은 (행사명)(기간, 장소)에 본선 진출 팀의 팀원으로 참가하였음을 확인합니다." 화면에서 목적·항목·보관·거부권을 안내하고 확인 체크를 받습니다(<code>agree !== true</code>면 거절).</li>
+        </ul>
+
+        <h2><span class="idx">11</span>심사 순서와 행사장 큰 화면 — 10-30 새벽부터 점심까지의 세 커밋</h2>
+
+        <ul>
+            <li><strong>심사 순서(<code>deb144f</code>, 10-30 11:14, 16파일 +388/−60)</strong> — 본선 순회 심사의 순서를 관리자가 정합니다. ① 끌어 놓기(<code>moveItem</code>) ② <strong>단톡방 글 붙여넣기</strong>(<code>matchOrder</code>) — "이름(팀명_학과) 1번째" 같은 줄에서 팀 이름(괄호 안·밖·기호 무시)을 먼저 찾고, 없으면 팀원 이름으로 찾습니다. 모르는 줄·겹친 줄·빠진 팀을 각각 돌려줍니다. 한 글자 입력은 맞추지 않습니다. ③ 심사위원 화면도 같은 순서로. 다음 커밋 <code>267d442</code>(11:37)은 심사 탭 표(코드 심사 표의 '몇 번째', 최종 결과의 동점 처리)도 그 순서로 맞췄습니다.</li>
+            <li><strong>행사장 큰 화면(<code>ccea73f</code>, 10-30 05:17, 30파일 +2,487/−133)</strong> — 현황판 LED·3D 배경 모션그래픽, 수상 팀 고르기, 시상식 화면. 뷰 파일이 <code>stage.js</code>·<code>stage-fx.js</code>·<code>stage-led.js</code>·<code>stage-logic.js</code>·<code>stage-scene.js</code>·<code>stage-trophy.js</code>·<code>ceremony.js</code> 7개 생겼습니다. 오전 9:54 <code>58410d2</code>는 관리자 화면 맨 위에 「행사장 큰 화면」을 올려 실전 모션그래픽 켜기·끄기·행사장 화면 열기·시상식을 두고 연습은 그 아래로, 10:40 <code>350dd06</code>은 장면 고르기(시간표대로·제출 마감!·심사 중·수상 축하)·심사 팀·심사위원 이름을 넣었습니다.</li>
+            <li><strong>심사 순서 코드의 시험 데이터에 주의</strong> — <code>stage-logic.test.mjs</code>의 "심사 순서 붙여넣기" 시험은 <strong>실제 단톡방 글에서 가져온 것으로 보이는 이름 8명분·팀명 8개·학과</strong>를 그대로 담고 있습니다(13절). 글에는 쓰지 않았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">12</span>보안·개인정보 설계 — 비밀번호 64회 HMAC, 토큰 6종, 마스킹은 서버에서</h2>
+
+        <ul>
+            <li><strong>비밀번호는 되돌릴 수 없게</strong> — <code>pinHash_(pin, salt)</code>는 <code>salt + ':' + pin</code>을 서버 비밀값 <code>PIN_PEPPER</code>로 <strong>HMAC-SHA256 64회 반복</strong>합니다. <code>PIN_PEPPER</code>·<code>TOKEN_SECRET</code>은 최초 요청 때 스크립트 속성에 생성(<code>boot_</code>)되고 저장소·시트에는 없습니다. 보기용 시트에는 해시도 없습니다.</li>
+            <li><strong>토큰 6종</strong> — <code>TOKEN_TTL_MS = { member: 12h, judge: 24h, admin: 12h, teach: 12h, mentor: 36h, jhelper: 12h }</code>. 토큰은 <code>body.hmac(TOKEN_SECRET)</code>이고, <code>bindTag_</code>로 비밀번호·코드 해시에 묶어 <strong>비밀번호나 코드를 바꾸면 옛 토큰이 모두 무효</strong>가 됩니다. 관리자 로그인은 메모리에만 둡니다("개인정보 원문을 보는 로그인이라").</li>
+            <li><strong>시도 제한은 캐시 카운터</strong> — <code>attemptsLeft_</code>·<code>recordAttempt_</code>가 <code>CacheService</code>의 <code>rl:</code> 키를 셉니다. 예선 세션 코드는 학번마다 10분에 10번(31문자 6자리 = 약 8.9억 가지), 서명 이름은 15분에 10번, 초대 코드는 <strong>잠그지 않습니다</strong>(31문자 8자리 ≈ 8.5×10¹¹ 가지라 맞힐 수 없고, 잠그면 남의 팀 모집을 막는 수단이 되기 때문).</li>
+            <li><strong>가림은 화면이 아니라 서버가</strong> — 공개 화면·다른 팀원 화면에는 학번·연락처·이메일이 흐리게, 성명은 <code>김*훈</code> 식으로 보이는데, "가린 칸은 서버가 원문을 아예 보내지 않은 자리표시다(개발자 도구로도 볼 수 없음)". 원문은 관리자만 봅니다. 감사 기록 시트에는 개인정보 원문을 적지 않습니다.</li>
+            <li><strong>디스코드 알림의 경계</strong> — 알림에 보내는 것은 참가현황에 공개되는 팀명·대표 학과·참가 주제·프로젝트명과 상태·인원·접수 수, 사건의 종류뿐입니다. 학번·성명(가린 성명도)·연락처·이메일·티셔츠 사이즈 값, 제출한 앱 주소·GitHub 주소·앱 소개·만든 과정은 보내지 않습니다. 실패하면 5분 트리거가 다시 보냅니다(최대 6시간). 알림이 실패해도 신청은 성공입니다.</li>
+            <li><strong>화면 쪽 방어</strong> — <code>web/index.html</code>의 CSP(<code>default-src 'self'</code>, script-src는 해시 1개만, connect-src에 script.google.com·Vercel 주소·127.0.0.1 채점 도우미 두 포트), <code>referrer: strict-origin-when-cross-origin</code>, <code>robots: noindex</code>. 다른 사이트 iframe 안에서 열면 <code>window.top !== window.self</code>로 화면을 막아 안내로 바꿉니다(GitHub Pages는 헤더를 못 붙여서 스크립트로). 오류 보고에서 이메일·전화번호·긴 숫자열을 지웁니다(<code>scrub.js</code>).</li>
+            <li><strong>외부로 나가는 개인정보의 상한</strong> — 국외 이전 동의를 Google·Vercel로 받았고, 그래서 심사 묶음·알림·시트 모두 "동의 범위 안"으로 설계됐습니다. 응답은 이름·학번·팀 없이 응답일과 답만 시트에 쌓습니다.</li>
+        </ul>
+
+        <h2><span class="idx">13</span>개인정보·비밀 점검 — 428파일·29커밋 전수에서 나온 것</h2>
+
+        <p><strong>0건인 것 (좋은 소식):</strong></p>
+
+        <ul>
+            <li><code>.secrets/</code>와 <code>gas/Secrets.js</code>는 <code>.gitignore</code>로 빠져 있고, <strong>29커밋 이력 어디에도 등장하지 않습니다</strong>(<code>git log --all --name-only</code>에서 0건).</li>
+            <li><strong>디스코드 웹훅 실값 0건</strong> — 시험 파일 3곳의 가짜 상수(<code>…/webhooks/1520000000000000001/A1b2_C3d4-…</code>)만 있습니다.</li>
+            <li><strong>API 키·토큰 실값 0건</strong> — <code>starter/.env.example</code>·<code>nextjs-supabase-starter/.env.example</code>은 자리 표시(<code>PROJECT_REF</code>·<code>URL_ENCODED_PASSWORD</code>)뿐이고, <code>.crt</code> 1개는 Supabase 루트 인증서(공개 CA)입니다.</li>
+            <li><strong>전화번호는 전부 가짜</strong> — <code>010-1234-5678</code>류 12종, 학번 픽스처는 <code>2024xxxxx</code>·<code>2026xxxxx</code>(e2e용), 이름 <code>김도윤</code> 등은 지어낸 이름입니다.</li>
+            <li><strong>실제 학생의 서명 그림·신청서·제출본은 저장소에 없습니다</strong> — 드라이브 폴더에 있고, 저장소는 코드만 담습니다.</li>
+        </ul>
+
+        <p><strong>0건이 아닌 것 (정리할 것, 공개 글에는 값을 쓰지 않음):</strong></p>
+
+        <ul>
+            <li><strong>시험 픽스처에 실제 참가자로 보이는 이름 8명분</strong> — <code>test/stage-logic.test.mjs</code> 157~170줄(<code>deb144f</code>, 10-30 11:14)에 팀명 8개·팀원 이름 8개·학과가 들어 있습니다. 단톡방 심사 순서 글을 그대로 시험 데이터로 옮긴 것으로 보입니다. <strong>비공개 저장소 안이라 유출은 아니지만</strong>, 시험이라는 이유로 실명이 남는 것은 표준에 맞지 않습니다. 지어낸 이름으로 바꾸는 것을 권고합니다.</li>
+            <li><strong>실제 팀명 1개가 설정 기본값에 하드코딩</strong> — <code>gas/Config.js</code> 161줄 <code>lateExempt: '…'</code>과 그 주석(<code>d47f12b</code>). 운영진 결정을 코드 기본값에 박아 둔 것이라, 공개 저장소(<code>skyman200/vibe</code>)에는 나가지 않지만 비공개 소스 안에는 남습니다. 다음 해에는 이 값을 빈 문자열로 두고 설정 화면에서 넣거나, 결정 기록을 문서로 옮기는 편이 낫습니다.</li>
+            <li><strong>운영 계정 식별자</strong> — <code>cdi3477@aicode.dit.ac.kr</code>(README·드라이브 소유자), Apps Script scriptId(<code>.clasp.json</code>·README), 배포 URL(<code>web/assets/endpoints.js</code>). 모두 비밀은 아니고 공개 사이트가 이미 쓰는 주소이지만, README에는 "소유 계정"이라고만 적어도 됩니다.</li>
+            <li><strong>개인 메일 2건</strong> — <code>starter/package.json</code>의 <code>progdper@gmail.com</code>, <code>test/clasp-login.test.mjs</code>의 <code>ptkanghoon@gmail.com</code>(다른 계정 시험용). 지어낸 주소로 바꿔도 됩니다.</li>
+            <li><strong>문의처(공개)</strong> — <code>contactName</code>·<code>contactPhone</code>·<code>contactEmail</code> 기본값은 사이트 하단에 공개되는 문의처라 문제 아닙니다.</li>
+        </ul>
+
+        <p><strong>정리 권고 한 줄</strong>: 저장소 자체는 비공개라 노출 사고는 아니지만, 1) 시험 픽스처 실명 8세트는 지어낸 이름으로 교체, 2) <code>lateExempt</code> 기본값의 팀명은 빈 값으로, 3) 개인 메일 2건은 예시 주소로. 이 셋은 다음 대회 전에 10분이면 고칠 수 있습니다.</p>
+
+        <h2><span class="idx">14</span>라이브 — 2026-12-30 16:35 KST에 <code>/vibe/</code>가 말하는 것, 그리고 백업의 경계</h2>
+
+        <ul>
+            <li><strong>HTTP 200 · 177,574바이트</strong> — <code>https://skyman200.github.io/vibe/</code>는 오늘도 열립니다. <code>last-modified</code>는 <strong>12-04 09:22 KST</strong>. 헤더에는 <code>access-control-allow-origin: *</code>, <code>strict-transport-security</code>, <code>cache-control: max-age=600</code>이 있고, CSP는 헤더가 아니라 HTML의 <code>&lt;meta&gt;</code>로 붙습니다. <code>noindex</code> 메타도 HTML 안에 있습니다.</li>
+            <li><strong><code>version.json</code>은 빌드 하나를 가리킨다</strong> — <code>{"id":"4de183f9431c","at":"2026-12-04T00:21:53.677Z"}</code>. <code>v/builds.json</code>에는 빌드 6개가 남아 있습니다 — <code>4de183f9431c</code>(12-04 09:22 KST)·<code>a9bfe9cd95de</code>(11-01 22:24 KST)·<code>a4fe34da04a7</code>(10-30 15:55)·<code>81d46dad295f</code>(10-30 13:59)·<code>f0a1f24f2b11</code>(10-30 11:36)·<code>f547b6d64faa</code>(10-30 11:12).</li>
+            <li><strong>마지막 백업 커밋과 라이브의 시각이 맞는다</strong> — 백업 마지막 커밋 <code>18ed4fa</code>는 11-01 22:24:18 KST, 꼬리표 <code>Pages 0bd67f8</code>; <code>v/builds.json</code>의 둘째 빌드 <code>a9bfe9cd95de</code>는 11-01 22:24:09 KST. 9초 차이입니다. 즉 <strong>11-01 22:24의 서명 커밋이 올린 빌드가 12-04까지 라이브였고</strong>, 그 뒤 <code>4de183f9431c</code>로 한 번 더 배포됐습니다.</li>
+            <li><strong>첫 화면이 미리 그려져 있다</strong> — 내려받은 HTML에서 태그를 걷어낸 글자는 이렇게 시작합니다. "DIT 바이브코딩 해커톤 2026 … 간호학과 › 실습 일정과 준비물을 한눈에 보는 앱 만들어 줘 … 2026. 10. 29.(목) ~ 10. 30.(금), 2일간 … 신청 100명(25팀)·본선 14팀 … <strong>18팀 접수 완료 · 72 / 100명</strong> … 접수 마감". <code>modulepreload</code> 55개. 행사가 끝나고 <strong>61일</strong>이 지난 뒤에도 접수 결과 18팀·72명이 첫 화면에 그대로 박혀 있습니다(공개 정보라 개인정보는 아닙니다).</li>
+            <li><strong>백업의 경계선</strong> — 공개 화면 저장소 <code>skyman200/vibe</code>는 2026-09-28에 만들어져 <strong>56커밋</strong>, 마지막이 <code>85bb56d</code>(2026-12-04 09:22 KST, 59파일, <code>version.json</code>·<code>v/builds.json</code>·새 빌드 파일). 비공개 백업의 마지막 커밋(11-01)과 라이브의 마지막 배포(12-04) 사이에 <strong>배포 1건이 백업 밖에서</strong> 일어났습니다. 그 커밋의 파일 목록은 빌드 폴더(<code>v/4de183f9431c/…</code>)와 <code>version.json</code>·<code>builds.json</code>뿐이라, 바뀐 내용이 화면 수정인지 설명 문구인지는 이 글에서 보지 않았습니다(15절).</li>
+            <li><strong>지금 라이브는 "접수 마감" 상태다</strong> — 첫 화면 문구에 "접수 마감"이 있고, 18팀·72명·본선 14팀이 보입니다. 대회(10-30) 뒤 접수 화면이 계속 열려 있지만 <code>noindex</code>라 검색에는 잡히지 않게 되어 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">15</span>정직하게 — 하지 않은 것과 확인하지 못한 것</h2>
+
+        <ul>
+            <li><strong>라이브 GAS를 부르지 않았습니다</strong> — <code>config</code>·<code>board</code> 같은 공개 읽기조차 요청하지 않았습니다. 라이브에서 확인한 것은 HTML·<code>version.json</code>·<code>v/builds.json</code>·<code>endpoints.js</code>의 HTTP 응답과 글자뿐입니다.</li>
+            <li><strong>디스코드 알림을 보내지 않았습니다</strong> — <code>gas/Notify.js</code>의 동작은 코드와 시험 파일(<code>test/sign.test.mjs</code> 등)로만 읽었습니다.</li>
+            <li><strong><code>npm test</code>·E2E·부하 시험을 돌리지 않았습니다</strong> — Node 하네스(<code>gas-harness.mjs</code>)와 <code>e2e/</code>가 있다는 것, <code>test()</code> 283개·<code>assert</code> 3,001회를 셌다는 것까지만 확인했습니다. 시험이 지금 모두 통과하는지는 이 글로 확인되지 않습니다.</li>
+            <li><strong>화면을 다시 빌드하지 않았습니다</strong> — <code>build-pages.mjs</code>로 빌드하면 라이브 <code>4de183f9431c</code>·<code>a9bfe9cd95de</code>가 같은 해시로 나오는지는 확인하지 않았습니다.</li>
+            <li><strong>12-04 배포 이후의 변경은 모릅니다</strong> — 공개 저장소 <code>skyman200/vibe</code>의 56번째 커밋 <code>85bb56d</code>가 무엇을 바꿨는지는 파일 목록(59개, 빌드 폴더)만 봤습니다.</li>
+            <li><strong>검색 색인 미확인</strong> — <code>/vibe/</code>는 <code>noindex</code>라 검색에 안 잡히려는 페이지이고, 이 글이 가리키는 <code>vibe-coding/vibe-hackathon-src/</code> 페이지의 실제 색인 여부는 확인하지 않았습니다.</li>
+            <li><strong>시각·값의 출처</strong> — GitHub API의 <code>created_at</code>·<code>pushed_at</code>, 커밋 시각, 파일 크기·줄 수는 2026-12-30 KST 클론과 API가 준 값입니다. 라이브 응답의 <code>last-modified</code>는 GitHub Pages가 준 값입니다.</li>
+            <li><strong>익명화</strong> — 이 글에는 실제 참가자 이름·학번·연락처·팀명(감점 제외 팀 포함)·웹훅·키·배포 URL을 쓰지 않았습니다. "18팀 72명"은 첫 화면에 공개된 집계 수입니다.</li>
+        </ul>
+
+        <h2><span class="idx">16</span>검증 — 2026-12-30 KST에 잰 값</h2>
+
+        <table>
+          <thead><tr><th>대상</th><th>값</th><th>어떻게 확인했나</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/vibe-hackathon-src</code> · private true · fork false · license null · created 2026-10-08T06:30:25Z · pushed 2026-11-01T13:24:20Z · size 25,236KB · language JavaScript · default_branch main · stars 0 · forks 0 · issues 0 · tags 0 · branches 1 · has_pages false</td><td>GitHub API <code>repos</code></td></tr>
+            <tr><td>커밋</td><td>29개 · <code>761949f</code>(2026-10-08 15:30:24 KST) → <code>18ed4fa</code>(2026-11-01 22:24:18 KST) · 24일 6시간 53분 54초 · +81,018/−6,401 · 파일 손댄 횟수 810 · 머지 0 · 작성자 skyman200(naver 28·noreply 1)</td><td><code>git log</code>·<code>--numstat</code></td></tr>
+            <tr><td>날짜 분포</td><td>10-08 3 · 10-09 6 · 10-10 5 · 10-20 2 · 10-21 2 · 10-27 1 · 10-28 1 · 10-30 8 · 11-01 1 · 최장 간격 9일 18시간 13분(<code>e06001b</code>→<code>dd95b92</code>)</td><td><code>git log</code></td></tr>
+            <tr><td>파일</td><td><code>git ls-files</code> 428개 · 29,375,697바이트 · 텍스트 74,617줄 · 역대 경로 441(삭제 13) · woff2 92·js 84·mjs 67·png 52·md 41·json 20·ts 13·pdf 7·css 6·svg 6·tsx 4·py 4·command 3·webp 3·zip 2</td><td>클론 후 직접 계산</td></tr>
+            <tr><td>디렉터리</td><td>docs 65(20,980,517B) · web 167(4,678,089) · test 36(919,101) · tools 36(718,284) · starter 56(641,134) · gas 27(616,047) · root 11(466,688) · nextjs-supabase-starter 30(355,837)</td><td><code>git ls-files</code></td></tr>
+            <tr><td>백엔드</td><td><code>gas/*.js</code> 26파일 10,558줄 615,605바이트 · <code>Api.js</code> 라우트 92(admin* 53) · <code>OPEN_ACTIONS</code> 12 · <code>function</code> 549 · 최대 Admin.js 1,067·AppPdf.js 1,046·PrelimJudge.js 801·Prelim.js 792·Team.js 704·Integrity.js 658·FinalsJudge.js 512</td><td>클론 후 정규식·계산</td></tr>
+            <tr><td>규칙 값</td><td>팀 4인 · 신청 100명(25팀) · 본선 14팀 · 초대 코드 8자리(31문자) · 예선 과제 24개·48시간 · 세션 코드 6자리 3시간 · 코드 심사 50(구동 10·디자인 10·반응속도 5·보안 10·안정성 10·AI 5) · 대면 50(15·15·10·10) · <code>lateAfter</code> 2026-10-30T13:30 · <code>latePenalty</code> 2 · <code>TOKEN_TTL_MS</code> 6종(12·24·12·12·36·12시간)</td><td><code>gas/Config.js</code>·<code>Security.js</code>·<code>Prelim.js</code></td></tr>
+            <tr><td>화면</td><td><code>web/</code> 167파일 · 뷰 46개 8,618줄 · 벤더 제외 JS 56파일 9,914줄 · CSS 6파일 1,114줄 · <code>index.html</code> 7,381바이트 96줄 · modulepreload 55 · CSP script-src 해시 1개 · noindex · preact-htm + 프리텐다드 92 woff2</td><td>클론 후 계산</td></tr>
+            <tr><td>도구</td><td><code>tools/</code> 36파일 11,779줄 — finals-evidence 1,417 · judge 1,312 · judge-finals-app 941 · finals-guide-shots 663 · judge-finals-run 562 · judge-browser 496 · judge-run 465 · judge-finals 415 · dev-server 405 · make_forms.py 381</td><td><code>wc -l</code></td></tr>
+            <tr><td>시험</td><td><code>test/</code> 36파일 13,557줄 — <code>*.test.mjs</code> 26파일 10,862줄 · <code>test()</code> 283 · <code>assert</code> 3,001 · api.test 3,821줄(91개) · gas-harness 431 · e2e run 1,427·live 234·load 198</td><td>클론 후 정규식</td></tr>
+            <tr><td>문서·시작</td><td><code>docs/</code> 65파일(md 6·pdf 6 14.2MB·png 51·css 2) · <code>starter/</code> 56파일 12,843줄 · <code>nextjs-supabase-starter/</code> 30파일 9,675줄 · zip 2 · <code>README.md</code> 71,749바이트 130줄</td><td><code>git ls-files</code>·<code>wc</code></td></tr>
+            <tr><td>라이브</td><td><code>/vibe/</code> 200 · 177,574바이트 · last-modified 12-04 09:22 KST · <code>version.json</code> id <code>4de183f9431c</code> · builds 6 · 첫 화면 "18팀 접수 완료·72/100명·본선 진출 14팀·접수 마감" · noindex · modulepreload 55</td><td><code>curl</code>·파일 글자</td></tr>
+            <tr><td>공개 화면 저장소</td><td><code>skyman200/vibe</code> public · has_pages true · 486파일(assets 156·v 323·forms 3·index.html·og.png·version.json) · 56커밋(2026-09-28 → 12-04 <code>85bb56d</code>)</td><td>GitHub API</td></tr>
+            <tr><td>비밀·개인정보</td><td><code>.secrets</code>·<code>gas/Secrets.js</code> 이력 0 · 웹훅 실값 0(가짜 3곳) · API 키 0 · 전화 가짜 12종 · <strong>실참가자로 보이는 이름 8세트(시험 1파일)</strong> · <strong>실제 팀명 1개(설정 기본값)</strong> · 개인 메일 2건</td><td>428파일·29커밋 검색</td></tr>
+          </tbody>
+        </table>
+
+        <h2><span class="idx">17</span>이 연재 안에서 — 2편·52편·53편과 나란히</h2>
+
+        <table>
+          <thead><tr><th>편</th><th>날짜</th><th>저장소</th><th>규모</th><th>핵심</th></tr></thead>
+          <tbody>
+            <tr><td>2편 <code>hackathon</code></td><td>2026-11-08</td><td><code>skyman200/vibe</code> (공개) · 개요</td><td>약 3만 줄·77 API·11화면·185 테스트 (2편 집계)</td><td>단 하나의 URL로 끝낸 교내 해커톤 — 개요 소개</td></tr>
+            <tr><td>52편 <code>dit-cert-fixtures</code></td><td>2026-12-28</td><td><code>skyman200/dit-cert-fixtures</code> (공개)</td><td>커밋 1개 · 8파일 157줄</td><td>가짜 앱 3개로 인증 판정 시험</td></tr>
+            <tr><td>53편 <code>master-staging</code></td><td>2026-12-29</td><td><code>skyman200/master-staging</code> (공개)</td><td>커밋 9개 · 450파일 7,205,998바이트 · 빌드 6개</td><td>staging 화면과 Pages 배포 해시</td></tr>
+            <tr><td><strong>54편 <code>vibe-hackathon-src</code></strong></td><td><strong>2026-12-30</strong></td><td><strong><code>skyman200/vibe-hackathon-src</code> (비공개)</strong></td><td><strong>커밋 29개 · 428파일 29,375,697바이트 · 74,617줄 · GAS 10,558줄 · 라우트 92 · <code>test()</code> 283</strong></td><td><strong>대회 뒤 커밋 4개(늦은 제출 감점·저장소 고침·감점 제외·손글씨 서명 <code>#/sign</code>) 포함 운영 소스 전수 실측</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>2편과 54편</strong>: 2편은 11-08에 GitHub 연동 전 개요로 이 플랫폼을 소개했고, 54편은 그 플랫폼의 비공개 운영 소스를 11-01 22:24의 마지막 커밋에서 잘라 428파일을 전수한 실측기입니다. 2편의 숫자(8,660·6,890·5,653·9,166·77·185)는 시점·방법이 달라 나란히 비교하지 않았습니다.</li>
+            <li><strong>53편과 54편</strong>: 53편은 공개 staging 저장소의 배포 파이프라인(빌드 6개·Actions 21회)을, 54편은 비공개 운영 저장소의 코드(백엔드 92 라우트·뷰 46·도구 36·시험 283)를 다뤘습니다. 둘 다 "확인한 값만 적고, 확인하지 못한 것은 확인하지 못했다고 적는다"는 기준을 씁니다.</li>
+            <li><strong>52편과 54편</strong>: 52편은 가짜 데이터로 인증 판정을 시험한 157줄이었고, 54편의 시험 36파일은 그와 또 다른 층의 시험 — Apps Script 실제 코드를 Node vm에서 돌리는 하네스 — 를 보여 줍니다.</li>
+            <li><strong>시리즈 허브</strong>: 1~54편 전체 목차는 <a href="https://skyman200.github.io/vibe-coding/">바이브 코딩 실전기</a>에 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">18</span>정리 — 54편이 남기는 일곱 줄</h2>
+
+        <ol>
+          <li><strong>대회가 끝났다고 시스템이 끝난 게 아니다.</strong> 마감 13:30 뒤에 커밋 4개 — 감점(14:01)·기록 보존(15:45)·감점 제외(15:56)·손글씨 서명(11-01 22:24) — 가 더 왔습니다. 실운영은 마감이 아니라 <strong>보고서와 정산</strong>까지 이어집니다.</li>
+          <li><strong>감점 하나에도 규칙이 다섯 줄 있다.</strong> <code>latePenalty_</code>는 0 이하·제외 팀·미제출·마감 뒤 제출·정상의 다섯 갈래를 <code>penalty</code>와 <code>note</code>로 돌려주고, 총점에서 뺍니다. 늦은 제출 감점 기본값은 2점, 기준 시각은 원래 마감 13:30입니다.</li>
+          <li><strong>손글씨 서명은 로그인 없이도 본인만 쓴다.</strong> <code>#/sign</code>은 이름(NFC·공백 제거)과 학번이 명단과 둘 다 맞아야 받고, 이름마다 15분 10회로 막고, 서명한 사람은 다른 그림으로 덮어쓰지 못하게 했습니다. PNG는 200~400,000바이트·60~2400×30~1400만 받습니다(가스 317줄·화면 327줄·시험 285줄).</li>
+          <li><strong>비공개 백업은 428파일 29,375,697바이트, 74,617줄이다.</strong> 그 안에 GAS 26파일 10,558줄(라우트 92·함수 549), 뷰 46개 8,618줄, 도구 36파일 11,779줄, 시험 36파일 13,557줄(<code>test()</code> 283·<code>assert</code> 3,001)이 있고, 무게의 71%는 docs의 PDF 14.2MB와 화면 그림 51장입니다.</li>
+          <li><strong>시험이 운영 코드를 직접 돌린다.</strong> <code>gas-harness.mjs</code>가 <code>gas/*.js</code>를 Node vm에 올려 <code>doPost</code>를 부르고, PropertiesService 9KB·500KB 한도와 수식(<code>#FORMULA</code>)까지 흉내 냅니다. CI는 없고, 커밋 메시지에 "시험"이 붙은 커밋이 계속 이어집니다.</li>
+          <li><strong>비밀값은 0건, 다만 시험 픽스처에 실명이 남았다.</strong> <code>.secrets</code>·<code>gas/Secrets.js</code>는 29커밋 이력 0건, 웹훅·키 0건. 그러나 <code>test/stage-logic.test.mjs</code>에 실제 참가자로 보이는 이름·팀명·학과 8세트, <code>gas/Config.js</code> 기본값에 실제 팀명 1개, 개인 메일 2건이 있습니다 — 비공개라 유출은 아니지만 다음 대회 전에 지어낸 값으로 바꾸는 것이 맞습니다.</li>
+          <li><strong>라이브는 오늘도 200이다.</strong> <code>/vibe/</code> 177,574바이트, <code>version.json</code> <code>4de183f9431c</code>(12-04 09:22 KST), 첫 화면 "18팀 접수 완료·72/100명·본선 14팀". 11-01 백업 마지막 커밋이 올린 빌드(<code>a9bfe9cd95de</code>) 뒤로 배포가 한 번 더 있었고, 그 변경은 이 백업 밖입니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../master-staging/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[53편] '정식 오픈 때 지움'이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 '내용 같은 새 커밋' 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개(52편의 가짜 앱 lv3·lv2)</span>
+          <span class="d"><b>2026-10-27 00:51:05 → 10-28 01:10:34 KST</b>, <b>24시간 19분 29초</b> 사이의 커밋 <b>9개</b>·<b>450파일 7,205,998바이트</b>(고유 내용 208가지 — 242파일은 빌드별 사본)로 만든 공개 저장소 <code>skyman200/master-staging</code> — 설명은 &ldquo;시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)&rdquo;. 화면 빌드 <b>6개</b>(<code>992ef70f6ee1</code>→<code>f504da0b7af8</code>), <code>deploy</code> Actions <b>21회</b>(push 9·workflow_dispatch 12, <b>성공 20·실패 1</b>, 14~29초). 같은 커밋에서 배포를 거듭 부르면 <code>actions/deploy-pages</code>가 옛 성공을 돌려주던 문제를 &lsquo;내용(tree)이 같은 새 커밋&rsquo;을 만들어 <code>pages_build_version</code>으로 쓰는 <code>pages.mjs</code>로 해결(<code>34306b8</code> 404 실패 → <code>3c38e7b</code> 진단 → <code>0873ea8</code> 수정). 라이브: <code>index.html</code> HTTP 200·<b>65,246바이트</b>·SHA-256 일치, <code>version.json</code> <code>{"shell":"f504da0b7af8","data":"1793092957745"}</code>, 공개 데이터 <b>1,575바이트</b>에 교수 <b>1명</b> &lsquo;시험교수&rsquo;·앱 <b>2개</b>(시험 앱 3 AI Lv.3→<code>dit-cert-fixtures/lv3/</code> · 시험 앱 5 성적 가리기 Lv.2→<code>dit-cert-fixtures/lv2/</code>). 개인정보·이메일·전화·열쇠 0건. 마지막 커밋 뒤 <b>62일 15시간 29분</b>째 라이브, noindex 없음, 발행 전 sitemap(57 URL)·llms에 링크 0건.</span>
+        </a>
+
+        <a class="next-ep" href="../dit-cert-fixtures/">
+          <span class="k">그 앞 편 다시 읽기 →</span>
+          <span class="t">[52편] 진짜 학생 정보 없이 인증 판정을 시험했다 — 가짜 앱 3개(lv1·lv2·lv3) 157줄의 staging 픽스처: 커밋 1개·8파일, 지어낸 학생 3명 가림 시험, 열쇠 없는 Firestore·Gemini 호출, 오픈 뒤 62일째 라이브</span>
+          <span class="d"><b>2026-10-27 02:45:31 KST</b>, 커밋 <b>1개</b>·<b>8파일 157줄</b>(7,685바이트)로 만든 공개 저장소 <code>skyman200/dit-cert-fixtures</code> — DIT AI 3-LEVEL 인증의 staging 판정을 확인하려고 만든 가짜 앱 3개. <code>lv1</code> 전공 용어 카드(스크립트 0) · <code>lv2</code> 실습 성적 관리(Firestore 요청 1·지어낸 학생 3명) · <code>lv3</code> AI 질문 도우미(Gemini 2.5 Flash 요청 1). 실제 학생 정보 0건·열쇠 0건, GitHub Pages 빌드 25초·Actions 1회 success, 라이브 8파일 HTTP 200·SHA-256 일치. &ldquo;오픈 뒤 지움&rdquo;이라 적은 지 <b>62일 13시간 54분</b>째 라이브, sitemap·llms·9편에 링크 0건. 판정 일꾼 소스는 비공개라 판정 결과는 미확인.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#해커톤</span><span>#AppsScript</span>
+          <span>#GAS</span><span>#손글씨서명</span><span>#늦은제출감점</span><span>#AI코드심사</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>

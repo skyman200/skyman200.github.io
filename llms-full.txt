@@ -113,7 +113,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~53편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~54편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -557,6 +557,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 54편 — 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일: 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·test() 283, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면 (2026-12-30)
+https://skyman200.github.io/vibe-coding/vibe-hackathon-src/
+2026-10-08 15:30:24 → 11-01 22:24:18 KST, 24일 6시간 53분 54초 사이의 커밋 29개·428파일 29,375,697바이트·74,617줄로 남은 비공개 운영 소스 skyman200/vibe-hackathon-src — 'DIT 바이브코딩 해커톤 2026 신청·예선·심사 웹앱 소스(비공개 백업)'. Apps Script 백엔드 26파일 10,558줄·API 92개·함수 549개, 뷰 46개 8,618줄, 도구 36파일 11,779줄, 시험 36파일 13,557줄(test() 283·assert 3,001). 대회 마감 10-30 13:30 뒤에 온 커밋 4개 — 늦은 제출 감점(lateAfter 13:30·latePenalty 2·제외 1팀), 마감 뒤 관리자 저장소 고침(최종 제출 기록 유지), 11-01 22:24 참여 확인 서명 #/sign(가스 317줄·화면 327줄·시험 285줄, 15파일 +1,092/−13, PNG 200~400,000바이트, 이름마다 15분 10회, 연번은 심사 순서). 비밀값 0건(.secrets·gas/Secrets.js 이력 0·웹훅 실값 0)이나 시험 픽스처에 실참가자로 보이는 이름 8세트·설정 기본값에 실제 팀명 1개. 라이브 /vibe/ HTTP 200·177,574바이트·version.json id 4de183f9431c(12-04 09:22 KST)·첫 화면 18팀 72명·noindex. 라이브 GAS 실행·디스코드 발송·npm test·색인은 미실행·미확인.
 
 
 ### 53편 — '정식 오픈 때 지움'이라 적은 staging 화면: 커밋 9개·450파일 7,205,998바이트, 6빌드·Actions 21회, 새 커밋 해시 Pages 배포, 라이브 시험교수 1명·앱 2개 (2026-12-29)
