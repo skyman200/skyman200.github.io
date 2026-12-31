@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 55편] 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다 — skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개만 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00) | 김강훈 교수</title>
+    <meta name="description" content="2026-09-28 17:34:51 → 2026-12-04 09:22:23 KST, 66일 15시간 47분 32초 사이의 커밋 56개·486파일 8,521,391바이트(고유 내용 173가지)로 남은 공개 배포 저장소 skyman200/vibe — &#x27;2026 DIT 바이브코딩 해커톤 — 참가 신청·참가현황·결과물 제출·심사 (화면)&#x27;. 화면은 index.html 177,574바이트 1,051줄(modulepreload 55개·boot-config 11,700바이트·CSP 해시·noindex), assets 156파일 4,494,903바이트(뷰 46개 8,622줄·JS 54파일 9,722줄·app.css 952줄·Pretendard woff2 92개 3,009,277바이트), v/ 빌드 323파일 3,683,426바이트(빌드 id 38개 중 6개만 보관, 10-30 11:12 빌드부터), forms 3종(94,763바이트). GitHub Pages pages build and deployment 55회 전부 success, 마지막 run 47235702943(12-04 09:23 KST, 36초). 12-04 09:22 커밋 85bb56d는 59파일 +728/−105이지만 의미 있게 바뀐 건 3파일 — admin.js +8/−4(AdminLogin includeBoard: 로그인 응답에 첫 화면 자료를 함께 받아 왕복 1회 절감), index.html 58줄(빌드 경로 a9bfe9cd95de→4de183f9431c, submitDeadline 2026-10-30T13:54→2026-11-02T18:00, phase.now), version.json. 11-01 22:24 커밋 0bd67f8은 루트 9파일 +546/−62(손글씨 서명 sign.js 327줄·admin-sign.js 115줄·app.css 17줄·stage-logic 91줄·stage 41줄·board-tv 28줄 신규). 비공개 백업 vibe-hackathon-src(11-01 22:24, 18ed4fa)에는 없는 변경이 공개 배포 12-04에 남아 있다(32일 10시간 58분 공백). 라이브 /vibe/ HTTP 200·177,574바이트·SHA-256 일치, version.json id 4de183f9431c(12-04 09:21:53 KST)·builds.json 6개, noindex. 비밀값 0건·참가자 개인정보 0건, GAS 배포 URL 1개(이력에 옛 ID 1개)·Vercel URL 2개·공식 문의처 1건이 공개되어 있다. 라이브 GAS 요청·브라우저 E2E·색인은 미확인." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 해커톤, DIT 바이브코딩 해커톤, GitHub Pages, 배포 저장소, 버전 폴더, 모듈프리로드, modulepreload, version.json, builds.json, GitHub Actions, pages build and deployment, Preact, htm, includeBoard, submitDeadline, 손글씨 서명, #/sign, 시상식, stage, 드리프트, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브 센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/vibe-pages/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/vibe-pages/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/vibe-pages/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 55편] 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다 — skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개만 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00)" />
+    <meta property="og:description" content="2026-09-28 17:34:51 → 2026-12-04 09:22:23 KST, 66일 15시간 47분 32초 사이의 커밋 56개·486파일 8,521,391바이트(고유 내용 173가지)로 남은 공개 배포 저장소 skyman200/vibe — &#x27;2026 DIT 바이브코딩 해커톤 — 참가 신청·참가현황·결과물 제출·심사 (화면)&#x27;. 화면은 index.html 177,574바이트 1,051줄(modulepreload 55개·boot-config 11,700바이트·CSP 해시·noindex), assets 156파일 4,494,903바이트(뷰 46개 8,622줄·JS 54파일 9,722줄·app.css 952줄·Pretendard woff2 92개 3,009,277바이트), v/ 빌드 323파일 3,683,426바이트(빌드 id 38개 중 6개만 보관, 10-30 11:12 빌드부터), forms 3종(94,763바이트). GitHub Pages pages build and deployment 55회 전부 success, 마지막 run 47235702943(12-04 09:23 KST, 36초). 12-04 09:22 커밋 85bb56d는 59파일 +728/−105이지만 의미 있게 바뀐 건 3파일 — admin.js +8/−4(AdminLogin includeBoard: 로그인 응답에 첫 화면 자료를 함께 받아 왕복 1회 절감), index.html 58줄(빌드 경로 a9bfe9cd95de→4de183f9431c, submitDeadline 2026-10-30T13:54→2026-11-02T18:00, phase.now), version.json. 11-01 22:24 커밋 0bd67f8은 루트 9파일 +546/−62(손글씨 서명 sign.js 327줄·admin-sign.js 115줄·app.css 17줄·stage-logic 91줄·stage 41줄·board-tv 28줄 신규). 비공개 백업 vibe-hackathon-src(11-01 22:24, 18ed4fa)에는 없는 변경이 공개 배포 12-04에 남아 있다(32일 10시간 58분 공백). 라이브 /vibe/ HTTP 200·177,574바이트·SHA-256 일치, version.json id 4de183f9431c(12-04 09:21:53 KST)·builds.json 6개, noindex. 비밀값 0건·참가자 개인정보 0건, GAS 배포 URL 1개(이력에 옛 ID 1개)·Vercel URL 2개·공식 문의처 1건이 공개되어 있다. 라이브 GAS 요청·브라우저 E2E·색인은 미확인." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2026-12-31" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 55편] 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다 — skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개만 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00)" />
+    <meta name="twitter:description" content="공개 배포 저장소 skyman200/vibe — 커밋 56개·486파일 8,521,391바이트·66일(2026-09-28 → 12-04). 빌드 id 38개 중 6개만 보관(v/ 323파일), Pages 55회 전부 success, 마지막 run 47235702943 36초. 12-04 85bb56d는 59파일 +728/−105지만 실내용은 3파일(admin.js includeBoard, submitDeadline 13:54→11-02 18:00, version.json). 비공개 백업(11-01 18ed4fa)에는 없는 변경. 라이브 /vibe/ 200·177,574바이트·version.json 4de183f9431c." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/vibe-pages/#article",
+      "headline": "[바이브 코딩 실전기 55편] 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다 — skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개만 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00)",
+      "alternativeHeadline": "커밋 56개·486파일 8,521,391바이트·66일 15시간 47분 32초 — index.html 177,574바이트 1,051줄·modulepreload 55·boot-config 11,700바이트, 뷰 46개 8,622줄·JS 54파일 9,722줄, 빌드 id 38개 중 6개 보관(v/ 323파일 3,683,426바이트), Pages 55회 전부 success, 12-04 85bb56d 3파일(admin.js includeBoard · submitDeadline 11-02 18:00 · version.json), 라이브 /vibe/ 200·177,574바이트",
+      "description": "2026-09-28 17:34:51 → 2026-12-04 09:22:23 KST, 66일 15시간 47분 32초 사이의 커밋 56개·486파일 8,521,391바이트(고유 내용 173가지)로 남은 공개 배포 저장소 skyman200/vibe — '2026 DIT 바이브코딩 해커톤 — 참가 신청·참가현황·결과물 제출·심사 (화면)'. 화면은 index.html 177,574바이트 1,051줄(modulepreload 55개·boot-config 11,700바이트·CSP 해시·noindex), assets 156파일 4,494,903바이트(뷰 46개 8,622줄·JS 54파일 9,722줄·app.css 952줄·Pretendard woff2 92개 3,009,277바이트), v/ 빌드 323파일 3,683,426바이트(빌드 id 38개 중 6개만 보관, 10-30 11:12 빌드부터), forms 3종(94,763바이트). GitHub Pages pages build and deployment 55회 전부 success, 마지막 run 47235702943(12-04 09:23 KST, 36초). 12-04 09:22 커밋 85bb56d는 59파일 +728/−105이지만 의미 있게 바뀐 건 3파일 — admin.js +8/−4(AdminLogin includeBoard: 로그인 응답에 첫 화면 자료를 함께 받아 왕복 1회 절감), index.html 58줄(빌드 경로 a9bfe9cd95de→4de183f9431c, submitDeadline 2026-10-30T13:54→2026-11-02T18:00, phase.now), version.json. 11-01 22:24 커밋 0bd67f8은 루트 9파일 +546/−62(손글씨 서명 sign.js 327줄·admin-sign.js 115줄·app.css 17줄·stage-logic 91줄·stage 41줄·board-tv 28줄 신규). 비공개 백업 vibe-hackathon-src(11-01 22:24, 18ed4fa)에는 없는 변경이 공개 배포 12-04에 남아 있다(32일 10시간 58분 공백). 라이브 /vibe/ HTTP 200·177,574바이트·SHA-256 일치, version.json id 4de183f9431c(12-04 09:21:53 KST)·builds.json 6개, noindex. 비밀값 0건·참가자 개인정보 0건, GAS 배포 URL 1개(이력에 옛 ID 1개)·Vercel URL 2개·공식 문의처 1건이 공개되어 있다. 라이브 GAS 요청·브라우저 E2E·색인은 미확인.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브 센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, 해커톤, DIT 바이브코딩 해커톤, GitHub Pages, 배포 저장소, 버전 폴더, 모듈프리로드, modulepreload, version.json, builds.json, GitHub Actions, pages build and deployment, Preact, htm, includeBoard, submitDeadline, 손글씨 서명, #/sign, 시상식, stage, 드리프트, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브 센터",
+      "about": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "skyman200/vibe",
+          "codeRepository": "https://github.com/skyman200/vibe",
+          "programmingLanguage": "JavaScript",
+          "dateCreated": "2026-09-28T08:34:50Z",
+          "description": "2026 DIT 바이브코딩 해커톤 — 참가 신청·참가현황·결과물 제출·심사 (화면). 공개 배포본 486파일 8,521,391바이트·커밋 56개(2026-09-28 → 12-04) — 뷰 46개 8,622줄, 빌드 id 38개 중 6개 보관, GitHub Pages 55회 전부 success"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "DIT 바이브코딩 해커톤 2026",
+          "url": "https://skyman200.github.io/vibe/",
+          "applicationCategory": "EducationalApplication"
+        },
+        {
+          "@id": "https://skyman200.github.io/vibe-coding/vibe-pages/index.md#markdown"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "55편 vibe-pages",
+          "item": "https://skyman200.github.io/vibe-coding/vibe-pages/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>55편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 55 &middot; skyman200/vibe (공개 &middot; 배포본) — 2026-09-28 17:34:51 → 2026-12-04 09:22:23 KST &middot; 커밋 56개 &middot; 486파일 8,521,391바이트 &middot; 빌드 38개 중 6개 보관 &middot; Pages 55회 전부 성공 &middot; 라이브 177,574바이트</p>
+        <h1>[바이브 코딩 실전기 55편] 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다 — skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개만 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00)</h1>
+        <p class="subhead">"2026학년도 DIT 바이브코딩 해커톤"의 결과물 제출 마감은 2026-10-30 13:30이었습니다. 그런데 그 화면을 실제로 서비스하는 공개 저장소 <code>skyman200/vibe</code>의 마지막 커밋은 <strong>2026-12-04 09:22:23 KST</strong>입니다. 어제 54편이 비공개 소스 <code>vibe-hackathon-src</code>의 마지막 커밋 11-01 22:24를 읽으면서 "12-04에 한 번 더 배포된 화면의 달라진 내용은 보지 않았다"고 남긴 바로 그 커밋입니다. 이 글은 공개 배포 저장소 <code>skyman200/vibe</code>의 <strong>486파일 8,521,391바이트와 커밋 56개를 전부 재 본 실측기</strong>이고, 54편이 남긴 마지막 한 칸을 닫는 글입니다.</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> skyman200/vibe (공개·비포크·배포본) · 라이브 https://skyman200.github.io/vibe/ · 비공개 백업 skyman200/vibe-hackathon-src 와 대조</div>
+          <div><strong>근거</strong> 커밋 56개(ba8a7d8→85bb56d) · 486파일 8,521,391바이트 · 66일 15시간 47분 32초 · 2026-12-31 KST 클론·diff·라이브 실측</div>
+          <div><strong>소스</strong> 공개 저장소 1개 전체 히스토리 — 486파일 전수, 커밋 56개 통계·diff, 빌드 id 38개·보관 6개, Pages Actions 55회, 라이브 HTTP 200·헤더·version.json·v/builds.json, 54편(2026-12-30) 인용</div>
+          <div><strong>발행</strong> 2026년 12월 31일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 세 갈래를 섞지 않습니다. ① <strong>저장소 기록</strong> — 2026-12-31 KST에 <code>skyman200/vibe</code>를 전체 히스토리로 클론해 잰 486파일 8,521,391바이트, 커밋 56개(첫 <code>ba8a7d8</code> → 끝 <code>85bb56d</code>)의 통계·메시지·diff. ② <strong>GitHub 기록</strong> — API가 돌려준 메타데이터(공개·비포크·4,637KB·JavaScript·<code>has_pages: true</code>), Pages 설정(legacy, <code>main</code>의 <code>/</code>), <code>pages build and deployment</code> 실행 55회. ③ <strong>라이브</strong> — 같은 날 내려받아 확인한 <code>https://skyman200.github.io/vibe/</code>의 HTTP 200·177,574바이트·헤더·<code>version.json</code>·<code>v/builds.json</code>·파일 몇 개. 54편의 비공개 백업(<code>vibe-hackathon-src</code>, 11-01 22:24 기준)과 대조할 때는 그 클론을 그대로 썼습니다. <strong>라이브 Apps Script를 실행하거나, 브라우저로 화면을 열어 조작하거나, 빌드 스크립트를 다시 돌리거나, 검색 색인을 확인하지는 않았습니다.</strong></p>
+
+        <p>54편의 첫 문단은 이랬습니다 — "비공개 백업은 11-01에 멈췄는데, 공개 화면은 12-04까지 갔다". 그때는 공개 저장소의 커밋 수(56)·파일 수(486)·마지막 커밋 목록만 봤습니다. 이번에는 그 저장소의 56커밋을 하나씩 열었습니다. 결과부터 적으면 이렇습니다.</p>
+
+        <ul>
+            <li>커밋 56개 중 <strong>55개가 배포 커밋</strong>이고(나머지 하나가 4초 뒤 첫 배포로 이어지는 <code>Initial commit</code>), 16일에 나뉘어 있으며, 합계 <strong>+79,715/−11,130줄</strong>입니다. 그중 <strong>80.8%</strong>(+64,417줄)는 새 빌드 폴더 <code>v/&lt;id&gt;/</code>에 화면 파일 55개를 복사해 넣은 사본입니다.</li>
+            <li>저장소가 8.5MB인 이유는 글꼴·이미지가 아니라 <strong>버전 폴더</strong>입니다. 빌드 id는 09-30 14:37부터 지금까지 <strong>38개</strong>가 스쳐 갔고, 저장소는 늘 <strong>최신 6개만</strong> 남기고 나머지를 지웁니다. 지금 남은 6개 중 가장 오래된 것이 10-30 11:12 빌드(<code>f547b6d64faa</code>)입니다.</li>
+            <li>커밋 56개 → GitHub Pages 빌드 실행 <strong>55회, 55회 전부 success</strong>. 마지막 실행 <code>47235702943</code>은 12-04 00:22:27Z에 시작해 36초 만에 끝났고, 같은 시각 라이브 <code>last-modified</code>가 00:22:56Z입니다.</li>
+            <li><strong>12-04 커밋 <code>85bb56d</code></strong>는 59파일 +728/−105를 건드렸지만, 빌드 폴더 교체(49파일 rename)를 걷어내면 실제로 바뀐 것은 <strong>3파일</strong>입니다 — <code>assets/views/admin.js</code> +8/−4, <code>index.html</code> 58줄, <code>version.json</code>. 내용은 ① 관리자 로그인에 <code>includeBoard</code>를 붙여 <strong>로그인 응답에 첫 화면 자료를 함께 받아 왕복 1회를 줄인 것</strong>, ② 미리 그려 둔 <code>boot-config</code>의 <code>submitDeadline</code>을 <strong>2026-10-30T13:54 → 2026-11-02T18:00</strong>으로 올린 것, ③ <code>phase.now</code>를 12-04 09:04로 바꾼 것입니다.</li>
+            <li><strong>11-01 22:24 커밋 <code>0bd67f8</code></strong>은 루트 기준 9파일 +546/−62였고 그 안에 손글씨 서명 <code>sign.js</code>(327줄 신규)·<code>admin-sign.js</code>(115줄 신규)·<code>app.css</code>(+17줄)가 들어 있습니다. 54편이 비공개 소스에서 본 그 서명 기능이 공개 화면에 올라온 커밋입니다.</li>
+            <li><strong>드리프트</strong>: 11-01 22:24의 비공개 백업(<code>18ed4fa</code>)에는 <code>includeBoard</code>가 없고 <code>submitDeadline</code> 기본값도 13:30입니다. 그러니까 <strong>12-04의 변경은 백업 소스에 한 줄도 남아 있지 않습니다</strong>. 백업이 공개 배포보다 32일 10시간 58분 뒤처져 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">01</span>한눈에 — 커밋 56개, 486파일 8,521,391바이트, 2026-09-28 17:34:51 → 12-04 09:22:23 KST</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>2026-12-31 KST에 바로 잰 값</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/vibe</code> · <strong>공개</strong> · 비포크 · 라이선스 없음(<code>license: null</code>) · 만든 때 2026-09-28 17:34:50 KST · <code>pushed_at</code> 2026-12-04 09:22:25 KST · size 4,637KB · 언어 JavaScript · 기본 브랜치 <code>main</code></td></tr>
+            <tr><td>커밋</td><td><strong>56개</strong> — <code>ba8a7d8</code>(09-28 17:34:51) → <code>85bb56d</code>(12-04 09:22:23), <strong>66일 15시간 47분 32초</strong> · 합계 <strong>+79,715/−11,130</strong> · 파일 손댄 횟수 1,861(+바이너리 106) · 활성일 16일</td></tr>
+            <tr><td>파일</td><td><strong>486개 · 8,521,391바이트</strong> — 고유 내용 173가지(중복 그룹 60개·373파일) · <code>index.html</code> 177,574 · <code>assets/</code> 156파일 4,494,903 · <code>v/</code> 323파일 3,683,426 · <code>forms/</code> 3파일 94,763 · <code>og.png</code> 70,672 · <code>version.json</code> 53 · <code>.nojekyll</code> 0</td></tr>
+            <tr><td>화면</td><td>뷰 <strong>46개 8,622줄</strong> · 최상위 모듈 8개 1,100줄 → JS 54파일 <strong>9,722줄</strong> · <code>app.css</code> 76,938바이트 952줄 · Pretendard subset woff2 92개 3,009,277바이트 · <code>preact-htm.js</code> 13,194 · <code>xlsx.mini.min.js</code> 279,523</td></tr>
+            <tr><td>빌드</td><td>빌드 id <strong>38개</strong> 중 지금 <strong>6개만 보관</strong>(<code>4de183f9431c</code> → <code>f547b6d64faa</code>) · <code>version.json</code> 변경 39커밋 · <code>v/</code>는 09-30 14:37 커밋 <code>ae6cffe</code>에서 처음 등장</td></tr>
+            <tr><td>배포</td><td>GitHub Pages <code>pages build and deployment</code> <strong>55회 전부 success</strong>(56커밋 중 Initial 제외 전부) · 마지막 run <strong>47235702943</strong>(12-04 00:22:27Z→00:23:03Z, 36초) · 워크플로 파일 없음(legacy)</td></tr>
+            <tr><td>라이브</td><td><code>https://skyman200.github.io/vibe/</code> <strong>HTTP 200 · 177,574바이트</strong> · SHA-256 로컬과 일치 · <code>last-modified</code> 12-04 09:22:56 KST · <code>version.json</code> <code>{"id":"4de183f9431c","at":"2026-12-04T00:21:53.677Z"}</code> · <code>robots: noindex</code> · modulepreload 55</td></tr>
+            <tr><td>12-04 커밋</td><td><code>85bb56d</code> 59파일 +728/−105 — 의미 있게 바뀐 건 <strong>3파일</strong>: <code>admin.js</code> +8/−4(관리자 로그인 <code>includeBoard</code>) · <code>index.html</code> 58줄(빌드 경로 <code>a9bfe9cd95de</code>→<code>4de183f9431c</code>, <code>submitDeadline</code> 13:54→<strong>11-02 18:00</strong>, <code>phase.now</code>) · <code>version.json</code></td></tr>
+            <tr><td>드리프트</td><td>비공개 백업 <code>vibe-hackathon-src</code> 끝 커밋 11-01 22:24:18(<code>18ed4fa</code>, Pages <code>0bd67f8</code>)에는 <strong>없는</strong> 변경이 공개 배포 12-04에 있다 — <strong>32일 10시간 58분 14초</strong> 뒤</td></tr>
+            <tr><td>보안·개인정보</td><td>비밀값 0건 · 참가자 실명·학번·팀명 0건 · GAS 배포 URL 1개(+이력에 옛 ID 1개) · Vercel URL 2개 · 공식 문의처 1건(의도된 공개) · 운영자 이니셜로 보이는 3글자 1건</td></tr>
+            <tr><td>검증 한계</td><td>라이브 GAS 요청·브라우저 E2E·빌드 스크립트 재현 <strong>미실행</strong> · 검색 색인 <strong>미확인</strong> · 12-27~30 Actions <code>updated_at</code> 이상 18건 <strong>원인 미확인</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>이 글의 한 문장</strong>: 해커톤이 끝난 지 한 달이 지난 12-04에도 공개 배포는 한 번 더 움직였고, 그 커밋(<code>85bb56d</code>)이 바꾼 세 파일은 비공개 백업(11-01) 어디에도 없다 — 공개 저장소 486파일·56커밋을 전수로 재서 드리프트를 숫자로 좁혔다.</li>
+            <li><strong>한 일</strong>: 2026-12-31 KST <code>skyman200/vibe</code>를 전체 히스토리로 클론해 486파일 전수(줄·바이트·확장자·디렉터리·고유 내용), 커밋 56개 통계·메시지·diff, 뷰 46개와 처음 생긴 커밋, 빌드 id 38개와 <code>v/</code> 보관 규칙, <code>index.html</code>의 modulepreload 55개·boot-config 11,700바이트·CSP 해시, GitHub API의 저장소·Pages·Actions 55회, 라이브 20여 회 요청의 상태·헤더·SHA-256.</li>
+            <li><strong>직접 해 본 것</strong>: 클론, 전수 계산, 커밋 56개 표, <code>git diff 0bd67f8 85bb56d</code>, <code>git show -M 85bb56d</code>, 라이브 <code>curl</code> 20여 회, GitHub API 조회, 비공개 백업 클론(54편이 쓰던 <code>work_vibe_hackathon_src/repo</code>)과의 대조.</li>
+            <li><strong>못 해 본 것 / 하지 않은 것</strong>: 라이브 Apps Script 요청, 브라우저로 화면 조작(E2E), 빌드 스크립트(<code>tools/build-pages.mjs</code>) 재실행, 관리자 로그인 실제 호출, 검색엔진 색인 여부, 12-27~30 사이에 옛 Actions 실행의 <code>updated_at</code>이 바뀐 이유.</li>
+        </ul>
+
+        <h2><span class="idx">02</span>왜 이 저장소인가 — 54편이 '미확인'으로 남긴 한 칸</h2>
+
+        <p>11월 8일 2편(<code>hackathon</code>)은 "단 하나의 URL로 끝낸 교내 해커톤"이라는 개요였고, 12월 30일 54편(<code>vibe-hackathon-src</code>)은 <strong>비공개 운영 소스</strong> 428파일 29커밋을 열었습니다. 그때 54편은 공개 저장소 <code>skyman200/vibe</code>를 "화면 파일만 있는 공개 배포본, 486파일 56커밋, 마지막 <code>85bb56d</code>(12-04 09:22)"라고만 적고 이렇게 남겼습니다 — "<strong>12-04 배포 이후의 변경은 모릅니다</strong>".</p>
+
+        <table>
+          <thead><tr><th>갈래</th><th>어디에 있나</th><th>54편이 한 것</th><th>55편이 하는 것</th></tr></thead>
+          <tbody>
+            <tr><td>화면(정적 파일·배포)</td><td><strong>공개</strong> <code>skyman200/vibe</code> · 486파일 · 56커밋</td><td>파일 수·커밋 수·마지막 sha만 확인</td><td><strong>전수 실측 + <code>85bb56d</code> diff — 이 글의 본문</strong></td></tr>
+            <tr><td>백엔드(GAS)·도구·시험·문서·시작 저장소</td><td><strong>비공개</strong> <code>skyman200/vibe-hackathon-src</code> · 428파일 · 29커밋</td><td>전수 실측</td><td>11-01 22:24 스냅샷으로만 대조</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>공개 저장소에는 화면만 있다</strong> — <code>index.html</code>·<code>assets/</code>·<code>v/</code>·<code>forms/</code>·<code>og.png</code>·<code>version.json</code>·<code>.nojekyll</code>. 백엔드(Apps Script)·채점 도구·시험·문서·시작 저장소는 없습니다. 그래서 "공개 저장소"를 읽는다는 것은 "화면이 어떤 순서로 커지고, 어떻게 버전 폴더에 실려 나가고, 무엇이 라이브로 서빙되는가"를 읽는 일입니다.</li>
+            <li><strong>그 화면을 만드는 것은 비공개 저장소의 도구다</strong> — 54편이 읽은 <code>tools/publish-pages.mjs</code>가 이 저장소에 <code>v/&lt;id&gt;/</code> 빌드 폴더와 <code>version.json</code>·<code>v/builds.json</code>을 써서 푸시합니다. 커밋 메시지가 전부 "배포 YYYY-MM-DD HH:MM KST"인 이유입니다.</li>
+            <li><strong>공개 저장소는 12-04에 한 번 더 움직였다</strong> — 그 커밋이 비공개 백업에 없다는 것이 이 글의 가장 큰 발견입니다(12장).</li>
+        </ul>
+
+        <p>"54편은 백업 소스를 읽었고, 55편은 그 백업이 올린 화면이 어떻게 서빙되고 얼마나 더 최신인지를 읽는다."</p>
+
+        <h2><span class="idx">03</span>66일의 기록 — 커밋 56개</h2>
+
+        <table>
+          <thead><tr><th>#</th><th>커밋</th><th>시각 (KST)</th><th>파일</th><th>+/−</th><th>보관 빌드</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>ba8a7d8</code></td><td>09-28 17:34</td><td>1</td><td>+2/−0</td><td>0</td></tr>
+            <tr><td>2</td><td><code>7173bc5</code></td><td>09-28 17:34</td><td>20</td><td>+3,203/−2</td><td>0</td></tr>
+            <tr><td>3</td><td><code>c8b9427</code></td><td>09-28 17:59</td><td>7</td><td>+104/−13</td><td>0</td></tr>
+            <tr><td>4</td><td><code>5901ccb</code></td><td>09-28 18:00</td><td>3(바이너리)</td><td>+0/−0</td><td>0</td></tr>
+            <tr><td>5</td><td><code>52ce31f</code></td><td>09-28 18:07</td><td>1</td><td>+2/−2</td><td>0</td></tr>
+            <tr><td>6</td><td><code>5cb1166</code></td><td>09-28 22:19</td><td>12</td><td>+297/−164</td><td>0</td></tr>
+            <tr><td>7</td><td><code>fb4de7a</code></td><td>09-29 00:07</td><td>5</td><td>+90/−23</td><td>0</td></tr>
+            <tr><td>8</td><td><code>2c10528</code></td><td>09-29 06:45</td><td>2</td><td>+30/−7</td><td>0</td></tr>
+            <tr><td>9</td><td><code>05915d4</code></td><td>09-29 09:34</td><td>5</td><td>+266/−94</td><td>0</td></tr>
+            <tr><td>10</td><td><code>cd3e0a9</code></td><td>09-29 11:12</td><td>1</td><td>+8/−2</td><td>0</td></tr>
+            <tr><td>11</td><td><code>1c14b86</code></td><td>09-29 11:35</td><td>2</td><td>+135/−9</td><td>0</td></tr>
+            <tr><td>12</td><td><code>31a73bc</code></td><td>09-29 12:22</td><td>4</td><td>+57/−30</td><td>0</td></tr>
+            <tr><td>13</td><td><code>4086eb0</code></td><td>09-29 13:06</td><td>9</td><td>+42/−23</td><td>0</td></tr>
+            <tr><td>14</td><td><code>32bbe79</code></td><td>09-29 16:00</td><td>2(바이너리)</td><td>+0/−0</td><td>0</td></tr>
+            <tr><td>15</td><td><code>759b600</code></td><td>09-30 08:52</td><td>6</td><td>+593/−46</td><td>0</td></tr>
+            <tr><td>16</td><td><code>e9e048c</code></td><td>09-30 13:17</td><td>2</td><td>+42/−2</td><td>0</td></tr>
+            <tr><td>17</td><td><code>ae6cffe</code></td><td>09-30 14:37</td><td>20</td><td>+3,297/−39</td><td>1</td></tr>
+            <tr><td>18</td><td><code>f7a701a</code></td><td>09-30 15:21</td><td>22</td><td>+3,502/−17</td><td>2</td></tr>
+            <tr><td>19</td><td><code>bdc81a0</code></td><td>10-01 10:06</td><td>19</td><td>+3,371/−21</td><td>3</td></tr>
+            <tr><td>20</td><td><code>657623b</code></td><td>10-08 02:01</td><td>25</td><td>+3,599/−36</td><td>4</td></tr>
+            <tr><td>21</td><td><code>d91a32f</code></td><td>10-08 02:21</td><td>21</td><td>+3,494/−25</td><td>5</td></tr>
+            <tr><td>22</td><td><code>65af4be</code></td><td>10-08 10:59</td><td>21</td><td>+3,519/−25</td><td>6</td></tr>
+            <tr><td>23</td><td><code>30e9d7b</code></td><td>10-08 11:44</td><td>21</td><td>+319/−52</td><td>6</td></tr>
+            <tr><td>24</td><td><code>c0a11ff</code></td><td>10-08 11:53</td><td>20</td><td>+190/−49</td><td>6</td></tr>
+            <tr><td>25</td><td><code>213bd20</code></td><td>10-08 12:11</td><td>20</td><td>+194/−49</td><td>6</td></tr>
+            <tr><td>26</td><td><code>0bd13c6</code></td><td>10-08 13:53</td><td>29</td><td>+872/−68</td><td>6</td></tr>
+            <tr><td>27</td><td><code>2d1472e</code></td><td>10-08 14:58</td><td>29</td><td>+783/−118</td><td>6</td></tr>
+            <tr><td>28</td><td><code>f9c0158</code></td><td>10-09 10:45</td><td>33</td><td>+1,130/−101</td><td>6</td></tr>
+            <tr><td>29</td><td><code>77b0989</code></td><td>10-09 15:20</td><td>59</td><td>+3,051/−83</td><td>6</td></tr>
+            <tr><td>30</td><td><code>2241f15</code></td><td>10-09 18:07</td><td>40</td><td>+1,832/−70</td><td>6</td></tr>
+            <tr><td>31</td><td><code>0add437</code></td><td>10-09 20:36</td><td>41</td><td>+1,848/−72</td><td>6</td></tr>
+            <tr><td>32</td><td><code>08865c4</code></td><td>10-10 11:27</td><td>58</td><td>+1,907/−411</td><td>6</td></tr>
+            <tr><td>33</td><td><code>9046cb9</code></td><td>10-10 13:23</td><td>41</td><td>+1,509/−197</td><td>6</td></tr>
+            <tr><td>34</td><td><code>5aa4980</code></td><td>10-10 20:07</td><td>45</td><td>+1,287/−206</td><td>6</td></tr>
+            <tr><td>35</td><td><code>ed26c14</code></td><td>10-20 14:21</td><td>70</td><td>+2,929/−748</td><td>6</td></tr>
+            <tr><td>36</td><td><code>1d41f34</code></td><td>10-20 19:33</td><td>60</td><td>+2,165/−904</td><td>6</td></tr>
+            <tr><td>37</td><td><code>ea2cd41</code></td><td>10-21 00:37</td><td>59</td><td>+1,913/−906</td><td>6</td></tr>
+            <tr><td>38</td><td><code>dfb6284</code></td><td>10-21 16:25</td><td>53</td><td>+2,074/−296</td><td>6</td></tr>
+            <tr><td>39</td><td><code>b36dbcb</code></td><td>10-21 16:42</td><td>50</td><td>+1,680/−287</td><td>6</td></tr>
+            <tr><td>40</td><td><code>a70a3a8</code></td><td>10-23 20:27</td><td>50</td><td>+1,706/−291</td><td>6</td></tr>
+            <tr><td>41</td><td><code>fe1aa7c</code></td><td>10-23 22:49</td><td>56</td><td>+794/−345</td><td>6</td></tr>
+            <tr><td>42</td><td><code>8a216c8</code></td><td>10-24 02:37</td><td>64</td><td>+1,873/−755</td><td>6</td></tr>
+            <tr><td>43</td><td><code>10bb46b</code></td><td>10-27 03:24</td><td>62</td><td>+1,796/−663</td><td>6</td></tr>
+            <tr><td>44</td><td><code>563030e</code></td><td>10-27 11:06</td><td>3</td><td>+3/−3</td><td>6</td></tr>
+            <tr><td>45</td><td><code>9c8446c</code></td><td>10-28 11:49</td><td>3</td><td>+3/−3</td><td>6</td></tr>
+            <tr><td>46</td><td><code>378987b</code></td><td>10-30 00:33</td><td>75</td><td>+4,954/−714</td><td>6</td></tr>
+            <tr><td>47</td><td><code>6474710</code></td><td>10-30 01:11</td><td>66</td><td>+2,920/−642</td><td>6</td></tr>
+            <tr><td>48</td><td><code>634fba3</code></td><td>10-30 01:18</td><td>61</td><td>+2,840/−615</td><td>6</td></tr>
+            <tr><td>49</td><td><code>e743f3a</code></td><td>10-30 09:52</td><td>63</td><td>+2,805/−497</td><td>6</td></tr>
+            <tr><td>50</td><td><code>6d49b5b</code></td><td>10-30 10:39</td><td>63</td><td>+2,436/−232</td><td>6</td></tr>
+            <tr><td>51</td><td><code>6cbcdff</code></td><td>10-30 11:12</td><td>62</td><td>+2,397/−215</td><td>6</td></tr>
+            <tr><td>52</td><td><code>ae4818f</code></td><td>10-30 11:36</td><td>58</td><td>+586/−214</td><td>6</td></tr>
+            <tr><td>53</td><td><code>3fb339a</code></td><td>10-30 13:59</td><td>59</td><td>+539/−201</td><td>6</td></tr>
+            <tr><td>54</td><td><code>54406c7</code></td><td>10-30 15:55</td><td>58</td><td>+533/−197</td><td>6</td></tr>
+            <tr><td>55</td><td><code>0bd67f8</code></td><td>11-01 22:24</td><td>66</td><td>+1,466/−241</td><td>6</td></tr>
+            <tr><td>56</td><td><code>85bb56d</code></td><td>12-04 09:22</td><td>59</td><td>+728/−105</td><td>6</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>메시지 규칙은 딱 하나</strong> — 55개 배포 커밋이 전부 <code>배포 YYYY-MM-DD HH:MM KST</code>입니다. 커밋 시각과 메시지의 분이 어긋난 것은 2개뿐입니다: <code>657623b</code>(메시지 01:59, 작성 02:01:31) · <code>563030e</code>(메시지 11:05, 작성 11:06:00).</li>
+            <li><strong>4초 만에 첫 배포</strong> — <code>ba8a7d8</code>(17:34:51, README.md 2줄) → <code>7173bc5</code>(17:34:55, 20파일 +3,203/−2, README 삭제). 첫 배포 트리에 이미 <code>.nojekyll</code>·<code>index.html</code>·<code>og.png</code>·<code>assets/</code>(뷰 7개: admin·apply·board·home·judge·me·privacy)가 들어 있었습니다.</li>
+            <li><strong>16일만 일했다</strong> — 커밋이 있는 날: 09-28(6) 09-29(8) 09-30(4) 10-01(1) 10-08(8) 10-09(4) 10-10(3) 10-20(2) 10-21(3) 10-23(2) 10-24(1) 10-27(2) 10-28(1) 10-30(9) 11-01(1) 12-04(1). 그 사이 10-02~07(6일)·10-11~19(9일)은 커밋이 없습니다.</li>
+            <li><strong>가장 바쁜 날은 10-30, 하루 9커밋</strong> — 00:33 → 01:11 → 01:18 → 09:52 → 10:39 → 11:12 → 11:36 → 13:59 → 15:55. 둘째가 09-28과 10-08, 각 8커밋.</li>
+            <li><strong>간격</strong> — 최소 4초(<code>ba8a7d8</code>→<code>7173bc5</code>), 중앙값 <strong>8,902초(2시간 28분 22초)</strong>, 평균 104,713.67초(29시간 5분 14초), 최대 <strong>2,804,294초(32일 10시간 58분 14초, <code>0bd67f8</code>→<code>85bb56d</code>)</strong>. 24시간 넘게 벌어진 간격 8번, 6시간 초과 18번, 1시간 미만 18번, 10분 미만 5번.</li>
+            <li><strong>밤에도 찍혔다</strong> — 00~06시 커밋 9개(00시 3·01시 2·02시 3·03시 1), 09~18시 39개. 요일은 금 16 · 화 12 · 목 9 · 수 8 · 월 6 · 토 4 · 일 1.</li>
+            <li><strong>가장 큰 커밋</strong> — <code>378987b</code>(10-30 00:33) 75파일 <strong>+4,954/−714</strong>, <code>ed26c14</code>(10-20 14:21) 70파일 +2,929/−748, <code>657623b</code>(10-08 02:01) 25파일 +3,599/−36, <code>6474710</code>(10-30 01:11) 66파일 +2,920/−642, <code>65af4be</code>(10-08 10:59) 21파일 +3,519/−25.</li>
+            <li><strong>줄 수는 부풀려 있다</strong> — +79,715줄 중 64,417줄(80.8%)은 빌드 폴더 사본입니다. 사본을 뺀 순증은 <strong>+15,298/−3,235</strong>이고, 커밋당 평균 33.2파일·1,622줄(사본 포함)입니다.</li>
+            <li><strong>같은 빌드 id로 세 번</strong> — <code>4403e20ced85</code>는 <code>10bb46b</code>(10-27 03:24)·<code>563030e</code>(10-27 11:05)·<code>9c8446c</code>(10-28 11:49) 세 커밋에 남아 있습니다. 뒤의 두 커밋은 3파일(+3/−3)만 바꿨는데, <code>index.html</code>의 <code>phase.now</code>와 <code>version.json</code>의 <code>at</code>만 갱신한 <strong>"코드는 그대로, 시각만 새 배포"</strong>였습니다.</li>
+        </ul>
+
+        <h2><span class="idx">04</span>저장소의 지도 — 486파일 8,521,391바이트는 어디에 있나</h2>
+
+        <table>
+          <thead><tr><th>디렉터리</th><th>파일</th><th>바이트</th><th>들어 있는 것</th></tr></thead>
+          <tbody>
+            <tr><td><code>index.html</code></td><td>1</td><td>177,574</td><td>1,051줄. 미리 그려 둔 첫 화면 + 글꼴 인라인 + <code>boot-config</code> + modulepreload 55줄 + CSP 해시</td></tr>
+            <tr><td><code>assets/</code></td><td>156</td><td>4,494,903</td><td>뷰 46개(8,622줄) · 최상위 모듈 8개(1,100줄) · <code>app.css</code> 952줄(76,938) · 글꼴 woff2 92개(3,009,277) · <code>img/</code> 트로피 3장(금 175,446 · 은 152,716 · 동 159,534) · <code>vendor/preact-htm.js</code> 13,194 · <code>vendor/xlsx.mini.min.js</code> 279,523 · <code>favicon.svg</code> 246</td></tr>
+            <tr><td><code>v/</code></td><td>323</td><td>3,683,426</td><td>빌드 폴더 6개(55·55·53·53·53·53파일) + <code>builds.json</code> 398바이트</td></tr>
+            <tr><td><code>forms/</code></td><td>3</td><td>94,763</td><td><code>application-form.pdf</code> 39,237 · <code>.docx</code> 37,899 · <code>.hwpx</code> 17,627 — 참가 신청서 빈 양식 3종</td></tr>
+            <tr><td><code>og.png</code></td><td>1</td><td>70,672</td><td>1200×630 공유 카드 (<code>og:image</code>가 <code>?v=20260929b</code>로 부름)</td></tr>
+            <tr><td><code>version.json</code></td><td>1</td><td>53</td><td><code>{"id":"4de183f9431c","at":"2026-12-04T00:21:53.677Z"}</code></td></tr>
+            <tr><td><code>.nojekyll</code></td><td>1</td><td>0</td><td>첫 배포(<code>7173bc5</code>)부터 있음</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>같은 내용이 일곱 번 있다</strong> — 486파일의 고유 내용은 <strong>173가지</strong>뿐입니다(중복 그룹 60개, 그 안에 373파일). 최신 빌드의 JS 55개가 루트 <code>assets/</code>에 한 벌, <code>v/4de183f9431c/assets/</code>에 한 벌, 그 앞 빌드 5개에 각각 한 벌씩 있습니다.</li>
+            <li><strong><code>v/&lt;id&gt;</code> 폴더에는 JS만 들어 있다</strong> — 최상위 모듈 8개 + 뷰 46개 + <code>vendor/preact-htm.js</code> 1개 = 55파일(629,882바이트). <code>app.css</code>·글꼴·트로피 이미지·<code>xlsx.mini.min.js</code>는 <code>v/</code> 폴더에 없고 루트 <code>assets/</code>에만 있습니다. 그래서 루트 <code>assets/</code>와 <code>v/4de183f9431c/assets/</code>를 <code>diff -rq</code>로 비교하면 차이는 정적 파일 6묶음뿐이고 JS 55개는 바이트까지 같습니다.</li>
+            <li><strong><code>forms/</code>는 처음부터 빈 양식</strong> — <code>5901ccb</code>(09-28 18:00)에 docx·hwpx·pdf 3종이 처음 들어왔고, <code>32bbe79</code>(09-29 16:00)에 docx·pdf를 한 번 고쳤습니다. 문서 속성(docx <code>creator: python-docx</code>, hwpx 한컴 5.1, pdf 메타 없음)에 이름은 없습니다.</li>
+            <li><strong>트로피 3장은 10-30 00:33에 왔다</strong> — <code>378987b</code>가 <code>assets/img/trophy-gold/silver/bronze.webp</code>를 넣었습니다. 시상식 화면(<code>#/ceremony</code>)이 쓰는 그림입니다.</li>
+            <li><strong><code>.github/</code>가 없다</strong> — 워크플로 파일이 없는 저장소인데 GitHub Pages 빌드가 55번 돌았습니다. Pages 설정이 <code>build_type: legacy</code>, <code>source: main /</code>이기 때문에 푸시할 때마다 GitHub이 알아서 빌드합니다(8장).</li>
+        </ul>
+
+        <h2><span class="idx">05</span>버전 폴더 <code>v/&lt;id&gt;</code> — 빌드 38개가 스쳐 가고 6개만 남는다</h2>
+
+        <table>
+          <thead><tr><th>시기</th><th>커밋</th><th>빌드 id</th><th>남은 것</th></tr></thead>
+          <tbody>
+            <tr><td>09-28 17:34 ~ 09-30 13:17</td><td>2~16</td><td><code>v/</code> 없음 · <code>index.html</code>이 <code>assets/app.js</code>를 직접 부름</td><td>—</td></tr>
+            <tr><td>09-30 14:37</td><td>17 <code>ae6cffe</code></td><td><strong>첫 빌드 <code>e5abb82b5901</code></strong> (14파일, modulepreload 14)</td><td>삭제됨</td></tr>
+            <tr><td>09-30 15:21</td><td>18 <code>f7a701a</code></td><td><code>fe95b0e6a543</code> · <code>version.json</code> 첫 등장</td><td>삭제됨</td></tr>
+            <tr><td>10-01 ~ 10-28</td><td>19~45</td><td>빌드 id 21개가 더 지나감 (최대 보관 6개)</td><td>모두 삭제됨</td></tr>
+            <tr><td>10-30 11:12</td><td>51 <code>6cbcdff</code></td><td><code>f547b6d64faa</code></td><td><strong>남음(가장 오래된 것)</strong></td></tr>
+            <tr><td>10-30 11:36</td><td>52 <code>ae4818f</code></td><td><code>f0a1f24f2b11</code></td><td>남음</td></tr>
+            <tr><td>10-30 13:59</td><td>53 <code>3fb339a</code></td><td><code>81d46dad295f</code></td><td>남음</td></tr>
+            <tr><td>10-30 15:55</td><td>54 <code>54406c7</code></td><td><code>a4fe34da04a7</code></td><td>남음</td></tr>
+            <tr><td>11-01 22:24</td><td>55 <code>0bd67f8</code></td><td><code>a9bfe9cd95de</code></td><td>남음</td></tr>
+            <tr><td>12-04 09:22</td><td>56 <code>85bb56d</code></td><td><strong><code>4de183f9431c</code></strong></td><td>남음(지금 라이브)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>빌드 id는 38개</strong> — <code>v/</code> 폴더가 38번 생겼고(07-… <code>e5abb82b5901</code> 포함), <code>version.json</code>은 39번 바뀌어 37개의 서로 다른 id를 남겼습니다(둘을 합치면 38). <code>version.json</code>이 생기기 전 첫 빌드(<code>e5abb82b5901</code>)만 폴더에만 있습니다.</li>
+            <li><strong>보관 규칙은 "최신 6개"</strong> — <code>v/</code> 안의 빌드 폴더 수는 17번 커밋(1개) → 18번(2개) → … → 22번 <code>65af4be</code>(6개)에서 6개가 되고, 그 뒤로는 늘 6개입니다. 새 빌드가 들어오면 가장 오래된 폴더가 같은 커밋에서 지워집니다. 12-04 <code>85bb56d</code>가 지운 것은 <code>bcbb54830717</code>(10-30 10:39 빌드, 53파일)입니다.</li>
+            <li><strong><code>v/builds.json</code>은 같은 목록의 JSON</strong> — 6개 항목이 <code>{"id","at"}</code>로 들어 있고, 지금 첫 줄은 <code>{"id":"4de183f9431c","at":"2026-12-04T00:22:23.149Z"}</code>(09:22:23.149 KST, 커밋 시각과 같음)입니다. <code>version.json</code>의 <code>at</code>(09:21:53.677 KST)보다 29초 이릅니다.</li>
+            <li><strong>modulepreload가 빌드의 연대기</strong> — <code>index.html</code>이 미리 불러오는 모듈 수: <code>7173bc5</code> 0개 → <code>f7a701a</code> 15개 → <code>0bd13c6</code> 18개 → <code>ed26c14</code> 42개 → <code>378987b</code> 53개 → <code>0bd67f8</code> <strong>55개</strong> → <code>85bb56d</code> 55개. 화면이 늘어난 만큼 먼저 받는 목록도 늘었습니다.</li>
+            <li><strong>빌드 id는 12자리 16진수</strong> — <code>4de183f9431c</code>. 이 글에서는 그 id를 만드는 규칙(해시 입력)을 저장소에서 확인하지 못했습니다(빌드 도구는 비공개 저장소에 있음). 파일 내용으로 다시 계산해 볼 수는 없었습니다.</li>
+        </ul>
+
+        <h2><span class="idx">06</span>index.html — 1,051줄에 미리 그린 첫 화면·55개 modulepreload·11,700바이트 boot-config</h2>
+
+        <ul>
+            <li><strong>크기 177,574바이트, 1,051줄</strong> — 그 안에 앱 스크립트가 아니라 <strong>미리 렌더링한 첫 화면 HTML</strong>(18팀 접수 완료·72/100명·본선 진출 14팀·접수 마감, 총상금 680만 원, 2일간 진리관 컨벤션홀)과 스타일, 글꼴이 들어 있습니다. 스크립트가 안 떠도 첫 화면은 보입니다.</li>
+            <li><strong><code>boot-config</code> JSON 11,700바이트</strong> — <code>&lt;script type="application/json" id="boot-config"&gt;</code> 한 덩이에 행사·심사 설정이 통째로 들어 있습니다: 행사(이름·기간·장소·<code>applyStart</code> 09-23 00:00·<code>applyEnd</code> 10-07 23:59·<code>submitOpen</code> 10-29 09:00·<code>kickoffAt</code> 10-29 10:30·<code>startDeadline</code> 10-29 12:00·<strong><code>submitDeadline</code> 2026-11-02T18:00</strong>·문의처·시상 금 1·은 2·동 2) · 학과 <strong>51개</strong>(학과코드·계열·개설강좌) · 팀 4인·팀 기입란 6개 · 티셔츠 5가지 · 심사 기준(코드 50점: 구동 10·디자인 10·반응속도 5·로그인·보안 10·안정성·확장성 10·AI 기능 5 / 대면 50점: 15·15·10·10) · README 6항목 · 개인정보 처리 안내 · <strong><code>phase</code></strong> <code>{apply: closed, submit: closed, appliedTeams: 18, applicants: 72, formingTeams: 0, selectedTeams: 14, applicantCap: 100, teamCap: 25, selectTarget: 14, now: 2026-12-04T09:04:55+09:00}</code>.</li>
+            <li><strong>CSP가 meta에 있다</strong> — <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code>에 <code>default-src 'self'</code>, <code>script-src 'self' 'sha256-kQ/CV58…'</code>(인라인 스크립트 1개 해시), <code>connect-src</code>에 <code>script.google.com</code>·<code>script.googleusercontent.com</code>·<code>dit-vibe-hackathon.vercel.app</code>·<code>127.0.0.1:8790/8799</code>(로컬 채점 도우미). HTTP 응답 헤더에는 CSP가 없습니다(13장).</li>
+            <li><strong>noindex</strong> — <code>&lt;meta name="robots" content="noindex"&gt;</code>. 검색에 노출되지 않는 화면이고, <code>canonical</code>은 <code>https://skyman200.github.io/vibe/</code>입니다.</li>
+            <li><strong>modulepreload 55줄 + <code>script type="module" src="v/4de183f9431c/assets/app.js"</code></strong> — 빌드 폴더의 id가 55줄에 박혀 있습니다. 12-04 커밋에서 바뀐 58줄이 정확히 이 경로 교체입니다(9장).</li>
+            <li><strong>새 버전을 스스로 잡는다</strong> — <code>assets/update.js</code>(109줄)가 <code>version.json</code>을 60초(<code>CHECK_EVERY_MS = 60000</code>)마다, 그리고 창으로 돌아오거나 화면을 옮길 때 다시 읽어, id가 다르면 캐시를 거치지 않는 주소로 다시 엽니다. 입력 중이거나 한 번만 보이는 코드가 떠 있으면 안내만 띄우고 저장할 때 바꿉니다.</li>
+            <li><strong>오류 보고에서 개인정보를 지운다</strong> — <code>assets/scrub.js</code>(17줄)가 오류 보고에서 이메일·전화·6자리 넘는 숫자(학번 등)를 <code>&lt;email&gt;</code>·<code>&lt;phone&gt;</code>·<code>&lt;num&gt;</code>으로 바꿉니다. 화면에서 한 번, 디스코드로 보내기 전에 한 번 더.</li>
+        </ul>
+
+        <h2><span class="idx">07</span>화면 46개 — 언제 처음 생겼나</h2>
+
+        <table>
+          <thead><tr><th>처음 생긴 커밋</th><th>시각 (KST)</th><th>그때 생긴 뷰</th><th>개수</th></tr></thead>
+          <tbody>
+            <tr><td><code>7173bc5</code></td><td>09-28 17:34</td><td>admin · apply · board · home · judge · me · privacy</td><td>7</td></tr>
+            <tr><td><code>0bd13c6</code></td><td>10-08 13:53</td><td>prelim · admin-prelim</td><td>2</td></tr>
+            <tr><td><code>2d1472e</code></td><td>10-08 14:58</td><td>teach</td><td>1</td></tr>
+            <tr><td><code>f9c0158</code></td><td>10-09 10:45</td><td>admin-judge</td><td>1</td></tr>
+            <tr><td><code>77b0989</code></td><td>10-09 15:20</td><td>lesson + teach-* 15개(bits·consts·faq·help·panels·plan·prompts·rules·script·status·step·steps-1~3·trouble)</td><td>16</td></tr>
+            <tr><td><code>ed26c14</code></td><td>10-20 14:21</td><td>admin-finals · board-tv · finals-panels · finals-plan · me-finals · mentor</td><td>6</td></tr>
+            <tr><td><code>1d41f34</code></td><td>10-20 19:33</td><td>admin-code-judge</td><td>1</td></tr>
+            <tr><td><code>dfb6284</code></td><td>10-21 16:25</td><td>admin-code-judge-helper</td><td>1</td></tr>
+            <tr><td><code>378987b</code></td><td>10-30 00:33</td><td>admin-awards · ceremony · stage · stage-fx · stage-led · stage-logic · stage-scene · stage-trophy · tv-bits</td><td>9</td></tr>
+            <tr><td><code>0bd67f8</code></td><td>11-01 22:24</td><td>sign · admin-sign</td><td>2</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>큰 뷰 10개</strong> — <code>admin.js</code> 924줄 · <code>me.js</code> 544 · <code>stage-scene.js</code> 446 · <code>apply.js</code> 352 · <code>admin-code-judge-helper.js</code> 332 · <code>sign.js</code> 327 · <code>me-finals.js</code> 324 · <code>admin-awards.js</code> 307 · <code>finals-panels.js</code> 283 · <code>admin-finals.js</code> 273.</li>
+            <li><strong>최상위 모듈 8개 1,100줄</strong> — <code>lib.js</code> 421 · <code>app.js</code> 249 · <code>ui.js</code> 234 · <code>update.js</code> 109 · <code>retry.js</code> 41 · <code>scrub.js</code> 17 · <code>endpoints.js</code> 15 · <code>config.js</code> 14.</li>
+            <li><strong>해시 라우트 13개</strong> — <code>#/</code>(home) <code>#/apply</code> <code>#/join</code> <code>#/board</code> <code>#/me</code> <code>#/judge</code> <code>#/teach</code> <code>#/mentor</code> <code>#/lesson</code> <code>#/admin</code> <code>#/privacy</code> <code>#/ceremony</code> <code>#/sign</code>. 행사장 큰 화면은 <code>#/board?tv=1</code>.</li>
+            <li><strong>관리자 탭 7개</strong> — 칸반 · 참가자 · 예선 · 본선 · 심사 · 서명 · 설정.</li>
+            <li><strong>브라우저가 부르는 API <code>action</code> 이름 60개</strong> — <code>adminLogin</code>·<code>adminSigns</code>·<code>signOpen</code>·<code>signSubmit</code>·<code>teamCreate</code>·<code>prelimSubmit</code>·<code>finalSubmit</code>·<code>judgeScore</code>·<code>mentorBoard</code>·<code>teachStart</code> … (리터럴 60개 + <code>api(action)</code> 동적 조립 9곳). 백엔드는 비공개 저장소의 Apps Script이고, 이 저장소에는 부르는 쪽만 있습니다.</li>
+            <li><strong>시상식·큰 화면이 마지막 큰 덩어리</strong> — <code>stage-scene.js</code>는 라이브러리 없이 Canvas 2D로 그리는 3D 장면(별·서치라이트·도시·격자·도형), <code>stage-led.js</code>는 5×7 점 LED 숫자판, <code>stage-fx.js</code>는 종이 조각·불꽃, <code>ceremony.js</code>는 「시상식」 순서(동→은→금→시상대)를 넘기는 화면입니다. 10-30 00:33 커밋 하나에서 9개 뷰가 한꺼번에 들어왔습니다.</li>
+        </ul>
+
+        <h2><span class="idx">08</span>GitHub Pages — 55번 빌드, 55번 성공</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>Pages 설정</td><td><code>build_type: legacy</code> · <code>source: main /</code> · <code>public: true</code> · <code>https_enforced: true</code> · <code>cname: null</code> · <code>custom_404: false</code> · <code>status: built</code></td></tr>
+            <tr><td>워크플로 파일</td><td>없음 (<code>.github/</code> 없음) — 푸시마다 GitHub이 자동 빌드(<code>event: dynamic</code>)</td></tr>
+            <tr><td>실행 수</td><td><strong>55회 = 56커밋 − <code>Initial commit</code></strong> (커밋 1개당 정확히 1회, 55개 sha 모두 다름)</td></tr>
+            <tr><td>결과</td><td><strong>success 55 · 실패 0</strong></td></tr>
+            <tr><td>마지막 실행</td><td><strong><code>47235702943</code></strong> · created 2026-12-04T00:22:27Z(=09:22:27 KST) · <code>build</code> 00:22:32→00:22:38 · <code>report-build-status</code> 00:22:42→00:22:47 · <code>deploy</code> 00:22:46→00:23:03 → <strong>36초</strong></td></tr>
+            <tr><td>걸린 시간</td><td>정상 갱신 37회 기준 최소 23초 · 중앙값 28초 · 평균 44.9초 · 최대 331초</td></tr>
+            <tr><td>커밋→실행 지연</td><td>55개 전부 120초 이내 · 커밋→실행 시작 평균 3.9초 · 커밋→배포 종료 중앙값 32초·평균 48.8초·최대 335초(정상 갱신 37회 기준)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>커밋하면 곧바로 라이브</strong> — 마지막 커밋 09:22:23 → 실행 시작 09:22:27(4초 뒤) → <code>deploy</code> 끝 09:23:03 → 라이브 <code>last-modified</code> 09:22:56. 커밋→실행 시작은 평균 3.9초, 커밋→배포 종료는 중앙값 32초입니다. 사람이 손댄 것은 커밋 하나뿐입니다.</li>
+            <li><strong>이상한 점 하나</strong> — 55회 중 18회는 <code>updated_at</code>이 실행일이 아니라 <strong>12-27~12-30</strong>으로 늦게 찍혀 있습니다(예: <code>36398213256</code>은 created 09-28 08:35Z인데 updated 12-27 08:35Z). <code>run_attempt</code>는 1이고 잡의 시작·종료 시각은 원래 09-28 그대로입니다. 원인은 확인하지 못했습니다(15장).</li>
+            <li><strong>Pages가 서빙하는 것</strong> — <code>https://skyman200.github.io/vibe/</code> 한 곳. 커스텀 도메인 없음. 같은 호스트의 다른 글(<code>/vibe-coding/…</code>)과 별개로, 이 저장소는 자기 슬러그 하나(<code>/vibe/</code>)만 차지합니다.</li>
+        </ul>
+
+        <h2><span class="idx">09</span>12월 4일 09:22 — 59파일 +728/−105, 정작 바뀐 것은 3파일</h2>
+
+        <p><code>85bb56d</code>(12-04 09:22:23 KST)를 <code>git show -M --stat</code>으로 열면 59파일 +728/−105입니다. 그런데 49파일은 <code>v/bcbb54830717/…</code> → <code>v/4de183f9431c/…</code> 이름 바꾸기(내용 같은 사본)이고, 루트 기준으로 보면 <strong>3파일</strong>뿐입니다.</p>
+
+        <table>
+          <thead><tr><th>파일</th><th>+/−</th><th>바뀐 것</th></tr></thead>
+          <tbody>
+            <tr><td><code>assets/views/admin.js</code></td><td>+8/−4</td><td><code>AdminLogin</code>에 <code>includeBoard = false</code> 인자 추가 → <code>api('adminLogin', includeBoard ? { code, includeBoard: true } : { code })</code> → <code>onDone(res.board)</code> → <code>AdminView</code>가 <code>data = board</code>로 곧장 <code>ready</code></td></tr>
+            <tr><td><code>index.html</code></td><td>58줄 교체(116줄)</td><td>modulepreload 55줄 + <code>script src</code> 경로 <code>a9bfe9cd95de</code> → <code>4de183f9431c</code> · <code>boot-config</code>의 <code>event.submitDeadline</code> <code>2026-10-30T13:54</code> → <code>2026-11-02T18:00</code> · <code>phase.now</code> <code>2026-11-01T22:16:59</code> → <code>2026-12-04T09:04:55</code></td></tr>
+            <tr><td><code>version.json</code></td><td>1/1</td><td><code>id</code> <code>a9bfe9cd95de</code> → <code>4de183f9431c</code> · <code>at</code> <code>2026-11-01T13:23:00.454Z</code> → <code>2026-12-04T00:21:53.677Z</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>관리자 로그인 코드의 변화는 이 네 줄입니다(요약).</p>
+
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>-export function AdminLogin({ onDone, message, lead }) {
++export function AdminLogin({ onDone, message, lead, includeBoard = false }) {
+...
+-        const res = await api('adminLogin', { code });
++        const res = await api('adminLogin', includeBoard ? { code, includeBoard: true } : { code });
+         session.set('admin', res.token);
+-        onDone();
++        onDone(res.board);</code></pre>
+
+        <ul>
+            <li><strong>무슨 일을 줄였나</strong> — 관리자 화면(<code>#/admin</code>)은 로그인(<code>adminLogin</code>)을 마친 뒤 다시 첫 자료를 불러오는 두 번의 왕복을 했다가, 이제 <code>includeBoard: true</code>로 한 번에 받습니다. <code>AdminLogin</code>은 다른 두 곳(시상식·큰 화면의 관리자 확인)에서 인자 없이 그대로 부르므로 기본값 <code>false</code>로 기존 동작을 지킵니다.</li>
+            <li><strong>마감 시각이 바뀌었다</strong> — 미리 그린 <code>boot-config</code>의 <code>submitDeadline</code>이 <code>2026-10-30T13:54</code>에서 <strong><code>2026-11-02T18:00</code></strong>으로 올라갔습니다. 같은 값이 그 앞 커밋 셋(<code>3fb339a</code> 10-30 13:59 · <code>54406c7</code> 10-30 15:55 · <code>0bd67f8</code> 11-01 22:24)에서는 13:54였고, 38개 커밋에서는 13:30이었습니다. 마감이 13:30 → 13:54 → 11-02 18:00으로 두 번 밀린 셈입니다.</li>
+            <li><strong><code>phase.now</code>는 배포할 때 서버가 알려 준 시각</strong> — <code>2026-12-04T09:04:55+09:00</code>, 커밋보다 17분 28초 이릅니다. <code>phase</code>의 다른 값(18팀·72명·14팀 등)은 11-01과 같습니다.</li>
+            <li><strong>빌드 폴더 교체</strong> — <code>v/4de183f9431c/</code> 55파일이 새로 들어오고 <code>v/bcbb54830717/</code> 53파일이 같은 커밋에서 지워졌습니다. <code>v/</code> 보관은 6개를 유지합니다.</li>
+            <li><strong>10-30 빌드와 비교하면</strong> — <code>v/4de183f9431c</code>와 10-30 10:39 빌드 <code>bcbb54830717</code>의 내용 차이는 그 사이(10-30~12-04)의 누적입니다: <code>sign.js</code> 신규 327 · <code>admin-sign.js</code> 신규 115 · <code>admin-awards.js</code> 122/13 · <code>stage-logic.js</code> 56/1 · <code>stage.js</code> 11/9 · <code>app.js</code> 4/2 · <code>lib.js</code> 1/1 · <code>admin-code-judge.js</code> 1/1 · <code>finals-plan.js</code> 3/3 · <code>judge.js</code> 3/3 · <code>me.js</code> 2/0. 그중 거의 전부가 11-01 커밋(<code>0bd67f8</code>) 몫이고, 12-04 몫은 <code>admin.js</code> 하나입니다.</li>
+        </ul>
+
+        <h2><span class="idx">10</span>11월 1일 22:24 — 공개 저장소에 올라온 손글씨 서명 <code>#/sign</code></h2>
+
+        <p><code>0bd67f8</code>(11-01 22:24:09 KST)을 그 앞 <code>54406c7</code>(10-30 15:55)과 루트 기준으로 비교하면 9파일 +546/−62입니다.</p>
+
+        <table>
+          <thead><tr><th>파일</th><th>+/−</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td><code>assets/views/sign.js</code></td><td>+327 신규</td><td>서명 화면 <code>#/sign</code> — 손가락·펜·마우스로 이름을 쓰는 캔버스. 획 기본 굵기 2.6px, 내보낼 때 3배(최대 1800×700)로 투명 배경 PNG, 최소 획 길이 40px, <code>signOpen</code>·<code>signSubmit</code></td></tr>
+            <tr><td><code>assets/views/admin-sign.js</code></td><td>+115 신규</td><td>관리자 [서명] 탭 — <code>adminSigns</code>, 서명 화면 주소 복사(<code>https://skyman200.github.io/vibe/#/sign</code>), 그림 받기, 잘못된 서명 지우기</td></tr>
+            <tr><td><code>assets/app.css</code></td><td>+17</td><td>서명 칸 스타일</td></tr>
+            <tr><td><code>assets/app.js</code></td><td>4/2</td><td><code>#/sign</code> 라우트</td></tr>
+            <tr><td><code>assets/lib.js</code></td><td>1/1</td><td>—</td></tr>
+            <tr><td><code>assets/views/admin.js</code></td><td>3/1</td><td>서명 탭 연결</td></tr>
+            <tr><td><code>assets/views/me.js</code></td><td>+2</td><td>「내 신청」에서 다시 서명</td></tr>
+            <tr><td><code>index.html</code></td><td>76/57</td><td>빌드 경로·boot-config</td></tr>
+            <tr><td><code>version.json</code></td><td>1/1</td><td>id <code>a9bfe9cd95de</code></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>전체로는 66파일 +1,466/−241</strong> — 루트 9파일 외에 새 빌드 폴더 <code>v/a9bfe9cd95de/</code>(55파일)가 들어오고 <code>v/d9ace5016654/</code>가 지워졌습니다.</li>
+            <li><strong>54편에서 본 것과 같은 기능</strong> — 54편은 비공개 소스의 <code>18ed4fa</code>(11-01 22:24:18) 커밋에서 이 서명 기능(가스 317줄·화면 327줄·시험 285줄)을 읽었습니다. 그 커밋 메시지 꼬리에 적힌 <code>Pages 0bd67f8</code>이 바로 이 공개 커밋입니다. 시각은 비공개 백업 커밋이 22:24:18, 공개 배포 커밋이 22:24:09 — 9초 차이입니다.</li>
+            <li><strong>서명 그림의 규칙</strong> — <code>sign.js</code>는 쓴 획을 화면에만 두었다가 [서명 제출] 때 글씨 둘레만 잘라 투명 PNG로 만듭니다(화면의 안내선·글자는 그림에 안 들어감). 너무 짧은 획(40px 미만)은 서명으로 받지 않습니다.</li>
+        </ul>
+
+        <h2><span class="idx">11</span>10월 30일 하루 9번 — 시상식 무대와 트로피</h2>
+
+        <table>
+          <thead><tr><th>#</th><th>커밋</th><th>시각</th><th>파일</th><th>+/−</th><th>그날 바뀐 것</th></tr></thead>
+          <tbody>
+            <tr><td>46</td><td><code>378987b</code></td><td>00:33</td><td>75</td><td>+4,954/−714</td><td><code>admin-awards</code>·<code>ceremony</code>·<code>stage-{fx,led,logic,scene,trophy}</code>·<code>tv-bits</code> 9개 뷰 신규, 트로피 3장</td></tr>
+            <tr><td>47</td><td><code>6474710</code></td><td>01:11</td><td>66</td><td>+2,920/−642</td><td><code>admin-awards</code>·<code>stage</code>·<code>board-tv</code> 다듬기</td></tr>
+            <tr><td>48</td><td><code>634fba3</code></td><td>01:18</td><td>61</td><td>+2,840/−615</td><td><code>stage.js</code></td></tr>
+            <tr><td>49</td><td><code>e743f3a</code></td><td>09:52</td><td>63</td><td>+2,805/−497</td><td><code>admin-awards</code>·<code>ceremony</code>·<code>stage</code></td></tr>
+            <tr><td>50</td><td><code>6d49b5b</code></td><td>10:39</td><td>63</td><td>+2,436/−232</td><td><code>admin-awards</code>·<code>stage-logic</code>·<code>stage</code> (빌드 <code>bcbb54830717</code> — 12-04에 지워진 빌드)</td></tr>
+            <tr><td>51</td><td><code>6cbcdff</code></td><td>11:12</td><td>62</td><td>+2,397/−215</td><td><code>admin-awards</code>·<code>finals-plan</code>·<code>judge</code>·<code>stage-logic</code>·<code>stage</code></td></tr>
+            <tr><td>52</td><td><code>ae4818f</code></td><td>11:36</td><td>58</td><td>+586/−214</td><td><code>admin-code-judge</code></td></tr>
+            <tr><td>53</td><td><code>3fb339a</code></td><td>13:59</td><td>59</td><td>+539/−201</td><td><code>admin-awards</code>·<code>admin</code> — <code>submitDeadline</code> 13:30 → <strong>13:54</strong></td></tr>
+            <tr><td>54</td><td><code>54406c7</code></td><td>15:55</td><td>58</td><td>+533/−197</td><td><code>admin</code></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>00:33 커밋 하나가 시상식 전체를 들고 왔다</strong> — <code>stage-scene.js</code> 446줄(Canvas 2D 3D 장면), <code>stage-led.js</code> 253줄(5×7 점 LED 숫자판), <code>stage-fx.js</code> 239, <code>stage-logic.js</code> 239, <code>stage.js</code> 224, <code>ceremony.js</code> 187, <code>tv-bits.js</code> 107. 행사장 100인치 화면용 <code>#/board?tv=1</code>과 <code>#/ceremony</code>가 이 커밋입니다.</li>
+            <li><strong>하루 9번 중 5번(00:33~01:18)이 새벽</strong> — 대회 둘째 날(10-30) 새벽에 시상식·큰 화면을 다듬은 셈입니다. 그날 13:59 커밋에서 제출 마감이 13:30 → 13:54로, 다시 12-04에 11-02 18:00으로 바뀝니다(9장).</li>
+            <li><strong>그 앞의 큰 커밋 둘</strong> — <code>ed26c14</code>(10-20 14:21) 70파일 +2,929/−748이 본선(<code>admin-finals</code>·<code>finals-panels</code>·<code>finals-plan</code>·<code>me-finals</code>·<code>mentor</code>·<code>board-tv</code>)을, <code>657623b</code>(10-08 02:01) 25파일 +3,599/−36이 예선·오류 보고(<code>scrub.js</code>)를 들고 왔습니다.</li>
+        </ul>
+
+        <h2><span class="idx">12</span>드리프트 — 백업 소스는 11-01, 공개 배포는 12-04</h2>
+
+        <table>
+          <thead><tr><th>비교</th><th>비공개 <code>vibe-hackathon-src</code> (54편)</th><th>공개 <code>vibe</code> (55편)</th></tr></thead>
+          <tbody>
+            <tr><td>마지막 커밋</td><td><code>18ed4fa</code> · 2026-11-01 22:24:18 KST</td><td><code>85bb56d</code> · 2026-12-04 09:22:23 KST</td></tr>
+            <tr><td>커밋 수</td><td>29</td><td>56 (배포 커밋 55 + Initial)</td></tr>
+            <tr><td>마지막 커밋이 가리킨 것</td><td>꼬리표 <code>Pages 0bd67f8</code></td><td><code>0bd67f8</code> 다음에 <code>85bb56d</code> 하나 더</td></tr>
+            <tr><td><code>includeBoard</code></td><td><strong>없음</strong>(<code>grep</code> 0건)</td><td><code>assets/views/admin.js</code> +8/−4</td></tr>
+            <tr><td><code>submitDeadline</code></td><td>기본값 13:30 (설정 표)</td><td><code>boot-config</code> 2026-11-02T18:00</td></tr>
+            <tr><td>시각 차</td><td>—</td><td><strong>32일 10시간 58분 14초</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>백업은 공개 배포의 거울이 아니다</strong> — 비공개 백업의 마지막 커밋 메시지에 <code>Pages 0bd67f8</code>이 적혀 있고, 공개 저장소의 <code>0bd67f8</code>은 11-01 22:24:09입니다. 그 뒤 공개 저장소에 한 번 더 배포가 있었지만(<code>85bb56d</code>) 백업에는 그에 해당하는 커밋이 없습니다. <code>includeBoard</code>도, 11-02 18:00 마감도 백업 쪽에는 없습니다.</li>
+            <li><strong>그 변경은 무엇이었나</strong> — 9장에서 본 세 파일입니다. ① 관리자 로그인 왕복 1회 절감(화면 코드), ② 미리 그린 <code>boot-config</code>의 마감 시각 11-02 18:00과 <code>phase.now</code>(서버 설정이 바뀌어 다시 그려진 것), ③ <code>version.json</code> id. 서버(Apps Script)가 <code>includeBoard</code>를 실제로 받아 주는지는 백엔드가 비공개라 확인할 수 없습니다(15장).</li>
+            <li><strong>그래서 54편의 문장은 이렇게 닫힌다</strong> — "12-04 배포 이후의 변경은 모릅니다" → <strong>12-04 09:22 커밋 <code>85bb56d</code>는 59파일 +728/−105이지만 실제 내용은 관리자 로그인 <code>includeBoard</code>(admin.js +8/−4) · <code>index.html</code> 58줄(빌드 경로 교체·<code>submitDeadline</code> 11-02 18:00·<code>phase.now</code>) · <code>version.json</code> 세 파일이다.</strong></li>
+            <li><strong>공개 저장소가 더 최신인 이유</strong> — 비공개 저장소는 "소스 백업"이라 운영자가 화면을 고친 뒤 백업에 커밋하는 시점이 배포보다 늦거나 빠질 수 있습니다. 11-01의 백업은 공개 배포(<code>0bd67f8</code>)보다 9초 앞서 커밋됐지만, 12-04의 공개 배포 뒤로는 백업 커밋이 없습니다.</li>
+        </ul>
+
+        <h2><span class="idx">13</span>라이브 — 2026-12-31 KST <code>/vibe/</code>가 말하는 것</h2>
+
+        <table>
+          <thead><tr><th>확인한 것</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET https://skyman200.github.io/vibe/</code></td><td><strong>200</strong> · 177,574바이트 · <code>text/html; charset=utf-8</code> · SHA-256 <code>7fbbe615…</code> = 로컬 <code>85bb56d</code> 파일과 일치</td></tr>
+            <tr><td>헤더</td><td><code>last-modified</code> Fri, 04 Dec 2026 00:22:56 GMT · <code>etag</code> <code>"6b1207e0-2b5a6"</code> · <code>cache-control: max-age=600</code> · <code>strict-transport-security: max-age=31556952</code> · <code>access-control-allow-origin: *</code> · <code>server: GitHub.com</code> · <code>via: 1.1 varnish</code> · HTTP/2</td></tr>
+            <tr><td>없는 헤더</td><td>CSP(HTTP 헤더 아님, meta에만) · <code>x-content-type-options</code> · <code>x-frame-options</code></td></tr>
+            <tr><td>슬래시 없이 <code>…/vibe</code> · <code>…/vibe/index.html</code> · <code>http://…</code></td><td>모두 200 · 177,574바이트</td></tr>
+            <tr><td><code>/vibe/version.json</code></td><td>200 · 53바이트 · <code>{"id":"4de183f9431c","at":"2026-12-04T00:21:53.677Z"}</code></td></tr>
+            <tr><td><code>/vibe/v/builds.json</code></td><td>200 · 398바이트 · 빌드 6개</td></tr>
+            <tr><td><code>/vibe/og.png</code></td><td>200 · 70,672바이트 · <code>image/png</code></td></tr>
+            <tr><td><code>/vibe/v/4de183f9431c/assets/app.js</code></td><td>200 · 12,712바이트 · <code>application/javascript</code></td></tr>
+            <tr><td><code>/vibe/assets/views/sign.js</code> · <code>/vibe/v/4de183f9431c/assets/views/admin-sign.js</code></td><td>200 · 16,131 · 7,016바이트</td></tr>
+            <tr><td><code>/vibe/assets/app.css</code> · <code>/vibe/assets/vendor/xlsx.mini.min.js</code></td><td>200 · 76,938 · 279,523바이트</td></tr>
+            <tr><td><code>/vibe/forms/application-form.pdf</code> · <code>.docx</code> · <code>.hwpx</code></td><td>200 · 39,237(<code>application/pdf</code>) · 37,899 · 17,627(<code>application/octet-stream</code>)</td></tr>
+            <tr><td><code>/vibe/robots.txt</code> · <code>/vibe/does-not-exist</code></td><td>404 (9,379바이트 GitHub 404) · 루트 <code>/robots.txt</code> 200 — <code>Allow: /</code></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>라이브는 저장소의 끝과 바이트까지 같다</strong> — 내려받은 <code>index.html</code>·<code>version.json</code>·<code>og.png</code>의 SHA-256이 로컬 <code>85bb56d</code> 파일과 일치했습니다. Pages가 마지막 커밋을 그대로 서빙하고 있습니다.</li>
+            <li><strong><code>last-modified</code>가 배포 시각을 말한다</strong> — 12-04 00:22:56Z(=09:22:56 KST)는 실행 <code>47235702943</code>의 <code>deploy</code>(00:22:46→00:23:03Z) 안에 듭니다.</li>
+            <li><strong>noindex 화면인데 검색 로봇은 막지 않는다</strong> — <code>robots.txt</code>는 <code>Allow: /</code>이고, noindex는 meta에만 있습니다. 검색에 실릴지 여부는 미확인(15장).</li>
+        </ul>
+
+        <h2><span class="idx">14</span>개인정보·비밀 점검 — 486파일·56커밋 전수에서 나온 것</h2>
+
+        <table>
+          <thead><tr><th>유형</th><th>건수</th><th>어디에</th><th>판단</th></tr></thead>
+          <tbody>
+            <tr><td>Apps Script 배포 URL</td><td>1 (+이력에 옛 ID 1)</td><td><code>assets/endpoints.js</code> 1곳(루트+빌드 사본 = 7파일) · 옛 ID는 <code>7173bc5</code>(09-28 17:34)~<code>05915d4</code>(09-29 09:34)</td><td><strong>비밀이 아닌 공개 호출 주소</strong> — 브라우저가 직접 부르는 주소라 공개는 의도. 다만 배포 ID가 그대로 보이고, 옛 ID도 git 이력에 남음</td></tr>
+            <tr><td>Vercel 함수 URL</td><td>2</td><td><code>api/public</code>·<code>api/log</code> (7파일씩)</td><td>공개 호출 주소 — 의도</td></tr>
+            <tr><td>공식 문의처</td><td>1건</td><td><code>index.html</code>의 <code>contact</code>·<code>privacy</code> — 이메일 7회, 전화 15파일, 담당자 성명 1</td><td>운영진이 공개하려고 넣은 값(개인정보 처리방침·푸터)</td></tr>
+            <tr><td>자리표시</td><td>4종</td><td><code>hidden@dit.ac.kr</code> · <code>name@dit.ac.kr</code> · <code>010-0000-0000</code> · <code>010-1234-5678</code></td><td>가림 표시 — 문제 없음</td></tr>
+            <tr><td>Discord 웹훅</td><td>0</td><td><code>https://discord.com/api/webhooks/…</code>는 placeholder만</td><td><strong>실값 0건</strong></td></tr>
+            <tr><td>비밀값(키·토큰)</td><td>0</td><td><code>.secrets/ai-one.env</code>는 주석에 경로만</td><td><strong>0건</strong></td></tr>
+            <tr><td>참가자 실명·학번·팀명</td><td>0</td><td><code>boot-config.phase</code>는 집계값(18팀·72명)만</td><td><strong>0건</strong></td></tr>
+            <tr><td>운영자 이니셜로 보이는 3글자</td><td>1</td><td><code>assets/endpoints.js</code> 주석 "운영 담당 컴퓨터(gjc 가 있는 맥)"</td><td>정리 권고</td></tr>
+            <tr><td>신청서 양식 3종</td><td>3</td><td><code>forms/</code> — 빈 양식, docx <code>creator: python-docx</code></td><td>문제 없음</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>학생 데이터는 없다</strong> — 공개 저장소의 486파일 전체에서 참가자 이름·학번·팀명·연락처를 찾지 못했습니다. 첫 화면의 팀 수·인원수(18팀·72명·14팀)는 집계값뿐입니다.</li>
+            <li><strong>GAS 배포 URL은 "비밀"이 아니지만 "공개"다</strong> — 브라우저가 Apps Script를 직접 부르므로 주소가 HTML/JS에 있어야 동작합니다. 다만 누구나 그 주소로 <code>action</code>을 부를 수 있다는 뜻이고(서버가 토큰·코드로 막는 구조 — 54편), 이 글에서는 값(배포 ID)을 적지 않습니다.</li>
+            <li><strong>정리 권고 3가지</strong> — ① 옛 GAS 배포 ID가 09-28~29 git 이력에 남아 있음(교체했지만 옛 배포가 살아 있으면 회수할 것) ② <code>endpoints.js</code> 주석의 운영자 이니셜 3글자 ③ 공식 문의처(성명·전화·이메일)는 의도된 공개지만, 행사가 끝난 지금은 남길 필요를 한 번 검토할 것. 비밀값·학생 정보는 <strong>0건</strong>.</li>
+        </ul>
+
+        <h2><span class="idx">15</span>정직하게 — 하지 않은 것과 확인하지 못한 것</h2>
+
+        <ul>
+            <li><strong>라이브 Apps Script를 부르지 않았습니다</strong> — <code>config</code>·<code>signOpen</code>·<code>adminLogin</code> 같은 요청을 실제로 보내 보지 않았으므로, <code>includeBoard: true</code>가 지금 서버에서 실제로 <code>board</code>를 돌려주는지는 <strong>미확인</strong>입니다. (백엔드는 비공개 저장소에 있고, 이 저장소에는 부르는 쪽만 있습니다.)</li>
+            <li><strong>브라우저로 화면을 열어 보지 않았습니다</strong> — 서명 캔버스·시상식·관리자 화면을 실제로 조작하는 E2E는 하지 않았습니다. 코드와 파일 크기만 쟀습니다.</li>
+            <li><strong>빌드 스크립트를 다시 돌리지 않았습니다</strong> — <code>v/&lt;id&gt;</code>의 id가 어떤 입력의 해시인지, 빌드를 재현하면 같은 id가 나오는지는 확인하지 못했습니다.</li>
+            <li><strong>검색 색인은 미확인입니다</strong> — <code>noindex</code> meta가 있고 <code>robots.txt</code>는 허용이지만, 실제로 검색에 잡히는지는 보지 않았습니다.</li>
+            <li><strong>12-27~30 Actions <code>updated_at</code> 이상 18건은 원인 미확인</strong> — 실행 시각·결과(성공)·잡 시각은 원래 그대로인데 <code>updated_at</code>만 그날로 바뀌어 있습니다. GitHub 쪽 사정으로 보이지만 확인하지 못했습니다.</li>
+            <li><strong>비공개 백업과의 대조는 11-01 스냅샷 기준</strong> — 54편이 클론한 <code>work_vibe_hackathon_src/repo</code>(끝 <code>18ed4fa</code>)를 그대로 썼습니다. 그 뒤 백업이 갱신됐는지는 모릅니다(비공개 저장소는 이번에 다시 조회하지 않았습니다).</li>
+        </ul>
+
+        <h2><span class="idx">16</span>검증 — 2026-12-31 KST에 잰 값</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>값</th><th>방법</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/vibe</code> public · fork false · license null · size 4,637KB · created 2026-09-28T08:34:50Z · pushed_at 2026-12-04T00:22:25Z · default_branch main</td><td>GitHub API</td></tr>
+            <tr><td>Pages</td><td>built · legacy · source main / · https_enforced true · cname null</td><td>GitHub API</td></tr>
+            <tr><td>커밋</td><td>56 · <code>ba8a7d8</code> 2026-09-28T17:34:51+09:00 → <code>85bb56d</code> 2026-12-04T09:22:23+09:00 · 66일 15시간 47분 32초 · +79,715/−11,130 · 16일 · 최대 간격 32일 10시간 58분 14초</td><td><code>git log</code></td></tr>
+            <tr><td>트리</td><td>486파일 8,521,391바이트 · 고유 내용 173 · index.html 177,574/1,051줄 · assets 156/4,494,903 · v 323/3,683,426 · forms 3/94,763 · og.png 70,672 · version.json 53</td><td><code>find</code>·<code>stat</code>·SHA-256</td></tr>
+            <tr><td>뷰</td><td>46개 8,622줄 · 모듈 8개 1,100줄 · JS 54파일 9,722줄 · app.css 952줄 76,938 · woff2 92개 3,009,277</td><td><code>wc</code></td></tr>
+            <tr><td>빌드</td><td>id 38개(version.json 39회 변경 · 37개 id + <code>e5abb82b5901</code>) · 보관 6개 · <code>v/</code> 첫 등장 <code>ae6cffe</code> 09-30 14:37</td><td><code>git log -- v/</code></td></tr>
+            <tr><td>Actions</td><td>55회 전부 success · 마지막 <code>47235702943</code> 36초(00:22:27Z→00:23:03Z) · 정상 37회 23~331초(중앙 28초)</td><td>GitHub API</td></tr>
+            <tr><td>85bb56d</td><td>59파일 +728/−105 · 루트 3파일(admin.js +8/−4 · index.html 58줄 · version.json) · submitDeadline 13:54→11-02 18:00 · phase.now 12-04 09:04:55</td><td><code>git diff 0bd67f8 85bb56d</code></td></tr>
+            <tr><td>0bd67f8</td><td>루트 9파일 +546/−62 · 전체 66파일 +1,466/−241 · sign.js 327 · admin-sign.js 115</td><td><code>git diff 54406c7 0bd67f8</code></td></tr>
+            <tr><td>라이브</td><td><code>/vibe/</code> 200 · 177,574바이트 · SHA-256 일치 · last-modified 12-04 00:22:56Z · version.json <code>4de183f9431c</code> · builds.json 6개 · noindex · modulepreload 55</td><td><code>curl</code></td></tr>
+            <tr><td>개인정보</td><td>비밀값 0 · 참가자 정보 0 · GAS URL 1(+옛 1) · Vercel 2 · 공식 문의처 1 · 이니셜 1</td><td>전수 <code>grep</code>·zip 메타·git 이력</td></tr>
+          </tbody>
+        </table>
+
+        <h2><span class="idx">17</span>이 연재 안에서 — 2편·54편·52편·53편과 나란히</h2>
+
+        <table>
+          <thead><tr><th>편</th><th>날짜</th><th>대상</th><th>집계</th><th>한 줄</th></tr></thead>
+          <tbody>
+            <tr><td>2편 <code>hackathon</code></td><td>2026-11-08</td><td><code>skyman200/vibe</code> (공개) · 개요</td><td>2편 집계</td><td>단 하나의 URL로 끝낸 교내 해커톤 — 개요 소개</td></tr>
+            <tr><td><strong>55편 <code>vibe-pages</code></strong></td><td><strong>2026-12-31</strong></td><td><strong><code>skyman200/vibe</code> (공개 배포본)</strong></td><td><strong>커밋 56 · 486파일 8,521,391바이트 · 빌드 38개 중 6개 보관 · Actions 55회 전부 성공 · 12-04 <code>85bb56d</code> 3파일</strong></td><td><strong>마감 뒤 32일에도 공개 배포가 한 번 더 움직였다 — 비공개 백업에 없는 변경</strong></td></tr>
+            <tr><td>54편 <code>vibe-hackathon-src</code></td><td>2026-12-30</td><td><code>skyman200/vibe-hackathon-src</code> (비공개)</td><td>커밋 29 · 428파일 29,375,697바이트 · 74,617줄 · GAS 10,558줄</td><td>대회 뒤 커밋 4개(늦은 제출 감점·손글씨 서명 <code>#/sign</code>)</td></tr>
+            <tr><td>53편 <code>master-staging</code></td><td>2026-12-29</td><td><code>skyman200/master-staging</code></td><td>커밋 9 · 450파일 7,205,998바이트 · 빌드 6개</td><td>'정식 오픈 때 지움'이라 적은 staging 화면</td></tr>
+            <tr><td>52편 <code>dit-cert-fixtures</code></td><td>2026-12-28</td><td><code>skyman200/dit-cert-fixtures</code></td><td>커밋 1 · 8파일 157줄</td><td>진짜 학생 정보 없이 인증 판정을 시험한 가짜 앱 3개</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>54편 → 55편이 한 쌍</strong> — 54편은 백엔드·도구·시험·비공개 소스(428파일), 55편은 그 소스가 만들어 내는 공개 화면과 배포(486파일). 두 글을 합치면 이 해커톤 플랫폼 전체가 열립니다.</li>
+            <li><strong>2편은 11-08의 개요</strong> — 이 글의 숫자와 2편의 숫자는 집계 시점이 달라 비교하지 않습니다.</li>
+        </ul>
+
+        <h2><span class="idx">18</span>정리 — 55편이 남기는 일곱 줄</h2>
+
+        <ol>
+          <li><strong>공개 저장소 <code>skyman200/vibe</code>는 56커밋 · 486파일 · 8,521,391바이트</strong> — 2026-09-28 17:34:51 → 12-04 09:22:23 KST, 66일 15시간 47분 32초. 커밋 55개가 전부 "배포 … KST" 메시지이고, 그중 80.8%가 빌드 사본입니다.</li>
+          <li><strong>화면은 <code>index.html</code> 1,051줄(177,574바이트)과 뷰 46개 8,622줄</strong> — 미리 그린 첫 화면(18팀·72명·14팀), boot-config 11,700바이트(심사 기준·51개 학과·phase), modulepreload 55줄, CSP 해시, noindex.</li>
+          <li><strong>빌드 id 38개가 스쳐 가고 6개만 남는다</strong> — <code>v/&lt;id&gt;/</code>가 09-30 14:37 시작, <code>version.json</code> 변경 39회(37개 id + <code>4403e20ced85</code> 세 번), <code>v/</code>는 최신 6개(10-30 11:12 <code>f547b6d64faa</code> → 12-04 <code>4de183f9431c</code>).</li>
+          <li><strong>GitHub Pages 빌드 55회 전부 성공</strong> — 워크플로 파일 없이 legacy 빌드, 마지막 <code>47235702943</code>은 36초. 커밋→배포 종료 중앙값 32초.</li>
+          <li><strong>12-04 09:22 커밋 <code>85bb56d</code>가 마지막 변화</strong> — 59파일 +728/−105이지만 실내용은 3파일: <code>admin.js</code> +8/−4(관리자 로그인 <code>includeBoard</code>, 왕복 1회 절감) · <code>index.html</code> 58줄(<code>submitDeadline</code> <strong>11-02 18:00</strong>·<code>phase.now</code>·빌드 경로) · <code>version.json</code>.</li>
+          <li><strong>드리프트</strong> — 비공개 백업 <code>vibe-hackathon-src</code>(11-01 22:24 <code>18ed4fa</code>)에는 이 12-04 변경이 없다. "백업은 11-01에 멈췄는데 공개 배포는 12-04까지" — 32일 10시간 58분 14초.</li>
+          <li><strong>라이브는 오늘도 200</strong> — <code>/vibe/</code> 177,574바이트, SHA-256 일치, <code>version.json</code> <code>4de183f9431c</code>. 비밀값 0건·학생 정보 0건, GAS 배포 URL 1개(+옛 ID 1)·Vercel 2개·공식 문의처 1건·운영자 이니셜 1건이 공개되어 있어 정리를 권합니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../vibe-hackathon-src/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면</span>
+          <span class="d"><b>2026-10-08 15:30:24 → 11-01 22:24:18 KST</b>, <b>24일 6시간 53분 54초</b> 사이의 커밋 <b>29개</b>·<b>428파일 29,375,697바이트</b>·<b>74,617줄</b>로 남은 비공개 운영 소스 <code>skyman200/vibe-hackathon-src</code>. Apps Script 백엔드 <b>26파일 10,558줄</b>·API <b>92개</b>·함수 <b>549개</b>, 뷰 <b>46개 8,618줄</b>, 도구 <b>36파일 11,779줄</b>, 시험 <b>36파일 13,557줄</b>(<code>test()</code> <b>283</b>·<code>assert</code> <b>3,001</b>). 대회 마감 10-30 13:30 뒤 커밋 4개(늦은 제출 감점·마감 뒤 저장소 고침·감점 제외·11-01 22:24 손글씨 서명 <code>#/sign</code> 15파일 +1,092/−13). 라이브 <code>/vibe/</code> 200·177,574바이트·<code>version.json</code> id <code>4de183f9431c</code>(12-04 09:22 KST)·18팀 72명. 이 글이 「12-04 이후 변경 미확인」으로 남긴 한 칸을 55편이 닫습니다.</span>
+        </a>
+
+        <a class="next-ep" href="../master-staging/">
+          <span class="k">그 앞 편 다시 읽기 →</span>
+          <span class="t">[53편] '정식 오픈 때 지움'이라 적은 staging 화면 — 커밋 9개·450파일 7,205,998바이트, 하루 24시간 19분에 빌드 6개·Actions 21회(성공 20·실패 1), 같은 커밋 재배포의 404를 '내용 같은 새 커밋' 해시로 고쳤고, 라이브에는 시험교수 1명·앱 2개</span>
+          <span class="d"><b>2026-10-27 00:51:05 → 10-28 01:10:34 KST</b>, <b>24시간 19분 29초</b> 사이의 커밋 <b>9개</b>·<b>450파일 7,205,998바이트</b>로 만든 공개 저장소 <code>skyman200/master-staging</code> — '시험용 사본 — 가짜 데이터만 (정식 오픈 때 지움)'. 화면 빌드 6개, <code>deploy</code> Actions 21회(성공 20·실패 1). 라이브 <code>index.html</code> 65,246바이트, 교수 1명 '시험교수'·앱 2개, 개인정보 0건.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#해커톤</span><span>#GitHubPages</span>
+          <span>#배포저장소</span><span>#modulepreload</span><span>#version.json</span><span>#드리프트</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>

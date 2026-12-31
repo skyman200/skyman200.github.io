@@ -113,7 +113,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~54편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~55편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -557,6 +557,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 55편 — 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다: skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00) (2026-12-31)
+https://skyman200.github.io/vibe-coding/vibe-pages/
+2026-09-28 17:34:51 → 12-04 09:22:23 KST, 66일 15시간 47분 32초 사이의 커밋 56개·486파일 8,521,391바이트(고유 내용 173가지)로 남은 공개 배포 저장소 skyman200/vibe — '2026 DIT 바이브코딩 해커톤 — 참가 신청·참가현황·결과물 제출·심사 (화면)'. 화면 index.html 177,574바이트·1,051줄(modulepreload 55·boot-config 11,700바이트·CSP 해시·noindex), assets/ 156파일 4,494,903바이트(뷰 46개 8,622줄·JS 54파일 9,722줄·app.css 952줄·Pretendard woff2 92개 3,009,277바이트), v/ 323파일 3,683,426바이트 — 빌드 id 38개 중 6개만 보관(10-30 11:12 f547b6d64faa → 12-04 4de183f9431c), forms 3종 94,763바이트. GitHub Pages pages build and deployment 55회 전부 success, 마지막 run 47235702943(12-04 09:22:27→09:23:03 KST, 36초). 12-04 85bb56d는 59파일 +728/−105이지만 실제로 바뀐 것은 3파일 — admin.js +8/−4(관리자 로그인 includeBoard), index.html 58줄(빌드 경로 a9bfe9cd95de→4de183f9431c, submitDeadline 13:54→11-02 18:00, phase.now), version.json. 11-01 22:24 0bd67f8은 루트 9파일 +546/−62(손글씨 서명 sign.js 327줄·admin-sign.js 115줄·app.css 17줄). 비공개 백업(11-01 18ed4fa)에는 없는 변경이 공개 배포 12-04에 있다(32일 10시간 58분). 라이브 /vibe/ HTTP 200·177,574바이트·SHA-256 일치·version.json 4de183f9431c(12-04 09:21:53 KST)·첫 화면 18팀 72명·noindex. 비밀값 0건·참가자 개인정보 0건, GAS 배포 URL 1개(이력에 옛 ID 1개)·Vercel URL 2개·공식 문의처 1건 공개. 라이브 GAS 요청·브라우저 E2E·색인은 미확인.
 
 
 ### 54편 — 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일: 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·test() 283, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면 (2026-12-30)
