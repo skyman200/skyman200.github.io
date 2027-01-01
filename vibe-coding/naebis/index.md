@@ -47,7 +47,7 @@ Vibe Coding Case 56 · skyman200/naebis (비공개 · 읽기 전용 분석) — 
 | 디렉터리(파일/바이트) | `Naebis/` 121/10,865,763 · `tests/` 161/3,743,020 · `design-src/` 35/808,954 · `documents/` 1/735,882 · `apps/` 43/596,306 · `강의/` 30/456,934 · `services/` 27/111,304 · `scripts/` 9/128,309 · `.github/` 3/7,106 · 루트 4/611,360(`검증결과.md` 204,472·`보안검증.md` 406,001) |
 | 가장 큰 파일 | `Naebis/launcher/server.py` **21,550줄 1,167,387B** · `core/jobs.py` 1,705 · `launcher/doc_reader.py` 1,643 · `core/notice.py` 1,351 · `launcher/install.py` 1,241 · `core/campus.py` 1,033 · `google_forms.py` 1,030 · `core/minutes.py` 976 · `core/messenger.py` 764 |
 | 1막 (12-16~12-24) | 커밋 **74개**, 192파일 13,744,039B, 71,161줄(Python 49파일 45,792줄) — v1 런처(`server.py`·`index.html`·`install.py`·`doc_reader`·`google_forms`·`hwpx_tool`·어댑터 7·지침서 v1.4) |
-| 2막 (12-31 22:34~01-01 11:05) | **12시간 30분 8초**, 커밋 **141개**, PR 12개·브랜치 13개, 트리 순증 **+61,614/−1,416(285파일)** — `core/` 23파일, `apps/desktop`, `services/campus`, `.github/workflows` 3개, 시험 30여 파일 신규 |
+| 2막 (12-31 22:34~01-01 11:05) | **12시간 30분 8초**, 커밋 **141개**, PR 12개·브랜치 13개, 트리 순증 **+61,614/−1,416(285파일)** — `core/` 22파일, `apps/desktop`, `services/campus`, `.github/workflows` 3개, 시험 30여 파일 신규 |
 | PR | #1 base · #2 campus-server · #3 notice-core · #4 jobs-core · #5 package · #6 notice-screen · #7 messenger · #8 minutes · #9 buttons · #10 policy-ai — **10개 머지** · #11 office-3d(12:19) · #12 ui-shell(15:53) — **2개 열림** |
 | 테스트 | `master` `94c8b38`: **1,936개 · 실패 0 · 건너뜀 22(Linux)·38(Windows)**, 자체 점검 **27/27**, `index.html: 원본과 같습니다` · PR #12 머리: 2,065→2,078개 · 시험 파일 45개 + 보조 6개, 고정자료 110파일 1,677,755B |
 | CI | 저장소 생성 후 **103회**: `check` 36 성공·18 실패·12 취소·2 진행 / `Campus` 9·2 / `desktop` 10 성공·10 실패·2 취소·2 진행 · 실패 27 중 **5회는 결제 한도로 미시작** · `master` push 11회(체크 9: 7 성공·2 실패) |
@@ -64,8 +64,8 @@ Vibe Coding Case 56 · skyman200/naebis (비공개 · 읽기 전용 분석) — 
 어제 55편은 공개 저장소 `skyman200/vibe`의 커밋 56개를 전수로 쟀습니다. 오늘 대상은 같은 날 밤 새로 생긴 **비공개 저장소** `skyman200/naebis`입니다. 이 저장소는 김강훈 교수가 12월 초부터 설계해 온 개인·교직원용 로컬 AI 비서 **'내비스(Naebis)'**의 실제 코드입니다. 12-16에 이름을 정하고 지침서 v1.2(5,964줄)를 쓴 뒤, 같은 12-16에 v1.4 지침서(8,656줄)와 첫 구현을 커밋한 것이 이 저장소의 시작입니다.
 
 - 저장소 설명(`description`)은 비어 있고, 라이선스도 없고, 포크도 아닙니다. 별 0·워처 0. **비공개**라 공개 웹에서는 보이지 않습니다.
-- 이 저장소가 특이한 점은 **속도**가 아니라 **한 저장소 안의 두 막**입니다. 12-16~24의 1막에서 v1 런처(서버·화면·설치·한글 양식·설문)를 만들고 6일 멈췄다가, 12-31 밤 10시 34분부터 2막이 시작됩니다. 2막에서는 `core/`(공문·작업·할 일·알림·메신저·회의록·정책·버튼)와 데스크톱 앱(Tauri 2), 교내 서버(FastAPI·PostgreSQL), CI 3종이 들어옵니다.
-- 2막의 작업 방식은 **PR 12개·브랜치 13개**입니다. 기존에는 `master`에 바로 커밋했다면, 2막은 `naebis2/<이름>` 브랜치마다 한 덩어리를 만들고 PR 본문에 "바뀐 것·확인한 방법·확인하지 못한 것"을 적은 뒤 머지했습니다. PR 본문에는 "확인하지 못한 것" 절이 따라붙습니다.
+- 이 저장소가 특이한 점은 **속도**가 아니라 **한 저장소 안의 두 막**입니다. 12-16~24의 1막에서 v1 런처(서버·화면·설치·한글 양식·설문)를 만들고 7일 넘게 멈췄다가(12-24 18:06 → 12-31 22:34), 12-31 밤 10시 34분부터 2막이 시작됩니다. 2막에서는 `core/`(공문·작업·할 일·알림·메신저·회의록·정책·버튼)와 데스크톱 앱(Tauri 2), 교내 서버(FastAPI·PostgreSQL), CI 3종이 들어옵니다.
+- 2막의 작업 방식은 **PR 12개·브랜치 13개**입니다. 1막에도 합친 브랜치가 있었지만(머지 커밋 16개), 2막은 `naebis2/<이름>` 브랜치 12개를 따로 만들어 PR로 올리고 본문에 "바뀐 것·확인한 방법·확인하지 못한 것"을 적은 뒤 머지했습니다. PR 본문에는 "확인하지 못한 것" 절이 따라붙습니다.
 
 ## 03 두 막 — 12-16~24의 1막 74커밋, 12-31~1-1의 2막 141커밋
 
@@ -101,7 +101,7 @@ Vibe Coding Case 56 · skyman200/naebis (비공개 · 읽기 전용 분석) — 
 
 | 디렉터리 | 파일 | 바이트 | 무엇이 있나 |
 | --- | ---: | ---: | --- |
-| `Naebis/` | 121 | 10,865,763 | 제품 본체 — `launcher/`(server.py·index.html·install.py·doc_reader.py·google_forms.py·hwpx_tool.py·win_acl.py·core/ 23·adapters/ 7), `packs/` 4, `prompts/` 8, `rules/` 5, `docs/`, `deploy/`, 실행 파일 7 |
+| `Naebis/` | 121 | 10,865,763 | 제품 본체 — `launcher/`(server.py·index.html·install.py·doc_reader.py·google_forms.py·hwpx_tool.py·win_acl.py·core/ 22·adapters/ 7), `packs/` 4, `prompts/` 8, `rules/` 5, `docs/`, `deploy/`, 실행 파일 7 |
 | `tests/` | 161 | 3,743,020 | 시험 45파일 + 보조 6파일 + `fixtures/` 110파일 1,677,755B(공문·회의록·레시피·jobs_v1.sql) |
 | `design-src/` | 35 | 808,954 | 화면 원본 `launcher/index.src.html` 4,963줄 432,323B, Blender 5.3·PIL 렌더 도구, 브라우저 e2e 5종, `img/` WebP 21 |
 | `documents/` | 1 | 735,882 | `내비스_Naebis_구현_지침서_v1.4.md` **8,656줄** |
