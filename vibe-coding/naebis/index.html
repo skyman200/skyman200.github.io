@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>[바이브 코딩 실전기 56편] 새해 첫날 11시 5분까지 215커밋 — 비공개 skyman200/naebis 434파일 18,064,938바이트·PR 12개(머지 10·열림 2)·테스트 1,936개 0실패, 2막 12시간 30분에 141커밋·+61,614줄 | 김강훈 교수</title>
+    <meta name="description" content="2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST, 15일 19시간 6분 42초 사이의 커밋 215개(머지 40·비머지 175)·434파일 18,064,938바이트·텍스트 125,914줄로 자란 비공개 저장소 skyman200/naebis — 김강훈 교수가 만드는 개인·교직원용 로컬 AI 비서 &#x27;내비스(Naebis)&#x27;. Python 127파일 82,657줄(server.py 한 파일 21,550줄·1,167,387바이트·ROUTES 99개), SQL 21개 표, Rust(Tauri 2) 8파일 1,917줄, 시험 45파일·1,936개(0실패·건너뜀 22/38)·자체 점검 27개. 1막 12-16~12-24 74커밋(192파일 13,744,039바이트·71,161줄), 2막 12-31 22:34~01-01 11:05 12시간 30분 8초에 141커밋·PR 12개(naebis2/* 브랜치 13개, #1~#10 머지·#11 office-3d·#12 ui-shell 열림, 합계 +77,082/−5,562·558파일). GitHub Actions 103회(체크 36 성공·18 실패·12 취소·2 진행, 캠퍼스 9·2, 데스크톱 10 성공·10 실패·2 취소·2 진행), 실패 5회는 결제 한도로 job 미시작. test_notice 4.030초 실패→수정, PR #12 2,065개 중 1실패→수정. 비밀값 0건·실제 개인정보 0건, 로컬 계정 경로 흔적 13곳·가짜 예시 토큰만. 앱 실행·실제 AI 호출·교내 서버 실연동·검색 색인은 미확인." />
+    <meta name="keywords" content="바이브코딩, Vibe Coding, 내비스, Naebis, 개인 AI 비서, 로컬 AI 에이전트, skyman200/naebis, GitHub Actions, PR 12개, Tauri 2, Python, server.py, 공문 자동화, 회의록 DOCX, 텔레그램 봇, 디스코드 봇, 외부 AI 정책, 교내 서버, FastAPI, PostgreSQL, 테스트 1,936, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브 센터" />
+    <meta name="author" content="김강훈 (KIM KANG-HOON)" />
+    <link rel="canonical" href="https://skyman200.github.io/vibe-coding/naebis/" />
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://skyman200.github.io/vibe-coding/naebis/index.md" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://skyman200.github.io/vibe-coding/naebis/" />
+    <meta property="og:site_name" content="김강훈 교수 · AI·교육혁신 칼럼" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="[바이브 코딩 실전기 56편] 새해 첫날 11시 5분까지 215커밋 — 비공개 skyman200/naebis 434파일 18,064,938바이트·PR 12개(머지 10·열림 2)·테스트 1,936개 0실패, 2막 12시간 30분에 141커밋·+61,614줄" />
+    <meta property="og:description" content="2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST, 15일 19시간 6분 42초 사이의 커밋 215개(머지 40·비머지 175)·434파일 18,064,938바이트·텍스트 125,914줄로 자란 비공개 저장소 skyman200/naebis — 김강훈 교수가 만드는 개인·교직원용 로컬 AI 비서 &#x27;내비스(Naebis)&#x27;. Python 127파일 82,657줄(server.py 한 파일 21,550줄·1,167,387바이트·ROUTES 99개), SQL 21개 표, Rust(Tauri 2) 8파일 1,917줄, 시험 45파일·1,936개(0실패·건너뜀 22/38)·자체 점검 27개. 1막 12-16~12-24 74커밋(192파일 13,744,039바이트·71,161줄), 2막 12-31 22:34~01-01 11:05 12시간 30분 8초에 141커밋·PR 12개(naebis2/* 브랜치 13개, #1~#10 머지·#11 office-3d·#12 ui-shell 열림, 합계 +77,082/−5,562·558파일). GitHub Actions 103회(체크 36 성공·18 실패·12 취소·2 진행, 캠퍼스 9·2, 데스크톱 10 성공·10 실패·2 취소·2 진행), 실패 5회는 결제 한도로 job 미시작. test_notice 4.030초 실패→수정, PR #12 2,065개 중 1실패→수정. 비밀값 0건·실제 개인정보 0건, 로컬 계정 경로 흔적 13곳·가짜 예시 토큰만. 앱 실행·실제 AI 호출·교내 서버 실연동·검색 색인은 미확인." />
+    <meta property="og:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="김강훈 교수 · MOVE BUT BETTER" />
+    <meta property="article:published_time" content="2027-01-01" />
+    <meta property="article:author" content="김강훈" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="[바이브 코딩 실전기 56편] 새해 첫날 11시 5분까지 215커밋 — 비공개 skyman200/naebis 434파일 18,064,938바이트·PR 12개(머지 10·열림 2)·테스트 1,936개 0실패, 2막 12시간 30분에 141커밋·+61,614줄" />
+    <meta name="twitter:description" content="비공개 저장소 skyman200/naebis — 커밋 215개(머지 40)·434파일 18,064,938바이트·텍스트 125,914줄(2026-12-16 → 2027-01-01). 2막 12-31 22:34~01-01 11:05 12시간 30분 8초에 141커밋·PR 12개(머지 10·열림 2). Python 127파일 82,657줄(server.py 21,550줄·ROUTES 99), Tauri 2 Rust 1,917줄, 테스트 1,936개 0실패. Actions 103회(실패 27 중 5회는 결제 차단). test_notice 4.030초 실패→수정. 비밀값 0건." />
+    <meta name="twitter:image" content="https://skyman200.github.io/profcook/og-bull.jpg" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://skyman200.github.io/vibe-coding/naebis/#article",
+      "headline": "[바이브 코딩 실전기 56편] 새해 첫날 11시 5분까지 215커밋 — 비공개 skyman200/naebis 434파일 18,064,938바이트·PR 12개(머지 10·열림 2)·테스트 1,936개 0실패, 2막 12시간 30분에 141커밋·+61,614줄",
+      "alternativeHeadline": "커밋 215개(머지 40)·434파일 18,064,938바이트·텍스트 125,914줄·15일 19시간 6분 42초 — 1막 12-16~24 74커밋, 2막 12-31 22:34~01-01 11:05 12시간 30분 8초에 141커밋·PR 12개(머지 10·열림 2), Python 127파일 82,657줄(server.py 21,550줄·ROUTES 99), 테스트 1,936개 0실패, Actions 103회(실패 27 중 5회 결제 차단), 비밀값 0건",
+      "description": "2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST, 15일 19시간 6분 42초 사이의 커밋 215개(머지 40·비머지 175)·434파일 18,064,938바이트·텍스트 125,914줄로 자란 비공개 저장소 skyman200/naebis — 김강훈 교수가 만드는 개인·교직원용 로컬 AI 비서 '내비스(Naebis)'. Python 127파일 82,657줄(server.py 한 파일 21,550줄·1,167,387바이트·ROUTES 99개), SQL 21개 표, Rust(Tauri 2) 8파일 1,917줄, 시험 45파일·1,936개(0실패·건너뜀 22/38)·자체 점검 27개. 1막 12-16~12-24 74커밋(192파일 13,744,039바이트·71,161줄), 2막 12-31 22:34~01-01 11:05 12시간 30분 8초에 141커밋·PR 12개(naebis2/* 브랜치 13개, #1~#10 머지·#11 office-3d·#12 ui-shell 열림, 합계 +77,082/−5,562·558파일). GitHub Actions 103회(체크 36 성공·18 실패·12 취소·2 진행, 캠퍼스 9·2, 데스크톱 10 성공·10 실패·2 취소·2 진행), 실패 5회는 결제 한도로 job 미시작. test_notice 4.030초 실패→수정, PR #12 2,065개 중 1실패→수정. 비밀값 0건·실제 개인정보 0건, 로컬 계정 경로 흔적 13곳·가짜 예시 토큰만. 앱 실행·실제 AI 호출·교내 서버 실연동·검색 색인은 미확인.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://skyman200.github.io/profcook/og-bull.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@type": "Person",
+        "name": "김강훈",
+        "alternateName": "KIM KANG-HOON",
+        "jobTitle": "동의과학대학교 물리치료과 교수 및 학과장 / DIT AI 허브 센터 팀장",
+        "url": "https://skyman200.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0004-5083-406X",
+          "https://scholar.google.com/citations?user=TOfGLNYAAAAJ",
+          "https://www.linkedin.com/in/prof-kimkanghoon"
+        ]
+      },
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "ko",
+      "articleSection": "바이브 코딩 실전기",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "바이브 코딩(Vibe Coding) 실전기",
+        "url": "https://skyman200.github.io/vibe-coding/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "김강훈 교수 · AI·교육혁신 칼럼",
+        "url": "https://skyman200.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skyman200.github.io/profcook/og-bull.jpg"
+        }
+      },
+      "keywords": "바이브코딩, Vibe Coding, 내비스, Naebis, 개인 AI 비서, 로컬 AI 에이전트, skyman200/naebis, GitHub Actions, PR 12개, Tauri 2, Python, server.py, 공문 자동화, 회의록 DOCX, 텔레그램 봇, 디스코드 봇, 외부 AI 정책, 교내 서버, FastAPI, PostgreSQL, 테스트 1,936, 김강훈, 김강훈 교수, 동의과학대학교, DIT AI 허브 센터",
+      "about": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "skyman200/naebis (비공개)",
+          "programmingLanguage": "Python",
+          "description": "개인·교직원용 로컬 AI 비서 '내비스(Naebis)' — 434파일 18,064,938바이트·커밋 215개(2026-12-16 → 2027-01-01) — Python 127파일 82,657줄·Rust(Tauri 2) 8파일 1,917줄·SQL 표 21개·시험 1,936개"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "내비스(Naebis)",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "macOS, Windows"
+        },
+        {
+          "@id": "https://skyman200.github.io/vibe-coding/naebis/index.md#markdown"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "김강훈 교수",
+          "item": "https://skyman200.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "바이브 코딩 실전기",
+          "item": "https://skyman200.github.io/vibe-coding/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "56편 naebis",
+          "item": "https://skyman200.github.io/vibe-coding/naebis/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+<style>
+      :root {
+        color-scheme: dark;
+        --ink: #ececee;
+        --body: rgba(236,236,238,.84);
+        --muted: rgba(236,236,238,.56);
+        --faint: rgba(236,236,238,.38);
+        --rule: rgba(236,236,238,.14);
+        --accent: #b7c2d4;
+        --paper: #0b0b0c;
+        --panel: #131316;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+        line-height: 1.85; -webkit-font-smoothing: antialiased;
+        padding: 48px 24px 120px; display: flex; justify-content: center;
+      }
+      .article-wrap { max-width: 720px; width: 100%; }
+      .crumb { font-size: 0.84rem; color: var(--faint); margin-bottom: 40px; }
+      .crumb a { color: var(--faint); text-decoration: none; border-bottom: 1px solid transparent; }
+      .crumb a:hover { color: var(--ink); border-color: var(--rule); }
+      .crumb span.sep { margin: 0 8px; color: rgba(236,236,238,.24); }
+      .kicker {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 22px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4.6vw, 2.35rem); font-weight: 800;
+        line-height: 1.34; margin-bottom: 22px; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .subhead { font-size: 1.08rem; color: var(--muted); margin-bottom: 34px; line-height: 1.75; word-break: keep-all; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        margin-bottom: 8px; font-size: 0.88rem; color: var(--muted);
+      }
+      .meta strong { color: var(--ink); font-weight: 600; }
+      .lede { margin: 34px 0 8px; font-size: 1.06rem; color: var(--body); word-break: keep-all; }
+      .lede b { color: var(--ink); }
+      h2 {
+        font-size: 1.42rem; font-weight: 700; line-height: 1.45;
+        margin: 64px 0 20px; padding-top: 26px;
+        border-top: 1px solid var(--rule); letter-spacing: -0.01em; word-break: keep-all;
+      }
+      h2 .idx {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem; color: var(--faint); letter-spacing: 0.12em;
+        display: block; margin-bottom: 8px; font-weight: 400;
+      }
+      h3 { font-size: 1.13rem; font-weight: 700; margin: 34px 0 12px; word-break: keep-all; }
+      p { margin-bottom: 20px; font-size: 1.02rem; color: var(--body); word-break: keep-all; }
+      blockquote {
+        margin: 32px 0; padding: 4px 0 4px 20px;
+        border-left: 2px solid var(--accent);
+        font-size: 1.06rem; color: var(--ink); word-break: keep-all;
+      }
+      blockquote cite { display: block; margin-top: 10px; font-size: 0.86rem; font-style: normal; color: var(--faint); }
+      ul, ol { margin: 0 0 24px 20px; color: var(--body); }
+      li { margin-bottom: 9px; font-size: 1rem; word-break: keep-all; }
+      strong { color: var(--ink); font-weight: 700; }
+      em { font-style: normal; color: var(--ink); }
+      code {
+        font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+        background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 3px;
+        font-size: 0.9em; color: var(--accent);
+      }
+      pre {
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+        padding: 18px 20px; overflow-x: auto; margin: 24px 0 28px;
+      }
+      pre code {
+        background: none; padding: 0; color: rgba(236,236,238,.8);
+        font-size: 0.86rem; line-height: 1.7;
+      }
+      table { width: 100%; border-collapse: collapse; margin: 24px 0 30px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: keep-all; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+      td { color: var(--body); }
+      td:first-child { color: var(--ink); white-space: nowrap; }
+      .note {
+        margin: 30px 0; padding: 18px 20px; background: var(--panel);
+        border: 1px solid var(--rule); border-radius: 6px;
+      }
+      .note p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+      .item { margin: 0 0 26px; padding-left: 18px; border-left: 1px solid var(--rule); }
+      .item h3 { margin-top: 0; font-size: 1.05rem; }
+      .item p { margin-bottom: 0; font-size: 0.99rem; }
+      .qa { margin-bottom: 28px; }
+      .qa h3 { margin-bottom: 8px; font-size: 1.04rem; }
+      .qa h3 span { color: var(--faint); font-family: ui-monospace, monospace; font-size: 0.86rem; margin-right: 8px; }
+      .qa p { margin-bottom: 0; font-size: 0.99rem; }
+      .author-bio { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); }
+      .author-bio h3 { margin: 0 0 12px; font-size: 1.06rem; }
+      .author-bio p { font-size: 0.92rem; color: var(--muted); margin-bottom: 7px; }
+      .author-bio a { color: var(--accent); text-decoration: none; }
+      .next-ep {
+        display: block; margin-top: 44px; padding: 22px 24px;
+        border: 1px solid var(--rule); border-radius: 6px; text-decoration: none;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .next-ep:hover { border-color: rgba(236,236,238,.3); background: rgba(255,255,255,.02); }
+      .next-ep .k {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.72rem;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 9px;
+      }
+      .next-ep .t { display: block; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+      .next-ep .d { display: block; margin-top: 7px; font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 36px; font-size: 0.82rem; color: var(--faint); }
+      a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 560px) {
+        body { padding: 32px 18px 96px; }
+        td:first-child { white-space: normal; }
+      }
+    
+    </style>
+      <link rel="stylesheet" href="/funnel/funnel.css?v=20261203a" />
+  </head>
+  <body>
+    <main class="article-wrap">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="../../">김강훈 교수</a><span class="sep">/</span><a href="../">바이브 코딩 실전기</a><span class="sep">/</span><span>56편</span>
+      </nav>
+
+      <article>
+        <p class="kicker">Vibe Coding Case 56 &middot; skyman200/naebis (비공개 &middot; 읽기 전용 분석) — 2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST &middot; 커밋 215개(머지 40) &middot; 434파일 18,064,938바이트 &middot; PR 12개(머지 10 &middot; 열림 2) &middot; 테스트 1,936개 0실패 &middot; Actions 103회</p>
+        <h1>[바이브 코딩 실전기 56편] 새해 첫날 11시 5분까지 215커밋 — 비공개 skyman200/naebis 434파일 18,064,938바이트·PR 12개(머지 10·열림 2)·테스트 1,936개 0실패, 2막 12시간 30분에 141커밋·+61,614줄</h1>
+        <p class="subhead">2026년 12월 31일 밤 10시 34분, 새해를 두 시간 앞두고 비공개 저장소 <code>skyman200/naebis</code>에 커밋이 하나 올라왔습니다. 그리고 2027년 1월 1일 오전 11시 5분, PR #10이 머지되면서 그 저장소의 마지막 커밋이 찍혔습니다. 그 사이 <strong>12시간 30분 8초</strong> 동안 이 저장소에는 <strong>커밋 141개·PR 12개·브랜치 13개</strong>가 쌓였습니다. 이 글은 김강훈 교수가 개인·교직원용 로컬 AI 비서 <strong>'내비스(Naebis)'</strong>로 만들고 있는 그 비공개 저장소를 <strong>읽기 전용으로 클론해 434파일 18,064,938바이트를 전수로 잰 실측기</strong>입니다.</p>
+
+        <div class="meta">
+          <div><strong>대상</strong> skyman200/naebis (비공개·비포크·Python) · 읽기 전용 클론 분석 · 커밋·푸시·PR 댓글 0</div>
+          <div><strong>근거</strong> 커밋 215개(cd2ec5a→94c8b38) · 434파일 18,064,938바이트 · 텍스트 125,914줄 · 15일 19시간 6분 42초 · PR 12개(머지 10·열림 2) · Actions 103회 · 2027-01-01 16:40 KST 클론·API·grep 실측</div>
+          <div><strong>소스</strong> 비공개 저장소 전체 히스토리 — 434파일 전수, 커밋 215개 통계·diff, PR 12개 본문·diff 목록, Actions 103회의 상태·소요·실패 로그, 자체 점검 27·단위 시험 1,936개 로그, 비밀·개인정보 전수 grep</div>
+          <div><strong>발행</strong> 2027년 1월 1일</div>
+        </div>
+
+        <p class="lede"><strong>근거의 범위.</strong> 이 글은 세 갈래를 섞지 않습니다. ① <strong>저장소 기록</strong> — 2027-01-01 16:40 KST 무렵 <code>skyman200/naebis</code>를 전체 히스토리로 클론해 잰 434파일 18,064,938바이트(텍스트 125,914줄), 커밋 215개(첫 <code>cd2ec5a</code> 2026-12-16 15:58:24 → 끝 <code>94c8b38</code> 2027-01-01 11:05:06 KST)의 통계·날짜·메시지·diff, PR 12개 각각의 규모. ② <strong>GitHub 기록</strong> — API가 돌려준 메타데이터(비공개·비포크·45,112KB·Python·기본 브랜치 <code>master</code>·브랜치 13·태그 0·이슈 0)와 Actions 실행 103회·각 PR의 체크 목록. ③ <strong>코드와 문서</strong> — <code>server.py</code>·<code>core/</code>·<code>apps/desktop</code>·<code>services/campus</code>와 구현 지침서 v1.4(8,656줄)·검증 문서 2건의 머리 부분, 그리고 비밀·개인정보 전수 <code>grep</code>. <strong>저장소는 비공개이므로 커밋·푸시·PR 댓글·이슈 작성을 하나도 하지 않았고, 앱을 실행하거나 시험을 돌리거나 실제 AI·메신저·교내 서버를 호출하거나 검색 색인을 확인하지도 않았습니다.</strong></p>
+
+        <p>어제 55편(<code>vibe-pages</code>)이 마감 뒤 32일까지 이어진 공개 배포 저장소의 마지막 커밋 3파일을 좁힌 글이었다면, 오늘 56편은 <strong>어제 저녁에 시작된 저장소가 오늘 오전까지 어떻게 자랐는지</strong>를 봅니다. 결과부터 적으면 이렇습니다.</p>
+
+        <ul>
+            <li><code>skyman200/naebis</code>는 <strong>커밋 215개</strong>(머지 40·비머지 175), <strong>434파일 18,064,938바이트</strong>, <strong>텍스트 125,914줄</strong>입니다. 기간은 <strong>2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST, 15일 19시간 6분 42초</strong>인데, 실제로 커밋이 있던 날은 <strong>6일</strong>뿐입니다(12-16·17·18·24·31, 01-01).</li>
+            <li><strong>저장소 자체는 2026-12-31 22:31:44 KST에 만들어졌습니다.</strong> 첫 커밋(12-16)보다 15일 늦은 생성 시각입니다 — 12-16~24의 1막 이력이 새 저장소에 함께 올라갔고, <strong>커밋의 65.6%(141개)는 2막인 12-31 22:34~01-01 11:05 12시간 30분 8초 안에</strong> 찍혔습니다.</li>
+            <li>2막은 <strong>PR 12개</strong>(머지 10·열림 2), <strong>브랜치 13개</strong>(<code>master</code> + <code>naebis2/*</code> 12개)로 진행됐습니다. PR 12개를 합치면 <strong>+77,082/−5,562줄·558파일</strong>(중복 포함)입니다.</li>
+            <li>코드는 <strong>Python 127파일 82,657줄</strong>이 중심이고, 그중 <strong><code>Naebis/launcher/server.py</code> 한 파일이 21,550줄·1,167,387바이트</strong>입니다. SQL 표 21개, Rust(Tauri 2 껍데기) 8파일 1,917줄, JS 3파일 692줄, 구현 지침서 v1.4 8,656줄.</li>
+            <li>시험은 <strong>45파일·1,936개</strong>, <code>master</code> 끝 커밋 <code>94c8b38</code>의 <code>check</code> 실행에서 <strong>우분투(파이썬 3.10.22)·윈도우(파이썬 3.12.10) 모두 1,936개·실패 0개</strong>(건너뜀 22·38), 자체 점검 <strong>27개 통과</strong>였습니다. 그 직전 PR #12 브랜치에서는 <strong>2,065~2,078개</strong>까지 늘었습니다.</li>
+            <li>GitHub Actions는 저장소 생성(22:31) 뒤 <strong>16:32 KST까지 103회</strong> 돌았습니다: <code>check</code> 36 성공·18 실패·12 취소·2 진행, <code>Campus</code> 9·2, <code>desktop</code> 10 성공·10 실패·2 취소·2 진행. <strong>실패 27회 중 5회는 코드가 아니라 GitHub 결제·지출 한도 때문에 job이 시작되지 못한 것</strong>이었습니다(07:53~08:02 KST, 이후 해소).</li>
+            <li>새해 벽을 넘는 동안 시험이 실제로 깨졌다가 고쳐졌습니다: <code>tests.test_notice</code>의 <code>test_long_text_does_not_stall</code>(붙임표)이 <strong>4.030초 &gt; 4초</strong>로 2회 실패(06:03·06:19 KST) → 커밋 <code>45f1dc0</code>(06:27)과 PR #8 머지(06:51) 뒤 통과. PR #12의 <code>tests.test_board</code> 1건(2,065개 중)도 고쳐 맥에서 2,078개 0실패.</li>
+            <li>비밀값은 <strong>0건</strong>입니다. 테스트·문서에 들어 있는 토큰·웹훅 모양은 전부 가짜 예시(<code>…SECRETa1b2</code>, <code>xoxb-1234567890-…</code>, <code>github_pat_HHH…</code>)이고, 전화번호 16종도 합성입니다. 다만 <strong>검증 문서에 로컬 계정명이 드러나는 절대경로가 13곳</strong>(<code>/home/&lt;계정&gt;/…</code>) 남아 있어, 비공개 저장소 밖으로 나갈 때 가릴 것을 권합니다.</li>
+        </ul>
+
+        <h2><span class="idx">01</span>한눈에 — 커밋 215개, 434파일 18,064,938바이트, 2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>2027-01-01 16:40 KST 무렵에 바로 잰 값</th></tr></thead>
+          <tbody>
+            <tr><td>저장소</td><td><code>skyman200/naebis</code> · <strong>비공개</strong> · 비포크 · 라이선스 없음(<code>licenseInfo: null</code>) · 만든 때 <strong>2026-12-31 22:31:44 KST</strong> · <code>pushed_at</code> 2027-01-01 16:32:21 KST · diskUsage 45,112KB · 기본 브랜치 <code>master</code> · 브랜치 13개(<code>master</code> + <code>naebis2/*</code> 12) · 태그 0 · 이슈 0 · PR 12개(머지 10·열림 2)</td></tr>
+            <tr><td>언어(API)</td><td>Python 4,568,573B · HTML 1,409,282B · Rust 71,359B · JavaScript 44,861B · Shell 5,392B · Swift 5,301B · CSS 2,796B · Dockerfile 2,507B · Batchfile 1,847B · NSIS 1,247B</td></tr>
+            <tr><td>커밋</td><td><strong>215개</strong>(머지 40 · 비머지 175) — <code>cd2ec5a</code>(2026-12-16 15:58:24) → <code>94c8b38</code>(2027-01-01 11:05:06), <strong>15일 19시간 6분 42초</strong> · 활성일 6일 · 작성자 skyman200 133 · 김강훈 71 · Kim Kanghoon 11 · 전체 히스토리 +156,389/−25,040(파일 손댐 1,379)</td></tr>
+            <tr><td>파일</td><td><strong>434개 · 18,064,938바이트</strong> · 텍스트 <strong>125,914줄</strong> — Python 127파일 82,657줄 · Markdown 65파일 21,776줄 · JSON 21파일 8,716줄 · HTML 4파일 6,319줄 · TXT 63파일 2,757줄 · Rust 8파일 1,917줄 · JS 3파일 692줄 · SQL 3파일 504줄 · YAML 4파일 212줄 · Swift 1파일 100줄 · PNG 29개 5,299,101B · WebP 21개 170,530B · DOCX 28 · HWPX 18 · PDF 7</td></tr>
+            <tr><td>디렉터리(파일/바이트)</td><td><code>Naebis/</code> 121/10,865,763 · <code>tests/</code> 161/3,743,020 · <code>design-src/</code> 35/808,954 · <code>documents/</code> 1/735,882 · <code>apps/</code> 43/596,306 · <code>강의/</code> 30/456,934 · <code>services/</code> 27/111,304 · <code>scripts/</code> 9/128,309 · <code>.github/</code> 3/7,106 · 루트 4/611,360(<code>검증결과.md</code> 204,472·<code>보안검증.md</code> 406,001)</td></tr>
+            <tr><td>가장 큰 파일</td><td><code>Naebis/launcher/server.py</code> <strong>21,550줄 1,167,387B</strong> · <code>core/jobs.py</code> 1,705 · <code>launcher/doc_reader.py</code> 1,643 · <code>core/notice.py</code> 1,351 · <code>launcher/install.py</code> 1,241 · <code>core/campus.py</code> 1,033 · <code>google_forms.py</code> 1,030 · <code>core/minutes.py</code> 976 · <code>core/messenger.py</code> 764</td></tr>
+            <tr><td>1막 (12-16~12-24)</td><td>커밋 <strong>74개</strong>, 192파일 13,744,039B, 71,161줄(Python 49파일 45,792줄) — v1 런처(<code>server.py</code>·<code>index.html</code>·<code>install.py</code>·<code>doc_reader</code>·<code>google_forms</code>·<code>hwpx_tool</code>·어댑터 7·지침서 v1.4)</td></tr>
+            <tr><td>2막 (12-31 22:34~01-01 11:05)</td><td><strong>12시간 30분 8초</strong>, 커밋 <strong>141개</strong>, PR 12개·브랜치 13개, 트리 순증 <strong>+61,614/−1,416(285파일)</strong> — <code>core/</code> 23파일, <code>apps/desktop</code>, <code>services/campus</code>, <code>.github/workflows</code> 3개, 시험 30여 파일 신규</td></tr>
+            <tr><td>PR</td><td>#1 base · #2 campus-server · #3 notice-core · #4 jobs-core · #5 package · #6 notice-screen · #7 messenger · #8 minutes · #9 buttons · #10 policy-ai — <strong>10개 머지</strong> · #11 office-3d(12:19) · #12 ui-shell(15:53) — <strong>2개 열림</strong></td></tr>
+            <tr><td>테스트</td><td><code>master</code> <code>94c8b38</code>: <strong>1,936개 · 실패 0 · 건너뜀 22(Linux)·38(Windows)</strong>, 자체 점검 <strong>27/27</strong>, <code>index.html: 원본과 같습니다</code> · PR #12 머리: 2,065→2,078개 · 시험 파일 45개 + 보조 6개, 고정자료 110파일 1,677,755B</td></tr>
+            <tr><td>CI</td><td>저장소 생성 후 <strong>103회</strong>: <code>check</code> 36 성공·18 실패·12 취소·2 진행 / <code>Campus</code> 9·2 / <code>desktop</code> 10 성공·10 실패·2 취소·2 진행 · 실패 27 중 <strong>5회는 결제 한도로 미시작</strong> · <code>master</code> push 11회(체크 9: 7 성공·2 실패)</td></tr>
+            <tr><td>보안·개인정보</td><td>비밀값 0건 · 실제 개인정보 0건 · 가짜 예시 토큰·웹훅만(테스트·문서) · 전화 16종 합성 · 이메일 24종 중 예시 도메인·가림 시험·업스트림 라이선스 연락처뿐 · <strong>로컬 계정 경로 13곳</strong>(검증 문서 12·디자인 소스 주석 1) · 기관명이 프로필 템플릿 예시로 등장</td></tr>
+            <tr><td>검증 한계</td><td>앱·서버·시험 <strong>미실행</strong> · 실제 AI·메신저·교내 서버 <strong>미호출</strong> · 설치본 빌드 <strong>미실행</strong> · 화면 <strong>미캡처</strong> · 검색 색인 <strong>미확인</strong> · 진행 중 Actions 4건은 이 글 쓴 시각 기준</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>이 글의 한 문장</strong>: 해가 바뀌는 12시간 30분 동안 비공개 저장소 <code>skyman200/naebis</code>에서 PR 12개·커밋 141개가 올라왔고, 오전 11시 5분 PR #10 머지와 함께 <code>master</code>의 시험 1,936개가 두 운영체제에서 모두 0실패로 섰다.</li>
+            <li><strong>한 일</strong>: 2027-01-01 16:40 KST 무렵 전체 히스토리 클론 → 434파일 전수(줄·바이트·확장자·디렉터리), 커밋 215개 통계·날짜·메시지·diff, <code>git diff b342b1e origin/master</code>, PR 12개 API 조회와 본문·diff 목록, Actions 103회의 상태·소요 시간·실패 주석, <code>grep</code> 전수 보안 점검.</li>
+            <li><strong>직접 해 본 것</strong>: 클론, 전수 계산, <code>gh pr list/view/checks</code>, <code>gh run list/view(--log-failed)</code>, <code>git shortlog</code>·<code>git log --numstat</code>, <code>git worktree</code>로 12-24 시점 트리 비교.</li>
+            <li><strong>못 해 본 것 / 하지 않은 것</strong>: <code>python scripts/check.py</code> 실행, 서버 기동, 앱(설치본) 실행, 실제 Claude·Codex·Discord·Telegram 호출, 교내 VM 설치, 화면 캡처, 검색엔진 색인 확인, 진행 중이던 Actions 4건의 최종 결과.</li>
+        </ul>
+
+        <h2><span class="idx">02</span>왜 이 저장소인가 — 55편 다음 날, 새해 첫날 아침의 내비스</h2>
+
+        <p>어제 55편은 공개 저장소 <code>skyman200/vibe</code>의 커밋 56개를 전수로 쟀습니다. 오늘 대상은 같은 날 밤 새로 생긴 <strong>비공개 저장소</strong> <code>skyman200/naebis</code>입니다. 이 저장소는 김강훈 교수가 12월 초부터 설계해 온 개인·교직원용 로컬 AI 비서 <strong>'내비스(Naebis)'</strong>의 실제 코드입니다. 12-16에 이름을 정하고 지침서 v1.2(5,964줄)를 쓴 뒤, 같은 12-16에 v1.4 지침서(8,656줄)와 첫 구현을 커밋한 것이 이 저장소의 시작입니다.</p>
+
+        <ul>
+            <li>저장소 설명(<code>description</code>)은 비어 있고, 라이선스도 없고, 포크도 아닙니다. 별 0·워처 0. <strong>비공개</strong>라 공개 웹에서는 보이지 않습니다.</li>
+            <li>이 저장소가 특이한 점은 <strong>속도</strong>가 아니라 <strong>한 저장소 안의 두 막</strong>입니다. 12-16~24의 1막에서 v1 런처(서버·화면·설치·한글 양식·설문)를 만들고 6일 멈췄다가, 12-31 밤 10시 34분부터 2막이 시작됩니다. 2막에서는 <code>core/</code>(공문·작업·할 일·알림·메신저·회의록·정책·버튼)와 데스크톱 앱(Tauri 2), 교내 서버(FastAPI·PostgreSQL), CI 3종이 들어옵니다.</li>
+            <li>2막의 작업 방식은 <strong>PR 12개·브랜치 13개</strong>입니다. 기존에는 <code>master</code>에 바로 커밋했다면, 2막은 <code>naebis2/&lt;이름&gt;</code> 브랜치마다 한 덩어리를 만들고 PR 본문에 "바뀐 것·확인한 방법·확인하지 못한 것"을 적은 뒤 머지했습니다. PR 본문에는 "확인하지 못한 것" 절이 따라붙습니다.</li>
+        </ul>
+
+        <h2><span class="idx">03</span>두 막 — 12-16~24의 1막 74커밋, 12-31~1-1의 2막 141커밋</h2>
+
+        <table>
+          <thead><tr><th>구간</th><th>시각 (KST)</th><th>길이</th><th>커밋</th><th>무엇이 바뀌었나</th></tr></thead>
+          <tbody>
+            <tr><td>1막</td><td>2026-12-16 15:58:24 → 12-24 18:06:40</td><td>8일 2시간 8분 16초</td><td><strong>74</strong></td><td>v1 런처와 지침서 v1.4 — 192파일 13,744,039B, 71,161줄(Python 49파일 45,792줄). 커밋 메시지 73개 중 23개가 <code>mission-1 …</code> 접두어</td></tr>
+            <tr><td>멈춤</td><td>12-24 18:06:40 → 12-31 22:34:14</td><td>7일 4시간 27분 34초</td><td>0</td><td>새 커밋 없음</td></tr>
+            <tr><td>2막</td><td>2026-12-31 22:34:14 → 2027-01-01 11:05:06</td><td><strong>12시간 30분 8초</strong></td><td><strong>141</strong></td><td>PR #1~#12, <code>core/</code>·<code>apps/desktop</code>·<code>services/campus</code>·<code>.github/workflows</code> — 순증 +61,614/−1,416(285파일)</td></tr>
+            <tr><td>전체</td><td>12-16 15:58:24 → 01-01 11:05:06</td><td>15일 19시간 6분 42초</td><td><strong>215</strong></td><td>434파일 18,064,938B · 텍스트 125,914줄</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>저장소 만든 시각은 2026-12-31 22:31:44 KST</strong>입니다. 2막 첫 커밋(22:34:14)보다 2분 30초 앞서고, 1막 첫 커밋(12-16)보다는 15일 뒤입니다. 곧 GitHub 저장소는 12-31에 새로 만들어졌고, 그 안에 12-16부터 쌓아 둔 이력 74커밋이 함께 올라갔습니다.</li>
+            <li>2막의 첫 커밋은 <code>dfdd531 base: 안내 문구를 실제 동작에 맞게 고침 (저장되지 않은 수정분)</code> 22:34:14, 마지막 커밋은 <code>94c8b38 Merge pull request #10 from skyman200/naebis2/policy-ai</code> 11:05:06입니다.</li>
+            <li>머지 커밋은 모두 <strong>40개</strong>인데 1막에 16개, 2막에 <strong>24개</strong>가 있습니다. 브랜치를 만들고, 줄곧 <code>master</code>를 다시 합치며(<code>Merge branch 'master' into naebis2/…</code>), PR을 머지한 흔적이 메시지에 그대로 남아 있습니다.</li>
+            <li>1막에서 2막 사이 <strong>7일 4시간 27분 34초</strong>는 커밋이 한 건도 없습니다. 1막 74커밋(12-16 26·12-17 44·12-18 1·12-24 3)이 8일 사이에 나뉘어 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">04</span>15일의 기록 — 커밋 215개</h2>
+
+        <table>
+          <thead><tr><th>날짜 (KST)</th><th>커밋(비머지)</th><th>+줄</th><th>−줄</th><th>그날의 첫 커밋 → 끝 커밋</th></tr></thead>
+          <tbody>
+            <tr><td>2026-12-16</td><td>26 (20)</td><td>+30,654</td><td>−2,868</td><td>15:58 <code>cd2ec5a</code> → 23:59 무렵</td></tr>
+            <tr><td>2026-12-17</td><td>44 (34)</td><td>+40,756</td><td>−3,047</td><td>00:00 무렵 → 23:59 무렵</td></tr>
+            <tr><td>2026-12-18</td><td>1 (1)</td><td>+106</td><td>−4</td><td>15:38 <code>b65dc60</code> 맥 로그인(키체인)·한글 입력 고침</td></tr>
+            <tr><td>2026-12-24</td><td>3 (3)</td><td>+10,177</td><td>−4,427</td><td>12:19 <code>bbe7f30</code> → 18:06 <code>b342b1e</code></td></tr>
+            <tr><td>2026-12-31</td><td>28 (27)</td><td>+14,611</td><td>−1,975</td><td>22:34 <code>dfdd531</code> → 23:51 <code>2b3877d</code></td></tr>
+            <tr><td>2027-01-01</td><td>113 (90)</td><td>+60,085</td><td>−12,719</td><td>00:01 무렵 → 11:05 <code>94c8b38</code></td></tr>
+            <tr><td><strong>합계</strong></td><td><strong>215 (175)</strong></td><td><strong>+156,389</strong></td><td><strong>−25,040</strong></td><td>활성일 <strong>6일</strong></td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li>작성자 이름은 세 가지로 기록돼 있습니다: <code>skyman200</code> 133커밋, <code>김강훈</code> 71커밋, <code>Kim Kanghoon</code> 11커밋(전부 머지 커밋). 같은 GitHub 계정 <code>skyman200</code>의 이름·이메일 설정이 바뀌며 남긴 기록이고, 커밋에 적힌 이메일 주소는 이 글에 싣지 않습니다.</li>
+            <li>가장 큰 커밋 하나는 <strong><code>cef0b62</code>(01-01 02:05) <code>package: 파이썬 없이 깔고 여는 맥·윈도우 앱</code> +10,847/−1</strong>입니다. 그다음이 첫 커밋 <code>cd2ec5a</code>(12-16 15:58) +8,137(지침서 v1.4와 점검 스크립트), <code>1a4b6f3</code>(01-01 04:33) +6,755/−655(회의록 검증 수정), <code>b342b1e</code>(12-24 18:06) +4,896/−3,376(자동 모델), <code>14b5210</code>(12-17) +4,787/−0(책상 재질 화면 뼈대) 순입니다.</li>
+            <li>커밋 메시지는 거의 전부 한국어이고, "무엇을 했는지"보다 "왜 그렇게 했는지"가 뒤에 붙습니다. 예: <code>notice-core: 기본을 확인 대기로 바꾸고 다섯 조건을 모두 채운 기한만 확정</code>, <code>policy-ai: 맥·윈도우 앱이 든 master를 합치고, 설치본 시험도 보낼 글을 보고 허용하며, 학교 연결이 없던 판으로 되돌리는 길을 막기</code>.</li>
+        </ul>
+
+        <h2><span class="idx">05</span>저장소의 지도 — 434파일 18,064,938바이트는 어디에 있나</h2>
+
+        <table>
+          <thead><tr><th>디렉터리</th><th>파일</th><th>바이트</th><th>무엇이 있나</th></tr></thead>
+          <tbody>
+            <tr><td><code>Naebis/</code></td><td>121</td><td>10,865,763</td><td>제품 본체 — <code>launcher/</code>(server.py·index.html·install.py·doc_reader.py·google_forms.py·hwpx_tool.py·win_acl.py·core/ 23·adapters/ 7), <code>packs/</code> 4, <code>prompts/</code> 8, <code>rules/</code> 5, <code>docs/</code>, <code>deploy/</code>, 실행 파일 7</td></tr>
+            <tr><td><code>tests/</code></td><td>161</td><td>3,743,020</td><td>시험 45파일 + 보조 6파일 + <code>fixtures/</code> 110파일 1,677,755B(공문·회의록·레시피·jobs_v1.sql)</td></tr>
+            <tr><td><code>design-src/</code></td><td>35</td><td>808,954</td><td>화면 원본 <code>launcher/index.src.html</code> 4,963줄 432,323B, Blender 5.3·PIL 렌더 도구, 브라우저 e2e 5종, <code>img/</code> WebP 21</td></tr>
+            <tr><td><code>documents/</code></td><td>1</td><td>735,882</td><td><code>내비스_Naebis_구현_지침서_v1.4.md</code> <strong>8,656줄</strong></td></tr>
+            <tr><td><code>apps/</code></td><td>43</td><td>596,306</td><td><code>desktop/</code> — Tauri 2 껍데기(Rust 8파일 1,917줄), <code>naebis_app.py</code> 53,337B, <code>e2e.py</code> 65,079B, <code>build.py</code> 15,740B, <code>ui/</code> 3파일, <code>licenses/python/</code> 13파일, <code>python.json</code> 1,226B</td></tr>
+            <tr><td><code>강의/</code></td><td>30</td><td>456,934</td><td>교재 15편(00 시작 + 01~12차시 + 부록 2) + 노트 14편 + README — 12차시 수업용</td></tr>
+            <tr><td><code>services/</code></td><td>27</td><td>111,304</td><td><code>campus/</code> — FastAPI·PostgreSQL 교내 서버 11파일, <code>contract/</code> 3, <code>deploy/</code> 6, <code>tests/</code> 7</td></tr>
+            <tr><td><code>scripts/</code></td><td>9</td><td>128,309</td><td><code>check.py</code> 10,832B, <code>build_zip.py</code> 18,766B, <code>engine_measure.py</code> 64,206B, <code>temp_home.py</code>, <code>check_93.py</code>, <code>build_index.py</code>, <code>build_defaults.py</code>, <code>run_t40.py</code>, <code>check.sh</code></td></tr>
+            <tr><td><code>.github/</code></td><td>3</td><td>7,106</td><td><code>check.yml</code> 1,163B · <code>campus.yml</code> 1,156B · <code>desktop.yml</code> 4,787B</td></tr>
+            <tr><td>루트</td><td>4</td><td>611,360</td><td><code>검증결과.md</code> 2,738줄 204,472B · <code>보안검증.md</code> 3,924줄 406,001B · <code>.gitignore</code> · <code>.gitattributes</code></td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead><tr><th>확장자</th><th>파일</th><th>줄</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td><code>.py</code></td><td>127</td><td>82,657</td><td><code>Naebis/</code> 62 · <code>tests/</code> 52 · <code>scripts/</code> 9 · <code>apps/desktop/</code> 3 · <code>design-src/tools/</code> 1</td></tr>
+            <tr><td><code>.md</code></td><td>65</td><td>21,776</td><td>지침서 8,656 · 보안검증 3,924 · 검증결과 2,738 · 강의 14편 · README·CLAUDE.md 등</td></tr>
+            <tr><td><code>.json</code></td><td>21</td><td>8,716</td><td><code>defaults.json</code>·<code>buttons.json</code>·packs 4·<code>python.json</code>·<code>people.json</code>(PR #11) 등</td></tr>
+            <tr><td><code>.html</code></td><td>4</td><td>6,319</td><td><code>design-src/launcher/index.src.html</code> 4,963 · <code>Naebis/launcher/index.html</code> <strong>1,221줄 967,631B</strong> · <code>읽어보세요.html</code> 121 · <code>apps/desktop/ui/index.html</code> 14</td></tr>
+            <tr><td><code>.txt</code></td><td>63</td><td>2,757</td><td>라이선스·빈 폴더 안내·시험 자료</td></tr>
+            <tr><td><code>.rs</code></td><td>8</td><td>1,917</td><td><code>keeper.rs</code> 486 · <code>main.rs</code> 373 · <code>shell.rs</code> 366 · <code>server.rs</code> 292 · <code>paths.rs</code> 153 · <code>procs.rs</code> 131 · <code>control.rs</code> 103 · <code>build.rs</code> 13</td></tr>
+            <tr><td><code>.js</code></td><td>3</td><td>692</td><td><code>apps/desktop/ui/app.js</code> 등 껍데기 화면</td></tr>
+            <tr><td><code>.sql</code></td><td>3</td><td>504</td><td><code>core/schema.sql</code> 13,142B — <strong>표 21개</strong> · <code>services/campus/schema.sql</code> · <code>fixtures/jobs_v1.sql</code></td></tr>
+            <tr><td><code>.yml</code></td><td>4</td><td>212</td><td>워크플로 3 + <code>docker-compose.yml</code></td></tr>
+            <tr><td><code>.swift</code></td><td>1</td><td>100</td><td><code>mac_press.swift</code> 5,301B</td></tr>
+            <tr><td>이미지·문서</td><td>—</td><td>—</td><td>PNG 29개 5,299,101B · WebP 21개 170,530B · DOCX 28 · HWPX 18 · PDF 7 · woff2 2개 2,360,712B</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><code>Naebis/launcher/</code> 루트에는 Python 6파일(server.py 21,550 · doc_reader 1,643 · install 1,241 · google_forms 1,030 · hwpx_tool 622 · win_acl 185), <code>core/</code>에는 Python 21파일(합 9,689줄, 빈 <code>__init__.py</code> 포함), <code>adapters/</code>에는 7파일(engine_api 302 · engine_cli 151 · messenger_api 240 · notify_webhook 195 · tunnel_cloudflare 173 · tunnel_tailscale 232 · tunnel_none 42)이 있습니다.</li>
+            <li><code>core/</code>의 큰 모듈: <code>jobs.py</code> 1,705줄 · <code>notice.py</code> 1,351 · <code>campus.py</code> 1,033 · <code>minutes.py</code> 976 · <code>messenger.py</code> 764 · <code>notice_desk.py</code> 580 · <code>commands.py</code> 548 · <code>briefing.py</code> 456 · <code>policy.py</code> 404 · <code>recipes.py</code> 388 · <code>tasks.py</code> 275 · <code>alerts.py</code> 234 · <code>docx_write.py</code> 224 · <code>campus_verify.py</code> 152 · <code>memory.py</code> 139 · <code>limits.py</code> 127 · <code>outgoing.py</code> 127 · <code>persona.py</code> 122 · <code>local_files.py</code> 51 · <code>campus_address.py</code> 33.</li>
+        </ul>
+
+        <h2><span class="idx">06</span>2막 — 12시간 30분에 PR 12개, 브랜치 13개</h2>
+
+        <table>
+          <thead><tr><th>#</th><th>브랜치</th><th>만든 때 (KST)</th><th>머지 (KST)</th><th>커밋</th><th>+/−</th><th>파일</th><th>제목</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td><code>naebis2/campus-server</code></td><td>12-31 22:46</td><td>12-31 23:15</td><td>4</td><td>+1,999/−0</td><td>25</td><td>선택형 교내 서버와 기기별 정책·양식 배포 및 설치 시험 추가</td></tr>
+            <tr><td>1</td><td><code>naebis2/base</code></td><td>12-31 22:44</td><td>01-01 00:43</td><td>10</td><td>+2,187/−381</td><td>43</td><td>맥과 윈도우에서 함께 도는 점검과 자동 시험</td></tr>
+            <tr><td>4</td><td><code>naebis2/jobs-core</code></td><td>12-31 22:56</td><td>01-01 01:07</td><td>11</td><td>+4,463/−0</td><td>4</td><td>작업·승인·할 일·알림 예약 저장소와 실행 한도</td></tr>
+            <tr><td>3</td><td><code>naebis2/notice-core</code></td><td>12-31 22:47</td><td>01-01 01:22</td><td>19</td><td>+6,017/−8</td><td>70</td><td>공문에서 제출물과 기한 후보를 찾고 고른 것만 원문 위치로 검증</td></tr>
+            <tr><td>6</td><td><code>naebis2/notice-screen</code></td><td>01-01 02:08</td><td>01-01 03:15</td><td>5</td><td>+4,686/−695</td><td>22</td><td>공문 한 장으로 할 일과 알림 만들기</td></tr>
+            <tr><td>7</td><td><code>naebis2/messenger</code></td><td>01-01 03:17</td><td>01-01 06:19</td><td>14</td><td>+8,586/−622</td><td>31</td><td>아침 브리핑·다음 주 할 일, 텔레그램·디스코드로 묻고 시키기</td></tr>
+            <tr><td>8</td><td><code>naebis2/minutes</code></td><td>01-01 04:03</td><td>01-01 06:51</td><td>21</td><td>+10,553/−542</td><td>55</td><td>회의 메모를 회의록 초안·워드 파일·고른 할 일로</td></tr>
+            <tr><td>9</td><td><code>naebis2/buttons</code></td><td>01-01 06:36</td><td>01-01 07:54</td><td>11</td><td>+3,067/−650</td><td>24</td><td>말로 만들고 시험한 버튼과 기억·내 정보 관리</td></tr>
+            <tr><td>5</td><td><code>naebis2/package</code></td><td>01-01 02:06</td><td>01-01 09:01</td><td>19</td><td>+13,643/−23</td><td>50</td><td>파이썬 없이 깔고 여는 맥·윈도우 앱</td></tr>
+            <tr><td>10</td><td><code>naebis2/policy-ai</code></td><td>01-01 07:29</td><td>01-01 11:05</td><td>17</td><td>+8,901/−983</td><td>49</td><td>외부 AI의 문과 학교에 연결하거나 이 컴퓨터만으로 쓰는 두 길</td></tr>
+            <tr><td>11</td><td><code>naebis2/office-3d</code></td><td>01-01 12:19</td><td><strong>열림</strong></td><td>11</td><td>+3,602/−2</td><td>50</td><td>메뉴의 다섯 사람이 쉬고 일하고 묻는 그림과 재생기</td></tr>
+            <tr><td>12</td><td><code>naebis2/ui-shell</code></td><td>01-01 15:53</td><td><strong>열림</strong></td><td>47</td><td>+9,378/−1,656</td><td>135</td><td>홈을 업무 전광판으로, 다섯 사람이 곧 메뉴</td></tr>
+            <tr><td><strong>합계</strong></td><td>12 PR</td><td>—</td><td>—</td><td><strong>189</strong></td><td><strong>+77,082/−5,562</strong></td><td><strong>558</strong></td><td>머지 10개 + 열림 2개(파일 수는 PR 간 중복 포함)</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li>머지 순서는 <strong>#2 → #1 → #4 → #3 → #6 → #7 → #8 → #9 → #5 → #10</strong>입니다. 번호 순서와 다릅니다 — #5 package는 02:06에 만들어져 7시간이 걸려 09:01에 머지됐고, #1 base는 22:44에 만들어져 00:43에 머지됐습니다.</li>
+            <li>PR 12개 중 10개가 <strong>12-31 22:44 ~ 01-01 07:29</strong> 사이에 만들어졌습니다. 즉 <strong>8시간 45분(22:44→07:29)</strong> 에 PR 10개가 열렸고, 그 사이 #9(07:54)·#5(09:01)·#10(11:05)이 머지됐습니다. 남은 둘 #11(12:19)·#12(15:53)은 오후에 열렸습니다.</li>
+            <li>열린 PR 둘 다 <code>master</code> 위에 있지 않습니다: 마지막 <code>master</code>는 11:05 <code>94c8b38</code>(PR #10 머지)이고, <code>#11 office-3d</code>와 <code>#12 ui-shell</code>은 각자 브랜치 머리(<code>ea378a1</code>, <code>a1be919</code>)에서 시험이 도는 중입니다.</li>
+        </ul>
+
+        <h2><span class="idx">07</span>PR #1~#4 — 2막의 기반: 같은 명령, 교내 서버, 공문 후보, 저장소</h2>
+
+        <ul>
+            <li><strong>#1 base (+2,187/−381, 43파일, 커밋 10)</strong> — <code>scripts/check.py</code> 하나로 맥·윈도우·우분투가 같은 점검(문법 → 화면 원본 일치 → 자체 점검 → 단위 시험)을 돌리게 했고, <code>.github/workflows/check.yml</code>을 더했습니다. 윈도우(파이썬 3.12, 상한 40분)·우분투(3.10, 25분)에서 <code>pull_request</code>와 <code>push master</code>에 돈‌니다. PR 본문에는 윈도우에서 틀렸던 제품 코드 5가지가 적혀 있습니다 — <code>claude.cmd</code> 경로에 빈칸이 있으면 엔진이 안 뜨던 것, 한국어가 아닌 윈도우의 한글 바탕화면 아이콘, 32비트를 넘는 프로세스 번호 자르기, 입력 없는 창의 질문, 맥의 <code>._</code> 파일. 폴더 이름의 <code>&amp;</code> <code>%</code> <code>^</code>, 지우는 사이 링크로 바뀐 폴더, <code>install.py</code>의 패치·되돌리기(<code>NotRestored</code>)도 이 PR에 있습니다.</li>
+            <li><strong>#2 campus-server (+1,999/−0, 25파일, 커밋 4)</strong> — <code>services/campus/</code>에 선택형 교내 서버를 만들었습니다. 우분투 24.04 빈 VM에 FastAPI·PostgreSQL·nginx를 설치하는 <code>deploy/practice.sh --practice</code>, FastAPI는 <code>127.0.0.1:18631</code>만 듣고 nginx가 <code>https://127.0.0.1:8443</code>에서 받습니다. 주소는 넷(등록·정책과 양식 목록·상태 보고·인증), 기기 등록표는 10분 안에 한 번만·재발급하면 앞 등록표 취소, 차단·해제·재등록. <strong>연습 모드(practice)만 있고 실제 학교 로그인은 <code>auth.py</code>의 <code>SchoolLogin.authenticate</code>에 연결할 곳만 남아 있습니다</strong>(PR 본문 "확인하지 못한 것"에 명시). <code>.github/workflows/campus.yml</code>이 우분투 24.04에서 이 설치를 직접 돌려 69개 시험을 통과했고, 10명 동시 HTTPS 정책 조회·서명 확인 0.106초를 기록했습니다.</li>
+            <li><strong>#3 notice-core (+6,017/−8, 70파일, 커밋 19)</strong> — 공문에서 제출물·낼 곳·기한 후보를 찾는 <code>core/notice.py</code>를 세웠습니다. 핵심 설계는 <strong>"자동 확정을 없앴다"</strong>는 것입니다: 모든 항목은 <code>needs_review=True</code>, <code>due_at=None</code>이고, <code>choose(source, item_no, candidate_no, source_sha256)</code>로 사람이 고른 것만 확정합니다. 화면은 항목·인용·위치를 보내지 않고 <strong>보여 준 원본의 지문과 번호(1부터)</strong> 만 보내고, 서버는 근거를 안에서 다시 추출해 견줍니다. 검증 자료는 공문 556건(40·30·60건 새 공문 포함), 공문 시험 74개.</li>
+            <li><strong>#4 jobs-core (+4,463/−0, 4파일, 커밋 11)</strong> — 파일 4개(<code>core/jobs.py</code>·<code>core/limits.py</code>·<code>core/schema.sql</code>·<code>tests/test_jobs_core.py</code>)로 작업·승인·할 일·알림 예약 저장소를 세웠습니다. <code>JobStore</code>가 작업·초안·승인·완료·다시 열기·기한 바꾸기·미루기·반복 예약·알림 꺼내기를 다루고, <code>schema.sql</code>은 <strong>표 21개</strong>(jobs, drafts, approvals, requests, tasks, task_items, task_alerts, task_snoozes, schedules, outbox, attempts, restore_mark, run_limits, auto_runs, preferences, mirrors, links, numbers, last_number, messages, replies)입니다. 한도는 <code>core/limits.py</code> 한 곳: <strong>하루 자동 실행 12회, 밤 23:30~06:00, 3회 연속 실패 정지, 긴급 정지</strong>. PR 본문에는 세 번째 검토에서 "되돌린 뒤 사람이 받았다고 확인한 알림이 첫 발송의 실패 응답이 다시 오면 한 번 더 나갔다"는 문제를 <code>finish_alert</code>(프로그램)와 <code>answer_alert</code>(사람)로 함수를 나눠 고친 기록이 남아 있습니다.</li>
+        </ul>
+
+        <h2><span class="idx">08</span>PR #5~#6 — 파이썬 없이 깔리는 앱, 공문 한 장이 할 일이 되는 창</h2>
+
+        <ul>
+            <li><strong>#5 package (+13,643/−23, 50파일, 커밋 19)</strong> — <code>apps/desktop/</code>에 <strong>Tauri 2 껍데기</strong>를 만들었습니다. 파이썬 3.12.16(python-build-standalone)을 앱 안에 넣고 <code>Naebis/launcher/server.py</code>를 그대로 띄워 화면을 창에 보여 줍니다. Rust 8파일 1,917줄은 차례(<code>keeper.rs</code>: 맞추기 → 띄우기 → 살피기 → 끄기), 서버와 자식 프로세스(<code>server.rs</code>·<code>procs.rs</code>), 창·메뉴·주소 막기(<code>shell.rs</code>·<code>control.rs</code>)만 맡습니다. 업무 코드는 없습니다. <code>desktop.yml</code>이 윈도우(x64)·맥(apple)에서 설치본을 만들어 깔기→열기→쓰기→끄기→지우기(<code>e2e.py</code> 65,079B)까지 돌리고, 이전 버전 설치본(<code>OLD_REV 8da95c16…</code>, 1.3.9)과의 왕복도 시험합니다. 서명은 아직 맥 임시 서명·윈도우 서명 없음입니다.</li>
+            <li><strong>#6 notice-screen (+4,686/−695, 22파일, 커밋 5)</strong> — 공문 한 장을 넣어 할 일 한 건·알림 한 건을 얻는 화면입니다. "AI는 부르지 않습니다". 왼쪽에 제출물·낼 곳·찾은 기한, 오른쪽에 원문이 나오고 기한을 고르면 그 문단·표 칸이 열립니다. <code>core/alerts.py</code>가 <strong>20초마다</strong> 살펴 화면 알림판과 맥·윈도우 알림을 띄우고, 되돌린 뒤의 옛 창을 막으려고 할 일 자료에 세대 값(<code>X-Naebis-Data</code>)을 두었습니다. 글꼴 굵기 축을 400~800으로 줄여 woff2를 430KB→303KB로 줄인 것도 이 PR입니다(화면 1MB 제한).</li>
+        </ul>
+
+        <h2><span class="idx">09</span>PR #7~#8 — 메신저로 묻고 시키기, 회의 메모를 회의록으로</h2>
+
+        <ul>
+            <li><strong>#7 messenger (+8,586/−622, 31파일, 커밋 14)</strong> — 평일 아침에는 지난 기한·오늘·3일 안·기한 미확정 공문을, 금요일 저녁에는 주말과 다음 주를 텔레그램·디스코드 1:1 대화로 보냅니다. 목록 보기·완료·미루기·되돌리기·추가·버튼 실행·멈춤/다시 시작을 받고, 한쪽이 끊겨도 다른 쪽은 계속 받습니다. 이름을 보낼지는 연결할 때 메신저별로 고르고 <strong>미리 선택하지 않습니다</strong>. <code>실행/core/jobs.db</code>를 판 1→2로 올리며 표 6개(<code>mirrors</code>·<code>links</code>·<code>numbers</code>·<code>last_number</code>·<code>messages</code>·<code>replies</code>)와 <code>run_limits.pause_reason</code>을 더합니다. 봇 열쇠는 <code>~/.naebis/config.json</code>, 브리핑 차지·번호 상한은 <code>~/.naebis/messenger.json</code>에 따로 둡니다.</li>
+            <li><strong>#8 minutes (+10,553/−542, 55파일, 커밋 21)</strong> — 회의 메모를 외부 AI 없이 안건·결정·미결로 나누고, 초안을 고치면 자동 저장, <code>[초안 저장]</code>으로 새 DOCX와 버전을 만듭니다. 담당 표시는 조각마다 낱말 셋·15자로 제한하고, 날짜는 공문 모듈이 찾은 한 날짜에 기한 표시가 있을 때만 채웁니다. 업무 낱말 60개로 만든 9,120줄에서 "허용한 한계 밖의 혼입 0건", 새 기준 169/170줄 일치. 회의록 API와 워드 파일은 이 컴퓨터의 운영자만 볼 수 있고, 옮기는 꾸러미에서는 메모와 워드 파일을 뺍니다. 이 PR에서 <strong><code>test_notice</code>의 붙임표 시간 시험</strong>이 고쳐집니다(14절).</li>
+        </ul>
+
+        <h2><span class="idx">10</span>PR #9~#10 — 말로 만드는 버튼, 외부 AI의 문</h2>
+
+        <ul>
+            <li><strong>#9 buttons (+3,067/−650, 24파일, 커밋 11)</strong> — <code>[말로 버튼 만들기]</code>와 AI 사용 여부, 정해 둔 문장 전체를 읽고 고친 칸을 검사해 <code>실행/core/recipes.json</code>에 저장(예시 시험 결과를 확인해야 켬). 기억은 한 건마다 <code>실행/core/memory/&lt;번호&gt;.md</code> 한 파일, <strong>90일 뒤 확인 전까지 적용하지 않음</strong>. 직무별 첫 설정·내 정보 항목별 수정·삭제. 시험 수가 1,651 → 1,692로 늘었고, 허용 문장의 모든 위치에 다른 말을 끼운 6,530건에서 저장 0건을 기록했습니다.</li>
+            <li><strong>#10 policy-ai (+8,901/−983, 49파일, 커밋 17)</strong> — <strong>"외부 AI의 문"</strong>입니다. 엔진을 띄우는 곳을 <code>start_engine</code> 하나로 모으고, 새로 깐 폴더는 외부 AI가 처음에 꺼져 있으며 켜도 <code>[보낼 내용 보기]</code>에서 <code>[이번만 허용]</code>을 누른 한 번만 보냅니다(허용은 10분, 그때의 계정·정책에 묶임). <code>[이 컴퓨터만 쓰기]</code>와 <code>[학교에 연결]</code> 두 길을 주고, 학교 기준에서는 예약·메신저·원격 기기가 외부 AI를 부르지 않습니다. 차단되면 열어 둔 창과 적던 글을 화면에서 모두 비웁니다. 공문·회의록의 짜임이 보이면 공개로 골라도 보내지 않고, 이름과 점수가 함께 있는 표는 학생 자료로 봅니다. Gemini는 지침 파일을 따로 붙이지 않고 부를 수 없어 닫았고, 만족도 조사는 초안에서 멈춥니다. 이 PR이 <code>master</code> 마지막 커밋 <code>94c8b38</code>(11:05:06)입니다.</li>
+        </ul>
+
+        <h2><span class="idx">11</span>열려 있는 PR #11~#12 — 다섯 사람과 업무 전광판</h2>
+
+        <ul>
+            <li><strong>#11 office-3d (+3,602/−2, 50파일, 커밋 11, 열림)</strong> — <code>Naebis/launcher/office/</code> <strong>22파일 11,506,503바이트</strong>: 공문·회의록·알림·점검·내 버튼 다섯 사람의 자세 영상 5개(mp4: doc 1,807,854B · mtg 2,424,361B · bell 1,647,709B · chk 1,919,251B · btn 2,466,130B)와 정지 그림 15장(WebP, 사람×쉬기/일하기/묻기), 재생기 <code>people.js</code> 21,972B, <code>people.json</code> 11,902B. 사람 그림은 AI로 만들었고 가구는 정지 그림입니다. PR 본문에는 WebGL이 소프트웨어 렌더링(SwiftShader·Microsoft Basic Render·llvmpipe)일 때 정지 그림으로 복구하는 기준과 CIEDE2000 색차 표(맥 Chrome·WebKit·WKWebView, 윈도우 Edge·WebView2, 면 평균 최대 0.260·투명 일치율 99.799%)가 실려 있습니다. 장 20곳 × 알림 누락 4가지 × 자세 3가지, 480건 중 정지 그림 전환 최장 2.769초. 만든 사람의 맥에서 <code>check.py</code> 1,994개·실패 0.</li>
+            <li><strong>#12 ui-shell (+9,378/−1,656, 135파일, 커밋 47, 열림)</strong> — 홈을 <strong>업무 전광판</strong>으로 바꾸고 다섯 사람을 메뉴로 삼았습니다. 새 길 <code>GET /api/board</code>가 카드의 수와 글을 정하고, 화면은 진행을 지어내지 않습니다. 끌어 놓은 공문은 여러 장이든 켠 직후 학교 확인 중이든 잃지 않고, 기한이 분명한 공문만 카드에서 바로 등록합니다(합성 공문 452건에서 85개 할 일, 정답과 다른 것 0개). 켠 뒤 첫 학교 확인은 8초로 묶어 '확인 중'이 10초 안에 끝납니다. #11의 그림·재생기를 합쳤고, 연결한 기기에는 정지 그림 15장만 엽니다.</li>
+            <li>이 PR이 처음 올라왔을 때 자동 시험 5개 중 3개가 떨어졌습니다(PR 본문 기록): 맥·윈도우 설치본 시험의 대본이 옛 홈의 단추를 찾아 멈췄고(맥 [회의록 만들기], 윈도우 [공문 넣기]), 윈도우 전체 시험 2,065개 중 1개가 실패했습니다. 뒤에 더한 네 가지 중 ①은 설치본 대본을 고치고 같은 길을 창 없는 브라우저로 먼저 눌러 보는 <code>tests/test_installed_path.py</code>, ②는 서버를 끄는 순간 겹쳐 파이썬이 죽던 것을 <code>crash.log</code>로, ③은 수정 시각 1970년 무렵 파일 하나로 윈도우 결과물 화면이 열리지 않던 것, ④는 #11의 계측 도구 합치기입니다.</li>
+            <li><strong>측정 시각의 체크 상태</strong>: #12 <code>check</code>(run <code>53107395159</code>) 우분투 통과 8m51s·윈도우 진행 중, <code>Campus</code> <code>53107395039</code> 통과 1m25s, <code>desktop</code> <code>53107395015</code> 맥 통과 14m18s·윈도우 x64 진행 중. #11 <code>check</code>(run <code>53106888196</code>) 우분투 통과 7m17s·윈도우 진행 중, <code>desktop</code> <code>53106888179</code> 윈도우 x64 통과 10m40s·맥 진행 중. 이 네 건의 최종 결과는 이 글을 쓰는 동안 아직 나오지 않았습니다.</li>
+        </ul>
+
+        <h2><span class="idx">12</span>테스트 — 1,936개 0실패, 자체 점검 27개, 시험 파일 45개</h2>
+
+        <ul>
+            <li><code>master</code> 끝 커밋 <code>94c8b38</code>의 push 검사는 run <strong><code>53073360436</code></strong>(11:05:09 KST 시작 → 11:29:58 KST 끝, 24분 49초)입니다. 두 기계 모두 성공했습니다. - <strong>우분투</strong>(파이썬 3.10.22, 11:11:12 KST): <code>시험 1936개 · 실패 0개 · 건너뜀 22개</code>. - <strong>윈도우</strong>(파이썬 3.12.10, 11:29:53 KST): <code>시험 1936개 · 실패 0개 · 건너뜀 38개</code>. - 두 기계 모두 자체 점검 <code>합계 27항목: 통과 27 · 실패 0 · 보류 0</code>, 화면 원본 대조 <code>index.html: 원본과 같습니다</code>.</li>
+            <li>시험 구성: <code>tests/</code>에 <code>test_*.py</code> <strong>45파일</strong>, 보조 <code>_fake_messengers.py</code>·<code>_no_real_ai.py</code>·<code>_no_real_vault.py</code>·<code>_school.py</code>·<code>_support.py</code>·<code>__init__.py</code>, <code>fixtures/</code> 110파일 1,677,755B(공문·회의록·레시피·<code>jobs_v1.sql</code>).</li>
+            <li>큰 시험 파일: <code>test_jobs_core.py</code> 151함수 2,758줄 · <code>test_engine.py</code> 146 · <code>test_remote.py</code> 123 · <code>test_run.py</code> 85 · <code>test_install.py</code> 79 · <code>test_notice.py</code> 74 · <code>test_desktop_app.py</code> 72 · <code>test_server_contract.py</code> 67 · <code>test_campus.py</code> 63 · <code>test_survey.py</code> 61 · <code>test_messenger_edges.py</code> 56 · <code>test_messenger.py</code> 53 · <code>test_release.py</code> 53 · <code>test_minutes.py</code> 51 · <code>test_notice_desk.py</code> 49.</li>
+            <li>시험을 돌리는 쪽은 <code>scripts/check.py</code>입니다: 표준 라이브러리만 쓰고, <strong>임시 HOME</strong>(<code>scripts/temp_home.py</code>)에서 돌려 운영자 <code>~/.naebis</code>를 건드리지 않게 하며, 40,000바이트가 넘는 시험 파일은 <code>#1/2</code>처럼 반으로 나눠 병렬 실행, 시험당 600초(<code>HANG_S</code>)를 넘으면 어디서 멈췄는지 찍고 실패로 끝냅니다. 자식 프로세스 인코딩은 일부러 정해 주지 않아 윈도우 cp949에서 깨지는 곳이 드러납니다.</li>
+            <li>자체 점검 S1~S27은 폴더 9개·환경변수 정리·버튼 7개·한글 파일명·경로 가드(<code>../</code>·<code>~/.ssh</code>·드라이브·링크 거부)·토큰 가드(<code>127.0.0.1</code> 바인딩, 다른 Host 403)·엔진 인자·예약 명령(schtasks·launchd·systemd·cron)·다운로드 거르기·HWPX 왕복·레시피 검증·기준자료 색인·프로필 왕복·파일럿 상한·실패 라벨·모드 감지·어댑터 가드·NEXT_TASK·가림(masking)·정책 루트·허용 목록·무결성·권한 감사(staff 거부 92경로)·터널 등록·빌드 나이(180일)까지 27항목입니다.</li>
+            <li>시험 수는 PR을 지나며 컸습니다: 1,225(#3 시점) → 1,328(#6) → 1,598(#7 머지 직후) → 1,651(#8) → 1,692(#9) → 1,700(#10 초기) → <strong>1,936</strong>(master 끝) → 1,994(#11) → 2,065~2,078(#12).</li>
+        </ul>
+
+        <h2><span class="idx">13</span>CI — Actions 103회, 실패 27회 중 5회는 결제 차단</h2>
+
+        <table>
+          <thead><tr><th>워크플로</th><th>무엇을 하나</th><th>성공</th><th>실패</th><th>취소</th><th>진행 중</th><th>성공 소요(중앙·최소~최대)</th></tr></thead>
+          <tbody>
+            <tr><td><code>check</code></td><td><code>scripts/check.py</code> — 윈도우 3.12(40분)·우분투 3.10(25분)</td><td>36</td><td>18</td><td>12</td><td>2</td><td>936초(15.6분) · 364~4,015초</td></tr>
+            <tr><td><code>Campus</code></td><td>우분투 24.04에 <code>practice.sh --practice</code> 설치 + 계약·PostgreSQL 시험</td><td>9</td><td>2</td><td>0</td><td>0</td><td>69초 · 60~89초</td></tr>
+            <tr><td><code>desktop</code></td><td>윈도우 x64·맥 apple 설치본 빌드 + <code>e2e.py</code> 깔기→지우기</td><td>10</td><td>10</td><td>2</td><td>2</td><td>1,115초(18.6분) · 345~4,016초</td></tr>
+            <tr><td><strong>합계</strong></td><td>저장소 22:31 생성 → 16:32 KST까지 <strong>103회</strong></td><td><strong>55</strong></td><td><strong>30</strong></td><td><strong>14</strong></td><td><strong>4</strong></td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>실패 30회 중 5회는 코드가 아니라 GitHub 결제·지출 한도</strong>로 job이 시작되지 못했습니다(주석 원문: "The job was not started because recent account payments have failed or your spending limit needs to be increased"). 시각은 01-01 <strong>07:53~08:02 KST</strong>(<code>53051474245</code>·<code>53051474249</code>·<code>53051552934</code>·<code>53052520131</code>·<code>53052520035</code>, 4~8초 만에 실패). 그 뒤 같은 브랜치에서 다시 돌린 실행은 성공했습니다.</li>
+            <li><code>master</code> push 검사는 11회: <code>check</code> 9회 중 <strong>7 성공·2 실패</strong>, <code>Campus</code> 2회 성공. 실패 둘은 ① <code>53040029535</code>(06:19 KST, PR #7 머지 직후) — <code>tests.test_notice</code> 1건, ② <code>53051552934</code>(07:54 KST, PR #9 머지 직후) — 결제 차단.</li>
+            <li>실제 시험 실패 25회의 분포: <code>base</code> 3 · <code>package</code> 7(데스크톱 6·체크 1) · <code>messenger</code> 2 · <code>minutes</code> 4 · <code>policy-ai</code> 3 · <code>ui-shell</code> 2(체크 1·데스크톱 1) · <code>office-3d</code> 데스크톱 3 · <code>master</code> 1. 대부분 브랜치를 쌓는 도중의 중간 상태이고, 머지 전 마지막 실행은 통과했습니다.</li>
+            <li>스스로 앞 실행을 취소하는 <code>concurrency</code>(같은 브랜치에 새 푸시가 오면 이전 실행 취소)로 14회가 <code>cancelled</code>입니다(체크 12·데스크톱 2).</li>
+        </ul>
+
+        <h2><span class="idx">14</span>구멍이 드러난 순간들 — test_notice 4.030초, test_board 1건, 설치본 대본</h2>
+
+        <ul>
+            <li><strong><code>tests.test_notice</code> 4.030초</strong>. 01-01 06:03 KST 실행 <code>53037884529</code>(PR #8 minutes, 1,378개)과 06:19 KST 실행 <code>53040029535</code>(PR #7 머지 뒤 <code>master</code> push, 1,598개)에서 <code>tests.test_notice#1/2</code>의 <code>SlowTests.test_long_text_does_not_stall (name='붙임표')</code>이 <strong><code>AssertionError: 4.030083… not less than 4</code></strong>로 1건 실패했습니다. 아침 브리핑에서 포착된 그 실패는 <strong>같은 날 06:27:34 커밋 <code>45f1dc0</code></strong>(<code>minutes: 긴 공문 처리 시간의 증가율을 검사하고 가짜 엔진 기동 뒤부터 제한 시간 측정</code>)에서 제한을 10초로 늘리고 두 배 증가 시험을 더하는 방식으로 고쳐졌고, PR #8 머지(06:51) 뒤 <code>master</code> push 실행 <code>53044048784</code>부터 통과로 돌아섰습니다. 11:05 <code>master</code> 끝 커밋에서도 1,936개 0실패입니다.</li>
+            <li><strong><code>tests.test_board</code> 1건</strong>. PR #12 첫 실행 <code>53103353555</code>(15:53→16:22 KST, 윈도우)에서 <strong>2,065개 중 1개</strong>가 실패했습니다: <code>tests.test_board.OnTheServer.test_week_done_counts_what_is_written</code>. PR 본문은 이를 "시험이 아니라 전부터 있던 제품의 결함"으로 적고, 수정 시각 1970년 무렵 파일 하나로 윈도우 결과물 화면이 열리지 않던 문제를 한 함수로 모아 고쳤다고 밝혔습니다. 그 뒤 맥에서 2,078개·실패 0(건너뜀 10)을 기록했습니다.</li>
+            <li><strong>설치본 대본이 옛 홈을 찾음</strong>. PR #12의 <code>desktop</code> 실행 <code>53103353623</code>이 실패한 까닭은 앱이 아니라 <code>e2e.py</code>가 옛 홈의 단추([회의록 만들기]·[공문 넣기])를 찾았기 때문입니다. 대본을 고친 뒤 맥 설치본 시험(run <code>53107395015</code>)이 14m18s에 통과했습니다.</li>
+            <li><strong>정책-ai가 중간에 깨진 3건</strong>: <code>53048601227</code>(<code>test_policy_gate…test_patrol_does_its_own_part_and_says_so_once_a_day</code>, 1,700개 중 1), <code>53060538692</code>(윈도우에서 <code>test_messenger_server</code>·<code>test_campus_gate</code>), <code>53066239216</code>(윈도우 <code>test_zz_home_guard</code>의 명령줄 분리 시험). 모두 PR #10 안에서 고쳐져 마지막 실행 <code>53070274917</code>·<code>53070274980</code>이 5개 체크 전부 통과했습니다.</li>
+            <li>실패가 "제품 결함"인지 "느린 기계의 시간 시험"인지 구분하는 커밋이 눈에 띕니다: <code>9d3e68a policy-ai: 느린 컴퓨터에서도 흔들리지 않게 시간 시험의 여유를 넓히기</code>, <code>835bc2f policy-ai: 기다리라는 답을 보는 메신저 시험이 느린 컴퓨터에서 실패하지 않게</code>.</li>
+        </ul>
+
+        <h2><span class="idx">15</span>코드 안의 안전장치 — 21,550줄 server.py, 99개 ROUTES, 21개 표</h2>
+
+        <ul>
+            <li><code>Naebis/launcher/server.py</code>는 <strong>21,550줄·1,167,387바이트·클래스 22개·함수/메서드 1,148개</strong>입니다. 라우팅 표 <code>ROUTES</code>의 항목은 <strong>99개</strong>이고, 각 항목은 <code>(메서드, 경로 정규식, 처리 함수, 본문 여부, 권한 등급)</code> 꼴입니다. 같은 파일에 토큰·Host 검사, 경로 가드, 역할 감사(<code>staff: True</code>가 붙은 경로만 직원에게 열림), 무결성 기준선, 비밀 모양 스캔(<code>openai</code>·<code>Google API</code>·<code>Slack</code>·<code>github_pat</code> 등)이 들어 있습니다.</li>
+            <li><code>core/schema.sql</code>은 <strong>표 21개</strong>와 인덱스 8개(승인·요청·기한·아웃박스·시도·자동 실행 등) — 할 일 자료는 <code>실행/core/jobs.db</code> 한 곳에 모입니다.</li>
+            <li>자체 점검에 적힌 경계: 쓰기는 <code>90_완료/</code>·<code>00_임시/&lt;작업&gt;/</code>·<code>NEXT_TASK.md</code> 3곳만(서버만 <code>90_완료</code>에 씀), 읽기 전용 14개, <code>BASE</code> 밖 거부(E-1304, 403), 토큰 없음·틀림 403(E-1303), 다른 Host 403(E-1316), 바인딩 <code>127.0.0.1</code>. 기본값은 외부 AI·메신저 모두 차단, 하루 자동 실행 12회입니다(PR #2 본문).</li>
+            <li>화면은 <code>design-src/launcher/index.src.html</code>(4,963줄 432,323B)에서 <code>scripts/build_index.py</code>로 <code>Naebis/launcher/index.html</code>(1,221줄 967,631B)을 만듭니다. 글꼴은 Pretendard 가변(굵기 400~800), 그림은 Blender 5.3으로 렌더한 WebP 21개입니다.</li>
+            <li>문서: 구현 지침서 v1.4 <strong>8,656줄 735,882B</strong>, <code>검증결과.md</code> <strong>2,738줄 204,472B</strong>, <code>보안검증.md</code> <strong>3,924줄 406,001B</strong>, <code>강의/</code> 12차시 교재 15편 + 노트 14편(30파일 456,934B).</li>
+            <li>앱 껍데기의 권한: PR #5 본문에 따르면 <code>setup</code> 창만 <code>capabilities/setup.json</code>에 적은 명령을 부르고, 서버 화면인 <code>main</code> 창은 어느 capability에도 없어 Tauri가 모든 명령을 거절하며, <code>main</code>은 <code>http://127.0.0.1:&lt;번호&gt;</code>와 그 blob만 엽니다.</li>
+        </ul>
+
+        <h2><span class="idx">16</span>개인정보·비밀 점검 — 434파일 전수에서 나온 것</h2>
+
+        <table>
+          <thead><tr><th>항목</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>실제 비밀값(토큰·API 키·웹훅·개인키·비밀번호)</td><td><strong>0건</strong> — <code>sk-…</code>·<code>ghp_</code>·<code>github_pat_</code>·<code>AIza</code>·<code>xox[baprs]-</code>·<code>AKIA</code>·<code>PRIVATE KEY</code>·Telegram 봇 토큰(<code>숫자:35자</code>)·Discord/Slack 웹훅 실주소 패턴 모두 히트 없음</td></tr>
+            <tr><td>가짜 예시(테스트·문서)</td><td>있음 — <code>discord.com/api/webhooks/123456/abcdefSECRETa1b2</code>, <code>xoxb-1234567890-…</code>, <code>github_pat_HHH…</code>, <code>sk-ant-…</code>, <code>AIzaFFF…</code>, <code>AKIAQQQ…</code>, <code>hooks.slack.com/services/T0/B0/fake</code> 등. 가림·탐지 시험용</td></tr>
+            <tr><td>이메일</td><td>고유 24종 — 예시 도메인 11종(<code>example.com</code>·<code>example.kr</code>·<code>example.ac.kr</code>·<code>school.example.kr</code>), 짧은 합성 주소 6종(<code>a@b.co</code>·<code>a@b.ac.kr</code>·<code>k@naver.com</code> 등), 가림 시험용 예시 1종(<code>…@dit.ac.kr</code>), 업스트림 라이선스 연락처 6개(zlib·bzip2·xz 등 <code>apps/desktop/licenses/python/</code>). <strong>실제 개인 이메일 0건</strong></td></tr>
+            <tr><td>전화번호</td><td>고유 16종 — <code>010-1234-5678</code>(123회), <code>010-2222-3333</code>, <code>010-9999-0000</code> 등 전부 합성</td></tr>
+            <tr><td>IP·주소</td><td><code>127.0.0.1</code> 897회(정상 바인딩), <code>0.0.0.0</code>, 문서 예시 <code>203.0.113.x</code>·<code>10.x</code>, <code>1.2.3.4</code></td></tr>
+            <tr><td>로컬 절대경로 흔적</td><td><strong>13곳</strong> — <code>/home/&lt;계정&gt;/…</code> 꼴이 <code>검증결과.md</code> 11·<code>보안검증.md</code> 1·<code>design-src/blender/naebis_scene.py</code> 주석 1. <code>C:\Users\kim\…</code>, <code>/Users/kim/…</code> 8곳은 문서·시험의 예시 경로</td></tr>
+            <tr><td>기관·사람</td><td><code>동의과학대학교 물리치료과</code>가 프로필 템플릿(<code>CLAUDE.md</code>·<code>defaults.json</code>)과 시험 예시(<code>ST_PROFILE</code>)에 등장, 운영자 GitHub 핸들 <code>skyman200</code>이 Discord UA 문자열(<code>DiscordBot (https://github.com/skyman200/naebis-app, 1.0)</code>)과 저장소 URL에 등장</td></tr>
+            <tr><td>학생·상담·성적 자료</td><td><strong>0건</strong> — 434파일은 코드·문서·합성 고정자료뿐. 실제 학생 이름·학번·성적 없음</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li>비공개 저장소 안이라도 <strong>검증 문서 2건과 디자인 소스 주석 1곳의 계정 경로 13곳</strong>은 공유·공개 전에 가리는 편이 좋습니다. 소스 코드·시험 자료에는 계정 경로가 없습니다(시험은 임시 HOME에서 돕니다).</li>
+            <li><code>검증결과.md</code>·<code>보안검증.md</code>에는 <code>ANTHROPIC_API_KEY=sk-ant-test-…</code>처럼 "API 키가 환경에 있어도 값이 어디에도 안 나옴"을 확인한 기록이 남아 있고, 실제 값은 없습니다.</li>
+        </ul>
+
+        <h2><span class="idx">17</span>정직하게 — 하지 않은 것과 확인하지 못한 것</h2>
+
+        <table>
+          <thead><tr><th>확인한 것</th><th>어떻게</th></tr></thead>
+          <tbody>
+            <tr><td>커밋 215개·작성자 3·활성일 6일·+156,389/−25,040</td><td><code>git log --numstat</code>·<code>git shortlog</code></td></tr>
+            <tr><td>434파일 18,064,938B·텍스트 125,914줄·확장자·디렉터리</td><td>작업 트리 전수 계산, <code>git ls-tree</code></td></tr>
+            <tr><td>1막 192파일 13,744,039B·71,161줄, 2막 순증 +61,614/−1,416</td><td><code>git worktree</code>로 <code>b342b1e</code> 트리 계산, <code>git diff --shortstat</code></td></tr>
+            <tr><td>PR 12개 상태·시각·+/−·커밋 수·체크</td><td><code>gh pr list/view/checks</code> (<code>prs.json</code>, <code>pr_body</code>)</td></tr>
+            <tr><td>Actions 103회 상태·소요·실패 주석·로그</td><td><code>gh run list/view --log-failed</code></td></tr>
+            <tr><td><code>master</code> 테스트 1,936개 0실패·건너뜀·자체 점검 27</td><td>run <code>53073360436</code> 로그</td></tr>
+            <tr><td>보안·개인정보 스캔</td><td><code>grep -r</code> 전수(비밀·전화·이메일·IP·경로·기관명·핸들)</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead><tr><th>확인하지 못한 것</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td><code>python scripts/check.py</code> 직접 실행</td><td><strong>미실행</strong> — 시험 결과는 GitHub Actions 로그로만 봄</td></tr>
+            <tr><td>앱·서버 기동, 화면 조작, 설치본 빌드·설치</td><td><strong>미실행</strong> — 클론한 코드를 실행하지 않음</td></tr>
+            <tr><td>실제 Claude·Codex·Telegram·Discord·Google 호출</td><td><strong>미실행</strong> — 저장소도 시험용 가짜(<code>_no_real_ai.py</code>, <code>_fake_messengers.py</code>)만 씀</td></tr>
+            <tr><td>교내 서버 실제 학교 로그인·VM 설치</td><td><strong>미확인</strong> — 저장소 문서도 "연습 모드(practice)만"이라고 적음</td></tr>
+            <tr><td>진행 중 Actions 4건(#11 체크·데스크톱, #12 체크·데스크톱)의 최종 결과</td><td><strong>미확인</strong> — 16:40 KST 시점 <code>in_progress</code></td></tr>
+            <tr><td>검색엔진·생성형 AI 색인</td><td><strong>미확인</strong> — 비공개 저장소라 공개 색인 대상 아님</td></tr>
+          </tbody>
+        </table>
+
+        <h2><span class="idx">18</span>이 연재 안에서 — 55편과 나란히, 그리고 정리</h2>
+
+        <table>
+          <thead><tr><th>편</th><th>날짜</th><th>대상</th><th>집계</th><th>한 줄</th></tr></thead>
+          <tbody>
+            <tr><td><strong>56편 <code>naebis</code></strong></td><td><strong>2027-01-01</strong></td><td><strong><code>skyman200/naebis</code> (비공개)</strong></td><td><strong>커밋 215(머지 40) · 434파일 18,064,938B · 텍스트 125,914줄 · PR 12(머지 10·열림 2) · 테스트 1,936개 0실패 · Actions 103회</strong></td><td><strong>새해 첫날 11시 5분, 12시간 30분 8초 동안 PR 12개·커밋 141개 — 내비스(Naebis) 2막</strong></td></tr>
+            <tr><td>55편 <code>vibe-pages</code></td><td>2026-12-31</td><td><code>skyman200/vibe</code> (공개 배포본)</td><td>커밋 56 · 486파일 8,521,391B · 빌드 38개 중 6개 보관 · Actions 55회 전부 성공</td><td>마감 뒤 32일에도 공개 배포가 한 번 더 움직였다</td></tr>
+            <tr><td>54편 <code>vibe-hackathon-src</code></td><td>2026-12-30</td><td><code>skyman200/vibe-hackathon-src</code> (비공개)</td><td>커밋 29 · 428파일 29,375,697B · 74,617줄</td><td>대회 뒤 커밋 4개(늦은 제출 감점·손글씨 서명 <code>#/sign</code>)</td></tr>
+            <tr><td>53편 <code>master-staging</code></td><td>2026-12-29</td><td><code>skyman200/master-staging</code></td><td>커밋 9 · 450파일 7,205,998B</td><td>'정식 오픈 때 지움'이라 적은 staging 화면</td></tr>
+            <tr><td>52편 <code>dit-cert-fixtures</code></td><td>2026-12-28</td><td><code>skyman200/dit-cert-fixtures</code></td><td>커밋 1 · 8파일 157줄</td><td>진짜 학생 정보 없이 인증 판정을 시험한 가짜 앱 3개</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+            <li><strong>55편 → 56편</strong>: 55편이 "공개 배포 저장소에 남은 마지막 변화"를 좁힌 글이라면, 56편은 "그 다음 날 밤 시작된 비공개 저장소가 하룻밤 사이에 무엇을 세웠나"입니다. 이 연재에서 <strong>비공개 저장소를 전수로 잰 것은 54편에 이어 두 번째</strong>이고, 56편은 <strong>저장소 생성 당일 밤에 시작해 다음 날 오전에 끝난 작업</strong>을 다룬 첫 사례입니다.</li>
+            <li>두 저장소는 어제 저녁 16:49(55편 커밋)와 22:31(naebis 저장소 생성) 사이 6시간도 채 안 떨어져 있습니다 — 55편 배포를 끝내고 그날 밤 내비스 2막을 시작한 셈입니다.</li>
+        </ul>
+
+        <h3>56편이 남기는 일곱 줄</h3>
+
+        <ol>
+          <li><strong>비공개 저장소 <code>skyman200/naebis</code>는 커밋 215개(머지 40)·434파일 18,064,938바이트·텍스트 125,914줄</strong> — 2026-12-16 15:58:24 → 2027-01-01 11:05:06 KST, 15일 19시간 6분 42초, 활성일 6일.</li>
+          <li><strong>두 막이다</strong> — 1막 12-16~24 74커밋(192파일 13.74MB·71,161줄, v1 런처), 7일 멈춤, 2막 12-31 22:34~01-01 11:05 <strong>12시간 30분 8초에 141커밋</strong>, 순증 +61,614/−1,416(285파일).</li>
+          <li><strong>2막은 PR 12개·브랜치 13개</strong> — #2→#1→#4→#3→#6→#7→#8→#9→#5→#10 머지, #11 office-3d·#12 ui-shell 열림. 합계 +77,082/−5,562·558파일.</li>
+          <li><strong>코드의 무게중심은 Python 127파일 82,657줄</strong> — <code>server.py</code> 한 파일 21,550줄·1,167,387B·ROUTES 99개, <code>core/</code> 20여 모듈, SQL 표 21개, Rust(Tauri 2) 8파일 1,917줄, 지침서 v1.4 8,656줄.</li>
+          <li><strong><code>master</code> 시험 1,936개가 우분투·윈도우에서 0실패</strong> — 건너뜀 22·38, 자체 점검 27/27, <code>index.html: 원본과 같습니다</code>. PR #12 머리에서는 2,078개까지 늘었다.</li>
+          <li><strong>Actions 103회 — 실패 27회(중 5회 결제 차단)</strong> — <code>test_notice</code> 4.030초 실패가 2회(06:03·06:19) → <code>45f1dc0</code>(06:27) 수정 → 06:51 이후 통과. <code>test_board</code> 1건(2,065개 중)도 수정.</li>
+          <li><strong>비밀값 0건·실제 개인정보 0건</strong> — 가짜 예시 토큰만 있고, 로컬 계정 경로 13곳(<code>검증결과.md</code> 11·<code>보안검증.md</code> 1·<code>design-src</code> 주석 1)이 남아 있어 공유 전 가림을 권합니다. 앱 실행·실제 AI 호출·교내 실연동·검색 색인은 <strong>미확인</strong>입니다.</li>
+        </ol>
+
+      <a class="kit-cta" href="/starter-kit/">
+        <span class="k">무료 스타터 키트</span>
+        <span class="t">이 글에서 쓴 방식을 그대로 복사할 수 있게 정리했습니다 — 대학 행정 × 센터 자동화 5일 실행팩</span>
+        <span class="d">5일 실행표 · Apps Script 템플릿 4종 · 프롬프트 12개 · 배포 전 체크리스트 10문항. 이름과 이메일로 신청하면 30일 안내 메일로 이어집니다.</span>
+        <span class="go">실행팩 받기 →</span>
+      </a>
+
+        <p class="kit-next">없애고 싶은 업무가 이미 한 가지로 정해져 있다면 — <a href="/apply/">상담·프로젝트 신청서</a> (먼저 거절하는 경우를 적어 두었습니다)</p>
+
+        <div class="author-bio">
+          <h3>저자 소개: 김강훈 교수</h3>
+          <p>• 동의과학대학교 물리치료과 교수&middot;학과장</p>
+          <p>• 동의과학대학교 DIT AI 허브센터 팀장 (AID 사업 총괄)</p>
+          <p>• 부산가톨릭대학교 물리치료학 박사 / 체코 DNS 국제 인증 강사</p>
+          <p>• 전국 전문대학 법인협의회 및 대학 교직원 대상 AI 활용 특강 강사</p>
+          <p>• 강의&middot;자문 문의: <a href="mailto:cdi3477@dit.ac.kr">cdi3477@dit.ac.kr</a></p>
+          <p>• 전체 포트폴리오: <a href="https://skyman200.github.io/profcook/" target="_blank">skyman200.github.io/profcook</a></p>
+        </div>
+
+        <a class="next-ep" href="../vibe-pages/">
+          <span class="k">이전 편 다시 읽기 →</span>
+          <span class="t">[55편] 마감은 10월 30일이었는데 공개 배포는 12월 4일까지 56번 이어졌다 — skyman200/vibe 486파일 8,521,391바이트·빌드 38개 중 6개만 보관·Pages 55회 전부 성공, 11-01 비공개 백업에 없는 12-04 변경(관리자 로그인 includeBoard·제출 마감 11-02 18:00)</span>
+          <span class="d"><b>2026-09-28 17:34:51 → 12-04 09:22:23 KST</b>, <b>66일 15시간 47분 32초</b> 사이의 커밋 <b>56개</b>·<b>486파일 8,521,391바이트</b>로 남은 공개 배포 저장소 <code>skyman200/vibe</code>. 화면 <code>index.html</code> 177,574바이트·1,051줄, <code>assets/</code> 156파일 4,494,903바이트(뷰 46개 8,622줄·JS 54파일 9,722줄), <code>v/</code> 323파일 3,683,426바이트 — 빌드 id 38개 중 6개만 보관. GitHub Pages 55회 전부 success, 12-04 <b>85bb56d</b>는 59파일 +728/−105지만 실제로 바뀐 것은 <b>3파일</b>(<code>admin.js</code> includeBoard·<code>index.html</code> submitDeadline 11-02 18:00·<code>version.json</code>). 라이브 <code>/vibe/</code> 200·177,574바이트·<code>version.json</code> <code>4de183f9431c</code>.</span>
+        </a>
+
+        <a class="next-ep" href="../vibe-hackathon-src/">
+          <span class="k">그 앞 편 다시 읽기 →</span>
+          <span class="t">[54편] 대회는 10월 30일 끝났는데 마지막 커밋은 11월 1일 — 비공개 운영 소스 428파일·29커밋·74,617줄, GAS 10,558줄·API 92개·테스트 283개, 늦은 제출 감점·손글씨 서명 #/sign·심사 순서·행사장 큰 화면</span>
+          <span class="d"><b>2026-10-08 15:30:24 → 11-01 22:24:18 KST</b>, <b>24일 6시간 53분 54초</b> 사이의 커밋 <b>29개</b>·<b>428파일 29,375,697바이트</b>·<b>74,617줄</b>로 남은 비공개 운영 소스 <code>skyman200/vibe-hackathon-src</code>. Apps Script 백엔드 26파일 10,558줄·API 92개·함수 549개, 뷰 46개 8,618줄, 시험 36파일 13,557줄.</span>
+        </a>
+
+        <div class="tags">
+          <span>#인공지능</span><span>#바이브코딩</span><span>#VibeCoding</span><span>#내비스</span><span>#Naebis</span>
+          <span>#개인AI비서</span><span>#GitHubActions</span><span>#Tauri</span><span>#Python</span><span>#김강훈교수</span>
+        </div>
+      </article>
+
+
+    </main>
+    <script src="/funnel/funnel.js?v=20261203a" defer></script>
+  </body>
+</html>
