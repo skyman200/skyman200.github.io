@@ -113,7 +113,7 @@
 - [인스타그램 @pila_strong](https://www.instagram.com/pila_strong/)
 - [GitHub skyman200](https://github.com/skyman200): 교육·임상 시스템 개발 저장소
 
-## 칼럼 《바이브 코딩 실전기》 1~56편 (2026-11~12)
+## 칼럼 《바이브 코딩 실전기》 1~57편 (2026-11~12)
 
 코딩을 배운 적 없는 교수가 1년 동안 대학 시스템 22종을 직접 만들고 배포한 과정을, 시스템별로 병목 → 설계 → 실제로 터진 문제 순으로 기록한 연재다. 각 글은 실제 배포된 시스템의 수치와 실패를 근거로 쓴다.
 
@@ -557,6 +557,11 @@ UX 결함: `SlideDeck.tsx`의 window `keydown` 핸들러가 입력 포커스를 
 디자인 실측: `bg-gradient-to-r` **13**, 그라데이션 색 토큰 30(`from-blue-400` 10·`to-pink-400` 7…), 발광 그림자 `shadow-[0_0_…]` **9**, `rounded-3xl` 이상 **38**, 글자 그라데이션(`text-transparent`+`bg-clip-text`) **9**, `uppercase tracking-*` **14**, `backdrop-blur` 4 — AI Studio 기본 템플릿의 미학이 결정 없이 통과된 상태.
 저장소 메타: description `kim cook ppt`, topics 0, license 0, homepage 없음, stars 0, README는 AI Studio 기본 20줄 + AI Studio 앱 링크, `metadata.json` 이름 "NeuroMechanics Deck & AI Studio", 브라우저 제목 "Mechanism of Pain - PhD. Kim Cook". 결함 **12개** 정리, 민감정보 0건.
 미실행·미확인: 브라우저에서 실제 렌더(헤드리스 브라우저 없음 — 화면이 뜨지 않는 원인은 진입점 부재로 확인), Gemini 이미지 생성·편집 실제 호출(키 필요), 슬라이드 51장 전수 육안 확인.
+
+
+### 57편 — 정식 공개 화면 skyman200/master: 커밋 12개·292파일 5,308,362바이트·빌드 11개 중 6개만 보관·배포 18회 전부 성공, 11-07 세 커밋이 넣은 히어로·벤토·휘장·관리자 화면, 라이브는 교수 0명·앱 0개인 채 55일 (2027-01-02)
+https://skyman200.github.io/vibe-coding/master-board/
+2026-10-27 00:02:16 → 11-07 23:58:53 KST, 11일 23시간 56분 37초 사이의 커밋 12개(+13,958/−2,090)·292파일 5,308,362바이트로 남은 공개 배포 저장소 skyman200/master — 설명 "DIT AI 3-LEVEL 인증 · 앱 제작 실적 — 공개 화면". 화면 빌드는 11개가 만들어졌으나 최근 6개만 보관(v/ 193파일 2,251,904바이트, 사라진 5개는 라이브 404·git 이력에만). 10-28까지의 빌드 52cd37407c20은 53편 staging의 f504da0b7af8과 22개 중 21개가 바이트까지 같고 config.js 한 개만 다름(SAMPLE=false vs true). 11-07 23:15~23:58 43분 19초의 세 커밋이 히어로(판정 시연)·벤토 강조·휘장 그림 3장(badge-art/lv1~3.webp)·관리자 화면(admin.js 162줄, 푸터 관리자)을 넣음 — JS 1,757→2,013줄, CSS 61,285→72,895자. deploy Actions 18회(push 12·workflow_dispatch 6) 전부 성공·12~32초(평균 16.9초). 2027-01-02 16:41 KST 라이브: /master/ HTTP 200·76,978바이트·SHA-256 일치, version.json {"shell":"beacf28ab758","data":"1794064592723"}, 데이터 44바이트 {"at":"2026-11-07T15:16:32.723Z","profs":[]} = 교수 0명·앱 0개, 초안 data.tar 3,072바이트(빈 shots/·badges/). OPEN=true·SAMPLE=false(#/sample은 #/로). 개인정보·비밀값 0건. 마지막 커밋 뒤 55일 17시간째, 53편(12-29) 뒤 4일간 변화 0.
 
 
 ### 56편 — 새해 첫날 11시 5분까지 215커밋: 비공개 skyman200/naebis 434파일 18,064,938바이트·PR 12개(머지 10·열림 2)·테스트 1,936개 0실패, 2막 12시간 30분에 141커밋·+61,614줄 (2027-01-01)
